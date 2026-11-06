@@ -1,0 +1,3 @@
+Canonical data window: 2025-01-01..2026-10-31 (inclusive).
+All snapshot-backed sources (data/snapshots/<name>.csv[.gz]) should cover this window,
+and data/snapshots/<name>.meta.json "window" should state it as "2025-01-01..2026-10-31".
