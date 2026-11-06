@@ -2,7 +2,7 @@
 
 ## Definition
 
-Each day, for each platform, we line up the people it measures from least to most attention. Each person gets a score between 0 and 1 showing how far up that line they stand; not appearing on a platform scores 0 there. Only the order counts, so units don't matter and whoever is first gains nothing from more fake views. Each platform's vote is weighted by how well its order agrees with the other platforms, and platforms whose daily moves track each other (copies or splits of one measurement) share one vote. A person's daily score is the weighted average of their platform scores. A period's score averages its daily scores, counting days the person appears nowhere as zero.
+Each day, each platform lines up the people it measures from least to most attention; a person scores how far up the line they stand (between 0 and 1), and 0 where they don't appear. Only the order counts, so units don't matter and the leader gains nothing from fake views. Each platform's vote is weighted by how well its order agrees with the other platforms (its own copies excluded); platforms that look like one measurement (straying from the consensus alike, or sharing daily ups and downs over 30 days) share about one vote. A person's daily score is the weighted average of their platform scores. A period's score averages its daily scores, days absent everywhere counting as zero.
 
 ## Details
 
