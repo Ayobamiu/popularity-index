@@ -103,3 +103,27 @@ a platform, not just multiplication.
   article yet). Sources should report people they track with value 0 rather than drop them.
 * Ranks discard magnitude: the gap between #1 and #2 on a platform counts the same as between
   #50 and #51. This is the price of being unit-free and saturating.
+
+## Validation
+
+### Event spikes
+
+An event on day `d` for person `p` counts as detected ("spike") when the highest daily score in
+`[d−3, d+3]` exceeds `p`'s median daily score over the 30 days before that window (`[d−33, d−4]`,
+clipped to the reference window) by more than 0.03. Days with no score count as 0, exactly as
+`period_score` treats days a person appears nowhere. A flat series (max equals median) always
+fails, as does any event week whose scores stay within 0.03 of the trailing median. The 0.03
+margin is about one typical day-to-day move of a daily score (measured median 0.036 on the v1
+snapshots), so the test asks whether the event week moves the person by more than ordinary daily
+jitter. Code: `popindex/validate.py::is_spike`; `run()` reports the fraction detected as
+`event_recall` over `data/reference/events.csv`. Measured on v1: 35 of 41 events detected (recall
+0.854). For calibration, about 0.71 of random person-weeks also clear the bar, because daily scores
+are noisy on bursty sources — the test is weak in absolute terms, though it fails flat series and
+sub-margin wiggles by construction. Smoothing bursty counts to cut daily-score noise is future work.
+
+### CLI trends (`python -m popindex rank`)
+
+Each row reports the daily score on the latest committed day `D`, plus `day_change = score(D) −
+score(D−1)` and `month_change = score(D) − score(D−30)`, with a missing day counting as 0. Rows
+are sorted by score descending. `D` is the maximum observation date across the registry snapshots.
+Code: `popindex/__main__.py::rank_rows`.
