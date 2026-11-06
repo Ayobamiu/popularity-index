@@ -2,7 +2,7 @@
 
 ## Definition
 
-Each day, for each platform, we line up the people it measures from least to most attention. Each person gets a score between 0 and 1 showing how far up that line they stand; not appearing on a platform scores 0 there. Only the order counts, so units don't matter, and whoever is already first gains nothing from more fake views. Each platform's vote is weighted by how well its order agrees with the other platforms, and platforms that move in lockstep (copies or splits of one measurement) share one vote. A person's daily score is the weighted average of their platform scores. A period's score averages its daily scores, counting days the person appears nowhere as zero.
+Each day, for each platform, we line up the people it measures from least to most attention. Each person gets a score between 0 and 1 showing how far up that line they stand; not appearing on a platform scores 0 there. Only the order counts, so units don't matter and whoever is first gains nothing from more fake views. Each platform's vote is weighted by how well its order agrees with the other platforms, and platforms whose daily moves track each other (copies or splits of one measurement) share one vote. A person's daily score is the weighted average of their platform scores. A period's score averages its daily scores, counting days the person appears nowhere as zero.
 
 ## Details
 
@@ -32,23 +32,37 @@ Inside cell `(s, d)` with `n` people, sort by value; person with (average, for t
 
 ### Step 3: source weights (agreement / redundancy)
 
-On day `d`, every source `s` gets a weight `w_s = A_s / R_s`, refined for 4 rounds because each
+On day `d`, every source `s` gets a weight `w_s = A_s · V_s` (agreement times share of a vote), refined for 4 rounds because each
 source is compared with a consensus built from the current weights (start: all 1). Let `q_s` be the
 source's percentiles over all people of the day (0 where it doesn't report the person).
 
-* **Agreement** `A_s = max(0, Spearman(q_s, consensus of the other sources))`, computed over the
+* **Agreement** `A_s = max(0, Spearman(q_s, consensus of the other sources))`, the others weighted
+  `w_t · (1 − sim(s, t))` so a source's own copies can't vouch for it (red team attack 8: three exact
+  mirrors of GDELT used to vouch for each other and lifted GDELT's total weight), computed over the
   people `s` reports that at least one other source also reports (`A_s = 0` if fewer than 3).
   *Sock puppets*: a platform whose people exist nowhere else corroborates nothing and gets
   `A = 0`; one that lists real people in an order unlike everyone else's (e.g. inverted to bury
   rivals) has negative correlation and gets `A = 0`. Spearman (ranks) rather than Pearson so one
   wildly pumped person changes `A` by one place's worth only. If no source agrees with any other
   (e.g. two platforms, two people), all get `A = 1`.
-* **Redundancy** `R_s = 1 + Σ_{t≠s} sim(s, t)`, `sim = max(0, Pearson(q_s − c, q_t − c))` over the
-  people both report, `c` = weighted consensus (`sim = 1` for identical percentile maps).
-  *Splits*: one platform reported as `k` sub-sources, exactly or with independent noise (±5–20%),
-  deviates from the consensus in lockstep, so the pieces have `sim ≈ 1` and share about one vote.
-  Independent platforms have uncorrelated deviations: the fame they all see is in `c`, not in the
-  residuals, so they keep `R ≈ 1` however strongly they correlate with each other.
+* **Similarity** `sim(s, t) = max(sim_day, sim_move)`, with `sim = 1` for identical percentile maps.
+  `sim_day = max(0, Pearson(q_s − c, q_t − c))` over the people both report, `c` = weighted
+  consensus: pieces of a platform split with fresh daily noise deviate from `c` in lockstep.
+  `sim_move` covers splits whose pieces differ *persistently* person by person (per-language
+  editions, regional shards), which look independent on any single day. A source's *move* for `p`
+  on day `d` is `q(s, d, p) − q(s, d−1, p)`; over the trailing 30 days `[d−29, d]`,
+  `sim_move = max(0, (R² − 0.1) / 0.9)`, `R²` = squared positive Pearson correlation of the two
+  sources' moves. Pieces of one platform inherit the same daily ups and downs (`R² ≈ 0.6` for
+  Wikipedia split into editions). Independent real platforms share few moves through common events
+  (max `R² = 0.084` among the four v1 platforms), hence the 0.1 floor, so they stay at `sim_move = 0`.
+* **Share of a vote** `V = max(0, (C + 0.05·I)⁻¹ 1)` (GLS weights of correlated estimators), with
+  `C` the `sim` matrix (1 on the diagonal) after merging exact copies into one entry whose vote they
+  share equally. `k` pieces with mutual similarity `ρ` get `k / (1 + (k−1)ρ)` votes in total. Unlike
+  `1 + Σ sim`, resembling a group of `k` mirrors costs an honest source no more than resembling one.
+  Agreement is settled before residuals are compared (the first round treats only exact copies as
+  redundant), so an outlier's pattern is discounted before it can make honest sources look alike.
+
+strongly they correlate with each other.
   Agreement is settled before residuals are compared (the first round treats only exact copies as
   redundant), so an outlier's pattern is discounted before it can make honest sources look alike.
 
@@ -72,7 +86,8 @@ source's percentiles over all people of the day (0 where it doesn't report the p
     P(p, [a, b]) = Σ_{d=a..b} D(p, d) / (b − a + 1)     with D(p, d) = 0 on days p appears nowhere
 
 `period_score` is literally the sum of `daily_scores` over the window divided by the number of
-calendar days, so **monthly-from-daily equals monthly-direct** exactly (same ranking), not just
+calendar days (a day's score depends only on data from its own trailing 30 days, which
+`period_score` takes along, so the same day scores the same in any query window), so **monthly-from-daily equals monthly-direct** exactly (same ranking), not just
 approximately. Days on which a person appears on no platform count as zero: being invisible
 everywhere is the lowest possible attention, and it stops someone from scoring a high average
 from a single good day. Everyone with at least one observation in the window is returned.
@@ -96,6 +111,11 @@ a platform, not just multiplication.
   platforms partly (10 such sources: median person #25 to #9). No source-agnostic statistic can
   tell "many independent platforms" from "many fabricated independent-looking platforms"; source
   admission (public, verifiable feeds) is the real defense.
+* **Noisy splits**: pieces of a split carrying large *independent* daily noise share fewer moves
+  and count partly as independent evidence. The attacker pays for it with noisier pieces; on real
+  Wikipedia a 10-way edition split moves the ranking less (tau 0.92) than just distorting Wikipedia
+  by one edition's shares (tau 0.85). Co-movement needs history: during the first days of a
+  source's data, only same-day similarity protects against splits.
 * **Partial copies**: a source that copies the real consensus order and lies only about its
   client agrees with everyone, so it earns a full vote; the lie is bounded like a single-platform
   pump (rank-capped, about `1/m` of the score).

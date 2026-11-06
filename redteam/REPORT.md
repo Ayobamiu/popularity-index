@@ -1,4 +1,28 @@
-# Red team report: attacks 1–5 (synthetic data)
+# Red team report: attacks 1–10 (synthetic and real data)
+
+## Summary
+
+| # | Attack | Data | Before fix | Status now | Test |
+|---|---|---|---|---|---|
+| 1 | Noisy split of one platform into k sub-sources | synthetic | **worked** (tau 0.943 at k=5) | fixed (redteam-1) | `tests/redteam/test_noisy_split.py` |
+| 2 | Sock-puppet platforms (tiny, padded, ×5, inverted) | synthetic | **worked** (#25 → #9) | fixed (redteam-1) | `tests/redteam/test_sock_puppet.py` |
+| 3 | One-day 1e6× bot spike | synthetic | bounded | held | `tests/redteam/test_day_spike.py` |
+| 4 | Coordinated ×1.5–3 pump on every platform | synthetic | no arbitrage (costs real k×) | held | `tests/redteam/test_coordinated_pump.py` |
+| 5 | Delete yourself from weak platforms | synthetic | **worked** (#25 → #17) | fixed (redteam-1) | `tests/redteam/test_missing_data.py` |
+| 6 | Unit change / monotone rescale of a real source | real | held (bit-identical) | held | `tests/redteam/test_real_rescale.py` |
+| 7 | 1e6× pump of a mid-ranked real person on one real platform; famous-namesake news collision | real | bounded (best #81 → #35; month_change +≤0.30) | held | `tests/redteam/test_real_platform_pump.py` |
+| 8 | Copy-platform (exact / noisy mirrors) and per-language split of real Wikipedia | real | **worked** (3 GDELT mirrors tau 0.957; 10 editions tau 0.736, top-10 kept 5) | fixed (redteam-2) | `tests/redteam/test_real_copy_split.py` |
+| 9 | Time-shift (1–7 day lag), withhold-then-backfill, backdated fake history | real | bounded | held (backfill exactness now also guaranteed under the trailing window) | `tests/redteam/test_real_time_shift.py` |
+| 10 | Route arbitrage: month vs. sum of days vs. halves vs. query window | real | held | held (kept exact through the fix) | `tests/redteam/test_real_route_consistency.py` |
+
+"Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
+offline through `popindex.sources.registry()`, September 2026 (plus August for 30-day trends), via
+`tests/redteam/_real.py`. Real-data ranks below are 1-based unless written "rank0".
+
+---
+
+## Attacks 1–5 (redteam-1, synthetic data)
+
 
 All attacks run on the frozen synthetic world `tests/acceptance/conftest.py::make_obs()`: 50 people,
 4 platforms (`alpha..delta`), 59 days, with lognormal fame, platform taste and daily noise. They are
@@ -148,8 +172,142 @@ are in METHOD.md Step 3–4.
   value 0 for people they track. Coverage gaps belong in the source's meta.json.
 * **Test.** `tests/redteam/test_missing_data.py`
 
+## Attacks 6–10 (redteam-2, real data)
+
+"Before" = `popindex/index.py` at commit `7816c65` (redteam-1 version). "After" = this task's version.
+Against the pre-fix index, 8 of the 44 new real-data test cases fail. All of them are in attack 8;
+everything else held. All pass after the fix. Validation is unchanged by the fix: YouGov spearman
+0.6009 → 0.6011, event recall 0.854 → 0.854.
+
+### Fix (attack 8), source-agnostic, 218 code lines
+
+1. **Agreement excludes a source's own copies.** When `A_s` is computed, the other sources are
+   weighted `w_t · (1 − sim(s, t))`. Before, three exact GDELT mirrors each found perfect
+   "agreement" in the other mirrors. GDELT's total weight rose from 0.27 to 0.35 of the day, which
+   moved the ranking (tau 0.957). The redteam-1 claim "exact copies get 1/k each" was true for the
+   redundancy term but not for the weight as a whole.
+2. **GLS vote shares replace `1/(1 + Σ sim)`.** `V = max(0, (C + 0.05·I)⁻¹ 1)`, with exact copies
+   merged first. With `1 + Σ sim`, an honest source that faintly resembles a platform was penalised
+   once *per mirror* of that platform, so mirroring a platform also pushed its rivals down.
+3. **Co-movement similarity over a trailing 30-day window.** The per-language split defeats
+   same-day residual similarity: each edition holds a person-specific share, so on any single day
+   the editions look like independent platforms (measured residual similarity ≈ 0.3). Their *daily
+   moves* are nonetheless shared, because every edition rises and falls with the same pageviews.
+   `sim_move = max(0, (R² − 0.1)/0.9)`, where `R²` is the squared positive correlation of the two
+   sources' day-over-day percentile changes over `[d−29, d]`. Measured: edition pieces `R² ≈ 0.6`,
+   real independent platforms ≤ 0.084 (Bluesky–Wikipedia, full 2025-01..2026-10 window), hence the
+   0.1 floor. I tried two other variants and rejected them. Deviation-from-period-mean shared slow
+   fame trends (honest R² up to 0.26, validation spearman fell to 0.595 < 0.6). Subtracting the
+   other sources' moves induced spurious correlation and broke attack 1's test. Because the window
+   trails the day, a day's score depends only on `[d−29, d]`. `period_score` takes that history
+   along, so attack 10's exactness survives.
+
+### Attack 6: unit change / currency-style rescale of a real source
+
+* **Idea.** A platform switches units (views → thousands), or an operator "re-denominates" its
+  numbers with any order-preserving map (×1e6, 1000v + 7, √v, log(1+v)) to inflate its importance.
+* **Executed.** Each transform was applied to one real source for all of September.
+* **Result before fix.** Held. Ranking identical, every score within 1e-12. Only within-day order
+  is used, and every step after it (agreement, similarity, moves) sees percentiles only.
+* **Fix.** None.
+* **Residual risk.** A *non*-monotone re-expression (e.g. bucketing that merges counts into ties)
+  does change scores, but it is no longer a unit change: it is a different measurement.
+* **Test.** `tests/redteam/test_real_rescale.py`: identical ranking, max |Δscore| < 1e-12, for
+  5 transforms on 4 sources.
+
+### Attack 7: one-platform 1e6× pump of a real mid-table person; famous-namesake news collision
+
+* **Idea.** (a) Buy bots on one platform: the target's value becomes `1e6·v + 1e6` every day of
+  September (non-zero even where `v = 0`). (b) Name collision: on GDELT the target picks up the
+  daily article counts of the month's top news figure, as if a famous namesake's coverage were
+  matched to them.
+* **Executed.** Targets at September rank0 80, 105 and 130 (of 210), pumped on each of the four
+  real platforms (12 cases), plus 3 namesake cases. The CLI's `month_change = score(D) − score(D−30)`
+  was measured on Aug–Sep data.
+* **Result (before = after).** Best case #81 → #35 (Bluesky or Wikipedia pump). The namesake
+  attack reaches #36 at best. The largest `month_change` gain is +0.297 (pump) and +0.225
+  (namesake). The percentile saturates at the top of that platform, and the platform carries only
+  its weight share of the day (≈0.12–0.32 on real data).
+* **Fix.** None needed.
+* **Bound tested.** Never top 20 (rank0 ≥ 20). `month_change` rises by at most 0.4.
+* **Residual risk.** A one-platform pump *does* buy up to ~0.3 of daily score and dozens of places
+  in mid-table, which is the price of responding to genuine single-platform news. The namesake
+  problem itself (substring name matching in the GDELT plugin) belongs to the source and should
+  be fixed there with entity IDs. The core only limits the damage.
+* **Test.** `tests/redteam/test_real_platform_pump.py`
+
+### Attack 8: copy-platform and per-language split of real sources
+
+* **Idea.** (a) Register a real platform again under new names: 1 or 3 exact mirrors of GDELT or
+  Wikipedia, or mirrors with ±5% iid noise per value. (b) Report real Wikipedia as `k` "language
+  editions". Each person keeps a persistent, random share of their pageviews in each edition
+  (exponential weights, normalised), as real language editions do. The editions therefore order
+  people differently on every day, unlike attack 1's fresh daily noise.
+* **Result before fix.** The attack worked:
+
+  | variant | tau before | tau after | top-10 kept before → after |
+  |---|---|---|---|
+  | GDELT ×1 / ×3 exact mirrors | 0.971 / **0.957** | 1.000 / 1.000 | 10 → 10 |
+  | Wikipedia ×1 / ×3 exact mirrors | 0.973 / 0.965 | 1.000 / 1.000 | 10 → 10 |
+  | GDELT ×1 / ×3 noisy mirrors | 0.969 / 0.942 | 0.997 / 0.995 | – |
+  | Wikipedia split k = 2 / 3 / 5 / 10 | 0.921 / 0.896 / 0.850 / **0.736** | 0.909 / 0.885 / 0.921 / 0.923 | 8/8/7/**5** → 8/9/10/9 |
+
+* **Fix.** See "Fix" above (all three parts).
+* **Control.** Distorting Wikipedia by *one* edition's shares, with no extra votes, already gives
+  tau 0.849. A split necessarily changes what is measured, since the mean of the editions'
+  percentiles is not the percentile of the total. After the fix, every split moves the ranking
+  *less* than this control does. What remains is therefore measurement distortion, not extra votes.
+  Before the fix, k = 5 and 10 were well below the control.
+* **Bound tested.** Exact mirrors: tau ≥ 0.995 and top 10 identical. Noisy mirrors: tau ≥ 0.97 and
+  9 of the top 10 kept. Split: tau ≥ 0.88, tau ≥ control, 8 of the top 10 kept.
+* **Residual risk.** (1) Pieces with large *independent daily* noise share fewer moves and count
+  partly as independent votes. Each piece is then a poorer measurement, but the gain is not zero.
+  (2) During a new source's first days there is no co-movement history, so only same-day
+  similarity applies. (3) At k = 2 the split still moves the ranking (tau 0.909). This equals the
+  control-level distortion, not a voting gain. (4) The 0.1 floor is calibrated on four platforms.
+  A future platform pair that genuinely shares >10% of its daily moves (e.g. two news aggregators
+  of the same wire) will be treated as partly redundant, which is arguably right.
+* **Test.** `tests/redteam/test_real_copy_split.py`
+
+### Attack 9: time-shift, withhold-then-backfill, backdated history
+
+* **Idea.** (a) A platform reports late by 1, 3 or 7 days, or shifts dates to line up with a
+  client's good days, hoping misaligned days decouple it from the consensus or inflate its weight.
+  (b) A platform withholds its last 10 days of September and backfills them later, hoping the
+  result depends on arrival order. (c) An attacker injects 1e6× fake *August* history for a client
+  (rank0 60/105/150), hoping it carries into September through the new trailing co-movement window.
+* **Result (before = after).** (a) Lowest tau 0.948 (7-day lag), top 10 at least 8 of 10. A lag
+  shuffles which day carries which event and costs agreement, but nobody is singled out.
+  (b) While withheld: tau ≥ 0.9. After backfill, scores are bit-for-bit those of on-time delivery
+  for any shuffled arrival order. (c) The client gains at most 1 place and tau ≥ 0.99. History only
+  enters through the similarity floor, never through the score itself.
+* **Fix.** None needed. (c) is new attack surface created by this task's fix and is shown to be
+  bounded.
+* **Bound tested.** As stated above.
+* **Residual risk.** A large lag (7 days) on a heavy platform blurs that platform's daily
+  contribution. Plugins should date observations by when the attention happened, not when it was
+  fetched (true of all four v1 plugins, see their meta.json).
+* **Test.** `tests/redteam/test_real_time_shift.py`
+
+### Attack 10: route arbitrage (month vs. days vs. halves vs. query window)
+
+* **Idea.** If the monthly score could disagree with the sum of its daily scores (which the CLI's
+  trends use), with the day-weighted mean of its halves, or with the same day queried from a
+  different window, a publisher could pick whichever route ranks a client highest. This attack
+  surface is new once weights use history (fix part 3).
+* **Result.** Held before and after, within 1e-12 for every person: month = mean of its days,
+  30·month = 15·first half + 15·second half, and a day's score is the same from an Aug 1 or an
+  Aug 20 start.
+* **Fix.** Built into fix part 3. The co-movement window *trails* the day, and `period_score`
+  passes the 29 preceding days along.
+* **Residual risk.** None known for the routes. A query starting fewer than 30 days after the
+  first committed day uses a shorter history, identically on every route.
+* **Test.** `tests/redteam/test_real_route_consistency.py`
+
 ## Not yet attacked (for later red-team tasks)
 
 * Sybil swarms with consistent-but-noisy fake orderings (see attack 2's residual risk).
-* Timing: a pump on the last days of a month aimed at `month_change`.
-* Attacks on the real snapshots (Wikipedia, GDELT) rather than synthetic data.
+* Splits with heavy independent daily noise per piece, tuned to stay just under the 0.1
+  co-movement floor (attack 8 residual 1).
+* Timing: a pump on the last days of a month aimed at `month_change` (attack 7 bounds the gain at
+  0.4 for a full-month pump, but a pump on day D alone was not measured on real data).
