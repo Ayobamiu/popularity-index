@@ -12,4 +12,17 @@ node ../cortex/bin/cortex.mjs run .      # let the agents work on it
 node ../cortex/bin/cortex.mjs status     # check in
 ```
 
+## Running the index
+
+Everything runs offline from the committed snapshots in `data/snapshots/` (Wikipedia, GDELT, Bluesky, Hacker News):
+
+```sh
+uv run python -m popindex rank             # top 20 by the latest day's score, with day_change / month_change
+uv run python -m popindex rank --top 50 --json   # JSON rows: person, person_id, score, day_change, month_change
+uv run python -m popindex validate         # outside-validation metrics (YouGov, events) as JSON
+uv run pytest tests -q                     # acceptance + red-team regression suite
+```
+
+Refreshing a snapshot from its live API: `uv run python scripts/refresh_<source>.py` (see each `data/snapshots/<source>.meta.json`). The method is in [METHOD.md](METHOD.md); attacks and fixes are in [redteam/REPORT.md](redteam/REPORT.md).
+
 Agents work on the branch `cortex/popularity-index/main`. `main` only changes when you merge.

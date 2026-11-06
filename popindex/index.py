@@ -83,12 +83,12 @@ def _source_weights(q: dict[str, list[float]], rep: dict[str, set[int]], prior: 
     """Weight per source on one day. q[s] scores every person of the day, listed in the same order
     (0 where s does not report them); rep[s] holds the positions of the people s reports.
 
-    w_s = agreement_s / redundancy_s, refined for a few rounds (the consensus depends on the weights):
+    w_s = agreement_s * vote share_s, refined for a few rounds (the consensus depends on the weights):
     * agreement_s = max(0, Spearman corr of q_s with the weighted mean of the other sources), over the
       people s reports that some other source also reports (0 if fewer than 3). A sock puppet whose
       people exist nowhere else, or which orders shared people unlike everyone else, loses its say.
-    * redundancy_s = 1 + sum over other sources t of sim(s, t), where sim = max(0, corr of residuals)
-      over the people both report, residual = q - consensus (sim = 1 for exact copies). A platform
+    * vote share_s = _votes over sim(s, t) = max(0, corr of residuals) over the people both report,
+      residual = q - consensus (sim = 1 for exact copies), floored by the 30-day co-movement prior. A platform
       split into noisy sub-sources deviates from the consensus in lockstep, so its pieces share about
       one vote; independent platforms' residuals don't co-move, since common fame is in the consensus.
     Agreement is settled before residuals are compared (start: only exact copies are redundant), so
