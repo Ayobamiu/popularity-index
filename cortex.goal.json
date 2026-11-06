@@ -1,0 +1,38 @@
+{
+  "id": "popularity-index",
+  "objective": "Build v1 of the Popularity Index: a transparent, cross-platform, global ranking of people by attention, with daily and monthly trends. It must satisfy the owner's three criteria: simple, scalable to any platform (including future ones), and arbitrage-free (nobody can game it). SPEC.md is the source of truth. The frozen contract (tests/acceptance/, popindex/types.py, tag contract-v1) defines done and must never be edited. Work is split into researcher (sources, reference data, prior art; cite everything), builder (sources, scoring, CLI), red team (attack the score; every attack becomes a passing regression test in tests/redteam/ plus a write-up in redteam/REPORT.md), and logbook (each task writes logbook/YYYY-MM-DD-<task>.md).",
+  "context_files": ["SPEC.md", "METHOD.md", "redteam/REPORT.md"],
+  "task_checks": [
+    { "kind": "command", "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py || (echo 'Frozen contract was modified: revert tests/acceptance/ and popindex/types.py' && exit 1)" }
+  ],
+  "acceptance": [
+    { "kind": "command", "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py" },
+    { "kind": "command", "run": "uv run pytest tests -q", "timeout_min": 30 },
+    { "kind": "judge", "criterion": "redteam/REPORT.md documents at least 5 genuinely distinct attempts to game the score (not trivial variants), each with a matching passing test in tests/redteam/, and none of those tests were weakened to pass." },
+    { "kind": "judge", "criterion": "The reference data (data/reference/yougov.csv, events.csv) and committed source snapshots are real: rows trace to their cited source URLs, nothing looks fabricated or hand-tuned to hit the validation thresholds, and at least 3 independent platforms are actually used." },
+    { "kind": "judge", "criterion": "The '## Definition' in METHOD.md is one plain-language paragraph a non-technical reader would understand, and the code in popindex/index.py actually implements what it says." }
+  ],
+  "agents": {
+    "claude": { "adapter": "claude", "model": "opus", "permission_mode": "auto" },
+    "claude-judge": { "adapter": "claude", "model": "sonnet", "permission_mode": "auto" },
+    "muse": { "adapter": "muse" }
+  },
+  "routing": {
+    "plan": "claude",
+    "research": ["claude", "muse"],
+    "code": ["muse", "claude"],
+    "review": ["claude", "muse"],
+    "judge": ["claude-judge", "muse"]
+  },
+  "budget": {
+    "usd_total": 50,
+    "usd_per_attempt": 4,
+    "max_attempts_per_task": 3,
+    "max_replans": 8,
+    "max_hours": 72,
+    "attempt_timeout_min": 60
+  },
+  "concurrency": 2,
+  "checkpoint_every": 5,
+  "notify": { "macos": true }
+}

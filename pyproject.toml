@@ -1,0 +1,16 @@
+[project]
+name = "popindex"
+version = "0.1.0"
+description = "A cross-platform, arbitrage-free ranking of people by attention"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false
