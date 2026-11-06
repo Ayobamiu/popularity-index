@@ -31,6 +31,7 @@ re-fetching. Stdlib only. Polite: <=2 req/s, retries with backoff on 429/5xx.
 Usage:
   python scripts/refresh_wikipedia.py            # full refresh (takes ~1.5-2h: ~3s/req throttle)
   python scripts/refresh_wikipedia.py --people 5 # smoke test with first 5 people
+  python scripts/refresh_wikipedia.py --offline  # rebuild from cache only (complete people)
 """
 
 from __future__ import annotations
@@ -222,11 +223,27 @@ def all_dates() -> list[date]:
     return days
 
 
-def refresh(limit: int | None = None) -> Path:
-    """Fetch everything, aggregate, and write the snapshot. Returns snapshot path."""
+def _is_complete(person: dict, sitelinks: dict) -> bool:
+    langs = choose_languages(sitelinks.get(person["person_id"], {}), person["enwiki_title"])
+    return all((PAGEVIEW_DIR / _cache_name(lang, title)).exists() for lang, title in langs)
+
+
+def refresh(limit: int | None = None, offline: bool = False) -> Path:
+    """Fetch everything, aggregate, and write the snapshot. Returns snapshot path.
+
+    offline=True makes no pageview requests: it builds the snapshot from the
+    raw cache only and keeps just the people whose chosen editions are ALL
+    cached (a partial cross-language sum would understate attention, so such
+    people are excluded rather than included with incomplete numbers).
+    """
     import datetime as dt
 
     people = load_people(limit)
+    excluded: list[str] = []
+    if offline:
+        sl_all = fetch_sitelinks([p["person_id"] for p in people])
+        excluded = [p["person_id"] for p in people if not _is_complete(p, sl_all)]
+        people = [p for p in people if _is_complete(p, sl_all)]
     print(f"{len(people)} people; window {WINDOW_START}..{WINDOW_END}", flush=True)
 
     sitelinks = fetch_sitelinks([p["person_id"] for p in people])
@@ -285,6 +302,10 @@ def refresh(limit: int | None = None) -> Path:
             f"{n_langs_fetched} article fetches, missing days recorded as 0. "
             f"Values are exactly what the API returned (summed); nothing edited. "
             f"User-Agent: {USER_AGENT}."
+            + (f" Built offline from the raw cache; {len(excluded)} reference people "
+               f"excluded because not all their editions were fetched before the "
+               f"run's time budget ran out (re-run the script to add them): "
+               f"{' '.join(excluded)}." if excluded else "")
         ),
     }
     if limit is None:
@@ -297,12 +318,13 @@ def refresh(limit: int | None = None) -> Path:
 
 def main(argv: list[str]) -> None:
     limit = None
+    offline = "--offline" in argv
     if "--people" in argv:
         limit = int(argv[argv.index("--people") + 1])
     elif "--help" in argv or "-h" in argv:
         print(__doc__)
         return
-    refresh(limit)
+    refresh(limit, offline=offline)
 
 
 if __name__ == "__main__":

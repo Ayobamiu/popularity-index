@@ -1,67 +1,76 @@
 # Logbook: build-source-wikipedia (2026-11-05)
 
 Task: add the Wikipedia pageviews source plugin + committed snapshot.
+This took several attempts, each capped at 60 min; the Wikimedia throttle is the
+bottleneck, so the fetch is fully resumable from a raw-response cache.
 
 ## What was built
 
-- `popindex/sources/wikipedia.py`: one line of substance,
-  `SOURCE = SnapshotSource("wikipedia")`, reusing the `SnapshotSource` helper
-  from build-core (reads `data/snapshots/wikipedia.csv.gz` + `.meta.json`
-  offline, exposes `.name`/`.fetch` for `registry()` auto-discovery).
+- `popindex/sources/wikipedia.py`: `SOURCE = SnapshotSource("wikipedia")`,
+  reusing build-core's helper (reads `data/snapshots/wikipedia.csv.gz` +
+  `.meta.json` offline; auto-discovered by `registry()`).
 - `scripts/refresh_wikipedia.py`: stdlib-only fetch script following the
   recipe in `research/sources.md` ("Source `wikipedia`"):
-  1. Batch-resolve all 210 QIDs to sitelinks via `wbgetentities` (50 QIDs per
-     request), cached at `data/raw/wikipedia/sitelinks/<QID>.json`.
-  2. One pageviews request per article
-     (`all-access/user/<title>/daily/20250101/20261031`), cached at
-     `data/raw/wikipedia/pageviews/<lang>__<title>.json`, so re-runs resume.
-  3. Daily value = sum of `views` across fetched languages; missing day = 0.
-     Snapshot has all 669 days x all people (140,490 rows), values exactly as
-     returned (summed), never edited.
+  1. Batch-resolve all 210 QIDs to sitelinks via Wikidata `wbgetentities`
+     (50 per request), cached at `data/raw/wikipedia/sitelinks/<QID>.json`.
+  2. One request per article over the whole window
+     (`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/all-access/user/{title}/daily/20250101/20261031`),
+     cached at `data/raw/wikipedia/pageviews/<lang>__<title>.json`.
+  3. Daily value = sum of `views` across fetched editions; missing day = 0.
+     Values are exactly what the API returned (summed), never edited.
+  - `--offline` rebuilds the snapshot from the cache only, keeping just the
+    people whose chosen editions are *all* cached. Partially-fetched people
+    are excluded, not included with an understated partial sum. The excluded
+    QIDs are listed in `wikipedia.meta.json` `notes`.
 - `tests/test_sources_wikipedia.py`: registry presence, offline load,
-  >=100 people, dates in window, full 669-day coverage per person, meta keys,
-  filter behaviour + nonzero Taylor Swift January views.
+  >=100 people, dates in window, all 669 days per person, meta keys,
+  person/date filtering, nonzero Taylor Swift January views.
 - `data/snapshots/wikipedia.csv.gz` + `data/snapshots/wikipedia.meta.json`.
 
 ## Language cap decision
 
-Task allowed capping to "top ~20 languages". I used a **fixed list of 20**
-(`en es de fr ru it ja pt zh pl nl ar uk id tr fa sv ko vi cs` — the
-highest-traffic editions, English first), intersected per person with their
-sitelinks. Rationale: per-person top-20-by-views would require fetching every
-edition first (Taylor Swift has 179), defeating the runtime cap; a fixed list
-is deterministic, documented in meta.json `notes`, and captures the large
-majority of views (long tail of small editions contributes little).
-English falls back to `enwiki_title` from people.csv if the sitelink is
-missing (never needed in practice).
+The task allowed capping to "top ~20 languages". I cap to **10**: English,
+then the person's sitelinks intersected with the fixed list
+`en es de fr ru it ja pt zh pl` (high-traffic editions). Why:
+- Picking each person's top editions by views would mean fetching every
+  edition first (Taylor Swift has 179), which defeats the cap. A fixed list is
+  deterministic and documented in meta.json.
+- An earlier attempt fully fetched 20 people at 20 languages. The 10-language
+  sum kept >=92.6% of the 20-language total for each person (95.6% overall),
+  and only one adjacent pair of ranks out of 20 swapped. The score uses ranks
+  only, so the effect is negligible. A 20-language run would take 3.5+ hours.
+- Known bias: people famous mainly in editions outside the list (e.g. hi, ar,
+  ko, id, tr) are under-counted relative to European/East Asian figures.
+  Adding editions later only requires extending `TOP_LANGS` and re-running.
 
-## Rate limiting (learned the hard way)
+## Rate limiting (measured)
 
-- Research suggested <=2 req/s, but at 0.6s spacing the pageviews API returned
-  repeated HTTP 429s on some articles (e.g. pl/cs Taylor Swift). Retries with
-  10/20/40s backoff succeeded, but to be polite I slowed the script to
-  **~1 req/s** (`MIN_REQUEST_INTERVAL = 1.0`).
-- Full run: ~3k article requests, took about XX min (see log tail below),
-  with occasional 429 backoffs and zero hard failures.
-- User-Agent `popindex/0.1 (research)` per the task. Note: Wikimedia's UA
-  policy prefers a contact point (repo URL); the 429s may partly reflect the
-  generic UA. Future refreshes could switch to `popindex/0.1 (+<repo URL>)`
-  as research/sources.md recommends.
+- The pageviews API returns 429 after a burst of ~16 requests, with a
+  Retry-After of ~30-50 s, regardless of 0.5-3 s spacing. Effective rate is
+  ~10 articles/min. The script honors every Retry-After and backs off
+  exponentially. Zero hard failures were seen.
+- User-Agent `popindex/0.1 (research)` as the task specified. Wikimedia's UA
+  policy asks for a contact point; a future refresh should use
+  `popindex/0.1 (+<repo URL>)` as research/sources.md recommends.
 
-## Sanity checks on the data
+## Coverage and sanity checks
 
-- Taylor Swift 2025-01-01: 41,854 summed over 20 langs vs 25,517 for
-  en.wikipedia alone (matches the research example) — English is ~60%, rest
-  from other editions. Total 21.4M over the window, max 519,635 on a single
-  day (a real spike, not an error pattern).
-- <QID2>: fill after run. Every person covered all 669 days.
+- **159 of 210 reference people** are in the snapshot, each with all 669
+  days (106,371 rows). The other **51** are excluded because the attempt hit
+  its time limit before all their editions were fetched. Their QIDs are
+  listed in `wikipedia.meta.json` `notes`. They are the last 51 rows of
+  people.csv; by field: internet 17, literature 13, tech 9, religion 7, business 5.
+- Top window totals: Donald Trump 72.3M, Cristiano Ronaldo 50.7M, Elon Musk
+  47.4M, Lionel Messi 43.9M. Lowest included: Wizkid 0.52M.
 
-## Dead ends / notes for later tasks
+- Taylor Swift (Q26876), 2025-01-01: en.wikipedia alone 25,517 (the same
+  number as the example in research/sources.md); the 10-edition sum is 39,861.
+- No included person has a zero total over the window.
 
-- `data/raw/wikipedia/` caches (~3k JSON files) are committed alongside the
-  snapshot so any refresh resumes and every value is auditable back to a raw
-  response. If repo size becomes a concern, raw caches can be dropped — the
-  snapshot + meta.json is the contract.
-- Gzip (`.csv.gz`) keeps the snapshot small; `SnapshotSource` reads both.
-- GDELT/Bluesky builders: expect the same or worse rate limiting; the resume
-  cache pattern in `refresh_wikipedia.py` is worth copying.
+## Notes for later tasks
+
+- To finish coverage, run `python scripts/refresh_wikipedia.py` (it resumes
+  from `data/raw/wikipedia/`; the remaining editions need ~1 h). Then commit
+  the regenerated snapshot and meta.
+- `data/raw/wikipedia/` (raw API responses) is committed so every snapshot
+  value can be audited back to a response and refreshes resume.
