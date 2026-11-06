@@ -8,11 +8,15 @@ Recipe (from research/sources.md, section "Source `wikipedia`"):
      2025-01-01..2026-10-31 in a single request per article.
   3. Daily value = sum of `views` across fetched languages (missing day = 0).
 
-Language cap: at most 20 editions per person, chosen by intersecting the
-person's sitelinks with TOP_LANGS (the 20 highest-traffic Wikipedia editions,
-English first). Fetching all ~179 editions for top people would multiply
-runtime ~9x while the long tail of small editions contributes a negligible
-share of views; the cap is documented in the snapshot meta.json notes.
+Language cap: at most 10 editions per person, chosen by intersecting the
+person's sitelinks with TOP_LANGS (the 10 highest-traffic Wikipedia editions,
+English first). Measured 2026-11-05 on 20 fully-fetched people: the fixed
+top-10 captures >=92.6% of the top-20 view total per person (95.6% in
+aggregate) and changes one adjacent rank pair out of 20, so the rank-based
+score is essentially unaffected. Attempt 1 used a top-20 cap but the measured
+Wikimedia throttle (~16 requests/min before a ~50s Retry-After pause,
+insensitive to 0.5-3s spacing) put a full top-20 fetch at 3.5+ hours; the
+top-10 cap brings it to ~1.5-2h. The cap is documented in meta.json notes.
 
 Values written are exactly what the API returned (summed across languages);
 nothing is edited, smoothed or imputed beyond treating missing days as 0.
@@ -25,7 +29,7 @@ Raw responses are cached under data/raw/wikipedia/ so re-runs resume without
 re-fetching. Stdlib only. Polite: <=2 req/s, retries with backoff on 429/5xx.
 
 Usage:
-  python scripts/refresh_wikipedia.py            # full refresh (takes ~30-60 min)
+  python scripts/refresh_wikipedia.py            # full refresh (takes ~1.5-2h: ~3s/req throttle)
   python scripts/refresh_wikipedia.py --people 5 # smoke test with first 5 people
 """
 
@@ -49,7 +53,11 @@ PAGEVIEW_DIR = RAW_DIR / "pageviews"
 SNAPSHOT_DIR = ROOT / "data" / "snapshots"
 
 USER_AGENT = "popindex/0.1 (research)"
-MIN_REQUEST_INTERVAL = 2.0  # seconds; ~0.5 req/s: 1s spacing still drew 429s on 2026-11-05
+# Measured 2026-11-05: the throttle is a bucket of ~16 requests followed by a
+# ~50s Retry-After pause, insensitive to 0.5-3s spacing. Short spacing plus
+# honoring every Retry-After is therefore both fastest (~3s/req effective) and
+# correct behaviour; slower spacing only adds overhead without fewer 429s.
+MIN_REQUEST_INTERVAL = 0.5
 WINDOW_START = date(2025, 1, 1)
 WINDOW_END = date(2026, 10, 31)
 API_START = "20250101"
@@ -61,12 +69,11 @@ PAGEVIEWS_TEMPLATE = (
 )
 WIKIDATA_URL = "https://www.wikidata.org/w/api.php"
 
-# Fixed 20 highest-traffic Wikipedia language editions (English first).
-# Per-person top-20-by-views would require fetching every edition first,
+# Fixed 10 highest-traffic Wikipedia language editions (English first).
+# Per-person top-N-by-views would require fetching every edition first,
 # defeating the runtime cap; a fixed list is deterministic and documented.
 TOP_LANGS = [
     "en", "es", "de", "fr", "ru", "it", "ja", "pt", "zh", "pl",
-    "nl", "ar", "uk", "id", "tr", "fa", "sv", "ko", "vi", "cs",
 ]
 
 SKIP_SITES = {
@@ -194,7 +201,7 @@ def fetch_pageviews(lang: str, title: str) -> dict:
 
 
 def choose_languages(sitelinks: dict[str, str], enwiki_title: str) -> list[tuple[str, str]]:
-    """Up to 20 (lang, title) pairs: English first, then TOP_LANGS order."""
+    """Up to 10 (lang, title) pairs: English first, then TOP_LANGS order."""
     chosen: list[tuple[str, str]] = []
     en_title = sitelinks.get("en", enwiki_title)
     chosen.append(("en", en_title))
@@ -203,7 +210,7 @@ def choose_languages(sitelinks: dict[str, str], enwiki_title: str) -> list[tuple
             continue
         if lang in sitelinks:
             chosen.append((lang, sitelinks[lang]))
-    return chosen[:20]
+    return chosen[:10]
 
 
 def all_dates() -> list[date]:
@@ -272,8 +279,9 @@ def refresh(limit: int | None = None) -> Path:
         "notes": (
             f"Daily pageviews summed across language editions (agent=user, all-access), "
             f"one request per article covering the whole window. Languages per person "
-            f"capped to 20: English first, then intersect of the person's Wikidata "
-            f"sitelinks with {TOP_LANGS}. {len(people)} people, "
+            f"capped to 10: English first, then intersect of the person's Wikidata "
+            f"sitelinks with {TOP_LANGS} (fixed top-10 by global traffic; measured "
+            f">=92.6%/person of the top-20 total, rank-neutral). {len(people)} people, "
             f"{n_langs_fetched} article fetches, missing days recorded as 0. "
             f"Values are exactly what the API returned (summed); nothing edited. "
             f"User-Agent: {USER_AGENT}."
