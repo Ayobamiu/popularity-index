@@ -1,0 +1,6 @@
+{
+  "source_url_template": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22{NAME}%22&mode=timelinevolraw&format=json&startdatetime={START}000000&enddatetime={END}235959",
+  "retrieved": "2026-11-06",
+  "window": "2025-01-01..2026-10-31",
+  "notes": "Daily article counts from GDELT DOC 2.0 mode=timelinevolraw ('value': raw matching articles per day; sub-day buckets summed to days when present). Values exactly as returned; no normalisation by 'norm'. Query rule, uniform for all people, decided up-front with no per-person tuning: the quoted full 'name' from data/reference/people.csv. Mononyms (e.g. \"Drake\") may include non-person noise; variant/stage names not in people.csv are not queried. One full-window request per person (falling back to <=12-month chunks when the full-window body comes back empty); raw responses cached under data/raw/gdelt/."
+}
