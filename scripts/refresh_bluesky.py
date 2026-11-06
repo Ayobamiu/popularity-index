@@ -79,7 +79,7 @@ def build_url(query: str, since: str, until: str, host: str = HOST) -> str:
 
 
 SOURCE_URL_TEMPLATE = (
-    f"https://{{HOST}}{API_PATH}"
+    f"https://{HOST}{API_PATH}"
     "?q=%22{NAME}%22&since={DAY}T00:00:00Z&until={NEXT}T00:00:00Z&limit=1"
 )
 
@@ -316,17 +316,23 @@ def rebuild_snapshot() -> tuple[int, int, int]:
         pids = [r["person_id"] for r in csv.DictReader(f)]
     rows: dict[tuple[str, str], int] = {}
     capped = 0
+    months_cached = 0
+    months_per_person: dict[str, int] = {}
     for path in sorted(RAW_DIR.glob("*.json")):
         if path.name.startswith("_"):
             continue
         doc = load_cached(path)
         if doc is None:
             continue
+        months_cached += 1
+        months_per_person[doc["person_id"]] = months_per_person.get(doc["person_id"], 0) + 1
         for day, rec in doc["days"].items():
             if WINDOW_START <= day <= WINDOW_END:
                 rows[(doc["person_id"], day)] = int(rec["value"])
                 if rec.get("capped"):
                     capped += 1
+    n_months = len(window_months())
+    complete = sum(1 for pid in pids if months_per_person.get(pid, 0) >= n_months)
     # Fill any person-day missing from cache with... nothing: only cached days
     # are written. Completeness is reported instead of silently zero-filled.
     SNAP_DIR.mkdir(parents=True, exist_ok=True)
@@ -350,7 +356,10 @@ def rebuild_snapshot() -> tuple[int, int, int]:
             "recursively (halving down to 5-minute ranges) and summed "
             "(sub-ranges stored in data/raw/bluesky/). "
             "Zero months skip day queries (all days 0). Only post counts "
-            "were kept; no post content was stored."
+            "were kept; no post content was stored. "
+            f"Coverage at build: {months_cached}/{len(pids) * n_months} "
+            f"person-months cached, {complete}/{len(pids)} people complete "
+            f"over {WINDOW_START}..{WINDOW_END}."
         ),
     }
     (SNAP_DIR / "bluesky.meta.json").write_text(json.dumps(meta, indent=2) + "\n")

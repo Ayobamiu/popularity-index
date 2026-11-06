@@ -1,6 +1,6 @@
 {
-  "source_url_template": "https://{HOST}/xrpc/app.bsky.feed.searchPosts?q=%22{NAME}%22&since={DAY}T00:00:00Z&until={NEXT}T00:00:00Z&limit=1",
+  "source_url_template": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=%22{NAME}%22&since={DAY}T00:00:00Z&until={NEXT}T00:00:00Z&limit=1",
   "retrieved": "2026-11-06",
   "window": "2025-01-01..2026-10-31",
-  "notes": "Daily post counts from Bluesky's public AppView search (app.bsky.feed.searchPosts hitsTotal) on host api.bsky.app; one query per person per UTC day (quoted full 'name' from data/reference/people.csv, uniform rule, no per-person tuning). Values exactly as returned. hitsTotal saturates at 10000 per query; 0 person-days hit the cap and were re-fetched as 24 hourly queries and summed (hours stored in data/raw/bluesky/). Zero months skip day queries (all days 0). Only post counts were kept; no post content was stored."
+  "notes": "Daily post counts from Bluesky's public AppView search (app.bsky.feed.searchPosts hitsTotal) on host api.bsky.app; one query per person per UTC day (quoted full 'name' from data/reference/people.csv, uniform rule, no per-person tuning). Values exactly as returned. hitsTotal saturates at 10000 per query; 295 person-days hit the cap and were split recursively (halving down to 5-minute ranges) and summed (sub-ranges stored in data/raw/bluesky/). Zero months skip day queries (all days 0). Only post counts were kept; no post content was stored. Coverage at build: 3214/4620 person-months cached, 140/210 people complete over 2025-01-01..2026-10-31."
 }

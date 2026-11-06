@@ -2,5 +2,5 @@
   "source_url_template": "https://hn.algolia.com/api/v1/search_by_date?query=%22{NAME}%22&tags=%28story,comment%29&numericFilters=created_at_i%3E%3D{T0},created_at_i%3C{T1}&hitsPerPage=0",
   "retrieved": "2026-11-06",
   "window": "2025-01-01..2026-10-31",
-  "notes": "Daily mention counts from Hacker News (stories+comments) via the Algolia HN API, quoted full 'name' from data/reference/people.csv (uniform rule, no per-person tuning). Values exactly as returned: months with 0 probe hits are all days 0; small months are paged hits bucketed by UTC day (verified equal to per-day nbHits); huge months use per-day nbHits queries. Only counts stored; no item text."
+  "notes": "Daily mention counts from Hacker News (stories+comments) via the Algolia HN API, quoted full 'name' from data/reference/people.csv (uniform rule, no per-person tuning). Values exactly as returned: months with 0 probe hits are all days 0; small months are paged hits bucketed by UTC day (verified equal to per-day nbHits); huge months use per-day nbHits queries. Only counts stored; no item text. Coverage at build: 4620/4620 person-months cached, 210/210 people complete over 2025-01-01..2026-10-31."
 }

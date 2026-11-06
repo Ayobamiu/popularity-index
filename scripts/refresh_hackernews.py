@@ -294,15 +294,21 @@ def rebuild_snapshot() -> tuple[int, int]:
     with PEOPLE_CSV.open(newline="", encoding="utf-8-sig") as f:
         pids = [r["person_id"] for r in csv.DictReader(f)]
     rows: dict[tuple[str, str], int] = {}
+    months_cached = 0
+    months_per_person: dict[str, int] = {}
     for path in sorted(RAW_DIR.glob("*.json")):
         if path.name.startswith("_"):
             continue
         doc = load_cached(path)
         if doc is None:
             continue
+        months_cached += 1
+        months_per_person[doc["person_id"]] = months_per_person.get(doc["person_id"], 0) + 1
         for day, rec in doc["days"].items():
             if WINDOW_START <= day <= WINDOW_END:
                 rows[(doc["person_id"], day)] = int(rec["value"])
+    n_months = len(window_months())
+    complete = sum(1 for pid in pids if months_per_person.get(pid, 0) >= n_months)
     SNAP_DIR.mkdir(parents=True, exist_ok=True)
     out = SNAP_DIR / "hackernews.csv.gz"
     with gzip.open(out, "wt", newline="", encoding="utf-8") as f:
@@ -321,7 +327,10 @@ def rebuild_snapshot() -> tuple[int, int]:
             "Values exactly as returned: months with 0 probe hits are all "
             "days 0; small months are paged hits bucketed by UTC day "
             "(verified equal to per-day nbHits); huge months use per-day "
-            "nbHits queries. Only counts stored; no item text."
+            "nbHits queries. Only counts stored; no item text. "
+            f"Coverage at build: {months_cached}/{len(pids) * n_months} "
+            f"person-months cached, {complete}/{len(pids)} people complete "
+            f"over {WINDOW_START}..{WINDOW_END}."
         ),
     }
     (SNAP_DIR / "hackernews.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
