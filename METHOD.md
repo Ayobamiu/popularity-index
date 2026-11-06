@@ -2,7 +2,7 @@
 
 ## Definition
 
-Each day, for each platform, we line up the people it measures from least to most attention. Each person gets a score between 0 and 1 showing how far up that line they stand. Only the order counts, so units don't matter, and whoever is already first gains nothing from more fake views. A platform covering very few people can't give scores near 0 or 1. Platforms listing exactly the same people in the same order count as one. A person's daily score is the average of their platform scores, using only platforms where they appear. A month's (or any period's) score averages its daily scores, counting days the person appears nowhere as zero.
+Each day, for each platform, we line up the people it measures from least to most attention. Each person gets a score between 0 and 1 showing how far up that line they stand; not appearing on a platform scores 0 there. Only the order counts, so units don't matter, and whoever is already first gains nothing from more fake views. Each platform's vote is weighted by how well its order agrees with the other platforms, and platforms that move in lockstep (copies or splits of one measurement) share one vote. A person's daily score is the weighted average of their platform scores. A period's score averages its daily scores, counting days the person appears nowhere as zero.
 
 ## Details
 
@@ -30,32 +30,42 @@ Inside cell `(s, d)` with `n` people, sort by value; person with (average, for t
   can't push anyone to the very top or bottom. (It is still one vote among the person's platforms;
   see "Known limits".)
 
-### Step 3: duplicate sources share one vote
+### Step 3: source weights (agreement / redundancy)
 
-On day `d`, sources whose percentile maps `{p: q}` are identical (same people, same `q`, compared
-after rounding to 9 decimals) are treated as one measurement reported in pieces. Each of the `k`
-members of such a group gets weight `w_s = 1/k`; every other source has `w_s = 1`.
+On day `d`, every source `s` gets a weight `w_s = A_s / R_s`, refined for 4 rounds because each
+source is compared with a consensus built from the current weights (start: all 1). Let `q_s` be the
+source's percentiles over all people of the day (0 where it doesn't report the person).
 
-* **Sub-source split** (one platform reported as five sub-platforms with the same ordering, e.g.
-  values / 5): the five pieces together carry exactly the weight of the original, so the
-  ranking is unchanged.
+* **Agreement** `A_s = max(0, Spearman(q_s, consensus of the other sources))`, computed over the
+  people `s` reports that at least one other source also reports (`A_s = 0` if fewer than 3).
+  *Sock puppets*: a platform whose people exist nowhere else corroborates nothing and gets
+  `A = 0`; one that lists real people in an order unlike everyone else's (e.g. inverted to bury
+  rivals) has negative correlation and gets `A = 0`. Spearman (ranks) rather than Pearson so one
+  wildly pumped person changes `A` by one place's worth only. If no source agrees with any other
+  (e.g. two platforms, two people), all get `A = 1`.
+* **Redundancy** `R_s = 1 + Σ_{t≠s} sim(s, t)`, `sim = max(0, Pearson(q_s − c, q_t − c))` over the
+  people both report, `c` = weighted consensus (`sim = 1` for identical percentile maps).
+  *Splits*: one platform reported as `k` sub-sources, exactly or with independent noise (±5–20%),
+  deviates from the consensus in lockstep, so the pieces have `sim ≈ 1` and share about one vote.
+  Independent platforms have uncorrelated deviations: the fame they all see is in `c`, not in the
+  residuals, so they keep `R ≈ 1` however strongly they correlate with each other.
+  Agreement is settled before residuals are compared (the first round treats only exact copies as
+  redundant), so an outlier's pattern is discounted before it can make honest sources look alike.
 
 ### Step 4: daily score
 
-    D(p, d) = Σ_s w_s · q(s, d, p) / Σ_s w_s      over sources s on which p appears on day d
+    D(p, d) = Σ_s w_s · q(s, d, p) / Σ_s w_s      over every source s of day d (q = 0 if p is absent)
 
-* **Missing from a platform** is handled explicitly: the person's average is taken over the
-  platforms where they appear, not padded with a 0 (absence from a platform's feed usually means
-  "not tracked there", e.g. no account, not "zero attention"). A person missing from one platform
-  still gets a finite score.
-* **Pump can't reach the top**: with `m` platforms, one platform moves `D` by at most `1/m` of its
-  range. A median person (≈ 0.5 everywhere) pumped to the top of one of four platforms gets
-  ≈ (0.98 + 3·0.5)/4 ≈ 0.62, far below genuinely famous people who are near the top everywhere.
-* **Responsiveness**: the mean (unlike a median) moves whenever any one platform's rank moves,
-  so a real 50x gain on one platform that lifts someone's rank there always raises their score.
-  The gain is bounded by the rank they can reach, which is what makes it un-gameable.
+* **Missing from a platform counts as 0 there.** Not being on a platform is the least attention it
+  can show, so deleting yourself from a weak platform can never raise your score (red team attack d:
+  under the old "average only where present" rule, #25 rose to #17 by keeping only their best
+  platform). A person missing from a platform is still scored, just lower.
+* **Pump can't reach the top**: one platform holds about `1/m` of the weight, so it moves `D` by at
+  most about `1/m`. A median person pumped to the top of one of four platforms stays mid-table.
+* **Responsiveness**: the mean moves whenever any one platform's rank moves, so a real 50x gain on
+  one platform that lifts someone's rank there always raises their score.
 * **New platforms**: nothing in this computation knows any platform's name or scale. A source
-  invented in 2031 is just another cell family.
+  invented in 2031 is just another cell family, weighted by the same agreement/redundancy rule.
 
 ### Step 5: period score (monthly, or any window)
 
@@ -79,12 +89,17 @@ a 1e6x pump keeps adding `log(1e6)`. Capping it re-introduces a tuning constant.
 bounded by construction, need no constants, and are invariant to *any* monotone re-scaling of
 a platform, not just multiplication.
 
-### Known limits (for the red team)
+### Known limits (see redteam/REPORT.md)
 
-* Duplicate detection is exact: a platform split into sub-sources that order people *differently*
-  (e.g. by region) gains extra votes. Mitigation candidate: weight by inverse rank-correlation.
-* A person tracked on only one platform has a daily score equal to that platform's percentile.
-  A sock-puppet platform listing only its client among many fake people could give that client
-  a high `q`; it is limited only by being one vote among the client's other platforms.
+* **Sybil majority**: an attacker who controls many sources that share a fake population, order it
+  differently from one another, and all put their client first can still outvote the real
+  platforms partly (10 such sources: median person #25 to #9). No source-agnostic statistic can
+  tell "many independent platforms" from "many fabricated independent-looking platforms"; source
+  admission (public, verifiable feeds) is the real defense.
+* **Partial copies**: a source that copies the real consensus order and lies only about its
+  client agrees with everyone, so it earns a full vote; the lie is bounded like a single-platform
+  pump (rank-capped, about `1/m` of the score).
+* **Absent = 0** penalizes people a platform cannot measure for technical reasons (e.g. no
+  article yet). Sources should report people they track with value 0 rather than drop them.
 * Ranks discard magnitude: the gap between #1 and #2 on a platform counts the same as between
   #50 and #51. This is the price of being unit-free and saturating.

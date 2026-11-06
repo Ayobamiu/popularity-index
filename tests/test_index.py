@@ -30,11 +30,14 @@ def test_small_cells_stay_near_middle():
     assert top3 == 0.75 and top100 > 0.99
 
 
-def test_daily_score_is_weighted_mean_over_present_sources():
+def test_daily_score_is_weighted_mean_and_absence_scores_zero():
+    # Red team (tests/redteam/test_missing_data.py): absence from a platform now scores 0 there, so
+    # deleting yourself from a weak platform can't raise your average. Too few shared people to
+    # judge agreement, so both sources keep equal weight here.
     obs = [O("a", "x", 10), O("b", "x", 1), O("a", "y", 1), O("b", "y", 5), O("c", "y", 7)]
     d = daily_scores(obs)
     assert math.isclose(d["a"][D0], (2 / 3 + 1 / 4) / 2)
-    assert math.isclose(d["c"][D0], 3 / 4)  # only on y; not padded with 0 for x
+    assert math.isclose(d["c"][D0], (0 + 3 / 4) / 2)  # absent from x counts as 0 there
 
 
 def test_identical_sources_share_one_vote():

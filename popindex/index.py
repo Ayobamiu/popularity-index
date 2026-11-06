@@ -5,9 +5,12 @@ Pipeline (each step is explained, with the attack it defeats, in METHOD.md "## D
 1. Cell totals: sum raw values per (source, day, person). Non-finite or negative values are dropped.
 2. Cell percentiles: inside each (source, day) cell, rank people by value (ties share the
    average rank) and map rank r of n to r / (n + 1). Only the order inside a cell is used.
-3. Duplicate sources: on a given day, sources whose percentile maps are identical (same people,
-   same positions) are one measurement split into pieces; each of the k copies gets weight 1/k.
-4. Daily score: the weighted mean of a person's percentiles over the sources they appear on that day.
+3. Source weights (per day): w = agreement / redundancy. Agreement = Spearman correlation (floored
+   at 0) of the source with the other sources over the people it shares with them, so sock puppets
+   full of fake or inverted people get ~0. Redundancy = 1 + sum of positive correlations between its
+   and other sources' deviations from the consensus, so exact copies and noisy splits share one vote.
+4. Daily score: the weighted mean of a person's percentiles over all sources of the day; a source
+   that does not report the person gives 0 (deleting yourself from a weak platform cannot help).
 5. Period score: the mean of the daily scores over every calendar day of the period, a day on which
    the person appears on no source counting as 0. Equivalently: sum of daily scores / number of days.
 """
@@ -21,9 +24,9 @@ from typing import Iterable
 
 from popindex.types import Observation
 
-# Percentiles are rounded to this many digits when testing whether two sources are duplicates,
-# so that float noise from rescaling a source (e.g. value / 5) never breaks the match.
-_DUP_DIGITS = 9
+# Rounds of source-weight refinement (each source is compared with a consensus built from the weights).
+_ROUNDS = 4
+_EPS = 1e-12
 
 
 def _cell_totals(observations: Iterable[Observation]) -> dict[date, dict[str, dict[str, float]]]:
@@ -57,31 +60,88 @@ def _cell_percentiles(values: dict[str, float]) -> dict[str, float]:
     return out
 
 
-def _source_weights(percentiles: dict[str, dict[str, float]]) -> dict[str, float]:
-    """Weight 1/k for each of k sources that produced exactly the same percentile map on this day."""
-    groups: dict[tuple, list[str]] = defaultdict(list)
-    for source, pct in percentiles.items():
-        key = tuple(sorted((p, round(v, _DUP_DIGITS)) for p, v in pct.items()))
-        groups[key].append(source)
-    weights: dict[str, float] = {}
-    for members in groups.values():
-        for source in members:
-            weights[source] = 1.0 / len(members)
-    return weights
+def _corr(a: list[float], b: list[float]) -> float:
+    """Pearson correlation; 0 when either side is constant (no evidence either way)."""
+    n = len(a)
+    ma, mb = sum(a) / n, sum(b) / n
+    sab = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    saa = sum((x - ma) ** 2 for x in a)
+    sbb = sum((y - mb) ** 2 for y in b)
+    return sab / math.sqrt(saa * sbb) if saa > _EPS and sbb > _EPS else 0.0
+
+
+def _source_weights(q: dict[str, list[float]], rep: dict[str, set[int]]) -> dict[str, float]:
+    """Weight per source on one day. q[s] scores every person of the day, listed in the same order
+    (0 where s does not report them); rep[s] holds the positions of the people s reports.
+
+    w_s = agreement_s / redundancy_s, refined for a few rounds (the consensus depends on the weights):
+    * agreement_s = max(0, Spearman corr of q_s with the weighted mean of the other sources), over the
+      people s reports that some other source also reports (0 if fewer than 3). A sock puppet whose
+      people exist nowhere else, or which orders shared people unlike everyone else, loses its say.
+    * redundancy_s = 1 + sum over other sources t of sim(s, t), where sim = max(0, corr of residuals)
+      over the people both report, residual = q - consensus (sim = 1 for exact copies). A platform
+      split into noisy sub-sources deviates from the consensus in lockstep, so its pieces share about
+      one vote; independent platforms' residuals don't co-move, since common fame is in the consensus.
+    Agreement is settled before residuals are compared (start: only exact copies are redundant), so
+    an outlier's pattern is discounted before it can make honest sources look alike."""
+    srcs = sorted(q)
+    n = len(q[srcs[0]])
+    cover = {s: sorted(i for i in rep[s] if any(i in rep[t] for t in srcs if t != s)) for s in srcs}
+    both = {(s, t): sorted(rep[s] & rep[t]) for s in srcs for t in srcs if s != t}
+    sim = {(s, t): float(_close(q[s], q[t])) for (s, t) in both}
+    w = {s: 1.0 for s in srcs}
+    for _ in range(_ROUNDS):
+        same = {s: 1.0 + sum(sim[s, t] for t in srcs if t != s) for s in srcs}
+        agree = {s: float(len(srcs) == 1) for s in srcs}
+        for s in srcs:
+            rest = sum(w[t] for t in srcs if t != s)
+            if rest > _EPS and len(cover[s]) >= 3:
+                other = [sum(w[t] * q[t][i] for t in srcs if t != s) / rest for i in cover[s]]
+                agree[s] = max(0.0, _corr(_ranks([q[s][i] for i in cover[s]]), _ranks(other)))
+        if sum(agree.values()) <= _EPS:  # no source is corroborated by any other: one vote each
+            agree = {s: 1.0 for s in srcs}
+        w = {s: agree[s] / same[s] for s in srcs}
+        tot = sum(w.values())
+        cons = [sum(w[s] * q[s][i] for s in srcs) / tot for i in range(n)]
+        for (s, t), idx in both.items():
+            if s < t and not sim[s, t] == 1.0 and len(idx) >= 3:
+                c = max(0.0, _corr([q[s][i] - cons[i] for i in idx], [q[t][i] - cons[i] for i in idx]))
+                sim[s, t] = sim[t, s] = c
+    same = {s: 1.0 + sum(sim[s, t] for t in srcs if t != s) for s in srcs}
+    return {s: agree[s] / same[s] for s in srcs}
+
+
+def _ranks(xs: list[float]) -> list[float]:
+    """Percentile ranks (ties averaged), so agreement is a Spearman correlation: one wildly pumped
+    person shifts it by at most one place's worth instead of dominating it."""
+    pct = _cell_percentiles(dict(enumerate(xs)))
+    return [pct[i] for i in range(len(xs))]
+
+
+def _close(a: list[float], b: list[float]) -> bool:
+    return all(abs(x - y) < 1e-9 for x, y in zip(a, b))
 
 
 def _day_scores(by_source: dict[str, dict[str, float]]) -> dict[str, float]:
-    """person -> daily score for one day, from source -> person -> raw total."""
-    percentiles = {s: _cell_percentiles(vals) for s, vals in by_source.items() if vals}
-    weights = _source_weights(percentiles)
-    num: dict[str, float] = defaultdict(float)
-    den: dict[str, float] = defaultdict(float)
-    for source in sorted(percentiles):
-        w = weights[source]
-        for person, pct in percentiles[source].items():
-            num[person] += w * pct
-            den[person] += w
-    return {p: num[p] / den[p] for p in num if den[p] > 0}
+    """person -> daily score for one day, from source -> person -> raw total.
+
+    Each source ranks the people it reports (r / (n + 1)); a person it does not report scores 0 there,
+    so deleting yourself from a weak platform can never raise your score. Daily score = weighted mean
+    over every source of the day, with the weights of _source_weights."""
+    people = sorted({p for vals in by_source.values() for p in vals})
+    pos = {p: i for i, p in enumerate(people)}
+    q: dict[str, list[float]] = {}
+    rep: dict[str, set[int]] = {}
+    for s in sorted(by_source):
+        if by_source[s]:
+            pct = _cell_percentiles(by_source[s])
+            q[s] = [pct.get(p, 0.0) for p in people]
+            rep[s] = {pos[p] for p in pct}
+    if not q:
+        return {}
+    w = _source_weights(q, rep)
+    tot = sum(w.values())
+    return {p: sum(w[s] * q[s][i] for s in q) / tot for i, p in enumerate(people)}
 
 
 def daily_scores(observations: Iterable[Observation]) -> dict[str, dict[date, float]]:
