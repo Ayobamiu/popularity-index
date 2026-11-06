@@ -57,5 +57,5 @@ def test_fetch_loads_offline_and_filters():
 def test_meta_documents_provenance():
     meta = json.loads((SNAP / "gdelt.meta.json").read_text())
     assert {"source_url_template", "retrieved", "window", "notes"} <= set(meta)
-    assert "api.gdeltproject.org" in meta["source_url_template"]
+    assert "gdeltproject.org" in meta["source_url_template"]
     assert meta["window"] == "2025-01-01..2026-10-31"

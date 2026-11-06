@@ -1,24 +1,30 @@
-"""Fetch daily global news-mention volume from the GDELT DOC 2.0 API.
+"""Fetch daily global news-mention volume from GDELT.
 
-For every person in data/reference/people.csv, requests
-``mode=timelinevolraw`` (raw daily article counts) over 2025-01-01..2026-10-31
-and builds the committed snapshot ``data/snapshots/gdelt.csv.gz`` plus
-``data/snapshots/gdelt.meta.json``.
+Two routes produce the same quantity (daily article counts per person):
 
-Query rule (decided up-front, applied uniformly, no per-person tuning):
-the quoted full ``name`` from people.csv, e.g. ``"Taylor Swift"`` or
-``"Drake"``. Mononyms may therefore catch non-person noise and some
-mentions under variant names are missed; the noise/miss pattern is the
-same rule for everyone, so it cannot be tuned to hit validation.
+* ``--route bulk`` (default; produced the committed snapshot): downloads the
+  daily GDELT 1.0 GKG files (``https://data.gdeltproject.org/gkg/YYYYMMDD.gkg.csv.zip``,
+  one row per article) and counts, per person per day, the articles whose
+  PERSONS field mentions them. Match rule (decided up-front, applied
+  uniformly, no per-person tuning): the folded full ``name`` from people.csv
+  (lowercase, diacritics stripped) must appear as a substring of the folded
+  PERSONS field; the day's value is the sum of NUMARTS over matching rows.
+  Mononyms (e.g. "drake") therefore also match other people with that name
+  part, exactly the same ambiguity class as a quoted DOC API query; the
+  rule is identical for everyone, so it cannot be tuned to hit validation.
+* ``--route doc``: the GDELT DOC 2.0 API (``mode=timelinevolraw``), one
+  quoted-name query per person per chunk. Kept for when the API recovers;
+  as of 2026-11-06 it 429s ~everything from our network (~1 success/hour),
+  which is why the snapshot uses the bulk route instead. Same corpus
+  family (GDELT news), same quantity (daily matching-article counts).
 
 Usage:
-    uv run python scripts/refresh_gdelt.py [--limit N] [--rebuild-only]
+    uv run python scripts/refresh_gdelt.py [--route bulk] [--rebuild-only]
 
-The fetch is resumable: raw responses are cached under data/raw/gdelt/
-and valid cached chunks are never re-requested. Pace is one request at a
-time, >=7 s apart; on HTTP 429 (or an empty body, which GDELT returns
-instead of an error when overloaded) the job backs off for 6 minutes and
-retries the same request.
+Both routes are resumable: bulk day-caches live under data/raw/gdelt/bulk/
+(one JSON per day, committed for reproducibility) and DOC chunks under
+data/raw/gdelt/; valid caches are never re-requested. Days GDELT itself
+lacks (HTTP 404 on bulk; gaps in DOC timelines) yield no rows.
 """
 
 from __future__ import annotations
@@ -26,12 +32,16 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import sys
+import tempfile
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+import zipfile
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +67,27 @@ CHUNKS_FULL = [(WINDOW_START, WINDOW_END)]
 MIN_INTERVAL_S = 7.0
 BACKOFF_S = 360.0
 MAX_BACKOFFS = 60
+EMPTY_RETRIES = 5
+
+BULK_URL_TEMPLATE = "https://data.gdeltproject.org/gkg/{YYYYMMDD}.gkg.csv.zip"
+BULK_DIR = RAW_DIR / "bulk"
+BULK_INTERVAL_S = 1.0
+BULK_RETRIES = 5
+BULK_BACKOFF_S = 30.0
+
+# Letters with no NFKD decomposition that GDELT's ASCII-leaning PERSONS
+# extraction folds anyway (applied before NFKD stripping, both sides).
+_EXTRA_FOLD = str.maketrans({
+    "ı": "i", "ł": "l", "ø": "o", "ð": "d", "þ": "th", "đ": "d",
+    "ß": "ss", "æ": "ae", "œ": "oe", "ŋ": "n", "ħ": "h",
+})
+
+
+def fold(s: str) -> str:
+    """Lowercase + strip diacritics, matching GDELT PERSONS normalisation."""
+    s = s.lower().translate(_EXTRA_FOLD)
+    return "".join(c for c in unicodedata.normalize("NFKD", s)
+                   if not unicodedata.combining(c))
 ATTEMPT_LOG = RAW_DIR / "_attempts.log"
 
 
@@ -210,17 +241,242 @@ def fetch_all(people: list[dict], limit: int | None, layout: str,
                 continue
             url = build_url(name, start, end)
             print(f"[{i+1}/{len(people)}] {pid} {name} {start}..{end}", flush=True)
-            try:
-                body = fetch_chunk(url, state, min_interval, backoff, max_backoffs)
-            except EmptyBody:
-                print(f"  [empty body] ABORT (resumable) at {pid} {start}..{end}", flush=True)
-                sys.exit(2)
-            except RuntimeError as e:
-                print(f"ABORT (resumable): {e}", flush=True)
+            body = None
+            for attempt in range(1, EMPTY_RETRIES + 1):
+                try:
+                    body = fetch_chunk(url, state, min_interval, backoff, max_backoffs)
+                    break
+                except EmptyBody:
+                    # GDELT returns 200 with an empty/non-JSON body when
+                    # overloaded; a genuine no-coverage person still returns
+                    # a timeline object. Back off and retry the same chunk.
+                    print(f"  [empty body] backoff {backoff/60:.1f} min, "
+                          f"retry {attempt}/{EMPTY_RETRIES}", flush=True)
+                    time.sleep(backoff)
+                except RuntimeError as e:
+                    print(f"ABORT (resumable): {e}", flush=True)
+                    sys.exit(2)
+            if body is None:
+                print(f"  [empty body persists] ABORT (resumable) at {pid} {start}..{end}",
+                      flush=True)
                 sys.exit(2)
             save_chunk(pid, name, start, end, url, body)
     dt = time.time() - t0
     print(f"fetch complete in {dt/60:.1f} min")
+
+
+class MissingDay(Exception):
+    pass
+
+
+def bulk_day_url(day: str) -> str:
+    return BULK_URL_TEMPLATE.format(YYYYMMDD=day.replace("-", ""))
+
+
+def bulk_cache_path(day: str) -> Path:
+    return BULK_DIR / f"{day}.json"
+
+
+def load_bulk_day(day: str) -> dict | None:
+    path = bulk_cache_path(day)
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text())
+    except (json.JSONDecodeError, OSError):
+        return None
+    if doc.get("day") != day or doc.get("status") not in ("ok", "missing"):
+        return None
+    if doc["status"] == "ok" and not isinstance(doc.get("counts"), dict):
+        return None
+    return doc
+
+
+def parse_gkg_zip(path: Path, folded: list[tuple[str, str]]) -> tuple[dict[str, int], int]:
+    """(person_id -> summed NUMARTS), n_rows. ``folded`` is (person_id, folded name)."""
+    counts: dict[str, int] = {}
+    n_rows = 0
+    with zipfile.ZipFile(path) as z:
+        with z.open(z.namelist()[0]) as f:
+            header = f.readline().decode("utf-8", "replace").rstrip("\n").split("\t")
+            pi, ni = header.index("PERSONS"), header.index("NUMARTS")
+            for line in f:
+                parts = line.decode("utf-8", "replace").rstrip("\n").split("\t")
+                if len(parts) <= pi:
+                    continue
+                n_rows += 1
+                persons = parts[pi]
+                if not persons:
+                    continue
+                try:
+                    numarts = int(parts[ni])
+                except ValueError:
+                    numarts = 1
+                pl = fold(persons)
+                for pid, name in folded:
+                    if name in pl:
+                        counts[pid] = counts.get(pid, 0) + numarts
+    return counts, n_rows
+
+
+def fetch_bulk_day(day: str, folded: list[tuple[str, str]]) -> dict:
+    """Download + parse one GKG day. Raises MissingDay on HTTP 404."""
+    url = bulk_day_url(day)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    last_err: str = ""
+    for attempt in range(1, BULK_RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                if resp.status == 404:
+                    raise MissingDay(day)
+                if resp.status != 200:
+                    raise OSError(f"HTTP {resp.status}")
+                h = hashlib.sha256()
+                with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as tmp:
+                    tmp_path = Path(tmp.name)
+                    while True:
+                        chunk = resp.read(1 << 20)
+                        if not chunk:
+                            break
+                        h.update(chunk)
+                        tmp.write(chunk)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                raise MissingDay(day)
+            last_err = f"HTTP {e.code}"
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last_err = str(e)[:120]
+        if attempt < BULK_RETRIES:
+            time.sleep(BULK_BACKOFF_S)
+    else:
+        raise RuntimeError(f"{day}: {BULK_RETRIES} failed attempts ({last_err})")
+    try:
+        counts, n_rows = parse_gkg_zip(tmp_path, folded)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+    return {
+        "day": day,
+        "status": "ok",
+        "url": url,
+        "retrieved": datetime.now(timezone.utc).isoformat(),
+        "sha256": h.hexdigest(),
+        "n_rows": n_rows,
+        "counts": counts,
+    }
+
+
+def run_bulk(people: list[dict], days: list[str] | None) -> None:
+    BULK_DIR.mkdir(parents=True, exist_ok=True)
+    folded = [(p["person_id"], fold(p["name"])) for p in people]
+    if days is None:
+        days = []
+        d = date.fromisoformat(WINDOW_START)
+        end = date.fromisoformat(WINDOW_END)
+        while d <= end:
+            days.append(d.isoformat())
+            d += timedelta(days=1)
+    t0 = time.time()
+    done = 0
+    for i, day in enumerate(days):
+        if load_bulk_day(day):
+            done += 1
+            continue
+        if i and BULK_INTERVAL_S:
+            time.sleep(BULK_INTERVAL_S)
+        try:
+            doc = fetch_bulk_day(day, folded)
+        except MissingDay:
+            doc = {"day": day, "status": "missing", "url": bulk_day_url(day),
+                   "retrieved": datetime.now(timezone.utc).isoformat()}
+            print(f"[{i+1}/{len(days)}] {day} MISSING (404, no GDELT data)", flush=True)
+        else:
+            print(f"[{i+1}/{len(days)}] {day} rows={doc['n_rows']} "
+                  f"matched={len(doc['counts'])}", flush=True)
+        bulk_cache_path(day).write_text(json.dumps(doc))
+        done += 1
+    dt = time.time() - t0
+    print(f"bulk fetch complete: {done}/{len(days)} days in {dt/60:.1f} min")
+
+
+def rebuild_snapshot_bulk() -> tuple[int, int, int]:
+    """Dense snapshot: every person x every ok day (zeros explicit)."""
+    with PEOPLE_CSV.open(newline="", encoding="utf-8-sig") as f:
+        pids = [r["person_id"] for r in csv.DictReader(f)]
+    ok_days: list[str] = []
+    counts: dict[tuple[str, str], int] = {}
+    for path in sorted(BULK_DIR.glob("*.json")):
+        doc = load_bulk_day(path.stem)
+        if doc is None or doc["status"] != "ok":
+            continue
+        ok_days.append(doc["day"])
+        for pid, value in doc["counts"].items():
+            counts[(pid, doc["day"])] = value
+    SNAP_DIR.mkdir(parents=True, exist_ok=True)
+    out = SNAP_DIR / "gdelt.csv.gz"
+    with gzip.open(out, "wt", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["person_id", "date", "value"])
+        for day in sorted(ok_days):
+            for pid in sorted(pids):
+                w.writerow([pid, day, counts.get((pid, day), 0)])
+    meta = {
+        "source_url_template": BULK_URL_TEMPLATE,
+        "retrieved": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "window": f"{WINDOW_START}..{WINDOW_END}",
+        "notes": (
+            "Daily article counts from GDELT 1.0 GKG daily files (one row per "
+            "article). Day value = sum of NUMARTS over rows whose PERSONS "
+            "field contains the folded full name from data/reference/people.csv "
+            "(lowercase, diacritics stripped, substring match), uniform rule "
+            "for all people with no per-person tuning. Zero rows are explicit; "
+            "days GDELT lacks (HTTP 404) have no rows. Route rationale: the "
+            "GDELT DOC 2.0 API (mode=timelinevolraw, quoted-name queries) is "
+            "the preferred recipe but 429-throttled to ~1 success/hour from "
+            "our network as of 2026-11-06, so the snapshot uses GDELT's bulk "
+            "files measuring the same corpus family and quantity; see "
+            "--route doc and logbook/2026-11-05-build-source-gdelt.md."
+        ),
+    }
+    (SNAP_DIR / "gdelt.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    return len(pids), len(ok_days), len(ok_days) * len(pids)
+
+
+def crosscheck() -> None:
+    """Compare DOC API chunks against bulk day-caches on overlapping days."""
+    import math
+    import random
+    bulk: dict[tuple[str, str], float] = {}
+    for path in sorted(BULK_DIR.glob("*.json")):
+        doc = load_bulk_day(path.stem)
+        if doc is None or doc.get("status") != "ok":
+            continue
+        for pid, v in doc["counts"].items():
+            bulk[(pid, doc["day"])] = float(v)
+    ok_days = {p.stem for p in BULK_DIR.glob("*.json")
+               if (load_bulk_day(p.stem) or {}).get("status") == "ok"}
+    pairs: list[tuple[float, float]] = []
+    for path in sorted(RAW_DIR.glob("Q*.json")):
+        doc = load_cached(path)
+        if doc is None:
+            continue
+        for day, value in parse_timeline(doc["body"]).items():
+            if day in ok_days:
+                pairs.append((float(value), bulk.get((doc["person_id"], day), 0.0)))
+    print(f"overlapping person-days: {len(pairs)}")
+    if len(pairs) < 3:
+        print("not enough overlap for correlation")
+        return
+    xs = [p[0] for p in pairs]
+    ys = [p[1] for p in pairs]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    cov = sum((x - mx) * (y - my) for x, y in pairs)
+    vx = sum((x - mx) ** 2 for x in xs)
+    vy = sum((y - my) ** 2 for y in ys)
+    r = cov / math.sqrt(vx * vy) if vx and vy else float("nan")
+    print(f"DOC-vs-bulk Pearson r = {r:.3f} over {len(pairs)} person-days")
+    random.seed(7)
+    print("sample (doc, bulk):", random.sample(pairs, min(8, len(pairs))))
 
 
 def rebuild_snapshot() -> tuple[int, int]:
@@ -271,21 +527,39 @@ def rebuild_snapshot() -> tuple[int, int]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=None, help="fetch only first N people (testing)")
+    ap.add_argument("--route", choices=["bulk", "doc"], default="bulk",
+                    help="bulk daily GKG files (default) or DOC 2.0 API")
+    ap.add_argument("--limit", type=int, default=None, help="fetch only first N people (testing, doc route)")
+    ap.add_argument("--days", default=None,
+                    help="comma-separated YYYY-MM-DD list (testing, bulk route)")
     ap.add_argument("--rebuild-only", action="store_true", help="rebuild snapshot from cache, no network")
+    ap.add_argument("--crosscheck", action="store_true",
+                    help="compare DOC chunks vs bulk caches, then exit")
     ap.add_argument("--layout", choices=["full", "half"], default="full",
                     help="one full-window request per person (default) or two half-window ones")
     ap.add_argument("--min-interval", type=float, default=MIN_INTERVAL_S)
     ap.add_argument("--backoff", type=float, default=BACKOFF_S)
     ap.add_argument("--max-backoffs", type=int, default=MAX_BACKOFFS)
     args = ap.parse_args()
-    with PEOPLE_CSV.open(newline="", encoding="utf-8") as f:
+    if args.crosscheck:
+        crosscheck()
+        return
+    with PEOPLE_CSV.open(newline="", encoding="utf-8-sig") as f:
         people = list(csv.DictReader(f))
     print(f"{len(people)} people in {PEOPLE_CSV}")
-    if not args.rebuild_only:
-        fetch_all(people, args.limit, args.layout, args.min_interval, args.backoff, args.max_backoffs)
-    n_people, n_rows = rebuild_snapshot()
-    print(f"snapshot: {n_people} people, {n_rows} rows -> {SNAP_DIR / 'gdelt.csv.gz'}")
+    if args.route == "bulk":
+        days = args.days.split(",") if args.days else None
+        if not args.rebuild_only:
+            run_bulk(people, days)
+        n_people, n_days, n_rows = rebuild_snapshot_bulk()
+        print(f"snapshot: {n_people} people x {n_days} days, {n_rows} rows -> "
+              f"{SNAP_DIR / 'gdelt.csv.gz'}")
+    else:
+        if not args.rebuild_only:
+            fetch_all(people, args.limit, args.layout, args.min_interval,
+                      args.backoff, args.max_backoffs)
+        n_people, n_rows = rebuild_snapshot()
+        print(f"snapshot: {n_people} people, {n_rows} rows -> {SNAP_DIR / 'gdelt.csv.gz'}")
 
 
 if __name__ == "__main__":
