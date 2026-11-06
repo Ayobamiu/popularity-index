@@ -1,0 +1,6 @@
+{
+  "source_url_template": "https://data.gdeltproject.org/gkg/{YYYYMMDD}.gkg.csv.zip",
+  "retrieved": "2026-11-06",
+  "window": "2025-01-01..2026-10-31",
+  "notes": "Daily article counts from GDELT 1.0 GKG daily files (one row per article). Day value = sum of NUMARTS over rows whose PERSONS field contains the folded full name from data/reference/people.csv (lowercase, diacritics stripped, substring match), uniform rule for all people with no per-person tuning. Zero rows are explicit; days GDELT lacks (HTTP 404) have no rows. Route rationale: the GDELT DOC 2.0 API (mode=timelinevolraw, quoted-name queries) is the preferred recipe but 429-throttled to ~1 success/hour from our network as of 2026-11-06, so the snapshot uses GDELT's bulk files measuring the same corpus family and quantity; see --route doc and logbook/2026-11-05-build-source-gdelt.md."
+}
