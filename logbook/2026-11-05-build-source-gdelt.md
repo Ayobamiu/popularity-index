@@ -58,21 +58,22 @@ bulk counts more (1.0 vs 2.0 corpus).
 - `scripts/refresh_gdelt.py`: `--route {bulk,doc}` (default bulk), resumable
   per-day caches in `data/raw/gdelt/bulk/` (committed: counts + sha256 + n_rows
   per day for reproducibility), `--crosscheck` for DOC-vs-bulk Pearson r.
-- `data/snapshots/gdelt.csv.gz`: FINAL-NUMBERS-TBD.
+- `data/snapshots/gdelt.csv.gz`: 210 people × 651 days = 136,710 rows (dense, explicit zeros), dates 2025-01-01..2026-10-31 minus the 18-day corpus gap below.
 - `data/snapshots/gdelt.meta.json`: bulk `source_url_template`, retrieved,
   window, notes.
 - `tests/test_sources_gdelt.py`: registry, ≥100 people, dates in window,
   non-negative, offline fetch/filter, meta provenance (host assertion widened
   from `api.gdeltproject.org` to `gdeltproject.org` for the bulk route).
-- Validation: DOC-vs-bulk crosscheck CROSSCHECK-TBD; `pytest` PYTEST-TBD.
+- Validation: DOC-vs-bulk crosscheck Pearson r = 0.803 over 1,254 overlapping person-days (Taylor Swift + Beyoncé DOC chunks vs bulk day-caches); `pytest tests/test_sources_gdelt.py` → 4 passed. `--rebuild-only` reproduces the snapshot byte-identically from committed caches.
 
 ## Dead ends / notes for later tasks
 
 - DOC full-window (22-month) requests return empty bodies (research + attempt 1
   evidence); halves (≤12 months) work when unthrottled.
 - GDELT has genuine corpus gaps: DOC timelines miss 2025-06-15..07-01 (17 days)
-  for Taylor Swift and bulk 404s on 2025-06-15 / 2025-07-01 (MISSING-DAYS-TBD).
+  for Taylor Swift and bulk 404s on 2025-06-15 / 2025-07-01 (final: 18 days, 2025-06-14..2025-07-01).
   Both routes see the same gaps — corroborating they measure the same corpus.
+  Final missing-day list (bulk HTTP 404): 18 days, 2025-06-14..2025-07-01.
   Scoring/validation must treat missing days as missing, not zero.
 - GKG PERSONS is entity extraction, not full text: variant/stage names not in
   people.csv are missed; transliterated names are Latin-folded. All 14 non-ASCII
@@ -81,3 +82,16 @@ bulk counts more (1.0 vs 2.0 corpus).
   ~15 days/min. Day-caches make rebuilds offline.
 - If GDELT ever de-throttles DOC: `refresh_gdelt.py --route doc --layout half`
   resumes from the 4 cached chunks; do NOT mix routes within one snapshot.
+
+## Continuation (2026-11-06, orchestrator restart)
+
+Resumed from the committed work above; no re-fetch needed (bulk cache already
+complete: 669 day-caches, 651 ok + 18 missing, all tracked in git). Verified:
+
+- `scripts/refresh_gdelt.py --rebuild-only` reproduces `gdelt.csv.gz`
+  byte-identically (136,711 lines incl. header) — fully offline/deterministic.
+- `--crosscheck`: DOC-vs-bulk Pearson r = 0.803 over 1,254 overlapping
+  person-days (confirms bulk route measures the same attention signal).
+- All three task check commands exit 0 (frozen contract untouched, 4/4 pytest
+  pass, registry contains `gdelt`, meta.json non-empty).
+- Filled the TBD placeholders above; no other content changed.
