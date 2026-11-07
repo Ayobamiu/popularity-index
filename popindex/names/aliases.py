@@ -48,7 +48,9 @@ TABLE_PATH = ROOT / "data" / "v2" / "aliases.csv.gz"
 META_PATH = ROOT / "data" / "v2" / "aliases.meta.json"
 DEFAULT_CACHE = ROOT / ".popindex-cache" / "aliases-raw"
 
-USER_AGENT = "popindex/0.2 (Popularity Index research; alias-table build)"
+# Contact URL required by Wikimedia UA policy (research/v2/W3-names.md;
+# research/sources.md: generic client name + repo contact, no personal email).
+USER_AGENT = "popindex/0.2 (+https://github.com/ayobamiu; alias-table build)"
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIPEDIA_API_TEMPLATE = "https://{lang}.wikipedia.org/w/api.php"
