@@ -1,0 +1,27 @@
+{
+  "built": "2026-11-07T17:36:00Z",
+  "universe": "data/reference/people.csv",
+  "n_people": 2,
+  "n_rows": 499,
+  "n_distinct_folded_aliases": 270,
+  "kinds": {
+    "label": 173,
+    "alias": 127,
+    "pseudonym": 4,
+    "handle": 12,
+    "redirect": 183
+  },
+  "sources": {
+    "wikidata-label": 173,
+    "wikidata-alias": 127,
+    "wikidata-pseudonym": 4,
+    "handle": 12,
+    "redirect": 183
+  },
+  "inlabel_filled": 160,
+  "disambiguation_filled": 7,
+  "bluesky_dids_resolved": 0,
+  "generated_transliterations": false,
+  "user_agent": "popindex/0.2 (Popularity Index research; alias-table build)",
+  "notes": "W3 alias table per research/v2/W3-names.md (research data only; v1 scores unchanged). Redirects: main namespace, no section fragment, English always plus the v1 top-10 language editions present in each person's sitelinks; wrong-person redirects (e.g. relatives) are recorded with their ambiguity counts and left for the matching policy to exclude. Deprecated-rank claims skipped. No transliterations generated: existing Wikidata labels only, plus v1's diacritic fold (alias_fold). lang=zxx marks language-neutral strings (handles, pseudonyms). ambiguity_universe counts universe people sharing alias_fold; ambiguity_global is the CirrusSearch inlabel totalHits upper bound where fetched (re-run to fill the rest from cache). "
+}

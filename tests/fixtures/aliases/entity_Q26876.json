@@ -1,0 +1,116 @@
+{
+ "aliases": {
+  "fa": [
+   {
+    "language": "fa",
+    "value": "تیلور آلیسون سوئیفت"
+   },
+   {
+    "language": "fa",
+    "value": "نیلز شوبرگ"
+   }
+  ],
+  "ru": [
+   {
+    "language": "ru",
+    "value": "Тейлор Элисон Свифт"
+   },
+   {
+    "language": "ru",
+    "value": "Свифт, Тейлор"
+   },
+   {
+    "language": "ru",
+    "value": "Тэйлор Свифт"
+   },
+   {
+    "language": "ru",
+    "value": "Тэйлор Элисон Свифт"
+   }
+  ]
+ },
+ "claims": {
+  "P11245": [
+   {
+    "n_references": 1,
+    "value": "TaylorSwift"
+   }
+  ],
+  "P2002": [
+   {
+    "n_references": 1,
+    "numeric_id": "17919972",
+    "value": "taylorswift13"
+   }
+  ],
+  "P2003": [
+   {
+    "n_references": 2,
+    "value": "taylorswift"
+   }
+  ],
+  "P2397": [
+   {
+    "n_references": 1,
+    "value": "UCqECaJ8Gagnn7YCbPEzWH6g"
+   },
+   {
+    "n_references": 0,
+    "value": "UCANLZYMidaCbLQFWXBC95Jg"
+   }
+  ],
+  "P7085": [
+   {
+    "n_references": 1,
+    "value": "taylorswift"
+   }
+  ],
+  "P742": [
+   {
+    "n_references": 2,
+    "value": "Nils Sjöberg"
+   }
+  ]
+ },
+ "labels": {
+  "de": {
+   "language": "de",
+   "value": "Taylor Swift"
+  },
+  "en": {
+   "language": "en",
+   "value": "Taylor Swift"
+  },
+  "fa": {
+   "language": "fa",
+   "value": "تیلور سوئیفت"
+  },
+  "ja": {
+   "language": "ja",
+   "value": "テイラー・スウィフト"
+  },
+  "ru": {
+   "language": "ru",
+   "value": "Тейлор Свифт"
+  }
+ },
+ "lastrevid": "",
+ "requested_qid": "Q26876",
+ "resolved_qid": "Q26876",
+ "retrieved": "2026-11-07",
+ "sitelinks": {
+  "dewiki": {
+   "badges": [],
+   "site": "dewiki",
+   "title": "Taylor Swift"
+  },
+  "enwiki": {
+   "badges": [
+    "Q17437796"
+   ],
+   "site": "enwiki",
+   "title": "Taylor Swift"
+  }
+ },
+ "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q26876%7CQ36153&props=labels%7Caliases%7Cclaims%7Csitelinks&format=json&formatversion=2"
+}
