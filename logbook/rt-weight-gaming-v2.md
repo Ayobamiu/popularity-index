@@ -40,4 +40,10 @@
 - Nothing in `popindex/` or METHOD.md changed. If the owner adopts B, the builder should add the
   pinned type list and the operator/type admission check, and re-run this test against the real
   implementation (swap the prototype for the real weights).
-- The test takes about 90 s (pure-Python percentiles, up to 56 sources).
+- The test runs in about 1.5 s (32 cases; measured in attempt 2).
+
+## Attempt 2
+- Attempt 1 timed out while waiting for the full test suite, after all files were written. Attempt 2 re-ran
+  `tests/redteam/test_r2_weight_gaming.py` (32 passed, 1.3 s), the full `uv run pytest tests -q`, and the
+  frozen-contract and unchanged-`popindex`/METHOD.md checks. No content changes beyond this note.
+- Result: full suite 335 passed in 623 s (the slowness comes from older tests, not this one). Contract checks OK. The diff only adds files under tests/; no existing test changed.
