@@ -1,4 +1,4 @@
-# Red team report: attacks 1–10 (synthetic and real data)
+# Red team report: attacks 1–10 (v1) and round 2 (v2)
 
 ## Summary
 
@@ -14,6 +14,10 @@
 | 8 | Copy-platform (exact / noisy mirrors) and per-language split of real Wikipedia | real | **worked** (3 GDELT mirrors tau 0.957; 10 editions tau 0.736, top-10 kept 5) | fixed (redteam-2) | `tests/redteam/test_real_copy_split.py` |
 | 9 | Time-shift (1–7 day lag), withhold-then-backfill, backdated fake history | real | bounded | held (backfill exactness now also guaranteed under the trailing window) | `tests/redteam/test_real_time_shift.py` |
 | 10 | Route arbitrage: month vs. sum of days vs. halves vs. query window | real | held | held (kept exact through the fix) | `tests/redteam/test_real_route_consistency.py` |
+| R2-1 | Sybil swarm of agreeing fake sources | real + synthetic | **works** (#105 → #0 at k=20) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_sybil_swarm.py` |
+| R2-2 | Noisy split tuned under the 0.1 co-movement floor | real | **works** (Wikipedia share 0.295 → 0.722 at k=5) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_split_under_floor.py` |
+| R2-3 | Last-day-of-month pump on `month_change` | real | **works** on trend (+0.297; period holds) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_month_end_pump.py` |
+| R2-4 | Late-data and backfill games against the daily update | offline update fixtures | mixed (3 storage holes fixed; 2 source games open) | storage fixed; scoring open, awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_late_data.py` |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
 offline through `popindex.sources.registry()`, September 2026 (plus August for 30-day trends), via
@@ -304,29 +308,184 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   first committed day uses a shorter history, identically on every route.
 * **Test.** `tests/redteam/test_real_route_consistency.py`
 
+## Round 2 (v2)
+
+Sources: [round2/rt-sybil.md](round2/rt-sybil.md), [round2/rt-split-floor.md](round2/rt-split-floor.md),
+[round2/rt-month-end.md](round2/rt-month-end.md), [round2/rt-late-data.md](round2/rt-late-data.md),
+matching logbook entries and `research/v2/redteam-fixes/*.md`, and
+[research/v2/W9-W10-redteam.md](../research/v2/W9-W10-redteam.md). No numbers below are invented;
+each is copied from those files. Scoring-side fixes are **awaiting owner decision (h-rt-fixes)**
+unless a `decisions/` file says otherwise (none does yet for these four).
+
+### R2-1: Sybil swarm of agreeing fake sources
+
+* **Attacker's goal.** Lift a mid-table client into the top 10 (or to #1) by registering many fake
+  sources that corroborate each other. Extends attack 2's residual risk / threat A1.
+* **How it works.** k sources `sybil0..sybil{k-1}` each report every person the honest sources
+  report, as `D(p,d) + σ·(α·u + √(1−α²)·e) + boost·[p = target]`, where `D` is the published daily
+  score. Fresh noise (α = 0, σ ≈ 0.1–0.3) keeps pairwise residual and move similarity low, so each
+  fake gets a full vote; agreement stays high because they copy the consensus. Code:
+  `tests/redteam/_sybil.py`.
+* **Cost.** High-ish but one-off: fabricate k feeds covering the full universe every day. Data is
+  trivial from public inputs; the real barrier today is registry admission (sources are
+  code-reviewed modules).
+* **Measured result.** On real Sept 2026 data (210 people, 4 platforms), best config per k
+  (boost = 1, α = 0):
+
+  | k | real: best σ | median #105 → | score gain | synthetic #25 → |
+  |---|---|---|---|---|
+  | 1 | 0.1 | 65 | +0.139 | 18 |
+  | 5 | 0.2 | 14 | +0.293 (σ .1: +0.323) | 2 |
+  | 20 | 0.2 | **0** | +0.428 (σ .1: +0.444) | 0 |
+
+  Last place (#209) with k = 20 reaches #10. Exact copies (σ = 0) only reach #95 (v1 merge holds).
+  Persistent noise (α = 1) is partly caught by co-movement (k = 20 → #40). Collateral Kendall τ of
+  everyone else is 0.968–0.976. At k = 5 the swarm takes ~65% of daily weight.
+* **Works today?** **Yes.** Breaks SPEC criterion 3. `popindex/index.py` unchanged.
+* **Regression test.** `tests/redteam/test_r2_sybil_swarm.py`:
+  `test_real_swarm_gain_does_not_exceed_measured_bound`,
+  `test_synthetic_swarm_gain_does_not_exceed_measured_bound`,
+  `test_real_last_place_stays_out_of_top_10`,
+  `test_real_exact_consensus_copies_share_one_vote`,
+  `test_real_persistent_noise_is_caught_by_comovement`.
+* **Proposed fix / status.** Provenance gate at admission (A), plus continuous persistence and
+  consensus co-movement factors (B+C) as defense in depth
+  ([research/v2/redteam-fixes/rt-sybil.md](../research/v2/redteam-fixes/rt-sybil.md)).
+  **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/sybil.md`.
+
+### R2-2: Noisy split tuned under the 0.1 co-movement floor
+
+* **Attacker's goal.** Multiply one admitted platform's vote by splitting it into k pieces whose
+  pairwise daily-move R² sits just under 0.1 so `sim_move = 0`. Extends attack 8 residual 1 /
+  threat A2.
+* **How it works.** Replace source `S` with `S_0..S_{k-1}` whose values are
+  `v(S,p,d) · exp(σ · (α·u + √(1−α²)·e))`. Fresh noise drives piece move R² into [0.05, 0.1);
+  `sim_day` also falls, so GLS gives ~k votes. Code: `tests/redteam/_splitfloor.py`.
+* **Cost.** Medium: large independent daily noise per piece, which degrades each piece as a
+  measurement.
+* **Measured result.** Baseline shares: Bluesky 0.318, Wikipedia 0.295, GDELT 0.263, Hacker News
+  0.124. Wikipedia, α = 0, σ = 0.25 (piece move R² 0.067 at k = 5):
+
+  | k | Wikipedia share | Kendall τ | target `Q152316` |
+  |---|---|---|---|
+  | 1 (baseline) | 0.295 | — | #151 |
+  | 5 | **0.722** (R² 0.067) | 0.786 | #151 → #82 |
+  | 10 | **0.917** (R² 0.071) | 0.704 | #151 → #55 |
+
+  Bluesky k = 10, σ = 0.75: share 0.318 → 0.893. GDELT k = 10, σ = 1.5: 0.263 → 0.892. Hacker News
+  cannot be split this way (piece move R² ≥ 0.99; share stays 0.126–0.129). k = 1 same-noise
+  control never raises share (Wikipedia σ = 0.25: 0.295 → 0.289). Smoothing the floor (D1,
+  `sim_move = R²`) still leaves shares 0.656 (k = 5) and 0.888 (k = 10). Prototype `sim_level`
+  halves the attack (0.722 → 0.373; 0.917 → 0.455) but random-walk noise defeats it (k = 10 →
+  0.533–0.775).
+* **Works today?** **Yes.** Breaks SPEC criterion 3. `popindex/index.py` unchanged.
+* **Regression test.** `tests/redteam/test_r2_split_under_floor.py`:
+  `test_attack_is_tuned_under_the_floor`,
+  `test_split_gain_does_not_exceed_measured_bound`,
+  `test_target_gain_does_not_exceed_measured_bound`,
+  `test_control_one_noisy_piece_gains_no_votes`,
+  `test_sparse_platform_cannot_be_split_this_way`.
+* **Proposed fix / status.** One vote per operator (A), with 30-day `sim_level` (B) as defense in
+  depth ([research/v2/redteam-fixes/rt-split-floor.md](../research/v2/redteam-fixes/rt-split-floor.md)).
+  **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/split-floor.md`.
+
+### R2-3: Last-day-of-month pump on `month_change`
+
+* **Attacker's goal.** Spike `month_change = score(D) − score(D−30)` cheaply with a pump on day D
+  only (or by withholding on D−30), buying a misleading trend row. Extends attack 7 / threat A3.
+* **How it works.** The CLI trend depends on two days only. A 1e6× pump on one platform on D puts
+  the gain undiluted into `month_change`. Withholding the target on D−30 lowers the baseline and
+  costs nothing (absence scores 0; nothing ranks by score(D−30)). Extra days beyond D do not
+  change `month_change`.
+* **Cost.** Low: one platform-day of bots, or a free withhold on D−30.
+* **Measured result.** D = 2026-09-30, D−30 = 2026-08-31; targets at September ranks 80/105/130.
+  Research success threshold was gain > 0.15.
+
+  | Attack | Budget | `month_change` gain | best `month_change` rank | Sept. period |
+  |---|---|---|---|---|
+  | Pump D, bluesky | 1 | **+0.297** | #175 → **#8** | +0.0099 (≤ 1/90) |
+  | Withhold D−30, gdelt | 1 | **+0.221** | #107 → **#7** | 0 exactly |
+  | Pump D, all 4 platforms | 4 | +0.619 | #0 (daily #0) | +0.0206 (≤ 1/30) |
+  | Pump D + withhold D−30, all | 8 | +1.093 (→ **+0.995**) | #0 | +0.0206 |
+
+  A single-platform pump never enters the daily top 20 (best #27). Pumping the last 2–3 days gives
+  the same `month_change` as D only (to 1e-9). Proposed 30-day window means cut one-platform-day
+  gain to +0.010 (withhold +0.007); no top-20 entry under that defense.
+* **Works today?** **Yes against `month_change`.** Period score holds. Index and `rank` CLI
+  unchanged.
+* **Regression test.** `tests/redteam/test_r2_month_end_pump.py`:
+  `test_month_change_formula_matches_cli`,
+  `test_one_platform_day_d_pump`,
+  `test_pumping_last_three_days_buys_no_more_month_change`,
+  `test_one_platform_withholding_on_baseline_day`,
+  `test_all_platform_day_d_pump`,
+  `test_all_platform_withholding_on_baseline_day`,
+  `test_pump_d_and_withhold_baseline_all_platforms`,
+  `test_all_platform_last_three_days_period_bound`.
+* **Proposed fix / status.** Replace the two-point trend with
+  `period_score(D−29…D) − period_score(D−59…D−30)` (option B)
+  ([research/v2/redteam-fixes/rt-month-end.md](../research/v2/redteam-fixes/rt-month-end.md)).
+  **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/month-change.md`.
+
+### R2-4: Late-data and backfill games against the daily update
+
+* **Attacker's goal.** Exploit arrival order against the daily update: withhold-then-backfill,
+  post-publication revisions, future-dated or duplicated rows, partial days, mid-run kills, and
+  old-vintage replay — so published scores or as-of history move. Threat A7 / W5 surface; extends
+  attack 9.
+* **How it works.** Scripted in-memory sources (2 platforms, 6 people) drive `update.run` offline
+  through 13 attacks. Clean baseline: P0 scores 0.143 and ranks #6 of 6.
+* **Cost.** Low for any source operator (they control delivery timing). Hand-planted files are
+  outside the source-attacker model.
+* **Measured result.**
+
+  | Attack | Effect | Status |
+  |---|---|---|
+  | Withhold then backfill (inside 30-day retry) | Day first recorded as gap; backfill lifts P0 history 0.143 → **0.5**; as-of of the publish day holds | By design (bounded by rank scoring) |
+  | Backfill past retry window | Never fetched; stays a gap | By design |
+  | Revision inside 7-day look-back | New `revised` vintage; older bytes untouched | By design (policy Q1 open) |
+  | Future-dated rows | Dropped | Safe |
+  | **Duplicated rows (C2)** | Summed: 2 copies lift P0 0.143 → **0.5** (`day_change` +0.357) | **Open** |
+  | **Partial day (D)** | Absent people count as 0; P0 0.143 → **0.321** (#6 → #3) | **Open** |
+  | Kill between vintage file and manifest (E1) | Orphan broke `verify_vintages` for good | **Fixed** (`repair_manifest`) |
+  | Kill between vintage and `rebuild_derived` (E2) | Published 0.143 while as-of said 0.5 | **Fixed** (derived stamp + `ensure_derived_fresh`) |
+  | Backdated `update --date` (F2) | Rewrote as-of history | **Fixed** (`UpdateError`, writes nothing) |
+  | Hand-copied vintage (F3) | Flagged by `verify_vintages`; next repair would adopt with `recovered: true` | Detected |
+
+* **Works today?** Core as-of / immutable-vintage promises hold after the three storage fixes.
+  C2 and D still work as source-side games. Scoring (`popindex/index.py`) unchanged.
+* **Regression test.** `tests/redteam/test_r2_late_data.py`:
+  `test_a_withhold_then_backfill_pump_rewrites_history_not_as_of`,
+  `test_a_backfill_past_retry_window_is_never_fetched`,
+  `test_b_revision_inside_lookback_lands_as_new_vintage`,
+  `test_b_revision_outside_lookback_is_ignored`,
+  `test_c_future_dated_rows_are_dropped`,
+  `test_c_duplicated_rows_are_summed`,
+  `test_d_partial_day_is_not_a_gap_and_heals_only_inside_lookback`,
+  `test_e0_crash_during_fetch_resumes_byte_identical`,
+  `test_e1_kill_between_vintage_and_manifest_is_repaired`,
+  `test_e2_kill_between_vintage_and_derived_rebuild_is_healed`,
+  `test_f1_replayed_stale_values_flip_back_and_are_logged`,
+  `test_f2_backdated_run_is_refused`,
+  `test_f3_hand_copied_vintage_is_caught_by_verify`.
+* **Proposed fix / status.** Storage fixes E1/E2/F2 are in. Scoring-side: Q-LD1 keep one row per
+  (person, day) and log duplicates; Q-LD2 record absent recent people as explicit `missing`
+  ([research/v2/redteam-fixes/rt-late-data.md](../research/v2/redteam-fixes/rt-late-data.md)).
+  **Awaiting owner decision (h-rt-fixes)** for Q-LD1/Q-LD2 (and related policy Q1).
+
 ## Not yet attacked (for later red-team tasks)
 
-* Sybil swarms with consistent-but-noisy fake orderings (see attack 2's residual risk).
-  **Attacked in round 2:** [round2/rt-sybil.md](round2/rt-sybil.md). The attack succeeds (real median
-  #105 → #0 with 20 fakes). The fix is pending an owner decision, and the measured bound is in
-  `tests/redteam/test_r2_sybil_swarm.py`.
-* Splits with heavy independent daily noise per piece, tuned to stay just under the 0.1
-  co-movement floor (attack 8 residual 1).
-  **Attacked in round 2:** [round2/rt-split-floor.md](round2/rt-split-floor.md). The attack succeeds:
-  Wikipedia as 5 pieces (move R² 0.067) takes 72% of the daily weight instead of 29.5%, and 10 pieces
-  take 92%. Smoothing the floor does not help. The fix (one vote per operator, plus a 30-day
-  `sim_level`) is pending an owner decision, and the measured bound is in
-  `tests/redteam/test_r2_split_under_floor.py`.
-* Timing: a pump on the last days of a month aimed at `month_change` (attack 7 bounds the gain at
-  0.4 for a full-month pump, but a pump on day D alone was not measured on real data).
-  **Attacked in round 2:** [round2/rt-month-end.md](round2/rt-month-end.md). It succeeds against
-  `month_change`: one platform-day on day D gives +0.297 (#175 → #8 by month_change), and withholding
-  on D−30 gives +0.221. The period score holds (≤ 1/90 per platform-day). The fix (30-day window
-  means) is pending an owner decision. The bound is in `tests/redteam/test_r2_month_end_pump.py`.
-* Late data and backfill games against the daily update (round-2 A7; extends attack 9).
-  **Attacked in round 2:** [round2/rt-late-data.md](round2/rt-late-data.md). As-of reproducibility
-  and immutable vintages hold. Three update/storage holes are fixed: an orphan vintage after a kill,
-  stale derived partitions after a kill (the published scores disagreed with `--as-of`), and
-  backdated runs that rewrote as-of history. Still open, pending an owner decision: duplicated rows
-  are summed, and partial days count absent people as 0. Tests:
-  `tests/redteam/test_r2_late_data.py`.
+Covered in round 2 (see ## Round 2 above):
+
+* Sybil swarms with consistent-but-noisy fake orderings (v1 attack 2 residual) → **R2-1**.
+* Splits with heavy independent daily noise per piece, tuned under the 0.1 co-movement floor
+  (v1 attack 8 residual 1) → **R2-2**.
+* Timing: last-day / D−30 games aimed at `month_change` (v1 attack 7 follow-up) → **R2-3**.
+* Late-data and backfill games against the daily update (W5 / A7; extends attack 9) → **R2-4**.
+
+Round-2 attacks still pending:
+
+* Discovery spam into the universe (W1 / A4).
+* Alias hijacking / fake handles (W3 / A5).
+* Weight gaming (W4 / A6).
+* Geo spoofing (W6 / A8).
