@@ -15,13 +15,15 @@
   "agents": {
     "claude": { "adapter": "claude", "model": "opus", "permission_mode": "auto" },
     "claude-judge": { "adapter": "claude", "model": "sonnet", "permission_mode": "auto" },
-    "muse": { "adapter": "muse" }
+    "muse": { "adapter": "muse" },
+    "cursor": { "adapter": "cursor" }
   },
   "routing": {
     "plan": "claude",
     "research": ["claude", "muse"],
     "code": ["muse", "claude"],
     "review": ["claude", "muse"],
+    "redteam": ["claude"],
     "judge": ["claude-judge", "muse"]
   },
   "budget": {
