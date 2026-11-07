@@ -1,0 +1,562 @@
+"""Daily update: fetch each source's latest days, append vintages, recompute scores.
+
+``python -m popindex update [--date D] [--offline] [--sources a,b]``
+
+For every registered source the updater:
+
+1. seeds v2 from the source's v1 snapshot on first contact (``status=new`` rows),
+2. plans target days: new days in ``(last_stored, D - lag]``, a 7-day look-back
+   ending at ``D - lag`` (catches late/revised numbers), plus recent gap days,
+3. fetches one day per unit through the source's ``fetch_latest`` hook (an
+   optional method with the same signature as ``fetch``; when absent the
+   updater falls back to ``fetch``), caching each unit atomically,
+4. diffs fetched values against the folded v2 state (``new``/``revised`` rows,
+   explicit ``missing`` rows for gap days, never 0) and appends one immutable
+   vintage per source, then rebuilds that source's derived partitions,
+5. recomputes scores over the full stored window and writes
+   ``data/scores/latest.json`` plus ``data/scores/history.csv.gz``.
+
+The run needs no human input: every default is fixed, unknown ``--sources``
+names fail loudly (exit 2), and there are no prompts.
+
+Resumability: each fetched day is written to the raw cache atomically before
+the updater moves on, and a progress file records completed units. A killed
+run resumes by skipping cache files already retrieved for D; a source commits
+only when all its units are done, so a vintage is never half-written.
+
+Idempotency: for fixed upstream data, re-running with the same ``--date``
+recomputes the same diff, ``write_vintage`` matches the existing payload and
+writes nothing, and vintages, manifests, derived partitions and scores are
+byte-identical. Only ``data/v2/runs/`` differs (wall-clock timestamps).
+
+Offline: ``--offline`` never calls a fetch hook and diffs from cache files
+only (a source with no cache entry is skipped). ``update.py`` itself imports
+no networking code; the only network seam is each source's own hook.
+
+Directory overrides (also used by the tests): ``POPINDEX_V2_DIR``,
+``POPINDEX_DERIVED_DIR``, ``POPINDEX_SCORES_DIR``, ``POPINDEX_CACHE``.
+
+Revision policy note: which value the index uses after a revision is owner
+question Q1 (research/v2/W5-daily-storage.md), still unanswered, so folding
+defaults to ``"latest"`` (see ``popindex/storage.py``) and stays a parameter.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import tempfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Iterable
+
+from popindex import storage
+from popindex.index import daily_scores, rank
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Per-source publication lag in days: day D is available on day D + lag
+# (research/v2/W5-daily-storage.md "Per-source publication lag"). A source may
+# override this with a ``lag_days`` attribute.
+DEFAULT_LAG = {"wikipedia": 2, "gdelt": 1, "hackernews": 1, "bluesky": 1}
+LOOKBACK_DAYS = 7
+MISSING_RETRY_DAYS = 30
+MONTH_DAYS = 30  # month_change compares the latest score with the score 30 days earlier
+
+
+class SimulatedCrash(RuntimeError):
+    """Test-only: raised mid-run to prove a killed run resumes cleanly."""
+
+
+class UpdateError(RuntimeError):
+    """A user-facing update failure (bad flag value, unknown source)."""
+
+
+def resolve_dirs(
+    v2_dir: Path | str | None = None,
+    derived_dir: Path | str | None = None,
+    scores_dir: Path | str | None = None,
+    cache_dir: Path | str | None = None,
+) -> tuple[Path, Path, Path, Path]:
+    """Concrete directories, honouring explicit args then env overrides."""
+    v2 = Path(v2_dir or os.environ.get("POPINDEX_V2_DIR") or storage.V2_DIR)
+    derived = Path(derived_dir or os.environ.get("POPINDEX_DERIVED_DIR") or storage.DERIVED_DIR)
+    scores = Path(scores_dir or os.environ.get("POPINDEX_SCORES_DIR") or (ROOT / "data" / "scores"))
+    cache = Path(cache_dir or os.environ.get("POPINDEX_CACHE") or (ROOT / ".popindex-cache"))
+    return v2, derived, scores, cache
+
+
+def lag_of(source) -> int:
+    """Publication lag in days for ``source`` (attribute, else the table, else 1)."""
+    lag = getattr(source, "lag_days", None)
+    if lag is None:
+        lag = DEFAULT_LAG.get(getattr(source, "name", ""), 1)
+    return int(lag)
+
+
+def latest_available(source) -> date | None:
+    """Latest day a source can serve, or None when unbounded/unknown.
+
+    Snapshot-backed sources report the maximum day in their origin file so the
+    updater never mistakes "beyond the snapshot" for a gap day.
+    """
+    meth = getattr(source, "latest_available", None)
+    if meth is None:
+        return None
+    return meth()
+
+
+def fetch_latest(source, person_ids, start: date, end: date):
+    """Fresh values via the optional ``fetch_latest`` hook, else ``fetch``."""
+    hook = getattr(source, "fetch_latest", None)
+    if callable(hook):
+        return hook(person_ids, start, end)
+    return source.fetch(person_ids, start, end)
+
+
+def fmt(value: float) -> str:
+    """Canonical value string for vintages, caches and score files."""
+    return repr(float(value))
+
+
+def _utc_today() -> date:
+    return datetime.now(timezone.utc).date()
+
+
+def _write_json_atomic(path: Path, obj) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(obj, f, indent=2, sort_keys=True)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _cache_path(cache_dir: Path, source_name: str, day: date) -> Path:
+    return cache_dir / source_name / f"{day.isoformat()}.json"
+
+
+def _read_cache(path: Path, day: date) -> dict | None:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(payload, dict) or payload.get("date") != day.isoformat():
+        return None
+    values = payload.get("values")
+    if not isinstance(values, dict):
+        return None
+    return payload
+
+
+def _fetch_day(source, day: date, cache_dir: Path, today: date, offline: bool) -> dict[str, float] | None:
+    """Fetched ``{person_id: value}`` for one day, via the raw cache.
+
+    Returns None only in offline mode when no cache entry exists (the source
+    is then skipped). Non-finite and negative values are dropped, mirroring
+    the index's cell totals; duplicates are summed.
+    """
+    name = source.name
+    path = _cache_path(cache_dir, name, day)
+    payload = _read_cache(path, day) if path.exists() else None
+    if payload is not None and (
+        payload.get("retrieved") == today.isoformat() or offline
+    ):
+        return {pid: float(v) for pid, v in payload["values"].items()}
+    if offline:
+        return None
+    values: dict[str, float] = {}
+    for o in fetch_latest(source, None, day, day):
+        if o.date != day:
+            continue
+        v = float(o.value)
+        if not math.isfinite(v) or v < 0:
+            continue
+        values[o.person_id] = values.get(o.person_id, 0.0) + v
+    _write_json_atomic(
+        path,
+        {
+            "source": name,
+            "date": day.isoformat(),
+            "retrieved": today.isoformat(),
+            "values": {pid: fmt(v) for pid, v in sorted(values.items())},
+        },
+    )
+    return values
+
+
+def _seed_if_empty(source, v2: Path, today: date) -> Path | None:
+    """Seed v2 from the source's v1 snapshot when no vintage exists yet."""
+    name = source.name
+    if storage.list_vintages(name, v2):
+        return None
+    candidates: list[Path] = []
+    origin = getattr(source, "path", None)
+    if isinstance(origin, Path):
+        candidates.append(origin)
+    for suffix in (".csv.gz", ".csv"):
+        candidates.append(ROOT / "data" / "snapshots" / f"{name}{suffix}")
+    for cand in candidates:
+        if cand.exists():
+            return storage.seed_from_v1(name, cand, today, v2_dir=v2)
+    return None
+
+
+def _plan_targets(
+    last_stored: date | None,
+    due: date,
+    stored_days: set[str],
+    lookback: int,
+    retry_days: int,
+) -> list[date]:
+    """Target days: new days, the look-back window, and recent gap days."""
+    one = timedelta(days=1)
+    targets: set[date] = set()
+    if last_stored is None:
+        first_new = due - timedelta(days=lookback - 1)
+    else:
+        first_new = last_stored + one
+    d = first_new
+    while d <= due:
+        targets.add(d)
+        d += one
+    for back in range(lookback):  # re-check recent days for late/revised numbers
+        targets.add(due - back * one)
+    if last_stored is not None:  # fresh sources fetch only the look-back window
+        for back in range(lookback, retry_days):  # retry older gap days still missing
+            d = due - back * one
+            if d.isoformat() not in stored_days:
+                targets.add(d)
+    # Never reach before the first stored day: days before genesis are "not yet
+    # due", not gaps (re-fetching them would manufacture spurious missing rows).
+    earliest = min(stored_days) if last_stored is not None else None
+    return sorted(
+        d for d in targets if d <= due and (earliest is None or d.isoformat() >= earliest)
+    )
+
+
+def _recorded_missing(name: str, v2: Path) -> set[tuple[str, str]]:
+    """`(person_id, day)` pairs already recorded as missing in some vintage.
+
+    A later `new`/`revised` row for the same key supersedes the marker (the
+    day backfilled), so it becomes recordable again. Vintages are folded
+    oldest-first.
+    """
+    out: set[tuple[str, str]] = set()
+    for path in storage.list_vintages(name, v2):
+        for r in storage.read_csv_gz(path):
+            key = (r.get("person_id", ""), r.get("date", ""))
+            if r.get("status") == "missing":
+                out.add(key)
+            elif r.get("status") in ("new", "revised"):
+                out.discard(key)
+    return out
+
+
+def _progress_path(v2: Path, today: date) -> Path:
+    return v2 / "runs" / f"{today.isoformat()}.progress.json"
+
+
+def _run_log_path(v2: Path, today: date) -> Path:
+    return v2 / "runs" / f"{today.isoformat()}.json"
+
+
+def _rel(path: Path, base: Path) -> str:
+    try:
+        return path.relative_to(base).as_posix()
+    except ValueError:
+        return path.name
+
+
+def _names(people_path: Path | None) -> dict[str, str]:
+    if people_path is None or not people_path.exists():
+        return {}
+    import csv
+
+    with people_path.open(newline="", encoding="utf-8") as f:
+        return {r["person_id"]: r.get("name", r["person_id"]) for r in csv.DictReader(f)}
+
+
+def _recompute(
+    sources: dict,
+    v2: Path,
+    derived: Path,
+    scores_dir: Path,
+    policy: str,
+    people_path: Path | None,
+) -> dict:
+    """Score the full stored window; write history.csv.gz + latest.json.
+
+    Scores cover every source with v2 state, not just the ones this run
+    fetched, so a filtered run (``--sources a``) cannot narrow the index.
+    """
+    manifest_dir = v2 / "manifest"
+    present = {p.stem for p in manifest_dir.glob("*.json")} if manifest_dir.is_dir() else set()
+    names = sorted(set(sources) | present)
+    folded_all = {name: storage.fold_vintages(name, v2, policy=policy) for name in names}
+    days = sorted({day for folded in folded_all.values() for _, day in folded})
+    if not days:
+        history = scores_dir / "history.csv.gz"
+        storage.write_csv_gz(history, ("person_id", "date", "score"), [])
+        latest = {"date": None, "window": None, "sources": names, "rows": []}
+        _write_json_atomic(scores_dir / "latest.json", latest)
+        return latest
+    start, end = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
+    obs = []
+    for name in names:
+        obs.extend(storage.load_observations(name, start, end, None, v2, derived, policy))
+    daily = daily_scores(obs)
+    rows = sorted(
+        (pid, day.isoformat(), fmt(score))
+        for pid, per in daily.items()
+        for day, score in per.items()
+    )
+    storage.write_csv_gz(scores_dir / "history.csv.gz", ("person_id", "date", "score"), rows)
+    latest_day = max(day for per in daily.values() for day in per)
+    prev_day = latest_day - timedelta(days=1)
+    prev_month = latest_day - timedelta(days=MONTH_DAYS)
+    scored = {p: per.get(latest_day, 0.0) for p, per in daily.items()}
+    names = _names(people_path)
+    latest = {
+        "date": latest_day.isoformat(),
+        "window": [start.isoformat(), end.isoformat()],
+        "sources": names,
+        "rows": [
+            {
+                "person": names.get(p, p),
+                "person_id": p,
+                "score": scored[p],
+                "day_change": scored[p] - daily[p].get(prev_day, 0.0),
+                "month_change": scored[p] - daily[p].get(prev_month, 0.0),
+            }
+            for p in rank(scored)
+        ],
+    }
+    _write_json_atomic(scores_dir / "latest.json", latest)
+    return latest
+
+
+def run(
+    today: date | None = None,
+    *,
+    sources: dict | None = None,
+    v2_dir: Path | str | None = None,
+    derived_dir: Path | str | None = None,
+    scores_dir: Path | str | None = None,
+    cache_dir: Path | str | None = None,
+    offline: bool = False,
+    lookback: int = LOOKBACK_DAYS,
+    retry_days: int = MISSING_RETRY_DAYS,
+    policy: str = "latest",
+    crash_after: int | None = None,
+    people_path: Path | str | None = "auto",
+) -> dict:
+    """Run the daily update for ``today`` (default: current UTC date).
+
+    ``sources`` defaults to the registered plugins. ``crash_after`` is a
+    test-only hook: raise :class:`SimulatedCrash` after that many day-units.
+    Returns a report dict (also written to the run log).
+    """
+    if today is None:
+        today = _utc_today()
+    if sources is None:
+        from popindex.sources import registry
+
+        sources = registry()
+    v2, derived, scores, cache = resolve_dirs(v2_dir, derived_dir, scores_dir, cache_dir)
+    if people_path == "auto":
+        candidate = ROOT / "data" / "reference" / "people.csv"
+        people_path = candidate if candidate.exists() else None
+    elif people_path is not None:
+        people_path = Path(people_path)
+    started = datetime.now(timezone.utc).isoformat()
+    plan: dict[str, list[str]] = {}
+    fetched_plan: dict[str, list[str]] = {}
+    report_sources: dict[str, dict] = {}
+    units_done = 0
+
+    for name in sorted(sources):
+        src = sources[name]
+        lag = lag_of(src)
+        due = today - timedelta(days=lag)
+        cap = latest_available(src)
+        if cap is not None:
+            due = min(due, cap)
+        seeded = _seed_if_empty(src, v2, today)
+        folded = storage.fold_vintages(name, v2, policy=policy)
+        stored_days = {day for _, day in folded}
+        last_stored = max((date.fromisoformat(d) for d in stored_days), default=None)
+        targets = _plan_targets(last_stored, due, stored_days, lookback, retry_days)
+        plan[name] = [d.isoformat() for d in targets]
+        entry: dict = {
+            "lag": lag,
+            "due": due.isoformat(),
+            "seeded": seeded is not None,
+        }
+        if not targets:
+            entry.update({"status": "up-to-date", "targets": []})
+            report_sources[name] = entry
+            continue
+        entry["targets"] = plan[name]
+        vintages_before = set(storage.list_vintages(name, v2))
+        fetched: dict[tuple[str, str], float] = {}
+        fetched_days: list[date] = []
+        skipped_offline = False
+        for day in targets:
+            values = _fetch_day(src, day, cache, today, offline)
+            if values is None:
+                skipped_offline = True
+                break
+            for pid, value in values.items():
+                fetched[(pid, day.isoformat())] = value
+            fetched_days.append(day)
+            units_done += 1
+            fetched_plan[name] = [d.isoformat() for d in fetched_days]
+            _write_json_atomic(
+                _progress_path(v2, today),
+                {"date": today.isoformat(), "plan": plan, "fetched": fetched_plan},
+            )
+            if crash_after is not None and units_done >= crash_after:
+                raise SimulatedCrash(f"simulated crash after {units_done} units")
+        if skipped_offline:
+            entry.update({"status": "skipped-offline", "fetched": [d.isoformat() for d in fetched_days]})
+            report_sources[name] = entry
+            continue
+        rows: list[storage.VintageRow] = []
+        if fetched:
+            have_rows = {day for _, day in fetched}
+            people = sorted({pid for pid, _ in folded} | {pid for pid, _ in fetched})
+            for (pid, day), value in sorted(fetched.items()):
+                prev = folded.get((pid, day))
+                if prev is None:
+                    rows.append(storage.VintageRow(pid, day, fmt(value), "", "new"))
+                elif float(prev) != value:
+                    rows.append(storage.VintageRow(pid, day, fmt(value), prev, "revised"))
+            gap_days = [d for d in fetched_days if d.isoformat() not in have_rows]
+            already = _recorded_missing(name, v2) if gap_days else set()
+            for day in gap_days:
+                for pid in people:  # a gap day: explicit missing rows, never 0
+                    key = (pid, day.isoformat())
+                    if key not in folded and key not in already:
+                        rows.append(storage.VintageRow(pid, day.isoformat(), "", "", "missing"))
+        raw = [
+            {
+                "day": day.isoformat(),
+                "cache": _rel(_cache_path(cache, name, day), cache),
+                "sha256": hashlib.sha256(
+                    _cache_path(cache, name, day).read_bytes()
+                ).hexdigest(),
+            }
+            for day in fetched_days
+        ]
+        vintage = storage.write_vintage(name, today, rows, raw, v2_dir=v2) if rows else None
+        if vintage is not None or seeded is not None:
+            storage.rebuild_derived(name, v2, derived, policy)
+        new_files = sorted(set(storage.list_vintages(name, v2)) - vintages_before)
+        entry.update(
+            {
+                "status": "updated" if new_files else "noop",
+                "n_new": sum(1 for r in rows if r.status == "new"),
+                "n_revised": sum(1 for r in rows if r.status == "revised"),
+                "n_missing": sum(1 for r in rows if r.status == "missing"),
+                "vintage": _rel(vintage, v2) if vintage else None,
+                "no_data": not fetched,
+            }
+        )
+        report_sources[name] = entry
+
+    latest = _recompute(sources, v2, derived, scores, policy, people_path)
+    finished = datetime.now(timezone.utc).isoformat()
+    report = {
+        "date": today.isoformat(),
+        "started_at": started,
+        "finished_at": finished,
+        "offline": offline,
+        "sources": report_sources,
+        "scores": {
+            "date": latest["date"],
+            "window": latest["window"],
+            "latest": "latest.json",
+            "history": "history.csv.gz",
+        },
+    }
+    _write_json_atomic(_run_log_path(v2, today), report)
+    try:
+        _progress_path(v2, today).unlink()
+    except OSError:
+        pass
+    return report
+
+
+def cli(argv: list[str] | None = None) -> int:
+    """``python -m popindex update`` entry point. Returns an exit code."""
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        prog="popindex update",
+        description="Fetch each source's latest days, append vintages, recompute scores.",
+    )
+    ap.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
+    ap.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
+    ap.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
+    args = ap.parse_args(argv)
+    return run_cli_args(args.date, args.offline, args.sources)
+
+
+def run_cli_args(date_str: str | None, offline: bool, sources_arg: str | None) -> int:
+    """Shared body for ``update.cli`` and the ``__main__`` subcommand."""
+    try:
+        today = date.fromisoformat(date_str) if date_str else _utc_today()
+    except ValueError:
+        print(f"error: bad --date {date_str!r} (want YYYY-MM-DD)", flush=True)
+        return 2
+    from popindex.sources import registry
+
+    sources = registry()
+    if sources_arg:
+        wanted = [s.strip() for s in sources_arg.split(",") if s.strip()]
+        unknown = [s for s in wanted if s not in sources]
+        if unknown:
+            print(f"error: unknown source(s): {', '.join(unknown)} (have: {', '.join(sorted(sources))})", flush=True)
+            return 2
+        sources = {s: sources[s] for s in wanted}
+    report = run(today, sources=sources, offline=offline)
+    for name in sorted(report["sources"]):
+        entry = report["sources"][name]
+        print(
+            f"{name}: {entry['status']} "
+            f"(due {entry['due']}, +{entry.get('n_new', 0)} new, "
+            f"{entry.get('n_revised', 0)} revised, {entry.get('n_missing', 0)} missing)"
+        )
+    print(f"scores for {report['scores']['date']} -> data/scores/latest.json")
+    return 0
+
+
+def tree_bytes(roots: Iterable[Path], exclude_names: tuple[str, ...] = ("runs",)) -> dict[str, str]:
+    """Map of relpath -> sha256 for every file under ``roots`` (test helper).
+
+    ``runs/`` run logs carry wall-clock timestamps and are excluded, so two
+    runs for the same date compare byte-identical.
+    """
+    out: dict[str, str] = {}
+    for root in roots:
+        root = Path(root)
+        if not root.is_dir():
+            continue
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.name.endswith(".tmp"):
+                continue
+            rel = path.relative_to(root).as_posix()
+            if rel.split("/")[0] in exclude_names:
+                continue
+            out[f"{root.name}/{rel}"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return out
