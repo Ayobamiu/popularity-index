@@ -89,10 +89,15 @@ def http_fetch(url: str, data: bytes | None = None, accept: str = "application/j
             with urllib.request.urlopen(req, timeout=180) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            # Always drain/close the error body so sockets do not sit in CLOSE_WAIT.
+            try:
+                e.read()
+            finally:
+                e.close()
             if e.code == 404:
                 raise FileNotFoundError(url) from e
             last = e
-            if e.code == 429:  # rate limited: honour Retry-After when given
+            if e.code in (429, 503):  # rate limited / unavailable: honour Retry-After
                 retry = e.headers.get("Retry-After", "")
                 time.sleep(int(retry) if retry.isdigit() else 10 * (attempt + 1))
                 continue
