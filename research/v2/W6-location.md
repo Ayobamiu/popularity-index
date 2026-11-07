@@ -1,9 +1,11 @@
 # W6: Location sources and per-country scoring
 
-Status: research proposal for ROADMAP-v2.md W6 (location). No code changed. Written 2026-11-07.
-Every factual claim carries an inline marker `[Sn]` that points to **Sources** at the end, where
-the supporting text is quoted. "Probe" means a live request this researcher made on 2026-11-07;
-the request URL is the source. Anything not checked is marked **unverified**.
+Status: research proposal for ROADMAP-v2.md W6 (location). No code changed. Written 2026-11-07;
+sources re-fetched and probes repeated on the Cortex retry the same day (prior attempt failed only
+on a judge/workspace-trust error, not on content). Every factual claim carries an inline marker
+`[Sn]` that points to **Sources** at the end, where the supporting text is quoted. "Probe" means a
+live request this researcher made on 2026-11-07; the request URL is the source. Anything not checked
+is marked **unverified**.
 
 Context: the owner approved the *direction* "PIndex #6" (country attribution via Wikimedia
 per-country pageviews and GDELT source countries, plus a v2 contract beside the frozen v1
@@ -25,7 +27,7 @@ attention inside it, and redrawing or renaming borders can never change anyone's
 
 | Source | What "location" means | Granularity | Coverage | History | Access / licence | Rate limit / size | Noise / privacy floor | Fit |
 |---|---|---|---|---|---|---|---|---|
-| **Wikimedia DP per-country pageviews** | country of the **reader** (attention *from* B) | country × project × page × day, with Wikidata QID [S1][S7] | all countries except 16 "not published" [S1][S6] | 2015-07-01 onward, in 3 datasets with different mechanisms [S4] | keyless static TSV files [S7]. Licence: Wikimedia Analytics datasets are CC0 [S8] (**unverified** that this statement covers `analytics.wikimedia.org/published`) | one file per day, ~17 MB [S7]. No API rate limit applies (static files) | Gaussian zCDP. Rows released only above 90/550/1000 by country risk tier. Per-device cap of 10 unique pageviews/day [S1][S5] | **Best**: per person, per reader country, daily, keyless |
+| **Wikimedia DP per-country pageviews** | country of the **reader** (attention *from* B) | country × project × page × day, with Wikidata QID [S1][S7] | all countries except 16 "not published" [S1][S6] | 2015-07-01 onward, in 3 datasets with different mechanisms [S4] | keyless static TSV files [S7]. Licence: dumps.wikimedia.org Analytics datasets are CC0 [S8] (**unverified** that the same notice is mirrored on `analytics.wikimedia.org/published` itself; the files are the Foundation's Analytics release) | one file per day, ~17 MB [S7]. No API rate limit applies (static files) | Gaussian zCDP. Rows released only above 90/550/1000 by country risk tier. Per-device cap of 10 unique pageviews/day [S1][S5] | **Best**: per person, per reader country, daily, keyless |
 | **Wikipedia language editions** (v1 per-article API, one call per sitelink) | language of the **edition**, not a place | edition × article × day | ~all editions | Dec 2007 (dumps) [S20]. v1 uses the REST API | keyless, CC0 [S8] | already in v1 | none (exact counts) | **Proxy only**: languages span countries (en.wikipedia: US, GB, IN… [S9]) |
 | **GDELT DOC 2.0 `sourcecountry` / `timelinesourcecountry`** | country of the **news outlet** (press *in* B) [S10] | country × day (the v1 route already gets daily raw counts) | as monitored. Smaller press systems under-represented [S10] | rolling 3 months by default [S10]. The v1 script gets data from 2025-01-01 via explicit `startdatetime` (repo: `scripts/refresh_gdelt.py`) | keyless, "unlimited and unrestricted use", citation required [S11] | "one every 5 seconds" (probe [S12]) | none, but machine-translation and geocoding errors (**unverified** size) | **Good second source** for "press attention in B" |
 | **GDELT GKG V2 locations** | places **mentioned** in the article [S13] | country / ADM1 / city, FeatureID [S13][S14] | global | GKG 2.0 since 2015 (**unverified** here) | same terms as GDELT [S11] | raw files every 15 min (**unverified** here) | aggressive extraction "may have a slightly elevated level of false positives" [S13] | **Wrong question**: tells where a story is *about*, not who paid attention |
@@ -54,14 +56,18 @@ attention inside it, and redrawing or renaming borders can never change anyone's
   Only pages with >150 *global* pageviews that day enter the computation at all [S1]. The 95%
   error bounds are about ±36 (lower risk), ±177 (medium) and ±353 (higher risk) [S1]. Reported
   quality: "more than 95% of the counts has a relative error below 50% … the global spurious rate is
-  below 0.01%, and below 3% for all but 3 countries" [S5].
+  below 0.01%, and below 3% for all but 3 countries" [S5]. The live README for the current release
+  states the same ≥95% within 50% relative error bar, with spurious rate ≤0.05% and drop rate ≤0.5%
+  [S1].
 - **Coverage gaps (known bias).** No data at all for the 16 "not published" countries:
   Afghanistan, Belarus, China, Cuba, Eritrea, Hong Kong, Iran, Macao, Myanmar, North Korea, Russia,
   Saudi Arabia, Syria, Turkmenistan, Vietnam and Venezuela [S6]. Thirteen "higher risk" countries
   (e.g. Egypt, Pakistan, Türkiye, UAE) need ≥1000 views before a row appears [S6][S1], so
-  only their most-read people show up. A person-country row exists only when that person is
-  read a lot in that country, so in small countries the table is a short list of the top names. For
-  everyone else the source says "absent", which the v1 rule scores as 0 (lowest rank).
+  only their most-read people show up. The 2026 protection list also names a "medium risk" tier
+  (threshold 550) including Bangladesh, Ethiopia, Iraq and others [S6]. A person-country row exists
+  only when that person is read a lot in that country, so in small countries the table is a short
+  list of the top names. For everyone else the source says "absent", which the v1 rule scores as 0
+  (lowest rank).
 - **Unit.** These are *device-capped unique* pageviews [S5], not the raw pageviews v1's
   `wikipedia` source counts. Ranks inside a cell don't care about units (METHOD.md step 2). But
   summing the DP country rows does **not** reproduce v1's global Wikipedia count, so "Σ countries =
@@ -119,9 +125,11 @@ attention inside it, and redrawing or renaming borders can never change anyone's
 
 ### 1.5 Google Trends regions
 
-- Trends data come from "a random, unbiased sample of Google searches" [S16]. "Each data point is
-  divided by the total searches of the geography and time range it represents", then scaled 0–100
-  [S15]. The website rescales every request to 0–100 [S17].
+- Trends data come from "a random, unbiased sample of Google searches" [S16]; Google's own FAQ also
+  says "only a sample of Google searches are used" [S15]. "Each data point is divided by the total
+  searches of the geography and time range it represents", then scaled 0–100 [S15]. The website
+  rescales every request to 0–100 [S17]. Privacy noise can create one-off spikes on low-volume
+  queries [S15].
 - **Good news for our method.** Within one region-day cell, dividing every person's searches by the
   same regional total is a strictly increasing transform. So percentile ranks inside the cell are
   unchanged (METHOD.md step 2). The normalization that makes Trends awkward elsewhere doesn't hurt
@@ -426,8 +434,10 @@ Each question has options, trade-offs and a recommendation. The idea in one plai
   bytes of `2026-11-05.tsv`: `Argentina AR es.wikipedia 3094323 Juana_Viale Q9016209 90` …
   `Argentina AR es.wikipedia 327209 José_Mourinho Q79983 141` … `Australia AU en.wikipedia 1199173
   Samuel_Alito Q11138 196`.
-- [S8] https://dumps.wikimedia.org/other/analytics. "All Analytics datasets are available under the
-  Creative Commons CC0 dedication."
+- [S8] https://dumps.wikimedia.org/other/analytics/. "All Analytics datasets are available under the
+  Creative Commons CC0 dedication." (Confirmed on the dumps Analytics index; the DP files themselves
+  live under analytics.wikimedia.org/published, which does not repeat this notice on the directory
+  page.)
 - [S9] https://wikimedia.org/api/rest_v1/metrics/pageviews/top-by-country/en.wikipedia/all-access/2020/12.
   `{"country":"US","views":"1000000000-9999999999","rank":1,"views_ceil":3200021000},{"country":"GB",…"rank":2,"views_ceil":868568000},{"country":"IN",…"rank":3,"views_ceil":677964000},{"country":"CA",…"rank":4,"views_ceil":394251000}`.
 - [S10] https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/. "SourceCountry. Searches for articles
@@ -451,10 +461,14 @@ Each question has options, trade-offs and a recommendation. The idea in one plai
 - [S14] https://blog.gdeltproject.org/geographic-featureid-common-name-crosswalk. "we strongly
   recommend using the FeatureID field (drawn from the GNS/GNIS featureid) for all geographic
   analysis, since it resolves to the same unique identifier regardless of the name used in the text."
-- [S15] https://support.google.com/trends/answer/4365533?hl=en. "Each data point is divided by the
-  total searches of the geography and time range it represents to compare relative popularity. … The
-  resulting numbers are then scaled on a range of 0 to 100 based on a topic's proportion to all
-  searches on all topics."
+- [S15] https://support.google.com/trends/answer/4365533?hl=en. "While only a sample of Google
+  searches are used in Google Trends, this is sufficient because we handle billions of searches per
+  day." "Each data point is divided by the total searches of the geography and time range it
+  represents to compare relative popularity. … The resulting numbers are then scaled on a range of 0
+  to 100 based on a topic's proportion to all searches on all topics." "To protect your privacy, we
+  incorporate statistical noise that includes small and random fluctuations that don't represent
+  actual search behavior. … These apparent one-off spikes should not be interpreted as real search
+  activity".
 - [S16] https://newsinitiative.withgoogle.com/resources/trainings/basics-of-google-trends. "Google
   Trends data is pulled from a random, unbiased sample of Google searches, which means we don't have
   exact numbers for any terms or topics."
