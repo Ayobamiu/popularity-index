@@ -124,6 +124,19 @@ a platform, not just multiplication.
 * Ranks discard magnitude: the gap between #1 and #2 on a platform counts the same as between
   #50 and #51. This is the price of being unit-free and saturating.
 
+## Sources
+
+Each source is one plugin module in `popindex/sources/` (auto-registered; the scoring above never
+names a platform). Every plugin uses one uniform rule for everyone and stores counts only.
+
+| Source | Route | Terms | Coverage |
+|---|---|---|---|
+| `wikipedia` | Wikimedia pageviews API (`scripts/refresh_wikipedia.py`) | https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use | 2025-01-01..2026-10-31 |
+| `gdelt` | GDELT DOC 2.0 API (`scripts/refresh_gdelt.py`) | https://www.gdeltproject.org/about.html#termsofuse | 2025-01-01..2026-10-31 |
+| `hackernews` | Algolia HN search API (`scripts/refresh_hackernews.py`) | https://hn.algolia.com/api | 2025-01-01..2026-10-31 |
+| `bluesky` | `app.bsky.feed.searchPosts` (`scripts/refresh_bluesky.py`) | https://bsky.social/about/support/tos | 2025-01-01..2026-10-31 |
+| `mastodon` | `GET https://mastodon.social/api/v1/tags/{hashtag}`, keyless; value = distinct `accounts` per UTC day; hashtag = name, NFC, case-folded, letters and digits only (`popindex/sources/mastodon.py`, `scripts/refresh_mastodon.py`) | https://mastodon.social/terms (text at https://mastodon.social/api/v1/instance/terms_of_service) | fediverse users seen by mastodon.social. No backfill: the API keeps ~7 days, so the series starts 2026-11-01 and grows only through the daily update. Nothing inside the v1 window |
+
 ## Validation
 
 ### Event spikes

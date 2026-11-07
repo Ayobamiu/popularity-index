@@ -1,0 +1,8 @@
+{
+  "source_url_template": "https://mastodon.social/api/v1/tags/{HASHTAG}",
+  "retrieved": "2026-11-07",
+  "window": "2026-11-01..2026-11-06",
+  "first_day": "2026-11-01",
+  "terms_url": "https://mastodon.social/terms",
+  "notes": "Distinct accounts per UTC day using #<hashtag> as seen by mastodon.social, from the public keyless tag endpoint's ~7-day history. hashtag = people.csv name, NFC, case-folded, letters and digits only (uniform rule). Only complete UTC days before the retrieval day are kept. No backfill exists: days before first_day are missing, not zero. Only counts stored; no post text. Raw responses: data/raw/mastodon/2026-11-07/. People: 210/210."
+}
