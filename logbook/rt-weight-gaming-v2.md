@@ -47,3 +47,8 @@
   `tests/redteam/test_r2_weight_gaming.py` (32 passed, 1.3 s), the full `uv run pytest tests -q`, and the
   frozen-contract and unchanged-`popindex`/METHOD.md checks. No content changes beyond this note.
 - Result: full suite 335 passed in 623 s (the slowness comes from older tests, not this one). Contract checks OK. The diff only adds files under tests/; no existing test changed.
+
+## Attempt 2 of rt-weight-gaming-v2-4 (2026-11-07)
+- The previous attempt timed out while waiting for the full suite. All files were already written, so this attempt only re-verified them:
+  this test 32 passed (0.8 s); fast set 291 passed, 44 deselected (162 s); full suite `uv run pytest tests -q`
+  335 passed (558 s), exit 0. Frozen-contract and unchanged-`popindex`/METHOD.md checks OK.
