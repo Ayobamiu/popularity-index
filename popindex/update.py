@@ -19,6 +19,15 @@ For every registered source the updater:
 The run needs no human input: every default is fixed, unknown ``--sources``
 names fail loudly (exit 2), and there are no prompts.
 
+Late data, backfills and gaps: a revision is always a NEW vintage (committed
+files are never edited); the per-source revision history is derived from the
+vintages with :func:`popindex.storage.revision_log` (what changed, when it
+was first seen); every run report lists the outstanding ``gaps`` per source
+plus the run's ``largest_revision``; and ``--as-of X`` (see
+:func:`scores_as_of`) rebuilds the index exactly as it was known on day X
+without fetching anything. ``--gaps`` prints the outstanding gaps per source,
+also without fetching. Both are read-only.
+
 Resumability: each fetched day is written to the raw cache atomically before
 the updater moves on, and a progress file records completed units. A killed
 run resumes by skipping cache files already retrieved for D; a source commits
@@ -251,15 +260,39 @@ def _recorded_missing(name: str, v2: Path) -> set[tuple[str, str]]:
     day backfilled), so it becomes recordable again. Vintages are folded
     oldest-first.
     """
-    out: set[tuple[str, str]] = set()
-    for path in storage.list_vintages(name, v2):
-        for r in storage.read_csv_gz(path):
-            key = (r.get("person_id", ""), r.get("date", ""))
-            if r.get("status") == "missing":
-                out.add(key)
-            elif r.get("status") in ("new", "revised"):
-                out.discard(key)
-    return out
+    return storage.recorded_missing(name, v2)
+
+
+def _largest_revision(rows: list[storage.VintageRow]) -> dict | None:
+    """The run's biggest `revised` row by relative change (None when none).
+
+    Values stay verbatim strings; ``rel_change`` is ``|new-prev|/|prev|``
+    (None when prev is 0 and the value changed, i.e. an infinite relative
+    move). Ties break deterministically by absolute change, person, day.
+    """
+    best: dict | None = None
+    best_key: tuple | None = None
+    revised = sorted(
+        (r for r in rows if r.status == "revised"),
+        key=lambda r: (r.person_id, r.day),
+    )
+    for r in revised:  # sorted + strict > keeps the first row on ties
+        try:
+            prev, new = float(r.prev_value), float(r.value)
+        except ValueError:
+            continue
+        rel = abs(new - prev) / abs(prev) if prev != 0 else None
+        key = (rel is None, rel if rel is not None else 0.0, abs(new - prev))
+        if best_key is None or key > best_key:
+            best_key = key
+            best = {
+                "person_id": r.person_id,
+                "date": r.day,
+                "prev_value": r.prev_value,
+                "value": r.value,
+                "rel_change": rel,
+            }
+    return best
 
 
 def _progress_path(v2: Path, today: date) -> Path:
@@ -286,6 +319,46 @@ def _names(people_path: Path | None) -> dict[str, str]:
         return {r["person_id"]: r.get("name", r["person_id"]) for r in csv.DictReader(f)}
 
 
+def _latest_payload(
+    daily: dict,
+    source_names: list[str],
+    people: dict[str, str],
+    start: date,
+    end: date,
+    as_of: date | None = None,
+) -> dict:
+    """`latest.json`-shaped payload from daily scores (shared with as-of)."""
+    latest_day = max(day for per in daily.values() for day in per)
+    prev_day = latest_day - timedelta(days=1)
+    prev_month = latest_day - timedelta(days=MONTH_DAYS)
+    scored = {p: per.get(latest_day, 0.0) for p, per in daily.items()}
+    payload = {
+        "date": latest_day.isoformat(),
+        "window": [start.isoformat(), end.isoformat()],
+        "sources": source_names,
+        "rows": [
+            {
+                "person": people.get(p, p),
+                "person_id": p,
+                "score": scored[p],
+                "day_change": scored[p] - daily[p].get(prev_day, 0.0),
+                "month_change": scored[p] - daily[p].get(prev_month, 0.0),
+            }
+            for p in rank(scored)
+        ],
+    }
+    if as_of is not None:
+        payload["as_of"] = as_of.isoformat()
+    return payload
+
+
+def _present_sources(v2: Path) -> set[str]:
+    manifest_dir = v2 / "manifest"
+    if not manifest_dir.is_dir():
+        return set()
+    return {p.stem for p in manifest_dir.glob("*.json")}
+
+
 def _recompute(
     sources: dict,
     v2: Path,
@@ -299,15 +372,13 @@ def _recompute(
     Scores cover every source with v2 state, not just the ones this run
     fetched, so a filtered run (``--sources a``) cannot narrow the index.
     """
-    manifest_dir = v2 / "manifest"
-    present = {p.stem for p in manifest_dir.glob("*.json")} if manifest_dir.is_dir() else set()
-    names = sorted(set(sources) | present)
+    names = sorted(set(sources) | _present_sources(v2))
     folded_all = {name: storage.fold_vintages(name, v2, policy=policy) for name in names}
     days = sorted({day for folded in folded_all.values() for _, day in folded})
     if not days:
         history = scores_dir / "history.csv.gz"
         storage.write_csv_gz(history, ("person_id", "date", "score"), [])
-        latest = {"date": None, "window": None, "sources": names, "rows": []}
+        latest: dict = {"date": None, "window": None, "sources": names, "rows": []}
         _write_json_atomic(scores_dir / "latest.json", latest)
         return latest
     start, end = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
@@ -321,28 +392,70 @@ def _recompute(
         for day, score in per.items()
     )
     storage.write_csv_gz(scores_dir / "history.csv.gz", ("person_id", "date", "score"), rows)
-    latest_day = max(day for per in daily.values() for day in per)
-    prev_day = latest_day - timedelta(days=1)
-    prev_month = latest_day - timedelta(days=MONTH_DAYS)
-    scored = {p: per.get(latest_day, 0.0) for p, per in daily.items()}
-    names = _names(people_path)
-    latest = {
-        "date": latest_day.isoformat(),
-        "window": [start.isoformat(), end.isoformat()],
-        "sources": names,
-        "rows": [
-            {
-                "person": names.get(p, p),
-                "person_id": p,
-                "score": scored[p],
-                "day_change": scored[p] - daily[p].get(prev_day, 0.0),
-                "month_change": scored[p] - daily[p].get(prev_month, 0.0),
-            }
-            for p in rank(scored)
-        ],
-    }
+    latest = _latest_payload(daily, names, _names(people_path), start, end)
     _write_json_atomic(scores_dir / "latest.json", latest)
     return latest
+
+
+def scores_as_of(
+    as_of: date,
+    *,
+    sources: dict | None = None,
+    v2_dir: Path | str | None = None,
+    derived_dir: Path | str | None = None,
+    policy: str = "latest",
+    people_path: Path | str | None = "auto",
+) -> dict:
+    """The index exactly as it was known on day ``as_of`` (read-only).
+
+    Folds only vintages retrieved on or before ``as_of`` and scores them
+    with the same code as a daily run, so the payload matches the
+    ``latest.json`` that day's run wrote. Fetches nothing and writes nothing;
+    ``rows`` is empty (with ``date``/``window`` None) when nothing was known
+    yet. Scoring itself is untouched: this only selects which observations
+    the v1 scoring sees.
+    """
+    if sources is None:
+        from popindex.sources import registry
+
+        sources = registry()
+    v2, derived, _, _ = resolve_dirs(v2_dir, derived_dir, None, None)
+    if people_path == "auto":
+        candidate = ROOT / "data" / "reference" / "people.csv"
+        people_path = candidate if candidate.exists() else None
+    elif people_path is not None:
+        people_path = Path(people_path)
+    names = sorted(set(sources) | _present_sources(v2))
+    folded_all = {
+        name: storage.fold_vintages(name, v2, policy=policy, as_of=as_of) for name in names
+    }
+    days = sorted({day for folded in folded_all.values() for _, day in folded})
+    if not days:
+        return {
+            "as_of": as_of.isoformat(),
+            "date": None,
+            "window": None,
+            "sources": names,
+            "rows": [],
+        }
+    start, end = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
+    obs = []
+    for name in names:
+        obs.extend(
+            storage.load_observations(
+                name, start, end, None, v2, derived, policy, as_of=as_of
+            )
+        )
+    daily = daily_scores(obs)
+    if not daily:
+        return {
+            "as_of": as_of.isoformat(),
+            "date": None,
+            "window": None,
+            "sources": names,
+            "rows": [],
+        }
+    return _latest_payload(daily, names, _names(people_path), start, end, as_of=as_of)
 
 
 def run(
@@ -403,7 +516,14 @@ def run(
             "seeded": seeded is not None,
         }
         if not targets:
-            entry.update({"status": "up-to-date", "targets": []})
+            entry.update(
+                {
+                    "status": "up-to-date",
+                    "targets": [],
+                    "gaps": storage.gaps(name, v2, through=due),
+                    "largest_revision": None,
+                }
+            )
             report_sources[name] = entry
             continue
         entry["targets"] = plan[name]
@@ -428,7 +548,14 @@ def run(
             if crash_after is not None and units_done >= crash_after:
                 raise SimulatedCrash(f"simulated crash after {units_done} units")
         if skipped_offline:
-            entry.update({"status": "skipped-offline", "fetched": [d.isoformat() for d in fetched_days]})
+            entry.update(
+                {
+                    "status": "skipped-offline",
+                    "fetched": [d.isoformat() for d in fetched_days],
+                    "gaps": storage.gaps(name, v2, through=due),
+                    "largest_revision": None,
+                }
+            )
             report_sources[name] = entry
             continue
         rows: list[storage.VintageRow] = []
@@ -470,6 +597,8 @@ def run(
                 "n_missing": sum(1 for r in rows if r.status == "missing"),
                 "vintage": _rel(vintage, v2) if vintage else None,
                 "no_data": not fetched,
+                "gaps": storage.gaps(name, v2, through=due),
+                "largest_revision": _largest_revision(rows),
             }
         )
         report_sources[name] = entry
@@ -508,34 +637,111 @@ def cli(argv: list[str] | None = None) -> int:
     ap.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
     ap.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
     ap.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
+    ap.add_argument(
+        "--as-of",
+        default=None,
+        help="print the index as known on day X (YYYY-MM-DD); fetches nothing, writes nothing",
+    )
+    ap.add_argument(
+        "--gaps",
+        action="store_true",
+        help="print outstanding gaps per source; fetches nothing, writes nothing",
+    )
     args = ap.parse_args(argv)
-    return run_cli_args(args.date, args.offline, args.sources)
+    return run_cli_args(args.date, args.offline, args.sources, args.as_of, args.gaps)
 
 
-def run_cli_args(date_str: str | None, offline: bool, sources_arg: str | None) -> int:
-    """Shared body for ``update.cli`` and the ``__main__`` subcommand."""
+def _parse_cli_date(value: str | None, flag: str) -> date | None:
+    """Parse a CLI date flag, printing the usage error and returning None."""
+    if value is None:
+        return _utc_today()
     try:
-        today = date.fromisoformat(date_str) if date_str else _utc_today()
+        return date.fromisoformat(value)
     except ValueError:
-        print(f"error: bad --date {date_str!r} (want YYYY-MM-DD)", flush=True)
-        return 2
+        print(f"error: bad {flag} {value!r} (want YYYY-MM-DD)", flush=True)
+        return None
+
+
+def _select_cli_sources(sources_arg: str | None) -> dict | None:
+    """Registered sources filtered by `--sources`, or None after an error."""
     from popindex.sources import registry
 
     sources = registry()
-    if sources_arg:
-        wanted = [s.strip() for s in sources_arg.split(",") if s.strip()]
-        unknown = [s for s in wanted if s not in sources]
-        if unknown:
-            print(f"error: unknown source(s): {', '.join(unknown)} (have: {', '.join(sorted(sources))})", flush=True)
+    if not sources_arg:
+        return sources
+    wanted = [s.strip() for s in sources_arg.split(",") if s.strip()]
+    unknown = [s for s in wanted if s not in sources]
+    if unknown:
+        print(
+            f"error: unknown source(s): {', '.join(unknown)} (have: {', '.join(sorted(sources))})",
+            flush=True,
+        )
+        return None
+    return {s: sources[s] for s in wanted}
+
+
+def _print_gaps(today: date, sources: dict) -> int:
+    """Print outstanding gaps per source (read-only). Returns an exit code."""
+    v2, _, _, _ = resolve_dirs(None, None, None, None)
+    for name in sorted(set(sources) | _present_sources(v2)):
+        src = sources.get(name)
+        lag = lag_of(src) if src is not None else 1
+        due = today - timedelta(days=lag)
+        cap = latest_available(src) if src is not None else None
+        if cap is not None:
+            due = min(due, cap)
+        gap_days = storage.gaps(name, v2, through=due)
+        if not gap_days:
+            print(f"{name}: no gaps (through {due.isoformat()})")
+        elif len(gap_days) == 1:
+            print(f"{name}: 1 gap: {gap_days[0]} (through {due.isoformat()})")
+        else:
+            print(f"{name}: {len(gap_days)} gaps: {', '.join(gap_days)} (through {due.isoformat()})")
+    return 0
+
+
+def run_cli_args(
+    date_str: str | None,
+    offline: bool,
+    sources_arg: str | None,
+    as_of_str: str | None = None,
+    gaps_only: bool = False,
+) -> int:
+    """Shared body for ``update.cli`` and the ``__main__`` subcommand."""
+    if as_of_str and gaps_only:
+        print("error: choose only one of --as-of, --gaps", flush=True)
+        return 2
+    if as_of_str:
+        as_of = _parse_cli_date(as_of_str, "--as-of")
+        if as_of is None:
             return 2
-        sources = {s: sources[s] for s in wanted}
+        sources = _select_cli_sources(sources_arg)
+        if sources is None:
+            return 2
+        print(json.dumps(scores_as_of(as_of, sources=sources), indent=2))
+        return 0
+    if gaps_only:
+        today = _parse_cli_date(date_str, "--date")
+        if today is None:
+            return 2
+        sources = _select_cli_sources(sources_arg)
+        if sources is None:
+            return 2
+        return _print_gaps(today, sources)
+    today = _parse_cli_date(date_str, "--date")
+    if today is None:
+        return 2
+    sources = _select_cli_sources(sources_arg)
+    if sources is None:
+        return 2
     report = run(today, sources=sources, offline=offline)
     for name in sorted(report["sources"]):
         entry = report["sources"][name]
         print(
             f"{name}: {entry['status']} "
             f"(due {entry['due']}, +{entry.get('n_new', 0)} new, "
-            f"{entry.get('n_revised', 0)} revised, {entry.get('n_missing', 0)} missing)"
+            f"{entry.get('n_revised', 0)} revised, {entry.get('n_missing', 0)} missing, "
+            f"{len(entry.get('gaps', []))} gaps)"
         )
     print(f"scores for {report['scores']['date']} -> data/scores/latest.json")
     return 0

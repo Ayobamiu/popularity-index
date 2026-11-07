@@ -36,7 +36,7 @@ import os
 import re
 import tempfile
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from io import TextIOWrapper
 from pathlib import Path
 
@@ -320,6 +320,142 @@ def fold_vintages(
     return state
 
 
+def recorded_missing(
+    source: str, v2_dir: Path | None = None
+) -> set[tuple[str, str]]:
+    """`(person_id, day)` pairs currently recorded as missing.
+
+    Vintages fold oldest-first: a `missing` row marks the key, a later
+    `new`/`revised` row (the day backfilled) supersedes the marker.
+    """
+    out: set[tuple[str, str]] = set()
+    for path in list_vintages(source, v2_dir):
+        for r in read_csv_gz(path):
+            key = (r.get("person_id", ""), r.get("date", ""))
+            if r.get("status") == "missing":
+                out.add(key)
+            elif r.get("status") in ("new", "revised"):
+                out.discard(key)
+    return out
+
+
+def revision_log(
+    source: str,
+    v2_dir: Path | None = None,
+    as_of: date | None = None,
+) -> list[dict[str, str]]:
+    """Late-data history for ``source``, oldest first.
+
+    One entry per `revised` row, per backfilled row (a `new` row that
+    supersedes a `missing` marker), and per `missing` row that deletes a
+    previously-seen value (upstream deletion). Ordinary on-time rows are not
+    revisions and are absent. Each entry holds ``person_id``, ``date``,
+    ``status``, ``value``, ``prev_value`` ("" for backfills), ``first_seen``
+    (the retrieval date of the vintage that introduced the change) and the
+    vintage path under ``vintage`` (relative to the v2 dir). ``as_of`` keeps
+    only vintages retrieved on or before that day.
+    """
+    v2 = _v2(v2_dir)
+    log: list[dict[str, str]] = []
+    missing: set[tuple[str, str]] = set()
+    last_value: dict[tuple[str, str], str] = {}
+    for path in list_vintages(source, v2_dir):
+        parsed = _parse_vintage_name(path.name)
+        assert parsed is not None
+        retrieved = parsed[0]
+        if as_of is not None and retrieved > as_of:
+            continue
+        rel = _vintage_rel(v2, path)
+        entries: list[dict[str, str]] = []
+        for r in read_csv_gz(path):
+            key = (r["person_id"], r["date"])
+            status = r.get("status")
+            if status == "revised":
+                entries.append(
+                    {
+                        "person_id": key[0],
+                        "date": key[1],
+                        "status": "revised",
+                        "value": r["value"],
+                        "prev_value": r.get("prev_value", ""),
+                        "first_seen": retrieved.isoformat(),
+                        "vintage": rel,
+                    }
+                )
+                missing.discard(key)
+                last_value[key] = r["value"]
+            elif status == "new":
+                if key in missing:
+                    entries.append(
+                        {
+                            "person_id": key[0],
+                            "date": key[1],
+                            "status": "new",
+                            "value": r["value"],
+                            "prev_value": "",
+                            "first_seen": retrieved.isoformat(),
+                            "vintage": rel,
+                        }
+                    )
+                missing.discard(key)
+                last_value[key] = r["value"]
+            elif status == "missing":
+                if key in last_value:
+                    entries.append(
+                        {
+                            "person_id": key[0],
+                            "date": key[1],
+                            "status": "missing",
+                            "value": "",
+                            "prev_value": last_value.pop(key),
+                            "first_seen": retrieved.isoformat(),
+                            "vintage": rel,
+                        }
+                    )
+                else:
+                    missing.add(key)
+        entries.sort(key=lambda e: (e["person_id"], e["date"], e["status"], e["value"]))
+        log.extend(entries)
+    return log
+
+
+def gaps(
+    source: str,
+    v2_dir: Path | None = None,
+    through: date | None = None,
+) -> list[str]:
+    """Days with no value for anyone: the outstanding gaps for ``source``.
+
+    A day is a gap when it holds no value and either carries an explicit
+    `missing` marker or sits strictly before the latest valued day (which
+    also catches silent seed-era days that never had rows, v1 GDELT style).
+    Days before the first known day are "not yet due", never gaps, and days
+    past the latest known day are unfetched targets, not gaps. ``through``
+    caps the scan (the updater passes the source's due day).
+    """
+    valued_days = {day for _, day in fold_vintages(source, v2_dir)}
+    marked_days = {day for _, day in recorded_missing(source, v2_dir)}
+    known = valued_days | marked_days
+    if not known:
+        return []
+    end = max(known)
+    if through is not None:
+        end = min(end, through.isoformat())
+    latest_valued = max(valued_days) if valued_days else None
+    out: list[str] = []
+    day = date.fromisoformat(min(known))
+    last = date.fromisoformat(end)
+    one = timedelta(days=1)
+    while day <= last:
+        iso = day.isoformat()
+        if iso not in valued_days and (
+            iso in marked_days or (latest_valued is not None and iso < latest_valued)
+        ):
+            out.append(iso)
+        day += one
+    return out
+
+
 def rebuild_derived(
     source: str,
     v2_dir: Path | None = None,
@@ -377,6 +513,7 @@ def load_observations(
     v2_dir: Path | None = None,
     derived_dir: Path | None = None,
     policy: str = "latest",
+    as_of: date | None = None,
 ) -> list[Observation]:
     """Observations for ``source`` with ``start <= date <= end`` from v2 state.
 
@@ -386,27 +523,34 @@ def load_observations(
     Derived partitions must be rebuilt after new vintages (see
     :func:`rebuild_derived`); a month with no partition is folded from the
     vintages instead of being silently dropped.
+    ``as_of`` folds only vintages retrieved on or before that day (ignoring
+    the derived partitions, which always reflect the latest fold), so any
+    past index rebuilds exactly as it was published.
     """
     wanted = None if person_ids is None else set(person_ids)
-    parts = _derived_partitions(source, derived_dir, start, end)
     rows: list[tuple[str, str, str]] = []  # (person_id, date, value)
-    if parts and {p.name[:7] for p in parts} >= _months_in_range(start, end):
-        for part in parts:
-            for r in read_csv_gz(part):
-                rows.append((r["person_id"], r["date"], r["value"]))
+    if as_of is not None:
+        folded = fold_vintages(source, v2_dir, policy, as_of)
+        rows.extend((pid, day, value) for (pid, day), value in folded.items())
     else:
-        # Partial derived state (or none): take whichever requested months have
-        # partitions and fold the rest from the vintages.
-        for part in parts:
-            for r in read_csv_gz(part):
-                rows.append((r["person_id"], r["date"], r["value"]))
-        have = {p.name[:7] for p in parts}
-        folded = fold_vintages(source, v2_dir, policy)
-        rows.extend(
-            (pid, day, value)
-            for (pid, day), value in folded.items()
-            if day[:7] not in have
-        )
+        parts = _derived_partitions(source, derived_dir, start, end)
+        if parts and {p.name[:7] for p in parts} >= _months_in_range(start, end):
+            for part in parts:
+                for r in read_csv_gz(part):
+                    rows.append((r["person_id"], r["date"], r["value"]))
+        else:
+            # Partial derived state (or none): take whichever requested months have
+            # partitions and fold the rest from the vintages.
+            for part in parts:
+                for r in read_csv_gz(part):
+                    rows.append((r["person_id"], r["date"], r["value"]))
+            have = {p.name[:7] for p in parts}
+            folded = fold_vintages(source, v2_dir, policy)
+            rows.extend(
+                (pid, day, value)
+                for (pid, day), value in folded.items()
+                if day[:7] not in have
+            )
     out: list[Observation] = []
     for pid, day, value in rows:
         if wanted is not None and pid not in wanted:
