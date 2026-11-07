@@ -18,7 +18,7 @@
     "claude": { "adapter": "claude", "model": "opus", "permission_mode": "auto" },
     "claude-judge": { "adapter": "claude", "model": "sonnet", "permission_mode": "auto" },
     "muse": { "adapter": "muse" },
-    "cursor-judge": { "adapter": "cursor", "extra_args": ["--mode", "ask"], "provider": "cursor" }
+    "cursor-judge": { "adapter": "cursor", "extra_args": ["--mode", "ask", "--trust"], "provider": "cursor" }
   },
   "routing": {
     "plan": "claude",
