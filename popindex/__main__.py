@@ -75,7 +75,15 @@ def main(argv: list[str] | None = None) -> int:
     h.add_argument("--format", choices=("json", "csv"), default=None, help="output format (default: table)")
     h.add_argument("--out", default=None, help="write output to FILE instead of stdout")
     sub.add_parser("validate", help="print outside-validation metrics as JSON")
+    u = sub.add_parser("update", help="fetch latest days, append vintages, recompute scores")
+    u.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
+    u.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
+    u.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
     args = ap.parse_args(argv)
+    if args.command == "update":
+        from popindex.update import run_cli_args
+
+        return run_cli_args(args.date, args.offline, args.sources)
     if args.command == "rank":
         if args.date or args.from_ or args.to or args.month or args.person or args.format or args.out:
             return run_rank(args, latest_rows=rank_rows)
