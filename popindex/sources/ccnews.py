@@ -16,14 +16,17 @@ Value stored
 
 Uniform name rule
     The ``name`` from data/reference/people.csv, NFC-normalised and lower-cased, matched as a whole
-    phrase (no letter or digit directly before or after) in the lower-cased page (HTML included,
-    decoded as UTF-8). The same rule for everyone, the same "quoted full name" rule as the GDELT
-    source, with no per-person tuning. Known limit: a name written with HTML entities
-    (``Beyonc&eacute;``) is not matched; this affects everyone with non-ASCII names alike.
+    phrase (no letter or digit directly before or after) in the raw page bytes (HTML included,
+    ASCII letters lower-cased). The same rule for everyone, the same "quoted full name" rule as
+    the GDELT source, with no per-person tuning. Known limits, applied alike to everyone: a name
+    written with HTML entities (``Beyonc&eacute;``), in another encoding than UTF-8, or with
+    upper-case non-ASCII letters (``BEYONCÉ``) is not matched.
 
 Terms
-    Common Crawl terms of use, https://commoncrawl.org/terms-of-use: the data may be used for
-    lawful purposes, and the crawled content keeps the rights of its owners. We store only daily
+    Common Crawl terms of use (effective 2024-03-07), https://commoncrawl.org/terms-of-use: a
+    non-exclusive licence to access and use the service "for the purpose of enabling a new wave of
+    innovation, education and research"; users must respect third-party rights in the crawled
+    content. No clause limits automated access or computing statistics. We store only daily
     counts and short URL hashes, never article text.
 
 Rate limits and politeness
@@ -92,23 +95,53 @@ def load_people(path: Path = PEOPLE) -> dict[str, str]:
         return {row["person_id"]: row["name"] for row in csv.DictReader(f)}
 
 
+_WORD = rb"[\w\x80-\xff]"  # ASCII letter/digit/underscore or any byte of a non-ASCII char
+
+
+def _trie_pattern(words: Iterable[bytes]) -> bytes:
+    """A regex equivalent to ``w1|w2|...`` compiled as a prefix trie (several times faster)."""
+    trie: dict = {}
+    for w in words:
+        node = trie
+        for c in w:
+            node = node.setdefault(c, {})
+        node[None] = True
+
+    def build(node: dict) -> bytes:
+        kids = sorted((c, v) for c, v in node.items() if c is not None)
+        if not kids:
+            return b""
+        parts = [re.escape(bytes([c])) + build(v) for c, v in kids]
+        body = parts[0] if len(parts) == 1 else b"(?:" + b"|".join(parts) + b")"
+        return b"(?:" + body + b")?" if None in node else body
+
+    return build(trie)
+
+
 class Matcher:
-    """Find which people's full names occur as whole phrases in a lower-cased text."""
+    """Find which people's full names occur as whole phrases in a lower-cased UTF-8 page.
+
+    Matching is on bytes: the page is lower-cased with ``bytes.lower()`` (ASCII letters only) and
+    each name is the UTF-8 of ``phrase(name)``. A match needs no letter, digit, underscore or
+    non-ASCII byte directly before or after it.
+    """
 
     def __init__(self, people: dict[str, str]):
-        by_phrase: dict[str, list[str]] = defaultdict(list)
+        by_phrase: dict[bytes, list[str]] = defaultdict(list)
         for pid, name in people.items():
             p = phrase(name)
             if p:
-                by_phrase[p].append(pid)
+                by_phrase[p.encode("utf-8")].append(pid)
         self.by_phrase = dict(by_phrase)
-        alts = "|".join(re.escape(p) for p in sorted(self.by_phrase, key=len, reverse=True))
-        # One pass over the text; boundaries = no letter/digit/underscore on either side.
-        self._re = re.compile(rf"(?<!\w)(?:{alts})(?!\w)") if alts else None
+        self._re = (re.compile(rb"(?<!" + _WORD + rb")" + _trie_pattern(self.by_phrase)
+                               + rb"(?!" + _WORD + rb")") if self.by_phrase else None)
 
-    def find(self, text: str) -> set[str]:
+    def find(self, text: bytes | str) -> set[str]:
         if self._re is None:
             return set()
+        if isinstance(text, str):
+            text = text.encode("utf-8")
+        text = text.lower()
         found: set[str] = set()
         pos = 0
         while True:
@@ -116,7 +149,7 @@ class Matcher:
             if m is None:
                 break
             found.update(self.by_phrase[m.group(0)])
-            pos = m.start() + 1  # overlapping/nested names ("Ye" inside a longer name) still count
+            pos = m.start() + 1  # a name starting inside a match still counts (longest wins at a position)
         return found
 
 
@@ -180,10 +213,8 @@ def scan(stream: BinaryIO, matcher: Matcher) -> dict:
             continue
         slot = days.setdefault(day, {"html": 0, "hits": defaultdict(set)})
         slot["html"] += 1
-        text = unicodedata.normalize("NFC", body.decode("utf-8", "ignore").lower()) \
-            if not body.isascii() else body.decode("ascii").lower()
         h = None
-        for pid in matcher.find(text):
+        for pid in matcher.find(body):
             h = h or url_hash(url)
             slot["hits"][pid].add(h)
     return {
@@ -330,7 +361,7 @@ class CCNewsSource(SnapshotSource):
 
     def __init__(self, cache_dir: Path | None = None, opener: Callable[[str], BinaryIO] = _open,
                  today: Callable[[], date] | None = None, **kw):
-        super().__init__("ccnews", lag_days=1, **kw)
+        super().__init__("ccnews", lag_days=2, **kw)
         self.cache_dir = Path(cache_dir) if cache_dir is not None else Path(
             os.environ.get("POPINDEX_CCNEWS_CACHE") or DEFAULT_CACHE)
         self._opener = opener
@@ -338,7 +369,7 @@ class CCNewsSource(SnapshotSource):
 
     def latest_available(self) -> date | None:
         snap = super().latest_available()
-        live = self._today() - timedelta(days=1)
+        live = self._today() - timedelta(days=self.lag_days)
         return max(d for d in (snap, live) if d is not None)
 
     def fetch_latest(self, person_ids, start: date, end: date) -> list[Observation]:
