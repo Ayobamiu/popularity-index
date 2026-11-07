@@ -312,5 +312,10 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   `tests/redteam/test_r2_sybil_swarm.py`.
 * Splits with heavy independent daily noise per piece, tuned to stay just under the 0.1
   co-movement floor (attack 8 residual 1).
+  **Attacked in round 2:** [round2/rt-split-floor.md](round2/rt-split-floor.md). The attack succeeds:
+  Wikipedia as 5 pieces (move R² 0.067) takes 72% of the daily weight instead of 29.5%, and 10 pieces
+  take 92%. Smoothing the floor does not help. The fix (one vote per operator, plus a 30-day
+  `sim_level`) is pending an owner decision, and the measured bound is in
+  `tests/redteam/test_r2_split_under_floor.py`.
 * Timing: a pump on the last days of a month aimed at `month_change` (attack 7 bounds the gain at
   0.4 for a full-month pump, but a pump on day D alone was not measured on real data).
