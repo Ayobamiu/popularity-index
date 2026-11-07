@@ -1,0 +1,166 @@
+# Daily update: run, resume, recover, schedule
+
+How to run the popularity index's daily update (`python -m popindex update`),
+what to do when it is interrupted, and how the owner can schedule it. No
+scheduler is installed by anything here; the last section is instructions only.
+
+## What one run does
+
+```
+python -m popindex update [--date D] [--offline] [--sources a,b]
+```
+
+For each source: seed v2 from the v1 snapshot on first contact, fetch every
+due day plus a 7-day look-back (which catches late and corrected numbers) and
+recent gap days, append **one new immutable vintage** holding only new,
+revised or newly-missing rows, rebuild that source's derived partitions, then
+recompute scores into `data/scores/latest.json` and
+`data/scores/history.csv.gz`. The run needs no human input: unknown
+`--sources` names and bad dates exit 2, there are no prompts, and stdin is
+never read.
+
+Flags:
+
+| Flag | Meaning |
+|---|---|
+| `--date D` | Act as if today is D (UTC, `YYYY-MM-DD`). Default: the clock. |
+| `--offline` | Never fetch; diff from cache only, skip sources with no cache. Scores are still recomputed. |
+| `--sources a,b` | Update only these registered sources (scores still cover every source with v2 state). |
+| `--as-of X` | Read-only: print the index as known on day X as JSON. Fetches nothing, writes nothing. |
+| `--gaps` | Read-only: print outstanding gaps per source. Fetches nothing, writes nothing. |
+
+Exit codes: 0 on success, 2 on bad flags (`--date`, `--as-of`, unknown
+sources, or `--as-of` together with `--gaps`).
+
+## Where state lives
+
+| Path | What | Committed? |
+|---|---|---|
+| `data/v2/vintages/<source>/<YYYY-MM>/…csv.gz` | Append-only vintages; never edited after writing | yes |
+| `data/v2/manifest/<source>.json` | Per-vintage sha256, row counts, raw-response index | yes |
+| `data/v2/runs/<D>.json` | Run log: plan, per-source status, gaps, largest revision | yes |
+| `data/v2/runs/<D>.progress.json` | Resume marker; exists only while a run is incomplete | no (transient) |
+| `data/v2-derived/obs/…` | Month partitions rebuilt from vintages | no (gitignored) |
+| `data/scores/latest.json`, `history.csv.gz` | Latest index and full daily history | yes |
+| `.popindex-cache/<source>/<day>.json` | Raw per-day fetch cache | no (gitignored) |
+
+Overrides (used the same way by tests): `POPINDEX_V2_DIR`,
+`POPINDEX_DERIVED_DIR`, `POPINDEX_SCORES_DIR`, `POPINDEX_CACHE`.
+
+Per-source publication lag: Wikipedia 2 days, everything else 1 day, so day D
+is due on day D + lag. A source may also cap how far the updater looks
+(`latest_available`); days past the cap are "not due", never gaps.
+
+## Late data, revisions, gaps
+
+* A changed value is a `revised` row (with `prev_value`) in a new vintage.
+  Committed files are never rewritten; a second same-day run with changed
+  values writes `D.2`.
+* What changed and when it was first seen: `storage.revision_log(source)`
+  (one entry per revision, backfill and upstream deletion), plus
+  `n_revised`/`largest_revision` in each run log.
+* Reproduce a past index: `python -m popindex update --as-of 2026-11-02`.
+  Output has the same shape as `latest.json` plus an `as_of` field, and is
+  byte-equal to what that day's run published.
+* Gaps: `python -m popindex update --gaps [--date D]`, or the `gaps` list in
+  any run report. A gap is a day with no value for anyone — an explicit
+  `missing` marker or a silent seed-era day (v1 GDELT style). Gaps are never
+  scored as 0 and are retried for 30 days.
+
+Which value the index uses after a revision (currently: the latest) is an
+owner decision; see `research/v2/W5-late-data-options.md`.
+
+## Normal operation
+
+First ever run (seeds v2 from the committed v1 snapshots, then updates):
+
+```
+cd /path/to/popularity-index
+uv run python -m popindex update
+```
+
+Daily run (same command; a re-run for the same day is a byte-identical
+no-op apart from `runs/`, which carries wall-clock timestamps):
+
+```
+uv run python -m popindex update --date 2026-11-07
+```
+
+Check what a run did: read `data/v2/runs/<D>.json`, or re-run with the same
+`--date` and confirm every source reports `noop`.
+
+## Resume after an interruption
+
+A run killed at any point (SIGKILL at a time limit, reboot, Ctrl-C) resumes
+cleanly:
+
+1. Each fetched day is written to the raw cache **atomically** before the
+   updater moves on, and a source's vintage is committed only after **all**
+   its units are fetched — a vintage is never half-written.
+2. Just run the same command again with the same `--date`. Units already in
+   the cache for D are skipped (not re-fetched); the run continues where it
+   stopped.
+3. On success the progress file `data/v2/runs/<D>.progress.json` is deleted.
+   Its presence means "this date still has work to do".
+
+There is deliberately no `--deadline`/partial commit: a source with
+incomplete units is skipped for that run and retried on the next one.
+
+## Recover from damage
+
+| Situation | Recovery |
+|---|---|
+| Suspect a vintage was edited or corrupted | `storage.verify_vintages(source)` (per source) compares every vintage against the manifest sha256 and reports mismatches. Vintages are append-only, so restore the file from git (`git checkout -- data/v2/…`) — nothing else references it by mutable state. |
+| Derived partitions deleted or stale | Rebuild from the vintages: `storage.rebuild_derived(source)` per source, or delete `data/v2-derived/` and re-run the update (missing months are folded from vintages when read). |
+| Cache deleted or suspect | Safe to delete `.popindex-cache/` entirely: the next run re-fetches. Idempotency does not depend on the cache. |
+| Leftover `*.tmp` files after a kill | Harmless; the writers use temp-file + atomic rename, so a `*.tmp` file is always an incomplete write. Delete them or leave them — they are ignored. |
+| Scores look wrong | Re-run with the same `--date` (must be a no-op), then compare against `update --as-of <earlier date>` to see whether a late revision moved history, and check the run log's `largest_revision`. Scoring itself reads only committed vintages, so any past result is reproducible. |
+| No v2 state at all (fresh clone) | Run the update once: each source is seeded from its committed v1 snapshot, giving bit-identical scores (see `tests/test_storage.py`). |
+
+## Schedule it (instructions only — nothing here installs anything)
+
+Run once a day at **12:30 UTC**: after GDELT's ~11:00 UTC posting and
+Wikimedia's ~03:00 UTC posting (see `research/v2/W5-daily-storage.md`). The
+plan step catches up on any skipped days, so a missed day is harmless.
+
+First run it once by hand (above) and confirm `data/scores/latest.json`
+updates. Then pick one of:
+
+**cron** (`crontab -e`). Times are local; 12:30 UTC is 07:30 EST / 08:30 EDT:
+
+```
+30 8 * * * cd /path/to/popularity-index && uv run python -m popindex update >> logs/update.log 2>&1
+```
+
+**launchd** (preferred on a Mac). Save as
+`~/Library/LaunchAgents/org.popindex.update.plist`, replacing both
+`/path/to/popularity-index` paths, then:
+
+```
+launchctl load ~/Library/LaunchAgents/org.popindex.update.plist
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>org.popindex.update</string>
+  <key>WorkingDirectory</key><string>/path/to/popularity-index</string>
+  <key>ProgramArguments</key><array>
+    <string>/path/to/popularity-index/.venv/bin/python</string>
+    <string>-m</string><string>popindex</string><string>update</string></array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/path/to/popularity-index/logs/update.log</string>
+  <key>StandardErrorPath</key><string>/path/to/popularity-index/logs/update.log</string>
+</dict></plist>
+```
+
+Prefer `StartCalendarInterval` over `StartInterval`: interval firings are
+missed while the Mac sleeps, while calendar jobs run at the next wake. To
+remove the job: `launchctl unload
+~/Library/LaunchAgents/org.popindex.update.plist` and delete the plist.
+
+Notes: create `logs/` first (the scheduler will not make it for you); rotate
+or truncate `logs/update.log` occasionally; keep the machine's Python
+environment (`uv run` handles it) and repo path stable, since the plist and
+crontab point at absolute paths.

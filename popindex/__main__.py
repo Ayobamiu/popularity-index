@@ -79,11 +79,13 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
     u.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
     u.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
+    u.add_argument("--as-of", default=None, help="print the index as known on day X (YYYY-MM-DD); read-only")
+    u.add_argument("--gaps", action="store_true", help="print outstanding gaps per source; read-only")
     args = ap.parse_args(argv)
     if args.command == "update":
         from popindex.update import run_cli_args
 
-        return run_cli_args(args.date, args.offline, args.sources)
+        return run_cli_args(args.date, args.offline, args.sources, args.as_of, args.gaps)
     if args.command == "rank":
         if args.date or args.from_ or args.to or args.month or args.person or args.format or args.out:
             return run_rank(args, latest_rows=rank_rows)
