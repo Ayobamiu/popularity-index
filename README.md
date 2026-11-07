@@ -25,4 +25,25 @@ uv run pytest tests -q                     # acceptance + red-team regression su
 
 Refreshing a snapshot from its live API: `uv run python scripts/refresh_<source>.py` (see each `data/snapshots/<source>.meta.json`). The method is in [METHOD.md](METHOD.md); attacks and fixes are in [redteam/REPORT.md](redteam/REPORT.md).
 
+## Queries
+
+`rank` can score any day or period from the committed snapshots, offline. Scores come straight from `period_score` / `daily_scores` / `rank` in `popindex/index.py` (see `popindex/queries.py`):
+
+```sh
+uv run python -m popindex rank --date 2026-09-15 --top 10   # daily scores on one day
+uv run python -m popindex rank --from 2026-09-01 --to 2026-09-30 --top 10  # period score over a range
+uv run python -m popindex rank --month 2026-09 --top 10      # same as --from/--to over the month
+uv run python -m popindex rank --month 2026-09 --person "Taylor Swift"  # one person's rank and score
+uv run python -m popindex history --person Q26876 --from 2026-09-01 --to 2026-09-30  # daily series
+```
+
+`--person` takes a Wikidata QID or a name (case-insensitive; a unique partial match works). Add `--format json|csv` to change the output, or `--out FILE` to write it to a file (format defaults to JSON, or CSV for a `.csv` name):
+
+```sh
+uv run python -m popindex rank --month 2026-09 --top 5 --format csv
+uv run python -m popindex history --person "Taylor Swift" --out taylor.json
+```
+
+Rank rows are `{person, person_id, score, rank}`; history rows are `{person, person_id, date, score}` with `0.0` on days with no data. The plain `rank --top N [--json]` output is unchanged.
+
 Agents work on the branch `cortex/popularity-index/main`. `main` only changes when you merge.

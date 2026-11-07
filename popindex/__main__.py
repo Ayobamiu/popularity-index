@@ -1,4 +1,4 @@
-"""Command line: `python -m popindex rank --top N --json` and `python -m popindex validate`."""
+"""Command line: `python -m popindex rank --top N --json`, `history` queries and `validate`."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from popindex.index import daily_scores, rank
+from popindex.queries import run_history, run_rank
 from popindex.sources import registry
 from popindex.validate import END, START, run
 
@@ -60,9 +61,24 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("rank", help="rank people by the latest daily score, with trends")
     r.add_argument("--top", type=int, default=20, help="how many rows to print (default 20)")
     r.add_argument("--json", action="store_true", help="print a JSON list of rows")
+    r.add_argument("--date", default=None, help="rank by the daily score on date D (YYYY-MM-DD)")
+    r.add_argument("--from", dest="from_", default=None, help="period start A (YYYY-MM-DD; with --to)")
+    r.add_argument("--to", default=None, help="period end B (YYYY-MM-DD; with --from)")
+    r.add_argument("--month", default=None, help="rank by the period score over month YYYY-MM")
+    r.add_argument("--person", default=None, help="show one person's rank and score (QID or name)")
+    r.add_argument("--format", choices=("json", "csv"), default=None, help="output format (default: table)")
+    r.add_argument("--out", default=None, help="write output to FILE instead of stdout")
+    h = sub.add_parser("history", help="one person's daily score series")
+    h.add_argument("--person", required=True, help="person QID or name")
+    h.add_argument("--from", dest="from_", default=None, help="series start (YYYY-MM-DD; default: window start)")
+    h.add_argument("--to", default=None, help="series end (YYYY-MM-DD; default: window end)")
+    h.add_argument("--format", choices=("json", "csv"), default=None, help="output format (default: table)")
+    h.add_argument("--out", default=None, help="write output to FILE instead of stdout")
     sub.add_parser("validate", help="print outside-validation metrics as JSON")
     args = ap.parse_args(argv)
     if args.command == "rank":
+        if args.date or args.from_ or args.to or args.month or args.person or args.format or args.out:
+            return run_rank(args, latest_rows=rank_rows)
         rows = rank_rows(args.top)
         if args.json:
             json.dump(rows, sys.stdout, indent=2)
@@ -73,6 +89,8 @@ def main(argv: list[str] | None = None) -> int:
             for row in rows:
                 print(f"{row['person']:<{width}} {row['score']:>7.4f} {row['day_change']:>+7.4f} {row['month_change']:>+7.4f}")
         return 0
+    if args.command == "history":
+        return run_history(args)
     json.dump(run(offline=True), sys.stdout, indent=2)
     sys.stdout.write("\n")
     return 0
