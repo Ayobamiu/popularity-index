@@ -45,9 +45,12 @@ attention inside it, and redrawing or renaming borders can never change anyone's
   No subnational data.
 - **History.** Three datasets [S4]: 2015-07-01 to 2017-02-08 (Laplace, scale 300, release threshold
   3500) [S3]; 2017-02-09 to 2023-02-05 (Laplace, scale 30, threshold 450) [S2]; 2023-02-06 to present
-  (Gaussian zCDP) [S1]. The v1 window (2025-01-01..2026-10-31) lies wholly in the current dataset, so
-  there's no change of method inside it. Earlier backfills would cross two method breaks, and the
-  release floor changes which people appear at all.
+  (Gaussian zCDP) [S1]. The current and 2017–2023 historical releases include `item_id` (Wikidata
+  QID) [S1][S2]; the pre-2017 release lists only `country, project, page_id, page_title, gbc` and has
+  **no** `item_id` [S3], so a QID join needs an extra page_id/title map for that era. The v1 window
+  (2025-01-01..2026-10-31) lies wholly in the current dataset, so there's no change of method inside
+  it. Earlier backfills would cross two method breaks, and the release floor changes which people
+  appear at all.
 - **Freshness.** The directory listing has files through `2026-11-06.tsv`, modified
   2026-11-07 02:43 (probe [S7]). So the lag is about one day, which suits the daily update (W5).
 - **Privacy mechanism and floors.** Only the first 10 unique pageviews per device per day count,
@@ -117,11 +120,14 @@ attention inside it, and redrawing or renaming borders can never change anyone's
   `timelinesourcecountry` call per person per window is ~210 × 5 s ≈ 18 min per window. The
   alternative, one `sourcecountry:XX` + `timelinevolraw` call per person per country, is ~210 × ~200
   × 5 s ≈ 58 h, so it's impractical without the bulk files.
-- **Mentioned locations (GKG `V2Locations`)** list "all locations found in the text", with type
-  (country / US state / city / ADM1), FIPS country code and FeatureID [S13]. GDELT recommends
-  aggregating on FeatureID because names vary [S14]. This answers "where is the story about", not
-  "where was attention paid". **Verdict:** not an attention-location source. Possibly useful later
-  for name resolution (W3: a "John Smith" story set in Nigeria) — **unverified** idea.
+- **Mentioned locations (GKG `V2Locations`).** The codebook documents `V1LOCATIONS` as "a list of
+  all locations found in the text" with type (1=COUNTRY … 5=WORLDSTATE) and "2-character FIPS10-4
+  country code", and notes an aggressive extractor "may have a slightly elevated level of false
+  positives" [S13]. `V2Locations` is "identical to the V1LOCATIONS field with the exception of an
+  extra field" (FeatureID) [S13]. GDELT recommends aggregating on FeatureID because names vary
+  [S14]. This answers "where is the story about", not "where was attention paid". **Verdict:** not
+  an attention-location source. Possibly useful later for name resolution (W3: a "John Smith" story
+  set in Nigeria) — **unverified** idea.
 
 ### 1.5 Google Trends regions
 
@@ -207,8 +213,10 @@ E.g. `wikipedia@FR`, `wikipedia@DE`, … feed the global weights.
 - This **is** the v1 "sub-source split" attack, done by us. The global index survives it only through
   the co-movement similarity rule (METHOD.md step 3, `sim_move` with a 0.1 floor). METHOD.md's Known
   limits says splits "carrying large *independent* daily noise … count partly as independent
-  evidence". DP noise is independent per row [S1], so country shards are the worst case for that
-  defence.
+  evidence". The current DP pipeline adds Gaussian noise "to each row of the dataset" [S1]; that
+  per-row noise is the kind of independent daily noise the Known-limits note warns about, so country
+  shards are a bad case for the co-movement defence (exact independence across countries is inferred
+  from the mechanism, not a quoted guarantee).
 - Countries become voters, so G3 fails like option B. Relabelling or splitting a country changes
   the number of voters, so G1 fails.
 - Upside: no new code path. **Reject.**
@@ -457,7 +465,8 @@ Each question has options, trade-offs and a recommendation. The idea in one plai
   aggressive stance here than ordinary in order to extract every possible locative referent, so may
   have a slightly elevated level of false positives." "Location Type … 1=COUNTRY … 2=USSTATE …
   3=USCITY … 4=WORLDCITY … 5=WORLDSTATE". "Location CountryCode. (text) This is the 2-character
-  FIPS10-4 country code for the location."
+  FIPS10-4 country code for the location." "V2Locations. … This field is identical to the
+  V1LOCATIONS field with the exception of an extra field" (FeatureID).
 - [S14] https://blog.gdeltproject.org/geographic-featureid-common-name-crosswalk. "we strongly
   recommend using the FeatureID field (drawn from the GNS/GNIS featureid) for all geographic
   analysis, since it resolves to the same unique identifier regardless of the name used in the text."
@@ -502,3 +511,56 @@ Each question has options, trade-offs and a recommendation. The idea in one plai
 Repo references (not web sources): `METHOD.md` (steps 2–5, Known limits), `decisions/W6-location.md`,
 `scripts/refresh_gdelt.py` (v1 uses `mode=timelinevolraw` with `startdatetime` from 2025-01-01),
 `data/reference/people.csv` (QID person ids).
+
+---
+
+## Review
+
+Citation and arbitrage audit of this file, 2026-11-07 (task `rv-w6-location`). Every `[Sn]` URL was
+re-fetched or probed; quoted support text was checked against the live page (or PDF). SPEC.md's three
+criteria and `decisions/W6-location.md` were re-read for the scoring section.
+
+### What was checked
+
+| Source | Check | Result |
+|---|---|---|
+| [S1] current DP README | fields, Gaussian zCDP, floors 90/550/1000, ingestion 150, error bars, utility ≥95%/≤0.05%/≤0.5%, pipeline "noise … to each row" | supports claims |
+| [S2] historical README | Laplace scale 30, threshold 450, dates, `item_id` present | supports |
+| [S3] pre-2017 README | Laplace scale 300, threshold 3500, dates; **no `item_id` in feature list** | supports after fix below |
+| [S4] Diff blog | languages ≠ countries quote; three date ranges | supports |
+| [S5] arxiv 2308.16298v3 | first-10 unique pageviews, spurious definition, ≥95% within 50% / spurious / drop metrics | supports |
+| [S6] protection list 2026 | 16 not-published; 13 higher-risk; medium-risk includes BD/ET/IQ | supports |
+| [S7] directory + TSV probe | `2026-11-06.tsv` mtime 2026-11-07 02:43, ~17M; sample rows incl. Mourinho / Alito | supports |
+| [S8] dumps Analytics | "All Analytics datasets … CC0" in HTML (markdown fetchers can miss the `<strong>`) | supports; still **unverified** that `analytics.wikimedia.org/published` itself reprints CC0 |
+| [S9] top-by-country Dec 2020 | US/GB/IN/CA/AU/DE/PH `views_ceil` | supports |
+| [S10] GDELT DOC 2.0 | SourceCountry / TimelineSourceCountry / 3-month default / FIPS / smaller countries | supports |
+| [S11] GDELT about | unlimited use + citation required | supports |
+| [S12] live DOC probe | "one every 5 seconds" throttle body | supports |
+| [S13] GKG V2 PDF | V1LOCATIONS quote; V2Locations = V1 + FeatureID; FIPS10-4 | supports after wording fix |
+| [S14] FeatureID blog | recommend FeatureID | supports |
+| [S15]–[S17] Trends FAQ / GNI / API blog | sample, normalize 0–100, privacy spikes, 1800 days, ISO 3166-2, website rescales | supports |
+| [S18] SEJ | "quite small" / "very limited" | supports (trailing slash optional) |
+| [S19] risingtrends | alpha as of Oct 2026, by application | supports (secondary) |
+| [S20] pageview_complete readme | Dec 2007 | supports |
+| [S21] T267283 | 3% chance of clearing 28 after noise | supports (noisy HTML) |
+| [S22] mwviews `pageviews.py` | endpoint keys + top-1000 docstring | supports |
+| [S23] arxiv 2104.03065v3 | small sample of Google searches | supports |
+| Repo refs | `registry()` has 6 sources → `m = 6`; `refresh_gdelt.py` `timelinevolraw` from 2025-01-01; people QIDs | supports |
+| Scoring vs SPEC | Option A + A1: G1–G5 hold; B breaks G1 (worked example re-checked) and amplifies G3; C/D fail G1/G3 as stated | recommendation still sound |
+
+### What was changed
+
+1. **History / QID join:** noted that pre-2017 DP files have no `item_id` [S3], so a plain QID sum only works on the current and 2017–2023 releases without an extra map.
+2. **Option C noise claim:** replaced "DP noise is independent per row [S1]" with the README's actual wording ("adding Gaussian noise … to each row") and marked cross-country independence as inferred from the mechanism, not a quoted guarantee.
+3. **GKG locations:** attributed the "all locations found in the text" quote to `V1LOCATIONS`, and stated that `V2Locations` is that field plus FeatureID [S13], matching the codebook.
+4. **Sources [S13]:** added the V2Locations identity sentence to the quoted block.
+
+### Remaining doubts
+
+- Whether a successful `timelinesourcecountry` JSON payload is raw counts or shares remains **unverified** (still throttled on probe [S12]).
+- CC0 for the DP files themselves is inferred from dumps.wikimedia.org Analytics [S8]; the published directory page does not repeat the notice.
+- Geolocation = reader network location / VPN assignment for this dataset remains **unverified** in-doc.
+- Exact FIPS→ISO crosswalk table is still **unverified** here (needed before build).
+- [S19] is a secondary commercial blog; primary access status is better taken from Google's own alpha page [S17].
+- Wikimedia's own medium-risk blurb says "eight" countries but lists nine names; irrelevant to our claims (we only name examples).
+- Option A's country lens with `m = 2` meets SPEC's *bounded* inflation only weakly (about `1/2` per METHOD.md step 4); the doc already flags that — not a citation error.
