@@ -1,0 +1,29 @@
+{
+  "n_observations": 558180,
+  "n_scored": 210,
+  "pantheon": {
+    "min_people": 100,
+    "n": 208,
+    "n_reference": 208,
+    "no_score": [],
+    "passed": false,
+    "rho": 0.36487920927280193,
+    "threshold": 0.5
+  },
+  "sources": [
+    "bluesky",
+    "gdelt",
+    "hackernews",
+    "wikipedia"
+  ],
+  "window": "2025-01-01..2026-10-31",
+  "yougov_uk": {
+    "min_people": 100,
+    "n": 149,
+    "n_reference": 149,
+    "no_score": [],
+    "passed": false,
+    "rho": 0.5901107813282114,
+    "threshold": 0.6
+  }
+}

@@ -1,0 +1,210 @@
+# Derived from Pantheon 2025 person dataset (Pantheon, MIT Media Lab / Datawheel; Yu et al. 2016, doi:10.1038/sdata.2015.75), https://storage.googleapis.com/pantheon-public-data/person_2025_update.csv.bz2. Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); this subset is shared under the same licence. Changes: rows filtered to data/reference/people.csv by Wikidata QID; columns selected/renamed.
+person_id,name,hpi,l,occupation,pantheon_slug,source_url,retrieved
+Q26876,Taylor Swift,64.777281,146,SINGER,Taylor_Swift,https://pantheon.world/profile/person/Taylor_Swift,2026-11-07
+Q36153,Beyoncé,76.382047,150,SINGER,Beyoncé,https://pantheon.world/profile/person/Beyonc%C3%A9,2026-11-07
+Q29564107,Billie Eilish,67.431019,99,SINGER,Billie_Eilish,https://pantheon.world/profile/person/Billie_Eilish,2026-11-07
+Q1225,Bruce Springsteen,74.486057,88,MUSICIAN,Bruce_Springsteen,https://pantheon.world/profile/person/Bruce_Springsteen,2026-11-07
+Q180453,Dolly Parton,70.99454,82,SINGER,Dolly_Parton,https://pantheon.world/profile/person/Dolly_Parton,2026-11-07
+Q15935,Kanye West,76.529063,91,SINGER,Kanye_West,https://pantheon.world/profile/person/Kanye_West,2026-11-07
+Q6096,Snoop Dogg,66.763182,87,MUSICIAN,Snoop_Dogg,https://pantheon.world/profile/person/Snoop_Dogg,2026-11-07
+Q44333953,Bad Bunny,55.445381,45,SINGER,Bad_Bunny,https://pantheon.world/profile/person/Bad_Bunny,2026-11-07
+Q33240,Drake,68.955612,81,SINGER,Drake_(musician),https://pantheon.world/profile/person/Drake_%28musician%29,2026-11-07
+Q34086,Justin Bieber,64.465048,160,SINGER,Justin_Bieber,https://pantheon.world/profile/person/Justin_Bieber,2026-11-07
+Q2121062,The Weeknd,66.842954,67,SINGER,The_Weeknd,https://pantheon.world/profile/person/The_Weeknd,2026-11-07
+Q5105,Céline Dion,76.42707,139,SINGER,Celine_Dion,https://pantheon.world/profile/person/Celine_Dion,2026-11-07
+Q131433,Shania Twain,62.239785,70,SINGER,Shania_Twain,https://pantheon.world/profile/person/Shania_Twain,2026-11-07
+Q23215,Adele,71.667456,113,SINGER,Adele,https://pantheon.world/profile/person/Adele,2026-11-07
+Q47447,Ed Sheeran,60.519264,88,SINGER,Ed_Sheeran,https://pantheon.world/profile/person/Ed_Sheeran,2026-11-07
+Q21914464,Dua Lipa,69.077583,98,SINGER,Dua_Lipa,https://pantheon.world/profile/person/Dua_Lipa,2026-11-07
+Q3626966,Harry Styles,57.849035,71,SINGER,Harry_Styles,https://pantheon.world/profile/person/Harry_Styles,2026-11-07
+Q2808,Elton John,78.154506,98,MUSICIAN,Elton_John,https://pantheon.world/profile/person/Elton_John,2026-11-07
+Q2599,Paul McCartney,79.528605,124,MUSICIAN,Paul_McCartney,https://pantheon.world/profile/person/Paul_McCartney,2026-11-07
+Q128121,Mick Jagger,77.491866,83,SINGER,Mick_Jagger,https://pantheon.world/profile/person/Mick_Jagger,2026-11-07
+Q34424,Shakira,75.309279,144,SINGER,Shakira,https://pantheon.world/profile/person/Shakira,2026-11-07
+Q22001324,Karol G,53.979672,45,SINGER,Karol_G,https://pantheon.world/profile/person/Karol_G,2026-11-07
+Q966845,J Balvin,53.704332,44,SINGER,J_Balvin,https://pantheon.world/profile/person/J_Balvin,2026-11-07
+Q36844,Rihanna,72.247757,136,SINGER,Rihanna,https://pantheon.world/profile/person/Rihanna,2026-11-07
+Q42455,Björk,68.968039,92,MUSICIAN,Björk,https://pantheon.world/profile/person/Bj%C3%B6rk,2026-11-07
+Q834621,Bono,67.385608,74,MUSICIAN,Bono,https://pantheon.world/profile/person/Bono,2026-11-07
+Q38257,Enya,69.728135,108,SINGER,Enya,https://pantheon.world/profile/person/Enya,2026-11-07
+Q42402,Andrea Bocelli,77.510994,91,SINGER,Andrea_Bocelli,https://pantheon.world/profile/person/Andrea_Bocelli,2026-11-07
+Q37615,Luciano Pavarotti,83.228341,96,SINGER,Luciano_Pavarotti,https://pantheon.world/profile/person/Luciano_Pavarotti,2026-11-07
+Q17305712,Burna Boy,45.837204,37,SINGER,Burna_Boy,https://pantheon.world/profile/person/Burna_Boy,2026-11-07
+Q16233663,Wizkid,44.094893,24,SINGER,Wizkid,https://pantheon.world/profile/person/Wizkid,2026-11-07
+Q11998,Kylie Minogue,68.052675,109,SINGER,Kylie_Minogue,https://pantheon.world/profile/person/Kylie_Minogue,2026-11-07
+Q13476175,Lorde,60.723774,69,SINGER,Lorde,https://pantheon.world/profile/person/Lorde,2026-11-07
+Q28843759,Rosalía,56.044624,51,SINGER,Rosalía_(singer),https://pantheon.world/profile/person/Rosal%C3%ADa_%28singer%29,2026-11-07
+Q122003,Julio Iglesias,80.182028,79,SINGER,Julio_Iglesias,https://pantheon.world/profile/person/Julio_Iglesias,2026-11-07
+Q20150,Psy,70.884935,91,SINGER,Psy,https://pantheon.world/profile/person/Psy,2026-11-07
+Q22338877,Jung Kook,63.724501,64,SINGER,Jungkook,https://pantheon.world/profile/person/Jungkook,2026-11-07
+Q108560,A. R. Rahman,69.695711,61,MUSICIAN,A._R._Rahman,https://pantheon.world/profile/person/A._R._Rahman,2026-11-07
+Q313453,Stromae,62.73275,63,SINGER,Stromae,https://pantheon.world/profile/person/Stromae,2026-11-07
+Q505476,Avicii,72.165179,85,MUSICIAN,Avicii,https://pantheon.world/profile/person/Avicii,2026-11-07
+Q26707663,Lisa,66.626003,76,SINGER,Lisa_(Thai_singer),https://pantheon.world/profile/person/Lisa_%28Thai_singer%29,2026-11-07
+Q2263,Tom Hanks,78.114227,122,ACTOR,Tom_Hanks,https://pantheon.world/profile/person/Tom_Hanks,2026-11-07
+Q873,Meryl Streep,79.148008,112,ACTOR,Meryl_Streep,https://pantheon.world/profile/person/Meryl_Streep,2026-11-07
+Q38111,Leonardo DiCaprio,74.620909,130,ACTOR,Leonardo_DiCaprio,https://pantheon.world/profile/person/Leonardo_DiCaprio,2026-11-07
+Q55800,Oprah Winfrey,71.648664,102,PRESENTER,Oprah_Winfrey,https://pantheon.world/profile/person/Oprah_Winfrey,2026-11-07
+Q483325,Ellen DeGeneres,66.34307,75,COMEDIAN,Ellen_DeGeneres,https://pantheon.world/profile/person/Ellen_DeGeneres,2026-11-07
+Q335680,Jimmy Fallon,58.132856,49,ACTOR,Jimmy_Fallon,https://pantheon.world/profile/person/Jimmy_Fallon,2026-11-07
+Q189489,Zendaya,59.413024,85,ACTOR,Zendaya,https://pantheon.world/profile/person/Zendaya,2026-11-07
+Q36970,Jackie Chan,81.824148,144,ACTOR,Jackie_Chan,https://pantheon.world/profile/person/Jackie_Chan,2026-11-07
+Q159577,Jet Li,74.762116,111,ACTOR,Jet_Li,https://pantheon.world/profile/person/Jet_Li,2026-11-07
+Q158957,Priyanka Chopra,71.724312,98,ACTOR,Priyanka_Chopra,https://pantheon.world/profile/person/Priyanka_Chopra,2026-11-07
+Q9535,Shah Rukh Khan,79.440614,119,ACTOR,Shah_Rukh_Khan,https://pantheon.world/profile/person/Shah_Rukh_Khan,2026-11-07
+Q9570,Amitabh Bachchan,81.470876,113,ACTOR,Amitabh_Bachchan,https://pantheon.world/profile/person/Amitabh_Bachchan,2026-11-07
+Q129591,Hugh Jackman,69.436065,95,ACTOR,Hugh_Jackman,https://pantheon.world/profile/person/Hugh_Jackman,2026-11-07
+Q37459,Nicole Kidman,73.702483,116,ACTOR,Nicole_Kidman,https://pantheon.world/profile/person/Nicole_Kidman,2026-11-07
+Q80966,Cate Blanchett,71.608249,106,ACTOR,Cate_Blanchett,https://pantheon.world/profile/person/Cate_Blanchett,2026-11-07
+Q39666,Penélope Cruz,70.389631,102,ACTOR,Penélope_Cruz,https://pantheon.world/profile/person/Pen%C3%A9lope_Cruz,2026-11-07
+Q41548,Antonio Banderas,73.607524,86,ACTOR,Antonio_Banderas,https://pantheon.world/profile/person/Antonio_Banderas,2026-11-07
+Q134895,Javier Bardem,69.967391,74,ACTOR,Javier_Bardem,https://pantheon.world/profile/person/Javier_Bardem,2026-11-07
+Q125106,Salma Hayek,71.474006,88,ACTOR,Salma_Hayek,https://pantheon.world/profile/person/Salma_Hayek,2026-11-07
+Q219124,Guillermo del Toro,67.480254,65,FILM DIRECTOR,Guillermo_del_Toro,https://pantheon.world/profile/person/Guillermo_del_Toro,2026-11-07
+Q179576,Gael García Bernal,59.379889,56,ACTOR,Gael_García_Bernal,https://pantheon.world/profile/person/Gael_Garc%C3%ADa_Bernal,2026-11-07
+Q106508,Gérard Depardieu,80.190377,81,ACTOR,Gérard_Depardieu,https://pantheon.world/profile/person/G%C3%A9rard_Depardieu,2026-11-07
+Q8927,Marion Cotillard,68.067168,77,ACTOR,Marion_Cotillard,https://pantheon.world/profile/person/Marion_Cotillard,2026-11-07
+Q357387,Omar Sy,63.842778,49,ACTOR,Omar_Sy,https://pantheon.world/profile/person/Omar_Sy,2026-11-07
+Q106275,Juliette Binoche,70.759219,69,ACTOR,Juliette_Binoche,https://pantheon.world/profile/person/Juliette_Binoche,2026-11-07
+Q43252,Sophia Loren,83.255807,100,ACTOR,Sophia_Loren,https://pantheon.world/profile/person/Sophia_Loren,2026-11-07
+Q23301,Roberto Benigni,75.748067,77,ACTOR,Roberto_Benigni,https://pantheon.world/profile/person/Roberto_Benigni,2026-11-07
+Q294647,Mads Mikkelsen,71.357978,63,ACTOR,Mads_Mikkelsen,https://pantheon.world/profile/person/Mads_Mikkelsen,2026-11-07
+Q439314,Alicia Vikander,59.206763,68,ACTOR,Alicia_Vikander,https://pantheon.world/profile/person/Alicia_Vikander,2026-11-07
+Q4547,Daniel Craig,70.889202,94,ACTOR,Daniel_Craig,https://pantheon.world/profile/person/Daniel_Craig,2026-11-07
+Q39476,Emma Watson,66.162204,118,ACTOR,Emma_Watson,https://pantheon.world/profile/person/Emma_Watson,2026-11-07
+Q342604,Idris Elba,64.305456,72,ACTOR,Idris_Elba,https://pantheon.world/profile/person/Idris_Elba,2026-11-07
+Q244674,Benedict Cumberbatch,66.246501,79,ACTOR,Benedict_Cumberbatch,https://pantheon.world/profile/person/Benedict_Cumberbatch,2026-11-07
+Q15280,Gordon Ramsay,62.634583,54,CHEF,Gordon_Ramsay,https://pantheon.world/profile/person/Gordon_Ramsay,2026-11-07
+Q183337,David Attenborough,70.955063,77,PRESENTER,David_Attenborough,https://pantheon.world/profile/person/David_Attenborough,2026-11-07
+Q317343,Chiwetel Ejiofor,59.057272,61,ACTOR,Chiwetel_Ejiofor,https://pantheon.world/profile/person/Chiwetel_Ejiofor,2026-11-07
+Q192682,Ryan Reynolds,66.187564,79,ACTOR,Ryan_Reynolds,https://pantheon.world/profile/person/Ryan_Reynolds,2026-11-07
+Q43416,Keanu Reeves,76.226251,106,ACTOR,Keanu_Reeves,https://pantheon.world/profile/person/Keanu_Reeves,2026-11-07
+Q214289,Michelle Yeoh,67.83428,67,ACTOR,Michelle_Yeoh,https://pantheon.world/profile/person/Michelle_Yeoh,2026-11-07
+Q495980,Bong Joon-ho,70.72058,56,FILM DIRECTOR,Bong_Joon-ho,https://pantheon.world/profile/person/Bong_Joon-ho,2026-11-07
+Q55400,Hayao Miyazaki,83.440183,99,FILM DIRECTOR,Hayao_Miyazaki,https://pantheon.world/profile/person/Hayao_Miyazaki,2026-11-07
+Q211553,Ken Watanabe,68.523775,51,ACTOR,Ken_Watanabe,https://pantheon.world/profile/person/Ken_Watanabe,2026-11-07
+Q3840847,Lupita Nyong'o,57.745302,70,ACTOR,Lupita_Nyong'o,https://pantheon.world/profile/person/Lupita_Nyong%27o,2026-11-07
+Q80046,Charlize Theron,67.802309,99,ACTOR,Charlize_Theron,https://pantheon.world/profile/person/Charlize_Theron,2026-11-07
+Q7839350,Trevor Noah,48.050854,44,PRESENTER,Trevor_Noah,https://pantheon.world/profile/person/Trevor_Noah,2026-11-07
+Q2388576,Taika Waititi,56.444841,48,ACTOR,Taika_Waititi,https://pantheon.world/profile/person/Taika_Waititi,2026-11-07
+Q129817,Russell Crowe,74.525719,114,ACTOR,Russell_Crowe,https://pantheon.world/profile/person/Russell_Crowe,2026-11-07
+Q14752155,Pedro Pascal,66.949468,55,ACTOR,Pedro_Pascal,https://pantheon.world/profile/person/Pedro_Pascal,2026-11-07
+Q615,Lionel Messi,75.258198,185,SOCCER PLAYER,Lionel_Messi,https://pantheon.world/profile/person/Lionel_Messi,2026-11-07
+Q11571,Cristiano Ronaldo,77.768465,174,SOCCER PLAYER,Cristiano_Ronaldo,https://pantheon.world/profile/person/Cristiano_Ronaldo,2026-11-07
+Q142794,Neymar,70.631295,140,SOCCER PLAYER,Neymar,https://pantheon.world/profile/person/Neymar,2026-11-07
+Q12897,Pelé,87.929438,145,SOCCER PLAYER,Pelé,https://pantheon.world/profile/person/Pel%C3%A9,2026-11-07
+Q21621995,Kylian Mbappé,68.061261,109,SOCCER PLAYER,Kylian_Mbappé,https://pantheon.world/profile/person/Kylian_Mbapp%C3%A9,2026-11-07
+Q1835,Zinedine Zidane,78.637203,119,SOCCER PLAYER,Zinedine_Zidane,https://pantheon.world/profile/person/Zinedine_Zidane,2026-11-07
+Q1354960,Mohamed Salah,70.08301,92,SOCCER PLAYER,Mohamed_Salah,https://pantheon.world/profile/person/Mohamed_Salah,2026-11-07
+Q28967995,Erling Haaland,65.621892,77,SOCCER PLAYER,Erling_Braut_Håland,https://pantheon.world/profile/person/Erling_Braut_H%C3%A5land,2026-11-07
+Q1426,Roger Federer,69.897695,139,TENNIS PLAYER,Roger_Federer,https://pantheon.world/profile/person/Roger_Federer,2026-11-07
+Q10132,Rafael Nadal,68.738235,135,TENNIS PLAYER,Rafael_Nadal,https://pantheon.world/profile/person/Rafael_Nadal,2026-11-07
+Q5812,Novak Djokovic,72.301623,135,TENNIS PLAYER,Novak_Djokovic,https://pantheon.world/profile/person/Novak_Djokovic,2026-11-07
+Q11459,Serena Williams,65.145155,102,TENNIS PLAYER,Serena_Williams,https://pantheon.world/profile/person/Serena_Williams,2026-11-07
+Q36159,LeBron James,64.530153,95,BASKETBALL PLAYER,LeBron_James,https://pantheon.world/profile/person/LeBron_James,2026-11-07
+Q41421,Michael Jordan,74.527115,108,BASKETBALL PLAYER,Michael_Jordan,https://pantheon.world/profile/person/Michael_Jordan,2026-11-07
+Q313381,Tom Brady,58.426732,49,AMERICAN FOOTBALL PLAYER,Tom_Brady,https://pantheon.world/profile/person/Tom_Brady,2026-11-07
+Q10993,Tiger Woods,58.769829,84,GOLFER,Tiger_Woods,https://pantheon.world/profile/person/Tiger_Woods,2026-11-07
+Q7520267,Simone Biles,51.564914,61,GYMNAST,Simone_Biles,https://pantheon.world/profile/person/Simone_Biles,2026-11-07
+Q17466583,Naomi Osaka,59.512313,72,TENNIS PLAYER,Naomi_Osaka,https://pantheon.world/profile/person/Naomi_Osaka,2026-11-07
+Q4391858,Shohei Ohtani,51.294598,34,BASEBALL PLAYER,Shohei_Ohtani,https://pantheon.world/profile/person/Shohei_Ohtani,2026-11-07
+Q600,Ichiro Suzuki,60.099683,51,BASEBALL PLAYER,Ichiro_Suzuki,https://pantheon.world/profile/person/Ichiro_Suzuki,2026-11-07
+Q1189,Usain Bolt,67.718503,119,ATHLETE,Usain_Bolt,https://pantheon.world/profile/person/Usain_Bolt,2026-11-07
+Q9673,Lewis Hamilton,67.371646,93,RACING DRIVER,Lewis_Hamilton,https://pantheon.world/profile/person/Lewis_Hamilton,2026-11-07
+Q10520,David Beckham,72.371872,113,SOCCER PLAYER,David_Beckham,https://pantheon.world/profile/person/David_Beckham,2026-11-07
+Q1671,Mo Farah,49.141712,51,ATHLETE,Mo_Farah,https://pantheon.world/profile/person/Mo_Farah,2026-11-07
+Q2239218,Max Verstappen,63.116381,92,RACING DRIVER,Max_Verstappen,https://pantheon.world/profile/person/Max_Verstappen,2026-11-07
+Q9671,Michael Schumacher,80.172616,145,RACING DRIVER,Michael_Schumacher,https://pantheon.world/profile/person/Michael_Schumacher,2026-11-07
+Q44068,Dirk Nowitzki,58.353995,58,BASKETBALL PLAYER,Dirk_Nowitzki,https://pantheon.world/profile/person/Dirk_Nowitzki,2026-11-07
+Q213854,Virat Kohli,49.389821,52,CRICKETER,Virat_Kohli,https://pantheon.world/profile/person/Virat_Kohli,2026-11-07
+Q9488,Sachin Tendulkar,53.221116,70,CRICKETER,Sachin_Tendulkar,https://pantheon.world/profile/person/Sachin_Tendulkar,2026-11-07
+Q486359,Manny Pacquiao,61.401767,66,BOXER,Manny_Pacquiao,https://pantheon.world/profile/person/Manny_Pacquiao,2026-11-07
+Q5162259,Conor McGregor,67.671068,64,MARTIAL ARTS,Conor_McGregor,https://pantheon.world/profile/person/Conor_McGregor,2026-11-07
+Q209518,Wayne Gretzky,68.717665,60,HOCKEY PLAYER,Wayne_Gretzky,https://pantheon.world/profile/person/Wayne_Gretzky,2026-11-07
+Q58590,Yao Ming,58.15721,58,BASKETBALL PLAYER,Yao_Ming,https://pantheon.world/profile/person/Yao_Ming,2026-11-07
+Q8991894,Giannis Antetokounmpo,62.911541,58,BASKETBALL PLAYER,Giannis_Antetokounmpo,https://pantheon.world/profile/person/Giannis_Antetokounmpo,2026-11-07
+Q19844712,Luka Dončić,63.291229,51,BASKETBALL PLAYER,Luka_Dončić,https://pantheon.world/profile/person/Luka_Don%C4%8Di%C4%87,2026-11-07
+Q9124,Eliud Kipchoge,58.075076,50,ATHLETE,Eliud_Kipchoge,https://pantheon.world/profile/person/Eliud_Kipchoge,2026-11-07
+Q76,Barack Obama,81.119823,250,POLITICIAN,Barack_Obama,https://pantheon.world/profile/person/Barack_Obama,2026-11-07
+Q22686,Donald Trump,99.267069,253,POLITICIAN,Donald_Trump,https://pantheon.world/profile/person/Donald_Trump,2026-11-07
+Q6279,Joe Biden,86.002628,224,POLITICIAN,Joe_Biden,https://pantheon.world/profile/person/Joe_Biden,2026-11-07
+Q10853588,Kamala Harris,72.379605,156,POLITICIAN,Kamala_Harris,https://pantheon.world/profile/person/Kamala_Harris,2026-11-07
+Q3052772,Emmanuel Macron,75.945481,161,POLITICIAN,Emmanuel_Macron,https://pantheon.world/profile/person/Emmanuel_Macron,2026-11-07
+Q567,Angela Merkel,85.627553,169,POLITICIAN,Angela_Merkel,https://pantheon.world/profile/person/Angela_Merkel,2026-11-07
+Q7747,Vladimir Putin,90.032129,229,POLITICIAN,Vladimir_Putin,https://pantheon.world/profile/person/Vladimir_Putin,2026-11-07
+Q3874799,Volodymyr Zelenskyy,79.41122,169,POLITICIAN,Volodymyr_Zelensky,https://pantheon.world/profile/person/Volodymyr_Zelensky,2026-11-07
+Q15031,Xi Jinping,82.814295,144,POLITICIAN,Xi_Jinping,https://pantheon.world/profile/person/Xi_Jinping,2026-11-07
+Q1058,Narendra Modi,88.805741,145,POLITICIAN,Narendra_Modi,https://pantheon.world/profile/person/Narendra_Modi,2026-11-07
+Q3099714,Justin Trudeau,78.862695,120,POLITICIAN,Justin_Trudeau,https://pantheon.world/profile/person/Justin_Trudeau,2026-11-07
+Q180589,Boris Johnson,70.957812,126,POLITICIAN,Boris_Johnson,https://pantheon.world/profile/person/Boris_Johnson,2026-11-07
+Q6383803,Keir Starmer,72.190787,106,POLITICIAN,Keir_Starmer,https://pantheon.world/profile/person/Keir_Starmer,2026-11-07
+Q43274,Charles III,91.702925,156,NOBLEMAN,"Charles,_Prince_of_Wales",https://pantheon.world/profile/person/Charles%2C_Prince_of_Wales,2026-11-07
+Q152316,"Prince Harry, Duke of Sussex",71.810709,82,NOBLEMAN,"Prince_Harry,_Duke_of_Sussex",https://pantheon.world/profile/person/Prince_Harry%2C_Duke_of_Sussex,2026-11-07
+Q8023,Nelson Mandela,90.452698,230,SOCIAL ACTIVIST,Nelson_Mandela,https://pantheon.world/profile/person/Nelson_Mandela,2026-11-07
+Q3606816,Jacinda Ardern,54.823542,95,POLITICIAN,Jacinda_Ardern,https://pantheon.world/profile/person/Jacinda_Ardern,2026-11-07
+Q43723,Benjamin Netanyahu,82.659872,125,POLITICIAN,Benjamin_Netanyahu,https://pantheon.world/profile/person/Benjamin_Netanyahu,2026-11-07
+Q56226,Kim Jong-un,77.188547,138,POLITICIAN,Kim_Jong-un,https://pantheon.world/profile/person/Kim_Jong-un,2026-11-07
+Q52395487,Javier Milei,70.503592,75,POLITICIAN,Javier_Milei,https://pantheon.world/profile/person/Javier_Milei,2026-11-07
+Q37181,Luiz Inácio Lula da Silva,81.430767,125,POLITICIAN,Luiz_Inácio_Lula_da_Silva,https://pantheon.world/profile/person/Luiz_In%C3%A1cio_Lula_da_Silva,2026-11-07
+Q39259,Recep Tayyip Erdoğan,83.600069,145,POLITICIAN,Recep_Tayyip_Erdoğan,https://pantheon.world/profile/person/Recep_Tayyip_Erdo%C4%9Fan,2026-11-07
+Q451791,Giorgia Meloni,72.987111,102,POLITICIAN,Giorgia_Meloni,https://pantheon.world/profile/person/Giorgia_Meloni,2026-11-07
+Q5771800,Claudia Sheinbaum,72.584663,76,POLITICIAN,Claudia_Sheinbaum,https://pantheon.world/profile/person/Claudia_Sheinbaum,2026-11-07
+Q32732,Malala Yousafzai,66.506117,126,SOCIAL ACTIVIST,Malala_Yousafzai,https://pantheon.world/profile/person/Malala_Yousafzai,2026-11-07
+Q56434717,Greta Thunberg,60.673625,118,SOCIAL ACTIVIST,Greta_Thunberg,https://pantheon.world/profile/person/Greta_Thunberg,2026-11-07
+Q132345,Shinzō Abe,78.561757,136,POLITICIAN,Shinzō_Abe,https://pantheon.world/profile/person/Shinz%C5%8D_Abe,2026-11-07
+Q317521,Elon Musk,86.814538,153,INVENTOR,Elon_Musk,https://pantheon.world/profile/person/Elon_Musk,2026-11-07
+Q312556,Jeff Bezos,81.129053,96,BUSINESSPERSON,Jeff_Bezos,https://pantheon.world/profile/person/Jeff_Bezos,2026-11-07
+Q47213,Warren Buffett,81.983849,102,BUSINESSPERSON,Warren_Buffett,https://pantheon.world/profile/person/Warren_Buffett,2026-11-07
+Q19837,Steve Jobs,88.843294,168,DESIGNER,Steve_Jobs,https://pantheon.world/profile/person/Steve_Jobs,2026-11-07
+Q265852,Tim Cook,76.971105,64,BUSINESSPERSON,Tim_Cook,https://pantheon.world/profile/person/Tim_Cook,2026-11-07
+Q1137062,Jack Ma,68.801489,80,BUSINESSPERSON,Jack_Ma,https://pantheon.world/profile/person/Jack_Ma,2026-11-07
+Q194419,Richard Branson,71.221352,67,BUSINESSPERSON,Richard_Branson,https://pantheon.world/profile/person/Richard_Branson,2026-11-07
+Q32055,Bernard Arnault,77.914748,58,BUSINESSPERSON,Bernard_Arnault,https://pantheon.world/profile/person/Bernard_Arnault,2026-11-07
+Q298547,Mukesh Ambani,69.680219,71,BUSINESSPERSON,Mukesh_Ambani,https://pantheon.world/profile/person/Mukesh_Ambani,2026-11-07
+Q717038,Masayoshi Son,66.799477,36,BUSINESSPERSON,Masayoshi_Son,https://pantheon.world/profile/person/Masayoshi_Son,2026-11-07
+Q1394965,Aliko Dangote,58.309803,34,BUSINESSPERSON,Aliko_Dangote,https://pantheon.world/profile/person/Aliko_Dangote,2026-11-07
+Q5284,Bill Gates,82.578485,172,BUSINESSPERSON,Bill_Gates,https://pantheon.world/profile/person/Bill_Gates,2026-11-07
+Q36215,Mark Zuckerberg,69.2713,138,BUSINESSPERSON,Mark_Zuckerberg,https://pantheon.world/profile/person/Mark_Zuckerberg,2026-11-07
+Q7407093,Sam Altman,52.930687,50,BUSINESSPERSON,Sam_Altman,https://pantheon.world/profile/person/Sam_Altman,2026-11-07
+Q305177,Jensen Huang,68.393349,36,BUSINESSPERSON,Jensen_Huang,https://pantheon.world/profile/person/Jensen_Huang,2026-11-07
+Q3503829,Sundar Pichai,62.256068,60,BUSINESSPERSON,Sundar_Pichai,https://pantheon.world/profile/person/Sundar_Pichai,2026-11-07
+Q7426870,Satya Nadella,59.604825,54,BUSINESSPERSON,Satya_Nadella,https://pantheon.world/profile/person/Satya_Nadella,2026-11-07
+Q483382,Steve Wozniak,73.34061,86,INVENTOR,Steve_Wozniak,https://pantheon.world/profile/person/Steve_Wozniak,2026-11-07
+Q80,Tim Berners-Lee,75.04771,140,COMPUTER SCIENTIST,Tim_Berners-Lee,https://pantheon.world/profile/person/Tim_Berners-Lee,2026-11-07
+Q34253,Linus Torvalds,69.100678,120,COMPUTER SCIENTIST,Linus_Torvalds,https://pantheon.world/profile/person/Linus_Torvalds,2026-11-07
+Q450675,Pope Francis,97.042983,175,RELIGIOUS FIGURE,Pope_Francis,https://pantheon.world/profile/person/Pope_Francis,2026-11-07
+Q6109517,Leo XIV,89.517077,143,RELIGIOUS FIGURE,Pope_Leo_XIV,https://pantheon.world/profile/person/Pope_Leo_XIV,2026-11-07
+Q213550,Billy Graham,71.623878,69,RELIGIOUS FIGURE,Billy_Graham,https://pantheon.world/profile/person/Billy_Graham,2026-11-07
+Q468048,Joel Osteen,49.389256,23,WRITER,Joel_Osteen,https://pantheon.world/profile/person/Joel_Osteen,2026-11-07
+Q17293,Tenzin Gyatso,83.168305,118,RELIGIOUS FIGURE,14th_Dalai_Lama,https://pantheon.world/profile/person/14th_Dalai_Lama,2026-11-07
+Q43033,Desmond Tutu,73.441571,95,RELIGIOUS FIGURE,Desmond_Tutu,https://pantheon.world/profile/person/Desmond_Tutu,2026-11-07
+Q30547,Mother Teresa,92.983731,144,SOCIAL ACTIVIST,Mother_Teresa,https://pantheon.world/profile/person/Mother_Teresa,2026-11-07
+Q34660,J. K. Rowling,76.631117,133,WRITER,J._K._Rowling,https://pantheon.world/profile/person/J._K._Rowling,2026-11-07
+Q210059,Neil Gaiman,64.866461,66,WRITER,Neil_Gaiman,https://pantheon.world/profile/person/Neil_Gaiman,2026-11-07
+Q39829,Stephen King,81.493962,111,WRITER,Stephen_King,https://pantheon.world/profile/person/Stephen_King,2026-11-07
+Q7345,Dan Brown,73.288649,88,WRITER,Dan_Brown,https://pantheon.world/profile/person/Dan_Brown,2026-11-07
+Q19526,Maya Angelou,71.871071,109,WRITER,Maya_Angelou,https://pantheon.world/profile/person/Maya_Angelou,2026-11-07
+Q72334,Toni Morrison,82.911965,108,WRITER,Toni_Morrison,https://pantheon.world/profile/person/Toni_Morrison,2026-11-07
+Q12881,Paulo Coelho,81.812002,97,WRITER,Paulo_Coelho,https://pantheon.world/profile/person/Paulo_Coelho,2026-11-07
+Q134798,Haruki Murakami,80.397348,95,WRITER,Haruki_Murakami,https://pantheon.world/profile/person/Haruki_Murakami,2026-11-07
+Q5878,Gabriel García Márquez,86.193506,162,WRITER,Gabriel_García_Márquez,https://pantheon.world/profile/person/Gabriel_Garc%C3%ADa_M%C3%A1rquez,2026-11-07
+Q230141,Chimamanda Ngozi Adichie,59.015219,73,WRITER,Chimamanda_Ngozi_Adichie,https://pantheon.world/profile/person/Chimamanda_Ngozi_Adichie,2026-11-07
+Q183492,Margaret Atwood,72.861569,79,WRITER,Margaret_Atwood,https://pantheon.world/profile/person/Margaret_Atwood,2026-11-07
+Q44306,Salman Rushdie,74.402887,98,WRITER,Salman_Rushdie,https://pantheon.world/profile/person/Salman_Rushdie,2026-11-07
+Q83566,Isabel Allende,76.203753,73,WRITER,Isabel_Allende,https://pantheon.world/profile/person/Isabel_Allende,2026-11-07
+Q57618112,MrBeast,64.796494,62,YOUTUBER,MrBeast,https://pantheon.world/profile/person/MrBeast,2026-11-07
+Q83648587,Charli D'Amelio,54.928733,52,YOUTUBER,Charli_D'Amelio,https://pantheon.world/profile/person/Charli_D%27Amelio,2026-11-07
+Q24451685,Logan Paul,59.600013,47,YOUTUBER,Logan_Paul,https://pantheon.world/profile/person/Logan_Paul,2026-11-07
+Q25714026,Jake Paul,59.152047,42,YOUTUBER,Jake_Paul,https://pantheon.world/profile/person/Jake_Paul,2026-11-07
+Q50825725,Ninja,54.729039,31,GAMER,Ninja_(streamer),https://pantheon.world/profile/person/Ninja_%28streamer%29,2026-11-07
+Q16729001,Markiplier,58.407589,41,YOUTUBER,Markiplier,https://pantheon.world/profile/person/Markiplier,2026-11-07
+Q83739405,Addison Rae,42.800049,38,ACTOR,Addison_Rae,https://pantheon.world/profile/person/Addison_Rae,2026-11-07
+Q114834007,IShowSpeed,58.659316,87,GAMER,IShowSpeed,https://pantheon.world/profile/person/IShowSpeed,2026-11-07
+Q15734051,Zach King,42.68068,26,YOUTUBER,Zach_King,https://pantheon.world/profile/person/Zach_King,2026-11-07
+Q63349606,Emma Chamberlain,31.308751,17,YOUTUBER,Emma_Chamberlain,https://pantheon.world/profile/person/Emma_Chamberlain,2026-11-07
+Q5048547,Casey Neistat,42.628113,27,FILM DIRECTOR,Casey_Neistat,https://pantheon.world/profile/person/Casey_Neistat,2026-11-07
+Q13423853,PewDiePie,65.592803,80,YOUTUBER,PewDiePie,https://pantheon.world/profile/person/PewDiePie,2026-11-07
+Q106839925,Khaby Lame,46.195698,44,COMEDIAN,Khaby_Lame,https://pantheon.world/profile/person/Khaby_Lame,2026-11-07
+Q16235544,KSI,57.933693,40,YOUTUBER,KSI_(entertainer),https://pantheon.world/profile/person/KSI_%28entertainer%29,2026-11-07
+Q17403226,Lilly Singh,34.832872,25,YOUTUBER,Lilly_Singh,https://pantheon.world/profile/person/Lilly_Singh,2026-11-07
+Q104064843,Bella Poarch,48.903599,39,SINGER,Bella_Poarch,https://pantheon.world/profile/person/Bella_Poarch,2026-11-07
