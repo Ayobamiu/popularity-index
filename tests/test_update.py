@@ -353,7 +353,12 @@ def test_cli_update_end_to_end_with_no_human_input(tmp_path, monkeypatch, capsys
 
     assert main(["update", "--date", "2026-11-07", "--offline"]) == 0
     latest = json.loads((tmp_path / "scores" / "latest.json").read_text())
-    assert latest["date"] == "2026-10-31"  # latest committed day across snapshots
+    # Latest committed day across snapshots (2026-10-31 for the v1 sources; later once a
+    # live-only source such as mastodon commits days after the v1 window).
+    from popindex.sources import registry
+
+    committed = max(d for s in registry().values() for _, d, _ in s._v1_rows())
+    assert latest["date"] == committed.isoformat()
     assert len(latest["rows"]) == 210
     scores = [r["score"] for r in latest["rows"]]
     assert scores == sorted(scores, reverse=True)

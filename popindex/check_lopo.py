@@ -161,7 +161,10 @@ def run_on_committed_data() -> dict:
     for name in sorted(sources):
         obs.extend(sources[name].fetch(None, WINDOW_START, WINDOW_END))
     months = calendar_months(WINDOW_START, WINDOW_END)
-    result = run_lopo(obs, months, sorted(sources))
+    # Only sources with data in the window can be held out (a live-only source such as mastodon,
+    # whose history starts after the window, has no monthly totals here and would read as rho 0).
+    present = sorted({o.source for o in obs})
+    result = run_lopo(obs, months, present)
     result["window"] = f"{WINDOW_START.isoformat()}..{WINDOW_END.isoformat()}"
     result["n_observations"] = len(obs)
     return result
