@@ -35,13 +35,13 @@ measured correlation. W8 should measure it.
 | Platform | Access route | Cost | Key? | ToS / API terms | History | Daily? | Countries / audience | Per-person? | Indep. |
 |---|---|---|---|---|---|---|---|---|---|
 | **YouTube** | Data API v3 `search.list` [8] | free quota. Search is limited to about 100 calls/day by default [9][10] | yes, Google API key [8] | YouTube API Services ToS [11] | `publishedAfter/Before` filter on search. Count accuracy is **unverified** | yes, via date filter | global video viewers | partly: search returns result estimates. Quota is too small for 210+ people daily [10] | H |
-| **Reddit** | Data API (OAuth) [13] | free for approved non-commercial apps at 100 req/min. Commercial use needs a contract [13][14] | yes, OAuth app [13] | Data API Terms [12] | search has no exact daily-count endpoint (**unverified**) | **unverified** | English-speaking, US-heavy (**unverified**) | weak | M |
+| **Reddit** | Data API (OAuth) [13] | free for approved non-commercial apps at 100 req/min. Commercial use needs a contract [13][14] (**unverified** by review: [13] returned HTTP 403) | yes, OAuth app [13] | Data API Terms [12] | search has no exact daily-count endpoint (**unverified**) | **unverified** | English-speaking, US-heavy (**unverified**) | weak | M |
 | **X (Twitter)** | X API v2 counts/search | pay-per-use credits, no free tier. Legacy Basic plans move to PPU [15][16] | yes, paid developer account [15] | Developer Agreement [17] | **unverified** for the PPU tier | **unverified** | global, politics/media-heavy (**unverified**) | yes if paid (count endpoints, **unverified** on PPU) | M |
-| **TikTok** | Research API `query videos` [20] | free, but only qualified not-for-profit researchers in the US, Europe, Canada and Brazil [18][19] | yes, approved research account [18] | Research API Terms [22] | query windows of 30 days or less per call [20]. About 1,000 req/day [21] | yes (create-date filter) [20] | global short-video audience, young | yes, if eligible | H |
+| **TikTok** | Research API `query videos` [20] | free, but only qualified academic or not-for-profit researchers in the US, Europe, Canada and Brazil [18][19] | yes, approved research account [18] | Research API Terms [22] | query windows of 30 days or less per call [20]. About 1,000 req/day [21] | yes (create-date filter) [20] | global short-video audience, young | yes, if eligible | H |
 | **Instagram** | Graph API hashtag search [23]. Meta Content Library for researchers [24][25] | Graph API free, but only 30 unique hashtags per 7 days per Business account [23]. Content Library by application [25] | yes: Business/Creator account [23] or researcher approval [25] | Meta Platform Terms [27]. Instagram ToU [83] | **unverified** | **unverified** | global | no (30-hashtag cap) [23] | H |
 | **Facebook** | Meta Content Library / API (public Pages, groups, posts) [24] | application, reviewed by CASD [25] | yes [25] | Meta Platform Terms [27] | **unverified** | **unverified** | global, older audience (**unverified**) | only in the research setting [24] | H |
 | **Threads** | Threads API `/keyword_search` [28]. Content Library dataset "in development" [26] | free, but needs app permission and rate limits. At most 100 results per page and no cursor [29] | yes, Meta app and user token [28][29] | Meta Platform Terms [27] | **unverified** | no count endpoint (**unverified**) | Instagram-linked audience | weak (no counts) [29] | M |
-| **Google Trends** | official Trends API in **alpha**, by application only [30][31]. The website is not an API | free alpha. Access is not guaranteed [30] | yes (alpha approval) [30] | Google ToS [34] | from 2004. Daily resolution only for windows of 3 months or less [32][33] | yes, in short windows [33] | global search intent, 0–100 normalised [32] | yes, but values are relative per request [32] | H |
+| **Google Trends** | official Trends API in **alpha**, by application only [30][31]. The website is not an API | free alpha. Access is not guaranteed [30] | yes (alpha approval) [30] | Google ToS [34] | website: from 2004, daily resolution only for windows of 3 months or less [32][33]. The alpha **API** offers a rolling window of the last 5 years, aggregable daily/weekly/monthly/yearly [30] | yes, in short windows [33] | global search intent, 0–100 normalised [32] | yes, but values are relative per request [32] | H |
 | **Spotify** | Web API `popularity` (0–100) [35] | free, but since Feb 2026 Dev Mode apps need the owner to have Premium [36] | yes [36] | Spotify Developer Terms [37] | none (current value only). `popularity` is **deprecated** [35] | snapshot only | global music listeners, artists only | artists only | H |
 | **Twitch** | Helix API (`/helix/streams`) [38] | free | yes: Client ID and app token [38][39] | Developer Services Agreement [40] | none: live viewer counts at request time only (**unverified** beyond [39]) | only by polling | gamers/streamers | only for people who stream | H |
 | **Mastodon** | `GET /api/v1/tags/:name` returns daily `uses`/`accounts` [41][84]. Full-text status search needs auth [42]. Hashtag timeline is public where the admin allows it [43] | free | **no** for tags. Probe: `https://mastodon.social/api/v1/tags/taylorswift` returned 7 days of history without a key | mastodon.social terms describe content being accessed "via one or more APIs" and indexed "in search engines and databases" [44] | about 7 days per call [84] (probe), so we must collect daily from now on | **yes** | fediverse users. mastodon.social reports about 272k monthly active users (probe of `/api/v2/instance`) | partly: needs a hashtag form of the name (e.g. `#TaylorSwift`) | H |
@@ -49,12 +49,12 @@ measured correlation. W8 should measure it.
 | **News beyond GDELT: Common Crawl News (CC-NEWS)** | WARC files on S3/HTTPS, released daily [45]. Probe: `https://data.commoncrawl.org/crawl-data/CC-NEWS/2025/01/warc.paths.gz` lists 403 files for Jan 2025, each about 1.07 GB | free (bandwidth and compute only) | **no** | Common Crawl Terms of Use [46] | since 2016 [45] | yes [45] | news sites worldwide, multilingual [45][48] | yes, by counting name matches in article text (we must do the text processing ourselves [48]) | M (news, like GDELT. Coverage differs [47]) |
 | **News beyond GDELT: Media Cloud** | Search API v4 via `mediacloud` client [49] | free account [49] | yes, API key [49] | Media Cloud site/terms [50] (exact ToS URL **unverified**) | **unverified** | yes (**unverified**) | news, with a source directory by country [49] | yes | M |
 | **Weibo** | Open Weibo API with app ID, secret and OAuth [51][52] | free with limits (**unverified**) | yes. Reportedly needs a Chinese business licence [53] | Open Weibo platform terms [51] | **unverified** | **unverified** | China, about 578M MAU (Sept 2025) [54] | **unverified** | H |
-| **Baidu Index** | `index.baidu.com` web UI only [55]. Community SDKs reuse a logged-in cookie (BDUSS) [57] | free account | yes, Baidu login. Tokens expire and must be refreshed by hand after 24h [57][85] | Baidu terms [58]. No public API terms found (**unverified**) | PC from June 2006, mobile from 2011 [56] | yes [56] | China search intent | yes (keyword), but normalised [56] | H |
+| **Baidu Index** | `index.baidu.com` web UI only [55]. Community SDKs reuse a logged-in cookie (BDUSS) [57] | free account | yes, Baidu login. The index access token is valid for 24h; authorised Baidu Index users can refresh it through an interface before expiry, otherwise a manual login is needed [85]. Who counts as authorised is **unverified** [57][85] | Baidu terms [58]. No public API terms found (**unverified**) | PC from June 2006, mobile from 2011 [56] | yes [56] | China search intent | yes (keyword), but normalised [56] | H |
 | **Douyin** | Douyin Open Platform. Most capabilities need developer or role permissions [59] | **unverified** | yes [59] | Douyin agreements [60] | **unverified** | **unverified** | China (domestic counterpart of TikTok, **unverified**) | no public search/count API found (**unverified**) | H |
-| **Bilibili** | Official open platform needs authorisation from the video owner for video detail [62] | — | yes [62] | ToS bans automated programs, bots, spiders and crawlers without prior written permission [61] | — | — | China, young / ACG audience (**unverified**) | no lawful route for arbitrary lookup [62] | H |
+| **Bilibili** | Official open platform needs authorisation from the video owner for video detail [62] | — | yes [62] | ToS bans automated programs, bots, spiders and crawlers without prior written permission [61] (**unverified** by review: [61] renders only with JavaScript; [62] independently says written consent is needed) | — | — | China, young / ACG audience (**unverified**) | no lawful route for arbitrary lookup [62] | H |
 | **VK** | `newsfeed.search` method, user or service token [63] | free (**unverified**) | yes, registered VK app [63] | VK API rules [64] | `start_time`/`end_time` params [63]. Depth **unverified** | yes, via time params [63] | Russia and CIS [65] | yes (post search) | H |
 | **Yandex Wordstat** | Wordstat API with OAuth token and registered ClientId [66] | free (**unverified**). Global and per-token quotas [66] | yes [66] | Wordstat terms (URL `yandex.ru/legal/wordstat_termsofuse/` returned HTTP 429 to our probe, **unverified**) | **unverified** | yes: `daily`/`weekly`/`monthly` [67] | Russia search intent [65] | yes (keyword query counts) [67] | H |
-| **Naver DataLab** | `POST https://openapi.naver.com/v1/datalab/search` [68] | free, about 25,000 req/day [71] | yes: Client ID and secret [68] | Naver Developers API terms [70] | from 2016-01-01 [69] | yes, `timeUnit=date` [69] | South Korea search intent | yes (keyword), relative ratio per request [68][69] | H |
+| **Naver DataLab** | `POST https://openapi.naver.com/v1/datalab/search` [68] | free, 1,000 calls/day per the official docs [68] (each call takes up to 5 keyword groups [68]). *Review fix: an earlier draft said 25,000/day, which comes only from a third-party CLI [71]; the official figure governs* | yes: Client ID and secret [68] | Naver Developers API terms [70] | from 2016-01-01 [69] | yes, `timeUnit=date` [69] | South Korea search intent | yes (keyword), relative ratio per request [68][69] | H |
 | **LINE** | Messaging API is for bots on your own Official Account [72]. No public content search/count API found (**unverified**) | — | yes [72] | LINE Terms [73] | — | — | Japan, Taiwan, Thailand (**unverified**) | no | — |
 | **Dailymotion** (extra) | Data API `GET /videos?search=…&created_after=…` [74]. Public data "is available without authentication" [74] | free | **no** (probe returned `total` without a key) | ToS: "Access by means of automated processes is expressly prohibited without a prior written approval" [75] | probe: results back to at least 2025. A 2005 window returned 0 | yes (created_after/before) | France-centred, global video (**unverified**) | yes, but probe shows `total` caps at 1000 | H |
 | **Deezer** (extra) | public API, e.g. `https://api.deezer.com/artist/12246` (probe, keyless, `nb_fan`) | free | keyless in practice. ToU refers to creating a Developer account [76] | ToU: "strictly limited for a non-commercial purpose" [76] | none (current fan count only) | snapshot only | music listeners, France/Brazil (**unverified**) | artists only | H |
@@ -90,7 +90,7 @@ The scores are not measurements.
 | 16 | Stack Exchange | 1 (overlaps HN) | 1 [78] | a (low priority) |
 | 17 | Lemmy | 1 | 3 (bot rules unread [81]) | b (until bot rules are read) |
 | — | Weibo | 5 (China [54]) | 11 (business licence reported [53]) | c |
-| — | Baidu Index | 5 (China [56]) | 11 (no API. Cookie expires in 24h [85]) | c |
+| — | Baidu Index | 5 (China [56]) | 11 (no public API. 24h token, auto-refresh only for authorised Baidu Index users [85]) | c |
 | — | Douyin | 5 | 11 (no public count API found, unverified [59]) | c |
 | — | Bilibili | 4 | 12 (crawling banned [61]. No lawful lookup [62]) | c |
 | — | LINE | 3 | — (no public content API [72], unverified) | c |
@@ -115,8 +115,8 @@ The scores are not measurements.
 **Group (b): needs the owner (key, account, money, or unclear terms):**
 - *B1. Stay keyless.* Build only group (a). Zero cost and zero legal risk. Non-Western coverage
   stays thin, so W8's shared-bias fix stalls.
-- *B2. Free keys for search-intent panels:* **Naver DataLab** (Korea, free key, 25k req/day
-  [68][71]), **Yandex Wordstat** (Russia, free OAuth [66][67]), and apply for the **Google Trends
+- *B2. Free keys for search-intent panels:* **Naver DataLab** (Korea, free key, 1,000 calls/day
+  [68]), **Yandex Wordstat** (Russia, free OAuth [66][67]), and apply for the **Google Trends
   API alpha** [30]. This adds search intent, which v1 lacks entirely, and covers two large
   non-Western regions. Trade-offs: keys must be stored as secrets in the daily job. Naver and
   Google return *relative* values per request [32][69], so every request needs a fixed anchor term
@@ -133,8 +133,9 @@ The scores are not measurements.
   [19][25]. Whether this project qualifies is **unverified** and is the owner's call.
 - *B6. Paid:* **X API** pay-per-use [15].
 
-**Group (c): infeasible now:** Weibo (business licence reported [53]). Baidu Index (no API, and a
-cookie session expires within 24h [85], which breaks "no human input"). Douyin (no public count API
+**Group (c): infeasible now:** Weibo (business licence reported [53]). Baidu Index (no public API; the access
+token lasts 24h and only authorised Baidu Index users can refresh it automatically [85]; without that status a
+manual login is needed, which breaks "no human input"). Douyin (no public count API
 found [59]). Bilibili (crawling banned [61]). LINE (no public content API [72]). Instagram Graph
 hashtags for per-person use (30 per week [23]). Spotify `popularity` (deprecated [35]).
 
@@ -241,7 +242,7 @@ regions, and should we ask Dailymotion for written permission?*
 [41] https://docs.joinmastodon.org/methods/tags
 [42] https://docs.joinmastodon.org/methods/search
 [43] https://docs.joinmastodon.org/methods/timelines
-[44] https://mastodon.social/terms
+[44] https://mastodon.social/terms (JavaScript page; the same text is served at https://mastodon.social/api/v1/instance/terms_of_service, effective 2026-08-31)
 [45] https://commoncrawl.org/blog/news-dataset-available
 [46] https://commoncrawl.org/terms-of-use
 [47] https://arxiv.org/html/2610.00587v1
