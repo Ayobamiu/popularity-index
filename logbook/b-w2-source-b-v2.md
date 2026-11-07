@@ -45,7 +45,17 @@ non-ASCII letters (`BEYONCÉ`) are missed; when one name is a prefix of another 
   User-Agent without email.
 
 ## Data
-DATA_PLACEHOLDER
+Real pull on 2026-11-07 (attempt 3 finished the scan the earlier attempts started) of every WARC holding UTC day
+**2026-11-05**: 13 files (`CC-NEWS-20261104233717-00103` … `CC-NEWS-20261105233614-00115`). The first
+file spills in from 11-04 and the last one spills into 11-06. Only the 11-05 records count.
+- 256,137 HTTP-200 HTML responses on 2026-11-05 (sum of per-file `html` counts). Five parallel
+  streams took about 10 min wall-clock.
+- `data/snapshots/ccnews.csv.gz` (1.3 KB): 210 people × 1 day. 204 of the 210 values are nonzero,
+  with 116,704 person-URL matches in total. The highest are Donald Trump (Q22686) at 25,995,
+  Cristiano Ronaldo (Q11571) at 13,076 and Elon Musk (Q317521) at 6,755.
+- `data/raw/ccnews/2026/11/*.json`: 13 summaries, 2.4 MB in total (counts and URL-hash prefixes only).
+- The scan is resumable: attempts 1 and 2 were interrupted after 3 files, and attempt 3 reused their cached
+  summaries and scanned only the remaining 10.
 
 ## For later tasks / owner
 - Cost: each day downloads ~13 GB (~13 one-GB WARC files). One stream ≈ 30 min/day of scanning;
