@@ -18,14 +18,15 @@
     "claude": { "adapter": "claude", "model": "opus", "permission_mode": "auto" },
     "claude-judge": { "adapter": "claude", "model": "sonnet", "permission_mode": "auto" },
     "muse": { "adapter": "muse" },
-    "cursor-judge": { "adapter": "cursor", "extra_args": ["--mode", "ask", "--trust"], "provider": "cursor" }
+    "cursor-judge": { "adapter": "cursor", "extra_args": ["--mode", "ask", "--trust"], "provider": "cursor" },
+    "cursor": { "adapter": "cursor", "extra_args": ["--force", "--trust"], "provider": "cursor" }
   },
   "routing": {
     "plan": "claude",
     "research": ["claude", "muse"],
-    "code": ["muse", "claude"],
-    "review": ["claude", "muse"],
-    "redteam": ["claude", "muse"],
+    "code": ["muse", "claude","cursor"],
+    "review": ["claude", "muse","cursor"],
+    "redteam": ["claude", "muse","cursor"],
     "judge": ["cursor-judge", "claude-judge", "muse"]
   },
   "limits": { "soft": 0.85, "hard": 0.97 },
