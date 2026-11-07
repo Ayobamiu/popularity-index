@@ -340,17 +340,22 @@ def rebuild_derived(
     return written
 
 
+def _months_in_range(start: date, end: date) -> set[str]:
+    months = set()
+    y, m = start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        months.add(f"{y:04d}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return months
+
+
 def _derived_partitions(
     source: str, derived_dir: Path | None, start: date, end: date
 ) -> list[Path]:
     base = _derived(derived_dir) / "obs" / source
     if not base.is_dir():
         return []
-    months = set()
-    y, m = start.year, start.month
-    while (y, m) <= (end.year, end.month):
-        months.add(f"{y:04d}-{m:02d}")
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    months = _months_in_range(start, end)
     return sorted(p for p in base.glob("*.csv.gz") if p.name[:7] in months)
 
 
@@ -378,17 +383,30 @@ def load_observations(
     Reads the derived month partitions when present, else folds the vintages
     directly. Values are parsed with ``float()`` exactly like the v1 reader,
     so identical rows give identical ``Observation`` objects.
+    Derived partitions must be rebuilt after new vintages (see
+    :func:`rebuild_derived`); a month with no partition is folded from the
+    vintages instead of being silently dropped.
     """
     wanted = None if person_ids is None else set(person_ids)
     parts = _derived_partitions(source, derived_dir, start, end)
     rows: list[tuple[str, str, str]] = []  # (person_id, date, value)
-    if parts:
+    if parts and {p.name[:7] for p in parts} >= _months_in_range(start, end):
         for part in parts:
             for r in read_csv_gz(part):
                 rows.append((r["person_id"], r["date"], r["value"]))
     else:
+        # Partial derived state (or none): take whichever requested months have
+        # partitions and fold the rest from the vintages.
+        for part in parts:
+            for r in read_csv_gz(part):
+                rows.append((r["person_id"], r["date"], r["value"]))
+        have = {p.name[:7] for p in parts}
         folded = fold_vintages(source, v2_dir, policy)
-        rows = [(pid, day, value) for (pid, day), value in folded.items()]
+        rows.extend(
+            (pid, day, value)
+            for (pid, day), value in folded.items()
+            if day[:7] not in have
+        )
     out: list[Observation] = []
     for pid, day, value in rows:
         if wanted is not None and pid not in wanted:

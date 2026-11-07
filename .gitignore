@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .DS_Store
+# W5: derived month partitions are rebuilt from committed vintages, never committed.
+data/v2-derived/
+# W5: local raw-response cache for the daily update (re-fetchable via manifest URLs).
+.popindex-cache/
