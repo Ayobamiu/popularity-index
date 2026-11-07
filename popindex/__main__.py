@@ -81,7 +81,15 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
     u.add_argument("--as-of", default=None, help="print the index as known on day X (YYYY-MM-DD); read-only")
     u.add_argument("--gaps", action="store_true", help="print outstanding gaps per source; read-only")
+    dv = sub.add_parser("discover", help="W1 research: list candidate people per entry rule (research data only)")
+    dv.add_argument("--rule", required=True, help="wiki-top, gdelt-persons, wikidata-humans, or all")
+    dv.add_argument("--date", required=True, help="day D (YYYY-MM-DD)")
+    dv.add_argument("--out-dir", default=str(ROOT / "research" / "v2" / "data"), help="CSV output directory")
     args = ap.parse_args(argv)
+    if args.command == "discover":
+        from popindex.discovery import run_cli as run_discover
+
+        return run_discover(args.rule, args.date, Path(args.out_dir))
     if args.command == "update":
         from popindex.update import run_cli_args
 
