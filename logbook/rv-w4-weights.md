@@ -62,3 +62,22 @@ No code, METHOD.md, tests or decisions were changed.
 * Stocks should enter as daily change (Question 2).
 * Most red-team tests still pass under fixed weights (needs a builder to re-run tests/redteam/).
 * Effect on YouGov correlation and event recall: not measured, on purpose.
+
+## Attempt 2 (2026-11-07): fixes after reviewer rejection
+
+The reviewer found source [21] dead (HTTP 404). Fixes:
+
+* **[21] Bluesky lexicon** was at repo-root `lexicons/…`, which now returns 404. Replaced with
+  https://github.com/bluesky-social/atproto/blob/main/packages/api/lexicons/app/bsky/feed/searchPosts.json
+  (HTTP 200). Re-read the raw JSON: output `required: ["posts"]`; `hitsTotal` description is
+  "Count of search hits. Optional, may be rounded/truncated, and may not be possible to paginate
+  through all hits." The Taxonomy row now quotes that exact text and cites [21] as the primary
+  source ([5] kept only as the endpoint page, since its field text is rendered by script).
+* **[16] Douceur** Microsoft Research page returned 403 to scripts. Replaced with the full-text PDF
+  (https://www.freehaven.net/anonbib/cache/sybil.pdf, 200) plus the Springer page (200). Checked the
+  quoted sentence ("without a logically centralized authority, Sybil attacks are always possible
+  except under extreme and unrealistic assumptions") in the abstract of the PDF.
+* **[12] OECD handbook**: removed the OECD landing-page URL (403 to scripts); the JRC full-text PDF
+  (200) remains the cited copy. Added ISBN 978-92-64-04345-9, checked on the PDF's front matter.
+* **Link check re-run** with curl (`-L`, browser user agent) over every URL in the doc: all 24
+  unique URLs return HTTP 200.
