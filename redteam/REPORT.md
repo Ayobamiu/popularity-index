@@ -473,6 +473,28 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   ([research/v2/redteam-fixes/rt-late-data.md](../research/v2/redteam-fixes/rt-late-data.md)).
   **Awaiting owner decision (h-rt-fixes)** for Q-LD1/Q-LD2 (and related policy Q1).
 
+### R2-5: Weight gaming against the proposed type-weight schemes (W4 / A6)
+
+* **Attacker's goal.** Make a client's strong platform count for more under a candidate W4
+  weighting: add fake or copied platforms to its type, mislabel its type, split it, or steer a
+  data-derived weight. Full write-up: [round2/weight-gaming.md](round2/weight-gaming.md).
+* **How it works.** Prototypes of naive one-vote-per-source (N), w4 Options A, B, C, and a pinned
+  type list (Bpin) in `tests/redteam/_weightgame.py`, on a seeded synthetic world (60 people,
+  30 days, 6 platforms in 3 types). Client p47 is mid-table and strongest on mastodon.
+* **Measured result.** Fakes in the client's type (k = 5): N #24 → #11 (k = 50: #2), B #30 → #24
+  with the type's weight exactly 1/3 and a cap of #19 for any k. Exact mirrors: B bit-identical.
+  One fake in an *empty* type under B takes 1/4 of all weight (#30 → #19); Bpin gives it 0.
+  Relabelling mastodon into consumption: B #30 → #24 (N label-invariant). Split k = 5: B with one
+  operator slot unchanged; lying operators #30 → #24; N #24 → #12. Option C (PCA) refit: 10
+  noise feeds cut a rival type's share 17% (0.341 → 0.282); frozen C resists unless the fit
+  window is poisoned.
+* **Works today?** Not applicable: these schemes are not built. v1 scoring is unchanged.
+* **Regression test.** `tests/redteam/test_r2_weight_gaming.py` (32 cases).
+* **Proposed fix / status.** Option B with operator slots and exact-copy merge, **plus a pinned
+  active-type list (new types only by owner decision)**, plus admission review of each source's
+  declared type and operator. **Input to the W4 owner decision** (`decisions/weights.md`, not yet
+  written).
+
 ## Not yet attacked (for later red-team tasks)
 
 Covered in round 2 (see ## Round 2 above):
@@ -482,10 +504,10 @@ Covered in round 2 (see ## Round 2 above):
   (v1 attack 8 residual 1) → **R2-2**.
 * Timing: last-day / D−30 games aimed at `month_change` (v1 attack 7 follow-up) → **R2-3**.
 * Late-data and backfill games against the daily update (W5 / A7; extends attack 9) → **R2-4**.
+* Weight gaming against the W4 candidate schemes (A6) → **R2-5** (prototypes, synthetic).
 
 Round-2 attacks still pending:
 
 * Discovery spam into the universe (W1 / A4).
 * Alias hijacking / fake handles (W3 / A5).
-* Weight gaming (W4 / A6).
 * Geo spoofing (W6 / A8).

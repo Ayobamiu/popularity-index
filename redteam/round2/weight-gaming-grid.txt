@@ -1,0 +1,98 @@
+client=p47  people=60 days=30 seed=20261107
+clean PCA type shares: {'consumption': 0.3211, 'news': 0.3407, 'social': 0.3382}
+baseline                           N     rank=24 score=0.5285 attacker_w=0.000  consumption=0.167 news=0.333 social=0.500
+baseline                           A     rank=33 score=0.4488 attacker_w=0.000  consumption=0.444 news=0.333 social=0.222
+baseline                           B     rank=30 score=0.4807 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+baseline                           Bsrc  rank=30 score=0.4807 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+baseline                           Bpin  rank=30 score=0.4807 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+baseline                           C     rank=30 score=0.4836 attacker_w=0.000  consumption=0.321 news=0.341 social=0.338
+baseline                           Cfrz  rank=30 score=0.4836 attacker_w=0.000  consumption=0.321 news=0.341 social=0.338
+G1 fake social k=1                 N     rank=20 score=0.5935 attacker_w=0.143  consumption=0.143 news=0.286 social=0.571
+G1 fake social k=1                 A     rank=31 score=0.4699 attacker_w=0.056  consumption=0.444 news=0.333 social=0.222
+G1 fake social k=1                 B     rank=29 score=0.5124 attacker_w=0.083  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=1                 Bsrc  rank=29 score=0.5124 attacker_w=0.083  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=1                 Bpin  rank=29 score=0.5124 attacker_w=0.083  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=1                 C     rank=29 score=0.5152 attacker_w=0.084  consumption=0.322 news=0.341 social=0.336
+G1 fake social k=1                 Cfrz  rank=29 score=0.5158 attacker_w=0.085  consumption=0.321 news=0.341 social=0.338
+G1 fake social k=3                 N     rank=14 score=0.6802 attacker_w=0.333  consumption=0.111 news=0.222 social=0.667
+G1 fake social k=3                 A     rank=30 score=0.4911 attacker_w=0.111  consumption=0.444 news=0.333 social=0.222
+G1 fake social k=3                 B     rank=27 score=0.5441 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=3                 Bsrc  rank=27 score=0.5441 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=3                 Bpin  rank=27 score=0.5441 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=3                 C     rank=26 score=0.5460 attacker_w=0.167  consumption=0.324 news=0.343 social=0.333
+G1 fake social k=3                 Cfrz  rank=26 score=0.5479 attacker_w=0.169  consumption=0.321 news=0.341 social=0.338
+G1 fake social k=5                 N     rank=11 score=0.7354 attacker_w=0.455  consumption=0.091 news=0.182 social=0.727
+G1 fake social k=5                 A     rank=30 score=0.5016 attacker_w=0.139  consumption=0.444 news=0.333 social=0.222
+G1 fake social k=5                 B     rank=24 score=0.5599 attacker_w=0.208  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=5                 Bsrc  rank=24 score=0.5599 attacker_w=0.208  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=5                 Bpin  rank=24 score=0.5599 attacker_w=0.208  consumption=0.333 news=0.333 social=0.333
+G1 fake social k=5                 C     rank=24 score=0.5608 attacker_w=0.207  consumption=0.325 news=0.344 social=0.331
+G1 fake social k=5                 Cfrz  rank=22 score=0.5640 attacker_w=0.211  consumption=0.321 news=0.341 social=0.338
+G1b exact mirror k=1               N     rank=22 score=0.5500 attacker_w=0.143  consumption=0.143 news=0.286 social=0.571
+G1b exact mirror k=1               B     rank=30 score=0.4807 attacker_w=0.056  consumption=0.333 news=0.333 social=0.333
+G1b exact mirror k=3               N     rank=21 score=0.5786 attacker_w=0.333  consumption=0.111 news=0.222 social=0.667
+G1b exact mirror k=3               B     rank=30 score=0.4807 attacker_w=0.083  consumption=0.333 news=0.333 social=0.333
+G1b exact mirror k=5               N     rank=20 score=0.5968 attacker_w=0.455  consumption=0.091 news=0.182 social=0.727
+G1b exact mirror k=5               B     rank=30 score=0.4807 attacker_w=0.093  consumption=0.333 news=0.333 social=0.333
+G2 relabel mastodon->consumption   N     rank=24 score=0.5285 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+G2 relabel mastodon->consumption   A     rank=26 score=0.5209 attacker_w=0.000  consumption=0.444 news=0.333 social=0.222
+G2 relabel mastodon->consumption   B     rank=24 score=0.5285 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+G2 relabel mastodon->consumption   Bpin  rank=24 score=0.5285 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+G2 relabel mastodon->news          N     rank=24 score=0.5285 attacker_w=0.000  consumption=0.167 news=0.500 social=0.333
+G2 relabel mastodon->news          A     rank=32 score=0.4578 attacker_w=0.000  consumption=0.444 news=0.333 social=0.222
+G2 relabel mastodon->news          B     rank=30 score=0.4855 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+G2 relabel mastodon->news          Bpin  rank=30 score=0.4855 attacker_w=0.000  consumption=0.333 news=0.333 social=0.333
+G2 relabel mastodon->engagement    N     rank=24 score=0.5285 attacker_w=0.000  consumption=0.167 engagement=0.167 news=0.333 social=0.333
+G2 relabel mastodon->engagement    A     rank=31 score=0.4643 attacker_w=0.000  consumption=0.400 engagement=0.100 news=0.300 social=0.200
+G2 relabel mastodon->engagement    B     rank=26 score=0.5208 attacker_w=0.000  consumption=0.250 engagement=0.250 news=0.250 social=0.250
+G2 relabel mastodon->engagement    Bpin  rank=31 score=0.4681 attacker_w=0.000  consumption=0.333 engagement=0.000 news=0.333 social=0.333
+G2c 1 fake in empty engagement     N     rank=20 score=0.5935 attacker_w=0.143  consumption=0.143 engagement=0.143 news=0.286 social=0.429
+G2c 1 fake in empty engagement     A     rank=30 score=0.5023 attacker_w=0.100  consumption=0.400 engagement=0.100 news=0.300 social=0.200
+G2c 1 fake in empty engagement     B     rank=19 score=0.6064 attacker_w=0.250  consumption=0.250 engagement=0.250 news=0.250 social=0.250
+G2c 1 fake in empty engagement     Bpin  rank=30 score=0.4807 attacker_w=0.000  consumption=0.333 engagement=0.000 news=0.333 social=0.333
+G3 split k=2 same op               N     rank=20 score=0.5827 attacker_w=0.286  consumption=0.143 news=0.286 social=0.571
+G3 split k=2 same op               Bsrc  rank=29 score=0.5061 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G3 split k=2 same op               B     rank=30 score=0.4934 attacker_w=0.111  consumption=0.333 news=0.333 social=0.333
+G3 split k=2 own ops               N     rank=20 score=0.5827 attacker_w=0.286  consumption=0.143 news=0.286 social=0.571
+G3 split k=2 own ops               Bsrc  rank=29 score=0.5061 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G3 split k=2 own ops               B     rank=29 score=0.5061 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G3 split k=3 same op               N     rank=19 score=0.6264 attacker_w=0.375  consumption=0.125 news=0.250 social=0.625
+G3 split k=3 same op               Bsrc  rank=27 score=0.5229 attacker_w=0.200  consumption=0.333 news=0.333 social=0.333
+G3 split k=3 same op               B     rank=30 score=0.4986 attacker_w=0.111  consumption=0.333 news=0.333 social=0.333
+G3 split k=3 own ops               N     rank=19 score=0.6264 attacker_w=0.375  consumption=0.125 news=0.250 social=0.625
+G3 split k=3 own ops               Bsrc  rank=27 score=0.5229 attacker_w=0.200  consumption=0.333 news=0.333 social=0.333
+G3 split k=3 own ops               B     rank=27 score=0.5229 attacker_w=0.200  consumption=0.333 news=0.333 social=0.333
+G3 split k=5 same op               N     rank=12 score=0.6921 attacker_w=0.500  consumption=0.100 news=0.200 social=0.700
+G3 split k=5 same op               Bsrc  rank=24 score=0.5443 attacker_w=0.238  consumption=0.333 news=0.333 social=0.333
+G3 split k=5 same op               B     rank=30 score=0.5037 attacker_w=0.111  consumption=0.333 news=0.333 social=0.333
+G3 split k=5 own ops               N     rank=12 score=0.6921 attacker_w=0.500  consumption=0.100 news=0.200 social=0.700
+G3 split k=5 own ops               Bsrc  rank=24 score=0.5443 attacker_w=0.238  consumption=0.333 news=0.333 social=0.333
+G3 split k=5 own ops               B     rank=24 score=0.5443 attacker_w=0.238  consumption=0.333 news=0.333 social=0.333
+G4 consensus fakes k=1: refit PCA shares {'consumption': 0.3193, 'news': 0.338, 'social': 0.3426}
+G4 consensus fakes k=1             B     rank=30 score=0.5124 attacker_w=0.083  consumption=0.333 news=0.333 social=0.333
+G4 consensus fakes k=1             C     rank=29 score=0.5169 attacker_w=0.086  consumption=0.319 news=0.338 social=0.343
+G4 consensus fakes k=1             Cfrz  rank=29 score=0.5158 attacker_w=0.085  consumption=0.321 news=0.341 social=0.338
+G4 consensus fakes k=3: refit PCA shares {'consumption': 0.3184, 'news': 0.3362, 'social': 0.3454}
+G4 consensus fakes k=3             B     rank=28 score=0.5441 attacker_w=0.167  consumption=0.333 news=0.333 social=0.333
+G4 consensus fakes k=3             C     rank=26 score=0.5504 attacker_w=0.173  consumption=0.318 news=0.336 social=0.345
+G4 consensus fakes k=3             Cfrz  rank=27 score=0.5479 attacker_w=0.169  consumption=0.321 news=0.341 social=0.338
+G4 consensus fakes k=5: refit PCA shares {'consumption': 0.3184, 'news': 0.3354, 'social': 0.3462}
+G4 consensus fakes k=5             B     rank=24 score=0.5599 attacker_w=0.208  consumption=0.333 news=0.333 social=0.333
+G4 consensus fakes k=5             C     rank=24 score=0.5671 attacker_w=0.216  consumption=0.318 news=0.335 social=0.346
+G4 consensus fakes k=5             Cfrz  rank=24 score=0.5640 attacker_w=0.211  consumption=0.321 news=0.341 social=0.338
+G4b noise fakes in news k=1: refit PCA shares {'consumption': 0.3259, 'news': 0.3312, 'social': 0.3429}
+G4b noise fakes news k=1           B     rank=30 score=0.4820 attacker_w=0.111  consumption=0.333 news=0.333 social=0.333
+G4b noise fakes news k=1           C     rank=30 score=0.4843 attacker_w=0.110  consumption=0.326 news=0.331 social=0.343
+G4b noise fakes news k=1           Cfrz  rank=30 score=0.4849 attacker_w=0.114  consumption=0.321 news=0.341 social=0.338
+G4b noise fakes in news k=3: refit PCA shares {'consumption': 0.3365, 'news': 0.3124, 'social': 0.3511}
+G4b noise fakes news k=3           B     rank=31 score=0.4845 attacker_w=0.200  consumption=0.333 news=0.333 social=0.333
+G4b noise fakes news k=3           C     rank=31 score=0.4851 attacker_w=0.187  consumption=0.337 news=0.312 social=0.351
+G4b noise fakes news k=3           Cfrz  rank=31 score=0.4875 attacker_w=0.204  consumption=0.321 news=0.341 social=0.338
+G4b noise fakes in news k=5: refit PCA shares {'consumption': 0.3434, 'news': 0.3024, 'social': 0.3542}
+G4b noise fakes news k=5           B     rank=32 score=0.4799 attacker_w=0.238  consumption=0.333 news=0.333 social=0.333
+G4b noise fakes news k=5           C     rank=32 score=0.4795 attacker_w=0.216  consumption=0.343 news=0.302 social=0.354
+G4b noise fakes news k=5           Cfrz  rank=31 score=0.4827 attacker_w=0.243  consumption=0.321 news=0.341 social=0.338
+G4b noise fakes in news k=10: refit PCA shares {'consumption': 0.3549, 'news': 0.282, 'social': 0.363}
+G4b noise fakes news k=10          B     rank=32 score=0.4746 attacker_w=0.278  consumption=0.333 news=0.333 social=0.333
+G4b noise fakes news k=10          C     rank=32 score=0.4735 attacker_w=0.235  consumption=0.355 news=0.282 social=0.363
+G4b noise fakes news k=10          Cfrz  rank=32 score=0.4774 attacker_w=0.284  consumption=0.321 news=0.341 social=0.338
