@@ -30,7 +30,7 @@ attention inside it, and redrawing or renaming borders can never change anyone's
 | **Wikimedia DP per-country pageviews** | country of the **reader** (attention *from* B) | country × project × page × day, with Wikidata QID [S1][S7] | all countries except 16 "not published" [S1][S6] | 2015-07-01 onward, in 3 datasets with different mechanisms [S4] | keyless static TSV files [S7]. Licence: dumps.wikimedia.org Analytics datasets are CC0 [S8] (**unverified** that the same notice is mirrored on `analytics.wikimedia.org/published` itself; the files are the Foundation's Analytics release) | one file per day, ~17 MB [S7]. No API rate limit applies (static files) | Gaussian zCDP. Rows released only above 90/550/1000 by country risk tier. Per-device cap of 10 unique pageviews/day [S1][S5] | **Best**: per person, per reader country, daily, keyless |
 | **Wikipedia language editions** (v1 per-article API, one call per sitelink) | language of the **edition**, not a place | edition × article × day | ~all editions | Dec 2007 (dumps) [S20]. v1 uses the REST API | keyless, CC0 [S8] | already in v1 | none (exact counts) | **Proxy only**: languages span countries (en.wikipedia: US, GB, IN… [S9]) |
 | **GDELT DOC 2.0 `sourcecountry` / `timelinesourcecountry`** | country of the **news outlet** (press *in* B) [S10] | country × day (the v1 route already gets daily raw counts) | as monitored. Smaller press systems under-represented [S10] | rolling 3 months by default [S10]. The v1 script gets data from 2025-01-01 via explicit `startdatetime` (repo: `scripts/refresh_gdelt.py`) | keyless, "unlimited and unrestricted use", citation required [S11] | "one every 5 seconds" (probe [S12]) | none, but machine-translation and geocoding errors (**unverified** size) | **Good second source** for "press attention in B" |
-| **GDELT GKG V2 locations** | places **mentioned** in the article [S13] | country / ADM1 / city, FeatureID [S13][S14] | global | GKG 2.0 since 2015 (**unverified** here) | same terms as GDELT [S11] | raw files every 15 min (**unverified** here) | aggressive extraction "may have a slightly elevated level of false positives" [S13] | **Wrong question**: tells where a story is *about*, not who paid attention |
+| **GDELT GKG mentioned locations** (`V1LOCATIONS` / `V2ENHANCEDLOCATIONS`) | places **mentioned** in the article [S13] | country / ADM1 / city; FeatureID already in each `V1LOCATIONS` block [S13][S14] | global | GKG 2.0 since 2015 (**unverified** here) | same terms as GDELT [S11] | raw files every 15 min (**unverified** here) | aggressive extraction "may have a slightly elevated level of false positives" [S13] | **Wrong question**: tells where a story is *about*, not who paid attention |
 | **Google Trends regions** | region of the **searcher** | country, ISO 3166-2 subregion [S17] | Google-using countries | API: rolling 1,800 days, up to 2 days ago [S17] | website: no official API. Official API is an alpha for a "quite small" set of approved testers [S18], still by application in Oct 2026 [S19] | website rescales 0–100 per request [S17] | sampled data [S16][S23]. Each point divided by region-time total searches, then scaled 0–100 [S15] | **Keyed, ask owner** (SPEC: no scraping around terms) |
 
 ### 1.2 Wikimedia differentially-private per-country pageviews
@@ -120,14 +120,20 @@ attention inside it, and redrawing or renaming borders can never change anyone's
   `timelinesourcecountry` call per person per window is ~210 × 5 s ≈ 18 min per window. The
   alternative, one `sourcecountry:XX` + `timelinevolraw` call per person per country, is ~210 × ~200
   × 5 s ≈ 58 h, so it's impractical without the bulk files.
-- **Mentioned locations (GKG `V2Locations`).** The codebook documents `V1LOCATIONS` as "a list of
-  all locations found in the text" with type (1=COUNTRY … 5=WORLDSTATE) and "2-character FIPS10-4
-  country code", and notes an aggressive extractor "may have a slightly elevated level of false
-  positives" [S13]. `V2Locations` is "identical to the V1LOCATIONS field with the exception of an
-  extra field" (FeatureID) [S13]. GDELT recommends aggregating on FeatureID because names vary
-  [S14]. This answers "where is the story about", not "where was attention paid". **Verdict:** not
-  an attention-location source. Possibly useful later for name resolution (W3: a "John Smith" story
-  set in Nigeria) — **unverified** idea.
+- **Mentioned locations (GKG).** The codebook documents `V1LOCATIONS` as "a list of all locations
+  found in the text" with type (1=COUNTRY … 5=WORLDSTATE) and "2-character FIPS10-4 country code",
+  and notes an aggressive extractor "may have a slightly elevated level of false positives" [S13].
+  **FeatureID is already part of each `V1LOCATIONS` block** (GNS/GNIS id or a textual country/ADM1
+  code) [S13]. The enhanced field the codebook names `V2ENHANCEDLOCATIONS` is "identical to the
+  V1LOCATIONS field with the primary exception of an extra field appended to the end of each
+  location block after its FeatureID that lists the approximate character offset"; the V2.1 codebook
+  also adds `Location ADM2Code` between ADM1 and latitude [S13]. (GDELT 2.0 file/BigQuery headers
+  often label that enhanced column `V2Locations` — GDELT's own FeatureID crosswalk blog queries
+  `SPLIT(V2Locations, ';')` [S14] — but that name does **not** appear as a field heading in the
+  cited codebook.) GDELT recommends aggregating on FeatureID because names vary [S14]. This answers
+  "where is the story about", not "where was attention paid". **Verdict:** not an attention-location
+  source. Possibly useful later for name resolution (W3: a "John Smith" story set in Nigeria) —
+  **unverified** idea.
 
 ### 1.5 Google Trends regions
 
@@ -460,16 +466,26 @@ Each question has options, trade-offs and a recommendation. The idea in one plai
 - [S12] https://api.gdeltproject.org/api/v2/doc/doc?query=%22Taylor%20Swift%22&mode=timelinesourcecountry&timespan=2d&format=json
   (probe 2026-11-07, response body). "Please limit requests to one every 5 seconds or contact … for
   larger queries. All high-traffic users should switch to our ngrams dataset".
-- [S13] https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.pdf.
-  "V1LOCATIONS … This is a list of all locations found in the text … The algorithm is run in a more
-  aggressive stance here than ordinary in order to extract every possible locative referent, so may
-  have a slightly elevated level of false positives." "Location Type … 1=COUNTRY … 2=USSTATE …
-  3=USCITY … 4=WORLDCITY … 5=WORLDSTATE". "Location CountryCode. (text) This is the 2-character
-  FIPS10-4 country code for the location." "V2Locations. … This field is identical to the
-  V1LOCATIONS field with the exception of an extra field" (FeatureID).
+- [S13] https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf
+  (GKG codebook V2.1; supersedes the shorter V2.pdf for this field). "V1LOCATIONS … This is a list
+  of all locations found in the text … The algorithm is run in a more aggressive stance here than
+  ordinary in order to extract every possible locative referent, so may have a slightly elevated
+  level of false positives." "Location Type … 1=COUNTRY … 2=USSTATE … 3=USCITY … 4=WORLDCITY …
+  5=WORLDSTATE". "Location CountryCode. (text) This is the 2-character FIPS10-4 country code for
+  the location." "Location FeatureID. (text OR signed integer) This is the numeric GNS or GNIS
+  FeatureID for this location OR a textual country or ADM1 code" (so FeatureID is already inside
+  `V1LOCATIONS`). "V2ENHANCEDLOCATIONS. … This field is identical to the V1LOCATIONS field with the
+  primary exception of an extra field appended to the end of each location block after its FeatureID
+  that lists the approximate character offset of the reference to that location in the text. … The
+  only other modification from V1LOCATIONS is the addition of a single new field “Location
+  ADM2Code” …". The codebook does **not** define a field heading named `V2Locations` (that name
+  appears only in a Counts cross-reference note and in data/BigQuery headers — see [S14]).
 - [S14] https://blog.gdeltproject.org/geographic-featureid-common-name-crosswalk. "we strongly
   recommend using the FeatureID field (drawn from the GNS/GNIS featureid) for all geographic
-  analysis, since it resolves to the same unique identifier regardless of the name used in the text."
+  analysis, since it resolves to the same unique identifier regardless of the name used in the
+  text." The same post's sample BigQuery uses the file/BigQuery column name `V2Locations`
+  (`REGEXP_EXTRACT(SPLIT(V2Locations,';'), …)`), which is the practical name of the enhanced
+  locations column even though the codebook heading is `V2ENHANCEDLOCATIONS` [S13].
 - [S15] https://support.google.com/trends/answer/4365533?hl=en. "While only a sample of Google
   searches are used in Google Trends, this is sufficient because we handle billions of searches per
   day." "Each data point is divided by the total searches of the geography and time range it
@@ -516,51 +532,49 @@ Repo references (not web sources): `METHOD.md` (steps 2–5, Known limits), `dec
 
 ## Review
 
-Citation and arbitrage audit of this file, 2026-11-07 (task `rv-w6-location`). Every `[Sn]` URL was
-re-fetched or probed; quoted support text was checked against the live page (or PDF). SPEC.md's three
-criteria and `decisions/W6-location.md` were re-read for the scoring section.
+Citation and arbitrage audit of this file, 2026-11-07 (task `rv-w6-location`, attempt 2).
+Focused re-check of every `[Sn]` against the live page/PDF; SPEC.md three criteria re-read for
+§2. Prior attempt's Review row for [S13] incorrectly marked the GKG claim as supporting after a
+wording fix that still mis-attributed the identity sentence to a non-existent codebook field
+`V2Locations`.
 
 ### What was checked
 
 | Source | Check | Result |
 |---|---|---|
-| [S1] current DP README | fields, Gaussian zCDP, floors 90/550/1000, ingestion 150, error bars, utility ≥95%/≤0.05%/≤0.5%, pipeline "noise … to each row" | supports claims |
-| [S2] historical README | Laplace scale 30, threshold 450, dates, `item_id` present | supports |
-| [S3] pre-2017 README | Laplace scale 300, threshold 3500, dates; **no `item_id` in feature list** | supports after fix below |
-| [S4] Diff blog | languages ≠ countries quote; three date ranges | supports |
-| [S5] arxiv 2308.16298v3 | first-10 unique pageviews, spurious definition, ≥95% within 50% / spurious / drop metrics | supports |
-| [S6] protection list 2026 | 16 not-published; 13 higher-risk; medium-risk includes BD/ET/IQ | supports |
-| [S7] directory + TSV probe | `2026-11-06.tsv` mtime 2026-11-07 02:43, ~17M; sample rows incl. Mourinho / Alito | supports |
-| [S8] dumps Analytics | "All Analytics datasets … CC0" in HTML (markdown fetchers can miss the `<strong>`) | supports; still **unverified** that `analytics.wikimedia.org/published` itself reprints CC0 |
-| [S9] top-by-country Dec 2020 | US/GB/IN/CA/AU/DE/PH `views_ceil` | supports |
-| [S10] GDELT DOC 2.0 | SourceCountry / TimelineSourceCountry / 3-month default / FIPS / smaller countries | supports |
-| [S11] GDELT about | unlimited use + citation required | supports |
-| [S12] live DOC probe | "one every 5 seconds" throttle body | supports |
-| [S13] GKG V2 PDF | V1LOCATIONS quote; V2Locations = V1 + FeatureID; FIPS10-4 | supports after wording fix |
-| [S14] FeatureID blog | recommend FeatureID | supports |
-| [S15]–[S17] Trends FAQ / GNI / API blog | sample, normalize 0–100, privacy spikes, 1800 days, ISO 3166-2, website rescales | supports |
-| [S18] SEJ | "quite small" / "very limited" | supports (trailing slash optional) |
-| [S19] risingtrends | alpha as of Oct 2026, by application | supports (secondary) |
-| [S20] pageview_complete readme | Dec 2007 | supports |
-| [S21] T267283 | 3% chance of clearing 28 after noise | supports (noisy HTML) |
-| [S22] mwviews `pageviews.py` | endpoint keys + top-1000 docstring | supports |
-| [S23] arxiv 2104.03065v3 | small sample of Google searches | supports |
-| Repo refs | `registry()` has 6 sources → `m = 6`; `refresh_gdelt.py` `timelinevolraw` from 2025-01-01; people QIDs | supports |
-| Scoring vs SPEC | Option A + A1: G1–G5 hold; B breaks G1 (worked example re-checked) and amplifies G3; C/D fail G1/G3 as stated | recommendation still sound |
+| [S1] current DP README | fields, Gaussian zCDP, floors 90/550/1000, ingestion 150, error bars, utility bars, "noise … to each row" | supports |
+| [S2] historical README | Laplace scale 30, threshold 450, dates, `item_id` | supports |
+| [S3] pre-2017 README | Laplace scale 300, threshold 3500; no `item_id` in feature list | supports |
+| [S4] Diff blog | languages ≠ countries; three date ranges | supports |
+| [S5] arxiv 2308.16298v3 | first-10 unique pageviews; ≥95% / spurious / drop metrics | supports |
+| [S6] protection list | 16 not-published; higher-risk / medium-risk examples | supports |
+| [S7] directory + TSV probe | ~17M daily files; sample QID rows | supports (prior probe; not re-downloaded this pass) |
+| [S8] dumps Analytics | CC0 notice | supports; still **unverified** that `analytics.wikimedia.org/published` reprints CC0 |
+| [S9] top-by-country Dec 2020 | US/GB/IN/CA `views_ceil` | supports |
+| [S10] GDELT DOC 2.0 | SourceCountry / TimelineSourceCountry / FIPS / 3-month default | supports |
+| [S11] GDELT about | unlimited use + citation | supports |
+| [S12] DOC probe | "one every 5 seconds" | supports |
+| [S13] GKG codebook | **Fail then fix:** V2.pdf / V2.1.pdf have **no** field heading `V2Locations`. Identity sentence ("identical to the V1LOCATIONS field with … an extra field") is about **`V2ENHANCEDLOCATIONS`**; the extra field is a **character offset after FeatureID**, and FeatureID is **already** in `V1LOCATIONS`. V2.1 also documents ADM2Code. | supports **after** re-source to V2.1 + rename/quote fix below |
+| [S14] FeatureID blog | recommend FeatureID; sample SQL uses column name `V2Locations` | supports (practical column name; not a codebook heading) |
+| [S15]–[S17] Trends | sample, 0–100 normalize, privacy spikes, 1800 days, ISO 3166-2 | supports |
+| [S18] SEJ | "quite small" / "very limited" | supports |
+| [S19] risingtrends | alpha Oct 2026, by application | supports (secondary) |
+| [S20]–[S23] | Dec 2007 pageviews; Phab floor rationale; mwviews endpoints; Trends sample paper | supports |
+| Scoring vs SPEC | A+A1: G1–G5 hold; B breaks G1 (worked example) and amplifies G3; C/D fail G1/G3 as stated; doc flags which options are **not** arbitrage-free | recommendation still sound |
 
 ### What was changed
 
-1. **History / QID join:** noted that pre-2017 DP files have no `item_id` [S3], so a plain QID sum only works on the current and 2017–2023 releases without an extra map.
-2. **Option C noise claim:** replaced "DP noise is independent per row [S1]" with the README's actual wording ("adding Gaussian noise … to each row") and marked cross-country independence as inferred from the mechanism, not a quoted guarantee.
-3. **GKG locations:** attributed the "all locations found in the text" quote to `V1LOCATIONS`, and stated that `V2Locations` is that field plus FeatureID [S13], matching the codebook.
-4. **Sources [S13]:** added the V2Locations identity sentence to the quoted block.
+1. **[S13] GKG locations (judge fail):** removed the false claim that codebook field `V2Locations` is "V1LOCATIONS plus FeatureID". Corrected §1.4, the summary-table row, and the [S13] quote block to use `V1LOCATIONS` + `V2ENHANCEDLOCATIONS`, state that FeatureID is already in V1, and that the extra field is a character offset (plus ADM2 in V2.1).
+2. **Re-sourced [S13]** from `…Codebook-V2.pdf` to `…Codebook-V2.1.pdf` (same GDELT docs tree; V2.1 carries the fuller enhanced-locations text including ADM2).
+3. **[S14]** quote extended to note that GDELT's own crosswalk blog queries the file/BigQuery column `V2Locations`, so the practical column name is attested without pretending the codebook defines that heading.
+4. Prior attempt's Review row that marked [S13] "supports after wording fix" is superseded by this section (that earlier "fix" still misnamed the field and misstated the extra field).
 
 ### Remaining doubts
 
-- Whether a successful `timelinesourcecountry` JSON payload is raw counts or shares remains **unverified** (still throttled on probe [S12]).
+- Whether a successful `timelinesourcecountry` JSON payload is raw counts or shares remains **unverified** (throttled on probe [S12]).
 - CC0 for the DP files themselves is inferred from dumps.wikimedia.org Analytics [S8]; the published directory page does not repeat the notice.
 - Geolocation = reader network location / VPN assignment for this dataset remains **unverified** in-doc.
 - Exact FIPS→ISO crosswalk table is still **unverified** here (needed before build).
 - [S19] is a secondary commercial blog; primary access status is better taken from Google's own alpha page [S17].
-- Wikimedia's own medium-risk blurb says "eight" countries but lists nine names; irrelevant to our claims (we only name examples).
 - Option A's country lens with `m = 2` meets SPEC's *bounded* inflation only weakly (about `1/2` per METHOD.md step 4); the doc already flags that — not a citation error.
+- Whether every GKG 2.0 mirror uses the header label `V2Locations` vs the codebook name `V2ENHANCEDLOCATIONS` is attested for BigQuery/[S14] SQL but not exhaustively for every CSV dump mirror.
