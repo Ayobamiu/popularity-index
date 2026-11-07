@@ -4,6 +4,10 @@ Research for `ROADMAP-v2.md` W3. **No code or scores were changed.** Items marke
 2026-11-07]** were measured live against public Wikimedia APIs from this worktree; the exact request is
 given so anyone can re-run it. Anything not checked is marked **[unverified]**. Numbers in brackets
 `[n]` point to the Sources list; every listed source was opened while writing this file.
+Retry note (2026-11-07): a second pass re-opened the load-bearing sources ([1] rate limits, [3] CC0
+licensing, [5] wbgetentities 50-ID cap, P12361 Bluesky handle, [24] Disambiguator, [25] spaCy-entity-linker
+README, [26] OpenTapioca, [28] ReFinED, [22] AT Protocol handle spec) and re-ran the Q26876 claims and
+KSI-redirect API calls live with a contact-bearing User-Agent; all confirmed. No code or scores changed.
 
 ## Idea in one plain sentence
 
