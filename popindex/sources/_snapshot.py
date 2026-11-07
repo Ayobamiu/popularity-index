@@ -21,17 +21,34 @@ import json
 from datetime import date
 from pathlib import Path
 
+from popindex import storage
 from popindex.types import Observation
 
 SNAPSHOT_DIR = Path(__file__).resolve().parents[2] / "data" / "snapshots"
 
 
 class SnapshotSource:
-    """A source whose fetch() reads a committed snapshot instead of the network."""
+    """A source whose fetch() reads a committed snapshot instead of the network.
 
-    def __init__(self, name: str, directory: Path | None = None):
+    Reads the v2 partitioned layout (``popindex.storage``) when vintages or
+    derived partitions exist for this source, and otherwise falls back to the
+    v1 single file ``<directory>/<name>.csv[.gz]``. Pass ``use_v2=False`` to
+    force the v1 file.
+    """
+
+    def __init__(
+        self,
+        name: str,
+        directory: Path | None = None,
+        v2_dir: Path | None = None,
+        derived_dir: Path | None = None,
+        use_v2: bool = True,
+    ):
         self.name = name
         self.directory = Path(directory) if directory is not None else SNAPSHOT_DIR
+        self.v2_dir = Path(v2_dir) if v2_dir is not None else None
+        self.derived_dir = Path(derived_dir) if derived_dir is not None else None
+        self.use_v2 = use_v2
 
     @property
     def path(self) -> Path:
@@ -59,6 +76,10 @@ class SnapshotSource:
 
     def fetch(self, person_ids: list[str] | None, start: date, end: date) -> list[Observation]:
         """Observations for the given people (None = everyone) with start <= date <= end."""
+        if self.use_v2 and storage.has_v2(self.name, self.v2_dir, self.derived_dir):
+            return storage.load_observations(
+                self.name, start, end, person_ids, self.v2_dir, self.derived_dir
+            )
         wanted = None if person_ids is None else set(person_ids)
         out = []
         for row in self._rows():

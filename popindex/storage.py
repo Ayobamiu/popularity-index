@@ -1,0 +1,420 @@
+"""Partitioned, append-only snapshot storage (v2 layout). Stdlib only.
+
+v1 layout (frozen, still accepted): ``data/snapshots/<source>.csv.gz``,
+one file per source with header ``person_id,date,value``.
+
+v2 layout (this module; see ``research/v2/W5-daily-storage.md`` "## Design")::
+
+    data/v2/vintages/<source>/<YYYY-MM>/<YYYY-MM-DD>[.<n>].csv.gz  # committed, immutable
+        # header: person_id,date,value,prev_value,status
+        # status is one of: new, revised, missing
+    data/v2/manifest/<source>.json      # committed: one entry per vintage
+    data/v2-derived/obs/<source>/<YYYY-MM>.csv.gz  # gitignored, rebuilt from vintages
+        # header: person_id,date,value (observation month partitions)
+
+Every value string is carried through vintages and derived partitions
+verbatim, so scores built from either layout are bit-for-bit identical.
+All ``.csv.gz`` files are written deterministically (rows sorted,
+``gzip`` ``mtime=0``, ``\\n`` newlines) and atomically (temp file +
+``os.replace``), so re-running a migration on the same input gives
+byte-identical files.
+
+Which value the index uses when a source revises an old number is an
+owner decision (research Q1, unanswered at the time of writing), so
+folding takes an explicit ``policy``: ``"latest"`` (default) or
+``"first"``. The seed migration below only writes ``new`` rows, for
+which both policies agree.
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import hashlib
+import json
+import os
+import re
+import tempfile
+from dataclasses import dataclass
+from datetime import date
+from io import TextIOWrapper
+from pathlib import Path
+
+from popindex.types import Observation
+
+ROOT = Path(__file__).resolve().parents[1]
+V2_DIR = ROOT / "data" / "v2"
+VINTAGES_DIR = V2_DIR / "vintages"
+MANIFEST_DIR = V2_DIR / "manifest"
+DERIVED_DIR = ROOT / "data" / "v2-derived"
+OBS_DIR = DERIVED_DIR / "obs"
+
+VINTAGE_HEADER = ("person_id", "date", "value", "prev_value", "status")
+OBS_HEADER = ("person_id", "date", "value")
+STATUSES = ("new", "revised", "missing")
+
+_VINTAGE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:\.(\d+))?\.csv\.gz$")
+
+
+@dataclass
+class VintageRow:
+    """One row of a vintage file. ``value``/``prev_value`` are raw strings."""
+
+    person_id: str
+    day: str  # observation date, ISO YYYY-MM-DD
+    value: str  # "" exactly when status == "missing"
+    prev_value: str  # "" for new rows
+    status: str  # one of STATUSES
+
+
+def _v2(v2_dir: Path | None) -> Path:
+    return Path(v2_dir) if v2_dir is not None else V2_DIR
+
+
+def _derived(derived_dir: Path | None) -> Path:
+    return Path(derived_dir) if derived_dir is not None else DERIVED_DIR
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_csv_gz(path: Path, header: tuple[str, ...], rows: list[tuple[str, ...]]) -> None:
+    """Write ``rows`` deterministically: sorted, ``\\n`` newlines, ``gzip`` ``mtime=0``.
+
+    The write is atomic: a killed process leaves only a temp file behind.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as raw:
+            with gzip.GzipFile(filename="", mode="wb", compresslevel=9, mtime=0, fileobj=raw) as gz:
+                buf = TextIOWrapper(gz, encoding="utf-8", newline="")
+                w = csv.writer(buf, lineterminator="\n")
+                w.writerow(list(header))
+                for row in sorted(rows):
+                    w.writerow(list(row))
+                buf.flush()
+                buf.detach()  # leave the GzipFile context to close the stream
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def read_csv_gz(path: Path) -> list[dict[str, str]]:
+    """Read a ``.csv.gz`` (or plain ``.csv``) file into a list of row dicts."""
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _parse_vintage_name(name: str) -> tuple[date, int] | None:
+    m = _VINTAGE_RE.match(name)
+    if not m:
+        return None
+    return date.fromisoformat(m.group(1)), int(m.group(2)) if m.group(2) else 1
+
+
+def list_vintages(source: str, v2_dir: Path | None = None) -> list[Path]:
+    """All vintage files for ``source``, oldest first."""
+    base = _v2(v2_dir) / "vintages" / source
+    if not base.is_dir():
+        return []
+    found: list[tuple[tuple[date, int], Path]] = []
+    for path in base.rglob("*.csv.gz"):
+        parsed = _parse_vintage_name(path.name)
+        if parsed is not None:
+            found.append((parsed, path))
+    found.sort(key=lambda t: t[0])
+    return [p for _, p in found]
+
+
+def _check_row(row: VintageRow) -> None:
+    if row.status not in STATUSES:
+        raise ValueError(f"bad status {row.status!r} for {row.person_id} {row.day}")
+    date.fromisoformat(row.day)  # raises on malformed dates
+    if row.status == "missing":
+        if row.value != "":
+            raise ValueError(f"missing row must have empty value ({row.person_id} {row.day})")
+    elif row.value == "":
+        raise ValueError(f"{row.status} row must have a value ({row.person_id} {row.day})")
+    if row.status == "new" and row.prev_value != "":
+        raise ValueError(f"new row must have empty prev_value ({row.person_id} {row.day})")
+    if row.status == "revised" and (row.prev_value == "" or row.prev_value == row.value):
+        raise ValueError(f"revised row needs a differing prev_value ({row.person_id} {row.day})")
+
+
+def write_vintage(
+    source: str,
+    retrieved: date,
+    rows: list[VintageRow],
+    raw: list[dict] | None = None,
+    v2_dir: Path | None = None,
+) -> Path | None:
+    """Append one vintage for ``source`` retrieved on ``retrieved``.
+
+    Returns the path written, the existing path when the same vintage
+    already holds identical bytes (idempotent re-run), or ``None`` when
+    ``rows`` is empty (no-op: nothing new to commit).
+    """
+    for row in rows:
+        _check_row(row)
+    if not rows:
+        return None
+    v2 = _v2(v2_dir)
+    month_dir = v2 / "vintages" / source / retrieved.strftime("%Y-%m")
+    first = month_dir / f"{retrieved.isoformat()}.csv.gz"
+    payload = [tuple(getattr(r, f) for f in ("person_id", "day", "value", "prev_value", "status")) for r in rows]
+    # Idempotency: same-day re-run with identical rows writes nothing.
+    if first.exists():
+        if _payload_matches(first, payload):
+            _ensure_manifest_entry(source, first, retrieved, raw or [], v2)
+            return first
+        n = 2
+        while (month_dir / f"{retrieved.isoformat()}.{n}.csv.gz").exists():
+            cand = month_dir / f"{retrieved.isoformat()}.{n}.csv.gz"
+            if _payload_matches(cand, payload):
+                _ensure_manifest_entry(source, cand, retrieved, raw or [], v2)
+                return cand
+            n += 1
+        target = month_dir / f"{retrieved.isoformat()}.{n}.csv.gz"
+    else:
+        target = first
+    write_csv_gz(target, VINTAGE_HEADER, payload)
+    _ensure_manifest_entry(source, target, retrieved, raw or [], v2)
+    return target
+
+
+def _payload_matches(path: Path, payload: list[tuple[str, ...]]) -> bool:
+    want = sorted(payload)
+    try:
+        rows = read_csv_gz(path)
+    except (OSError, EOFError):
+        return False
+    got = sorted(
+        tuple(r.get(f, "") for f in ("person_id", "date", "value", "prev_value", "status")) for r in rows
+    )
+    return got == want
+
+
+def manifest_path(source: str, v2_dir: Path | None = None) -> Path:
+    return _v2(v2_dir) / "manifest" / f"{source}.json"
+
+
+def load_manifest(source: str, v2_dir: Path | None = None) -> dict:
+    path = manifest_path(source, v2_dir)
+    if not path.exists():
+        return {"source": source, "vintages": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _save_manifest(source: str, manifest: dict, v2: Path) -> None:
+    path = v2 / "manifest" / f"{source}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(manifest, f, indent=2, sort_keys=True)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _vintage_rel(v2: Path, path: Path) -> str:
+    try:
+        return path.relative_to(v2).as_posix()
+    except ValueError:
+        return path.name
+
+
+def _ensure_manifest_entry(
+    source: str, path: Path, retrieved: date, raw: list[dict], v2: Path
+) -> dict:
+    """Create or refresh the manifest entry for ``path``. Returns the manifest."""
+    manifest = load_manifest(source, v2)
+    rel = _vintage_rel(v2, path)
+    rows = read_csv_gz(path)
+    days = sorted({r["date"] for r in rows}) if rows else []
+    entry = {
+        "file": rel,
+        "retrieved": retrieved.isoformat(),
+        "sha256": sha256_file(path),
+        "rows": len(rows),
+        "n_new": sum(1 for r in rows if r.get("status") == "new"),
+        "n_revised": sum(1 for r in rows if r.get("status") == "revised"),
+        "n_missing": sum(1 for r in rows if r.get("status") == "missing"),
+        "days": days[:1] + days[-1:] if days else [],
+        "raw": raw,
+    }
+    entries = [e for e in manifest.get("vintages", []) if e.get("file") != rel]
+    entries.append(entry)
+    entries.sort(key=lambda e: e.get("file", ""))
+    manifest["vintages"] = entries
+    _save_manifest(source, manifest, v2)
+    return manifest
+
+
+def verify_vintages(source: str, v2_dir: Path | None = None) -> list[str]:
+    """Check every committed vintage against the manifest. Returns errors ([] = ok)."""
+    v2 = _v2(v2_dir)
+    manifest = load_manifest(source, v2)
+    errors: list[str] = []
+    for entry in manifest.get("vintages", []):
+        rel = entry.get("file", "")
+        path = v2 / rel
+        if not path.exists():
+            errors.append(f"{rel}: file missing")
+            continue
+        if sha256_file(path) != entry.get("sha256"):
+            errors.append(f"{rel}: sha256 mismatch (vintage was edited or corrupted)")
+    for path in list_vintages(source, v2):
+        if _vintage_rel(v2, path) not in {e.get("file") for e in manifest.get("vintages", [])}:
+            errors.append(f"{_vintage_rel(v2, path)}: not recorded in manifest")
+    return errors
+
+
+def fold_vintages(
+    source: str,
+    v2_dir: Path | None = None,
+    policy: str = "latest",
+    as_of: date | None = None,
+) -> dict[tuple[str, str], str]:
+    """Fold vintages to current values: ``(person_id, date) -> value`` (raw strings).
+
+    ``policy="latest"`` applies revisions in retrieval order (a ``missing``
+    row deletes any earlier value); ``policy="first"`` keeps the first value
+    ever seen. ``as_of`` folds only vintages retrieved on or before that day.
+    """
+    if policy not in ("latest", "first"):
+        raise ValueError(f"unknown policy {policy!r} (want 'latest' or 'first')")
+    state: dict[tuple[str, str], str] = {}
+    for path in list_vintages(source, v2_dir):
+        parsed = _parse_vintage_name(path.name)
+        assert parsed is not None
+        if as_of is not None and parsed[0] > as_of:
+            continue
+        for r in read_csv_gz(path):
+            key = (r["person_id"], r["date"])
+            if r.get("status") == "missing":
+                if policy == "latest":
+                    state.pop(key, None)
+                continue
+            if policy == "first" and key in state:
+                continue
+            state[key] = r["value"]
+    return state
+
+
+def rebuild_derived(
+    source: str,
+    v2_dir: Path | None = None,
+    derived_dir: Path | None = None,
+    policy: str = "latest",
+) -> list[Path]:
+    """Rebuild observation-month partitions from vintages. Returns files written."""
+    folded = fold_vintages(source, v2_dir, policy)
+    by_month: dict[str, list[tuple[str, str, str]]] = {}
+    for (pid, day), value in folded.items():
+        by_month.setdefault(day[:7], []).append((pid, day, value))
+    out_dir = _derived(derived_dir) / "obs" / source
+    written: list[Path] = []
+    for month in sorted(by_month):
+        path = out_dir / f"{month}.csv.gz"
+        write_csv_gz(path, OBS_HEADER, by_month[month])
+        written.append(path)
+    return written
+
+
+def _derived_partitions(
+    source: str, derived_dir: Path | None, start: date, end: date
+) -> list[Path]:
+    base = _derived(derived_dir) / "obs" / source
+    if not base.is_dir():
+        return []
+    months = set()
+    y, m = start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        months.add(f"{y:04d}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return sorted(p for p in base.glob("*.csv.gz") if p.name[:7] in months)
+
+
+def has_v2(
+    source: str, v2_dir: Path | None = None, derived_dir: Path | None = None
+) -> bool:
+    """True when folded v2 state exists for ``source`` (derived or vintages)."""
+    base = _derived(derived_dir) / "obs" / source
+    if base.is_dir() and any(base.glob("*.csv.gz")):
+        return True
+    return bool(list_vintages(source, v2_dir))
+
+
+def load_observations(
+    source: str,
+    start: date,
+    end: date,
+    person_ids: list[str] | None = None,
+    v2_dir: Path | None = None,
+    derived_dir: Path | None = None,
+    policy: str = "latest",
+) -> list[Observation]:
+    """Observations for ``source`` with ``start <= date <= end`` from v2 state.
+
+    Reads the derived month partitions when present, else folds the vintages
+    directly. Values are parsed with ``float()`` exactly like the v1 reader,
+    so identical rows give identical ``Observation`` objects.
+    """
+    wanted = None if person_ids is None else set(person_ids)
+    parts = _derived_partitions(source, derived_dir, start, end)
+    rows: list[tuple[str, str, str]] = []  # (person_id, date, value)
+    if parts:
+        for part in parts:
+            for r in read_csv_gz(part):
+                rows.append((r["person_id"], r["date"], r["value"]))
+    else:
+        folded = fold_vintages(source, v2_dir, policy)
+        rows = [(pid, day, value) for (pid, day), value in folded.items()]
+    out: list[Observation] = []
+    for pid, day, value in rows:
+        if wanted is not None and pid not in wanted:
+            continue
+        d = date.fromisoformat(day)
+        if start <= d <= end and value not in ("", None):
+            out.append(Observation(pid, source, d, float(value)))
+    out.sort(key=lambda o: (o.date, o.person_id))
+    return out
+
+
+def seed_from_v1(
+    source: str,
+    v1_path: Path,
+    retrieved: date,
+    raw: list[dict] | None = None,
+    v2_dir: Path | None = None,
+) -> Path | None:
+    """Seed v2 from a v1 snapshot: one vintage with every row ``status=new``.
+
+    Value strings are copied verbatim, so the folded state is exactly the v1
+    content. Returns the vintage path (or ``None`` for an empty snapshot).
+    """
+    rows = [
+        VintageRow(r["person_id"], r["date"], r["value"], "", "new")
+        for r in read_csv_gz(v1_path)
+        if r.get("value") not in ("", None)
+    ]
+    return write_vintage(source, retrieved, rows, raw, v2_dir)
