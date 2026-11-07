@@ -1,6 +1,6 @@
 # W4 + W11: kinds of counts and their weights (research)
 
-Status: research only, written 2026-11-07. Nothing here is decided. The owner decides the taxonomy
+Status: research only, written 2026-11-07; citations audited 2026-11-07 (logbook/rv-w4-weights.md). Nothing here is decided. The owner decides the taxonomy
 and the weighting scheme (ROADMAP-v2.md, W4 decision gate); answers go in `decisions/weights.md`.
 No code, METHOD.md or scoring was changed.
 
@@ -17,8 +17,7 @@ share, so adding more platforms of a kind, real or fake, never adds weight to th
 ## Taxonomy
 
 Prior art: altmetrics already sorts attention counts into kinds. PlumX uses five categories
-(Citations, Usage, Captures, Mentions, Social Media), with views, downloads and plays under Usage,
-news and blog posts under Mentions, and shares, likes and comments under Social Media [11]. The
+(Citations, Usage, Captures, Mentions, Social Media), with clicks, downloads, views and video plays under Usage, news media and blog posts under Mentions, and shares, likes and comments under Social Media [11]. The
 taxonomy below follows the same idea, adapted to people rather than papers. Composite-index
 guidance says weights should follow a stated framework of dimensions [12][13], and the UN Human
 Development Index is a well-known example: three dimensions with equal weight, where the
@@ -31,15 +30,15 @@ creating accounts (still possible, but costlier; a Sybil attack in Douceur's sen
 
 | Type | What it measures | People or actions | Example platforms (v1/v2 sources in **bold**) |
 |---|---|---|---|
-| **Consumption** (flow) | someone looked at / listened to / searched for the person | Mostly **actions**. Wikipedia pageviews count page requests, with an `agent` filter to separate users from spiders/automated traffic [1]. Wikimedia's people-like count is "unique devices", which is published per project, not per article, and counts devices, not people [2]. YouTube `viewCount` is "the number of times the video has been viewed" (actions) [9]. Google Trends is a share of all searches scaled to 0–100, not a count [10][19][20]. | **Wikipedia pageviews** (`wikipedia`) [1]; YouTube views [9]; Google Trends [10] |
-| **Mentions** (flow) | someone wrote about the person | **Actions** (articles, posts). GDELT DOC 2.0 returns article counts/volume for a query [4]; Bluesky `searchPosts` counts matching posts [5]; HN Algolia search counts stories and comments [6]; CC-NEWS is a crawl of news articles [8] (v1 plugin counts distinct article URLs, METHOD.md "Sources"). Exception: the Mastodon tag history reports both `uses` and `accounts` per day [7]; the v2 plugin uses `accounts`, so that source counts **people** (METHOD.md "Sources"). | **GDELT** (`gdelt`) [4], **Bluesky** (`bluesky`, the third v1 source; logbook/2026-11-05-build-source-third.md) [5], **Hacker News** (`hackernews`) [6], **Mastodon** (`mastodon`) [7], **CC-NEWS** (`ccnews`) [8] |
-| **Engagement** (flow) | someone reacted to content about/by the person | Mixed. YouTube `likeCount` is "the number of users who have indicated that they liked the video" (**people**), while `commentCount` is "the number of comments" (**actions**) [9]. PlumX puts shares, likes and comments in its Social Media category [11]. | YouTube likes/comments [9]; none in v1 |
-| **Creation** (flow) | someone made something about the person (edit, upload, fan page) | **Actions**. The Wikimedia Analytics API serves daily edits per page, filterable by editor type (e.g. registered non-bot users) [3]. | Wikipedia edits per article [3]; none in v1 |
+| **Consumption** (flow) | someone looked at / listened to / searched for the person | Mostly **actions**. Wikipedia pageviews count page requests ("Get number of page views for a page"), split by agent: self-identified bots are `spider`, heuristically detected bots are `automated` [1]. Wikimedia's people-like count is "unique devices", which is published per project, not per article, and counts devices, not people [2]. YouTube `viewCount` is "the number of times the video has been viewed" (actions) [9]. Google Trends is scaled 0–100 "based on a topic's proportion to all searches on all topics", not a count [10]; values are relative and rounded to integers [19][20]. | **Wikipedia pageviews** (`wikipedia`) [1]; YouTube views [9]; Google Trends [10] |
+| **Mentions** (flow) | someone wrote about the person | **Actions** (articles, posts). GDELT DOC 2.0 returns, per query, coverage volume as a share of all monitored articles (`TimelineVol`) or "the actual number of distinct articles" (`TimelineVolRaw`) [4]; Bluesky `searchPosts` returns matching posts plus an optional `hitsTotal`, "Count of search hits. Optional, may be rounded/truncated" [21] (endpoint page: [5]); HN Algolia search filters by `story`/`comment` tags and returns `nbHits` [6]; CC-NEWS contains "news articles from news sites all over the world" [8] (v1 plugin counts distinct article URLs, METHOD.md "Sources"). Exception: the Mastodon tag history reports per day both `uses` ("the counted usage of the tag") and `accounts` ("the total of accounts using the tag") [7]; the v2 plugin uses `accounts`, so that source counts **people** (METHOD.md "Sources"). | **GDELT** (`gdelt`) [4], **Bluesky** (`bluesky`, the third v1 source; logbook/2026-11-05-build-source-third.md) [5], **Hacker News** (`hackernews`) [6], **Mastodon** (`mastodon`) [7], **CC-NEWS** (`ccnews`) [8] |
+| **Engagement** (flow) | someone reacted to content about/by the person | Mixed. YouTube `likeCount` is "the number of users who have indicated that they liked the video" (**people**), while `commentCount` is "the number of comments for the video" (**actions**) [9]. PlumX puts shares, likes and comments in its Social Media category [11]. | YouTube likes/comments [9]; none in v1 |
+| **Creation** (flow) | someone made something about the person (edit, upload, fan page) | **Actions**. The Wikimedia Analytics API serves daily edits to a page, filterable by editor type; its own example counts "only changes made by registered users that are not bots" (`/metrics/edits/per-page/…/user/daily/…`) [3]. | Wikipedia edits per article [3]; none in v1 |
 | **Following** (stock) | how many accounts subscribe to the person | **People** (accounts). A stock: it is the running total of past follows, not today's attention. **Assumption:** a stock should enter as its daily change (a flow), or not at all, because a stock changes little day to day and would mostly re-rank by past fame; this needs owner input (Question 2). | follower/subscriber counts (YouTube channels, Bluesky, Mastodon profiles); none in v1 |
 
 Observations:
 
-* **All seven committed sources sit in two types.** Wikipedia is consumption. GDELT, Bluesky,
+* **All six committed sources sit in two types** (`popindex/sources/` has six plugins: `wikipedia`, `gdelt`, `bluesky`, `hackernews`, `mastodon`, `ccnews`; an earlier draft said seven). Wikipedia is consumption. GDELT, Bluesky,
   Hacker News, Mastodon and CC-NEWS are all mentions (METHOD.md "Sources"). Engagement, creation and
   following are empty today. Any type-weight scheme therefore, at first, mostly decides one number:
   how much Wikipedia counts against all the mention sources together.
@@ -61,9 +60,9 @@ Three weights have to be set: (1) each type's share, (2) how a type's share is s
 platforms, and (3) for flows vs stocks, whether a type is used at all. This section is about (1),
 type shares. Composite-index practice lists equal weights, statistical weights (principal
 components / factor analysis, data envelopment analysis, regression) and participatory weights
-(budget allocation, analytic hierarchy process) [12][13]. The OECD/JRC handbook notes that "weights
-are essentially value judgements" whatever method is used, that equal weighting is the most common
-choice, and that equal weights on correlated indicators double-count what they share [12].
+(budget allocation, analytic hierarchy process) [12][13]. The OECD/JRC handbook notes that "regardless of which method is used, weights
+are essentially value judgements", that "most composite indicators rely on equal weighting" (p. 31),
+and that equal weights on highly correlated indicators introduce "an element of double counting" (p. 32) [12].
 
 ### Option A: fixed by rule (owner sets the numbers once)
 
@@ -77,7 +76,7 @@ idea [12].
 * *Arbitrage-free:* fixed numbers cannot be gamed day to day. The risk is the choice itself: if the
   numbers are picked after looking at how the ranking or the YouGov correlation changes, they are
   tuned to the benchmark, and the benchmark stops being an outside check (Goodhart's law: "when a
-  measure becomes a target, it ceases to be a good measure" [18]).
+  measure becomes a target, it ceases to be a good measure", Strathern's phrasing of Goodhart [18]).
 * *Gaming / benchmark tuning:* low gaming risk, high tuning risk unless the numbers are fixed
   before any results are seen.
 
@@ -85,10 +84,11 @@ idea [12].
 
 Every type that has at least one admitted platform gets the same share.
 
-* *Simple:* the simplest; "each kind of attention counts the same". Equal weighting is the most
-  common scheme in composite indicators because it is easy to communicate and needs no agreement
-  on importance [13]. Dawes found unit (equal) weighting "quite robust" for prediction; in his
-  admissions example equal weights beat regression weights cross-validated on half the sample [15].
+* *Simple:* the simplest; "each kind of attention counts the same". "Equal weighting is the most common scheme appearing in composite indicators"; the JRC slides list
+  its reasons as "simple and easy to communicate", no prior knowledge of importance, and "no agreement between
+  stakeholders" [13]. Dawes found "unit (i.e., equal) weighting is quite robust" for prediction; in his
+  graduate-admissions example the equal-weight composite correlated .48 with later faculty ratings,
+  "higher than that obtained upon cross-validating the weights obtained from half the sample" [15].
 * *Scalable:* yes. A new type joins automatically at 1/T with no number to choose.
 * *Arbitrage-free:* no free parameter to tune. Two caveats. (i) Creating a new populated *type*
   changes every type's share, so type admission must be reviewed as carefully as source admission.
@@ -103,8 +103,8 @@ Every type that has at least one admitted platform gets the same share.
 
 A procedure is written down and frozen before anyone looks at its output, for example "type shares
 are the loadings of the first principal component of the type scores over the trailing 365 days"
-or "inverse-variance weights". Pre-registration means posting a time-stamped, read-only plan before
-analysis [17]. The handbook lists PCA/factor analysis weights as a standard statistical route [12].
+or "inverse-variance weights". Pre-registration is "posting a time-stamped, read-only version of your study plan to a public
+repository before beginning data collection or analysis" [17]. The handbook lists PCA/factor analysis weights as a standard statistical route (section 6.1) [12].
 
 * *Simple:* the idea is simple to state; the numbers are not explainable in a sentence.
 * *Scalable:* yes, the procedure re-runs as types and platforms are added.
@@ -120,7 +120,7 @@ analysis [17]. The handbook lists PCA/factor analysis weights as a standard stat
 
 ### Summary
 
-| | Simple | Scalable | Hard to game | Hard to tune to a benchmark |
+| | Simple | Scalable | Hard to game (arbitrage-free) | Hard to tune to a benchmark |
 |---|---|---|---|---|
 | A fixed by rule | yes | needs a number per new type | yes | only if fixed before results are seen |
 | B equal per type | yes (most) | yes | yes | yes, apart from choosing the type list |
@@ -133,8 +133,8 @@ share. A platform's share is the type's share divided among the platforms in it.
 is a copy, split or sub-feed of a platform shares that platform's slot. Adding a source never
 increases its type's total; it can only re-divide the type among its members. The UN HDI does the
 first step the same way: education's two indicators are averaged into one dimension index before
-the three dimensions are combined [14]; the OECD/JRC handbook warns that weighting variables
-equally *without* grouping lets dimensions with more variables get more weight [12].
+the three dimensions are combined [14]; the OECD/JRC handbook warns that equal weights on the
+variables give "the dimensions grouping the larger number of variables … higher weight" (p. 31) [12].
 
 **Worked example** (illustrative numbers, rule B, two types).
 
@@ -167,7 +167,8 @@ rule:
    have 3 slots and P's score would be 0.400 + 1/6 · (0.60 + mean(0.40, 0.95, 0.95, 0.95) + 0.20) =
    0.400 + 1/6 · 1.6125 = **0.669**; the lie is then bounded to one platform's slot (1/6).
 3. **Admission** is the only defence against fakes that claim to be new, independent operators:
-   without a trusted authority, Sybil identities are always possible [16]. This matches v1's own
+   "without a logically centralized authority, Sybil attacks are always possible except under extreme
+   and unrealistic assumptions" [16]. This matches v1's own
    "Sybil majority" known limit (METHOD.md, Known limits).
 
 ## Replacing v1 co-movement
@@ -206,9 +207,16 @@ platform scores, giving each platform its share of the vote." would be replaced 
 > of the score, and the platforms of one kind split that share, so adding platforms never adds
 > weight to a kind.
 
-The full Definition must stay ≤120 words (tests/acceptance/test_simple.py); this replaces about
-the same number of words it removes. **Assumption:** word count not yet checked against the final
-text.
+**Word limit (checked 2026-11-07 by the reviewer).** The full Definition must stay ≤120 words
+(tests/acceptance/test_simple.py). Today it is 112 words. The draft above replaces 36 words with 55,
+giving **131 words, which fails the frozen test**. A shorter draft that fits (39 words, Definition
+115 words):
+
+> Each platform's numbers belong to one kind of attention, such as views or written mentions. Each
+> kind counts equally; platforms of one kind split its share, so adding platforms never adds weight.
+> A person's day score blends these shares.
+
+The owner should approve one of these or another wording that keeps the total ≤120 words.
 
 ## Recommendation
 
@@ -241,7 +249,7 @@ are recorded before any results are run.
    Mastodon), giving three populated types today;
    (c) fewer types (e.g. consumption vs everything else).
    Trade-off: (b) lowers Wikipedia's share from 1/2 to 1/3 and treats journalists and the public as
-   separate audiences; (a) is closest to the roadmap. *Recommendation: (b)*, because news and
+   separate audiences; (a) is the list in ROADMAP-v2.md W4. *Recommendation: (b)*, because news and
    public posts are different audiences, but either is defensible.
 2. **Stocks.** How do following/subscriber counts enter?
    (a) not at all; (b) as daily change (new followers per day) inside the following type;
@@ -261,30 +269,34 @@ are recorded before any results are run.
    platforms, or keep it as a 0/1 gate (weight 0 if a platform's ranking is negatively correlated
    with everyone else)? *Recommendation:* drop it, because a gate driven by data is again a lever
    (R2-1); move the check to admission review.
-7. **Definition.** Approve the replacement wording in "Replacing v1 co-movement", or edit it.
+7. **Definition.** Which replacement wording? (a) the shorter 39-word draft in "Replacing v1
+   co-movement" (Definition becomes 115 words, passes the frozen ≤120 test); (b) the longer draft
+   (131 words, fails the test, so it would need other sentences cut); (c) your own wording.
+   *Recommendation: (a).*
 
 ## Sources
 
-1. Wikimedia Analytics API, Page views reference (per-article pageviews, `agent` = user/spider/automated): https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html
+1. Wikimedia Analytics API, Page views concept page ("Spiders and automated traffic": self-identified bots → `spider`, heuristic → `automated`): https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/concepts/page-views.html ; endpoint list incl. "Get number of page views for a page": https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html
 2. Meta-Wiki, Research:Unique devices (devices counted as a proxy for users, per project): https://meta.wikimedia.org/wiki/Research:Unique_Devices
-3. Wikimedia Analytics API, Edit analytics reference (edits per page, by editor type): https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/edits.html
+3. Wikimedia Analytics API, Page metrics examples ("Number of edits": daily edits to one article, `user` = registered non-bot editors): https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/examples/page-metrics.html ; endpoint list incl. "Get number of edits to a page": https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/edits.html
 4. GDELT Project blog, "GDELT DOC 2.0 API debuts": https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
-5. Bluesky API docs, `app.bsky.feed.searchPosts`: https://docs.bsky.app/docs/api/app-bsky-feed-search-posts
+5. Bluesky API docs, `app.bsky.feed.searchPosts` (endpoint page; field text is rendered by script, so see [21]): https://docs.bsky.app/docs/api/app-bsky-feed-search-posts
 6. HN Search API (Algolia): https://hn.algolia.com/api
 7. Mastodon docs, Tag entity (`history[].uses` and `history[].accounts` per day): https://docs.joinmastodon.org/entities/Tag/
 8. Common Crawl blog, "News Dataset Available": https://commoncrawl.org/blog/news-dataset-available
 9. YouTube Data API, Videos resource (`statistics.viewCount`, `likeCount`, `commentCount`): https://developers.google.com/youtube/v3/docs/videos
 10. Google Trends Help, "FAQ about Google Trends data" (normalised, scaled 0–100): https://support.google.com/trends/answer/4365533?hl=en
 11. Elsevier, PlumX Metrics (five categories: Citations, Usage, Captures, Mentions, Social Media): https://www.elsevier.com/insights/metrics/plumx
-12. OECD/EC-JRC (2008), Handbook on Constructing Composite Indicators: Methodology and User Guide: https://www.oecd.org/en/publications/handbook-on-constructing-composite-indicators-methodology-and-user-guide_9789264043466-en.html (the page returned HTTP 403 to a scripted check on 2026-11-07; quoted text read via a search-engine copy)
+12. OECD/EC-JRC (2008), Handbook on Constructing Composite Indicators: Methodology and User Guide. Full text (JRC PDF, quotes checked on pp. 31–32 and section 6): https://knowledge-for-policy.ec.europa.eu/sites/default/files/jrc47008_handbook_final.pdf (OECD publication ISBN 978-92-64-04345-9; the OECD landing page blocks scripted access, so the JRC full text is the cited copy)
 13. EC-JRC COIN, Step 5 "Weighting" training slides (equal weights the most common scheme; statistical and participatory alternatives): https://knowledge4policy.ec.europa.eu/sites/default/files/COIN_step_05_Kovacic_va.pdf
 14. UNDP, Human Development Report 2020 Technical Notes (HDI = geometric mean of three dimension indices; education = mean of two indicators): https://hdr.undp.org/sites/default/files/data/2020/hdr2020_technical_notes.pdf
 15. Dawes, R. M. (1979), "The Robust Beauty of Improper Linear Models in Decision Making", American Psychologist 34(7): https://www.cmu.edu/dietrich/sds/docs/dawes/the-robust-beauty-of-improper-linear-models-in-decision-making.pdf
-16. Douceur, J. R. (2002), "The Sybil Attack", IPTPS: https://www.microsoft.com/en-us/research/publication/the-sybil-attack/
+16. Douceur, J. R. (2002), "The Sybil Attack", IPTPS (full-text PDF; quote is from the abstract, checked 2026-11-07): https://www.freehaven.net/anonbib/cache/sybil.pdf ; publisher page: https://link.springer.com/chapter/10.1007/3-540-45748-8_24
 17. Center for Open Science, "Choosing the Right Preregistration Template" (definition of preregistration): https://www.cos.io/blog/choosing-preregistration-template-guide-for-researchers
-18. Wikipedia, "Goodhart's law": https://en.wikipedia.org/wiki/Goodhart%27s_law
-19. West et al., "Calibration of Google Trends Time Series" (G-TAB; Trends values are relative and rounded): https://arxiv.org/abs/2007.13861
-20. Google News Initiative, "Basics of Google Trends" (values are indexed 1–100, not absolute volume): https://newsinitiative.withgoogle.com/resources/trainings/basics-of-google-trends
+18. Wikipedia, "Goodhart's law" (the quoted wording is Strathern's generalisation, as the article explains): https://en.wikipedia.org/wiki/Goodhart%27s_law
+19. West, R. (2020), "Calibration of Google Trends Time Series" (G-TAB; values "normalized to the range from 0 to 100 and rounded to integer precision"): https://arxiv.org/abs/2007.13861
+20. Google News Initiative, "Basics of Google Trends" (values "do not represent absolute search volume … indexed on a scale from 1-100"): https://newsinitiative.withgoogle.com/resources/trainings/basics-of-google-trends
+21. Bluesky atproto lexicon `packages/api/lexicons/app/bsky/feed/searchPosts.json` (output requires `posts`; optional `hitsTotal`, described as "Count of search hits. Optional, may be rounded/truncated, and may not be possible to paginate through all hits."; re-checked 2026-11-07, HTTP 200): https://github.com/bluesky-social/atproto/blob/main/packages/api/lexicons/app/bsky/feed/searchPosts.json
 
 Internal references (not URLs): METHOD.md (Definition, Steps 1–5, Known limits, Sources table);
 redteam/REPORT.md (R2-1, R2-2, attacks 2 and 8); research/v2/redteam-fixes/rt-split-floor.md and
