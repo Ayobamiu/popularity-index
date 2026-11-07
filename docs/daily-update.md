@@ -102,6 +102,15 @@ cleanly:
    stopped.
 3. On success the progress file `data/v2/runs/<D>.progress.json` is deleted.
    Its presence means "this date still has work to do".
+4. A kill *between* the commit steps (vintage file → manifest entry → derived
+   partitions) is healed by the next run too. Any vintage missing from its
+   manifest is recorded again (`recovered: true`, listed as
+   `repaired_manifest` in the run report), and derived partitions whose
+   `_stamp.json` doesn't match the vintages on disk are rebuilt before
+   scoring (red team R2, `redteam/round2/rt-late-data.md`, E1/E2).
+5. A run dated before the newest vintage of any source is refused
+   (`UpdateError`, nothing written). It would rewrite `--as-of` history.
+   Re-running the same date is fine.
 
 There is deliberately no `--deadline`/partial commit: a source with
 incomplete units is skipped for that run and retried on the next one.

@@ -323,3 +323,10 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   `month_change`: one platform-day on day D gives +0.297 (#175 → #8 by month_change), and withholding
   on D−30 gives +0.221. The period score holds (≤ 1/90 per platform-day). The fix (30-day window
   means) is pending an owner decision. The bound is in `tests/redteam/test_r2_month_end_pump.py`.
+* Late data and backfill games against the daily update (round-2 A7; extends attack 9).
+  **Attacked in round 2:** [round2/rt-late-data.md](round2/rt-late-data.md). As-of reproducibility
+  and immutable vintages hold. Three update/storage holes are fixed: an orphan vintage after a kill,
+  stale derived partitions after a kill (the published scores disagreed with `--as-of`), and
+  backdated runs that rewrote as-of history. Still open, pending an owner decision: duplicated rows
+  are summed, and partial days count absent people as 0. Tests:
+  `tests/redteam/test_r2_late_data.py`.

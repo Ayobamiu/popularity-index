@@ -473,7 +473,112 @@ def rebuild_derived(
         path = out_dir / f"{month}.csv.gz"
         write_csv_gz(path, OBS_HEADER, by_month[month])
         written.append(path)
+    # Stamp last (atomically): a run killed before this line leaves a stale
+    # or missing stamp, so the next run rebuilds instead of trusting stale
+    # partitions (red team R2 rt-late-data, attack E2).
+    _write_stamp(out_dir / STAMP_NAME, _vintage_fingerprint(source, v2_dir, policy))
     return written
+
+
+STAMP_NAME = "_stamp.json"
+
+
+def _vintage_fingerprint(source: str, v2_dir: Path | None, policy: str) -> dict:
+    v2 = _v2(v2_dir)
+    return {
+        "policy": policy,
+        "vintages": [[_vintage_rel(v2, p), sha256_file(p)] for p in list_vintages(source, v2)],
+    }
+
+
+def _write_stamp(path: Path, stamp: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(stamp, f, indent=2, sort_keys=True)
+            f.write("\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def derived_fresh(
+    source: str,
+    v2_dir: Path | None = None,
+    derived_dir: Path | None = None,
+    policy: str = "latest",
+) -> bool:
+    """True when the derived partitions were rebuilt from exactly the current vintages.
+
+    Compares the stamp written by :func:`rebuild_derived` with the vintage
+    files on disk (name + sha256) and the fold policy. Missing stamp = stale.
+    """
+    path = _derived(derived_dir) / "obs" / source / STAMP_NAME
+    try:
+        stamp = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return stamp == _vintage_fingerprint(source, v2_dir, policy)
+
+
+def ensure_derived_fresh(
+    source: str,
+    v2_dir: Path | None = None,
+    derived_dir: Path | None = None,
+    policy: str = "latest",
+) -> bool:
+    """Rebuild derived partitions when stale. Returns True when a rebuild ran."""
+    if not list_vintages(source, v2_dir) or derived_fresh(source, v2_dir, derived_dir, policy):
+        return False
+    base = _derived(derived_dir) / "obs" / source
+    if base.is_dir():  # drop partitions for months the fold no longer has
+        for old in base.glob("*.csv.gz"):
+            old.unlink()
+    rebuild_derived(source, v2_dir, derived_dir, policy)
+    return True
+
+
+def repair_manifest(source: str, v2_dir: Path | None = None) -> list[str]:
+    """Record vintages that exist on disk but not in the manifest.
+
+    A run killed between the vintage write and the manifest write leaves an
+    orphan: its rows are already folded, so a resumed run diffs to nothing
+    and would never record it (red team R2 rt-late-data, attack E1). The
+    entry is rebuilt from the file itself; the raw-cache provenance of the
+    killed run is lost, so ``raw`` is ``[]`` and ``recovered`` is true.
+    Returns the repaired relative paths.
+    """
+    v2 = _v2(v2_dir)
+    known = {e.get("file") for e in load_manifest(source, v2).get("vintages", [])}
+    repaired: list[str] = []
+    for path in list_vintages(source, v2):
+        rel = _vintage_rel(v2, path)
+        if rel in known:
+            continue
+        parsed = _parse_vintage_name(path.name)
+        assert parsed is not None
+        manifest = _ensure_manifest_entry(source, path, parsed[0], [], v2)
+        for e in manifest["vintages"]:
+            if e.get("file") == rel:
+                e["recovered"] = True
+        _save_manifest(source, manifest, v2)
+        repaired.append(rel)
+    return repaired
+
+
+def latest_retrieved(source: str, v2_dir: Path | None = None) -> date | None:
+    """Retrieval date of the newest vintage for ``source`` (None when none)."""
+    paths = list_vintages(source, v2_dir)
+    if not paths:
+        return None
+    parsed = _parse_vintage_name(paths[-1].name)
+    assert parsed is not None
+    return parsed[0]
 
 
 def _months_in_range(start: date, end: date) -> set[str]:

@@ -384,6 +384,9 @@ def _recompute(
     start, end = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
     obs = []
     for name in names:
+        # A run killed between a vintage write and its derived rebuild leaves
+        # stale partitions that a resumed run (empty diff) would never refresh.
+        storage.ensure_derived_fresh(name, v2, derived, policy)
         obs.extend(storage.load_observations(name, start, end, None, v2, derived, policy))
     daily = daily_scores(obs)
     rows = sorted(
@@ -491,6 +494,16 @@ def run(
         people_path = candidate if candidate.exists() else None
     elif people_path is not None:
         people_path = Path(people_path)
+    # Backdated runs would append vintages dated before already-published
+    # ones and silently rewrite `--as-of` history (red team R2 rt-late-data,
+    # attack F2), so refuse them. Same-day re-runs stay allowed (idempotent).
+    for name in sorted(set(sources) | _present_sources(v2)):
+        newest = storage.latest_retrieved(name, v2)
+        if newest is not None and today < newest:
+            raise UpdateError(
+                f"refusing backdated run for {today.isoformat()}: {name} already has a "
+                f"vintage retrieved {newest.isoformat()} (would rewrite as-of history)"
+            )
     started = datetime.now(timezone.utc).isoformat()
     plan: dict[str, list[str]] = {}
     fetched_plan: dict[str, list[str]] = {}
@@ -505,6 +518,7 @@ def run(
         if cap is not None:
             due = min(due, cap)
         seeded = _seed_if_empty(src, v2, today)
+        repaired = storage.repair_manifest(name, v2)  # orphan from a killed run
         folded = storage.fold_vintages(name, v2, policy=policy)
         stored_days = {day for _, day in folded}
         last_stored = max((date.fromisoformat(d) for d in stored_days), default=None)
@@ -515,6 +529,8 @@ def run(
             "due": due.isoformat(),
             "seeded": seeded is not None,
         }
+        if repaired:
+            entry["repaired_manifest"] = repaired
         if not targets:
             entry.update(
                 {
