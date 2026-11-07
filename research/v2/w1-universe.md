@@ -16,7 +16,7 @@ All three rules are mechanical: the same test applies to everyone and no editor 
 
 **What it is.** Each day, admit every human that a platform puts on its own "most attention" list:
 - the Wikimedia Pageviews `top` endpoint, which returns the 1,000 most-viewed articles of one project for one day [4][5];
-- person names that GDELT's Global Knowledge Graph (GKG) extracts from news. The `V1PERSONS` field lists every person name found in each article [9], and GDELT updates every 15 minutes [12].
+- person names that GDELT's Global Knowledge Graph (GKG) extracts from news. The `V1PERSONS` field lists every person name found in each article [9], and the GKG updates every 15 minutes [11].
 
 **Size (measured).**
 - *Wikipedia top lists.* Command: `python3 -I research/scripts/w1_measure_top.py 2026-11-04 OUT.json en de fr es ja ru zh pt it ar fa hi id tr ko sw ha yo bn vi pl uk he th`. The script fetches each wiki's top-1000 list for 2026-11-04, maps titles to Wikidata QIDs with `action=query&prop=pageprops&ppprop=wikibase_item`, and keeps QIDs with `wdt:P31 wd:Q5` (instance of human [14]) through the QLever Wikidata SPARQL endpoint [15]. Results: 21 Wikipedias returned a list. `ar`, `sw` and `vi` returned HTTP 404 for 2026-11-04 ("not loaded yet", checked again with curl on 2026-11-07) and were skipped. Small wikis can return fewer than 1,000 articles (Hausa 650, Yoruba 320). Why was not checked [UNVERIFIED]. The last column shows the views of the last listed article:
@@ -46,8 +46,9 @@ All three rules are mechanical: the same test applies to everyone and no editor 
   | th | 1000 | 496 | 122 | 73 |
 
   Across these 21 lists, **7,733 distinct humans** were surfaced on one day. 1,501 of them (19%) have no English Wikipedia article. A list ends at 10,002 daily views on English, about 1,000 on German, French and Russian, and only 3–4 views on Yoruba and Hausa (last column of the table). Every open Wikipedia publishes such a list: 348 editions are open, counted from `curl 'https://meta.wikimedia.org/w/api.php?action=sitematrix&format=json'` (sites with code `wiki` and no `closed` flag). The daily union over all 348 will be larger than the 21-wiki figure, but it was not measured. Of the 19 lists with ≥950 articles, 35% (Hindi, Persian) to 68% (Japanese) of entries are humans (table).
+  - Review re-run (later on 2026-11-07, same command): the 21 rows above reproduced exactly, and `ar`, `sw` and `vi` had loaded by then. Arabic: 995 articles, 586 humans, 60 without an English article, last entry 237 views. Swahili: 970, 200, 37, 5 views. Vietnamese: 996, 424, 80, 110 views. The union over all 24 wikis is **8,593 distinct humans**, 1,674 (19%) of them without an English article.
   - Note: Wikimedia's data lags by wiki. On 2026-11-07, `ru.wikipedia` had no list for 2026-11-05 yet (HTTP 404, "the project you asked for is not loaded yet"), but did have one for 2026-11-04. So the measurement uses 2026-11-04.
-- *GDELT person names.* Twelve English GKG files for 2026-11-06 (one 15-minute file every two hours, i.e. 1/8 of the day) were fetched with `curl -s -A popindex-research/0.2 -o e_$h.zip https://data.gdeltproject.org/gdeltv2/20261106${h}0000.gkg.csv.zip` for `h` in 00, 02, …, 22, then unzipped. Counting the distinct lower-cased names in column 12 (`V1PERSONS`, split on `;`) gives:
+- *GDELT person names.* Twelve English GKG files for 2026-11-06 (one 15-minute file every two hours, i.e. 1/8 of the day) were fetched with `curl -s -A popindex-research/0.2 -o e_$h.zip https://data.gdeltproject.org/gdeltv2/20261106${h}0000.gkg.csv.zip` for `h` in 00, 02, …, 22 (file naming as in GDELT's update index [24]), then unzipped. Counting the distinct lower-cased names in column 12 (`V1PERSONS`, split on `;`) gives:
   - 14,208 articles and **24,375 distinct names**;
   - 5,704 names in ≥2 articles, 1,645 in ≥5 and 226 in ≥20.
   - One translingual (non-English) file (`20261106120000.translation.gkg.csv.zip`) held 3,027 articles and 1,444 distinct names.
@@ -58,10 +59,10 @@ All three rules are mechanical: the same test applies to everyone and no editor 
 - Wikipedia: one HTTP request per wiki per day for the list, plus about 20 `pageprops` requests (50 titles each) to map titles to QIDs, plus one SPARQL query. The 21-wiki run took about 5 minutes of sequential API calls (wall clock, after switching `pageprops` to POST). Wikimedia asks for a descriptive User-Agent [23].
 - GDELT: the 12 sampled English zip files were 60.9 MB (`ls -l e_*.zip | awk '{s+=$5} END {print s}'` → 60937282). A full English day (96 files) is therefore about 8 × 60.9 MB ≈ 0.49 GB of download (an extrapolation, not measured), parsed by streaming.
 
-**People outside the West / without English pages.** Each language edition publishes its own top list [4], so a person famous only on Hausa, Bengali or Persian Wikipedia can get in through that edition's list. That edition's bar is much lower in absolute views (see the table). The GKG translates news from 65 languages [11], and its name extractor was "specially designed to recognize the African, Asian, and Middle Eastern names" [9]. In the sample, the one translingual file held more articles than an average English file (3,027 vs. 14,208 / 12 ≈ 1,184), but it yielded fewer distinct names per article (1,444 names from 3,027 articles, vs. 24,375 from 14,208 English articles). Whether that comes from translation or from extraction was not checked [UNVERIFIED].
+**People outside the West / without English pages.** Each language edition publishes its own top list [4], so a person famous only on Hausa, Bengali or Persian Wikipedia can get in through that edition's list. That edition's bar is much lower in absolute views (see the table). GDELT monitors news in over 100 languages [12] and translates news from 65 of them in real time [11], and its name extractor was "specially designed to recognize the African, Asian, and Middle Eastern names" [9]. In the sample, the one translingual file held more articles than an average English file (3,027 vs. 14,208 / 12 ≈ 1,184), but it yielded fewer distinct names per article (1,444 names from 3,027 articles, vs. 24,375 from 14,208 English articles). Whether that comes from translation or from extraction was not checked [UNVERIFIED].
 
 **How it can be gamed.**
-- *Wikipedia top list:* buy views to an article to push it onto a small wiki's list, where the bar is very low: on 2026-11-04 the last entries on Yoruba and Hausa had 3 and 4 views (table above). Wikimedia's automated-traffic detection already removes traffic it flags as "automated" from the `top` lists [6]. It reclassifies about 5% of user pageviews as automated, and the share varies by site [7]. Human editors of the English "Top 25 Report" still remove entries whose mobile share is near 0% or 100% [8], so some bot traffic gets through the automatic filter.
+- *Wikipedia top list:* buy views to an article to push it onto a small wiki's list, where the bar is very low: on 2026-11-04 the last entries on Yoruba and Hausa had 3 and 4 views (table above). Wikimedia's automated-traffic detection already removes traffic it flags as "automated" from the `top` lists [6]. When the filter was introduced (May 2020) it cut pageviews labelled "user" by about 5.6% over a month, and the share varied by site: 8–10% on English Wikipedia, under 1% on Japanese [6]. (The detection system is documented on Wikitech [7]; that page now describes its successor, KAPOW, and gives no percentage.) Human editors of the English "Top 25 Report" still judge views as non-human when an article's mobile share is near 0% or 100% [8]. That they still need to do this suggests some bot traffic gets through the automatic filter (an inference, not measured).
 - *GDELT:* publish press releases or low-quality sites that mention a name. Any name string in any monitored article gets in, so entry is nearly free.
 - Rule (a) needs a *persistence* rule (e.g. "stays in once surfaced") or the universe changes daily. A daily-changing universe makes v1's within-universe percentile move for everyone (see the next section).
 
@@ -200,13 +201,13 @@ The four options:
 3. ROADMAP-v2.md, this repository (W1, W5, owner quote). Repository file `ROADMAP-v2.md` (no public URL; the repo has no remote).
 4. Wikimedia Analytics API, "Project metrics: most-viewed pages (top 1000)". https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/examples/project-metrics.html
 5. Wikimedia analytics mailing list, Pageview API announcement ("the 1000 most viewed articles on any project, on any given day"). https://lists.wikimedia.org/hyperkitty/list/analytics@lists.wikimedia.org/message/33WHH4HI2BFC3A2OG3X7Q4ETYVMCWHOA
-6. Wikimedia analytics mailing list, "automated" marker: automated traffic excluded from "top" lists. https://lists.wikimedia.org/hyperkitty/list/analytics@lists.wikimedia.org/message/ZOWY55HROZOA52MC3LCZH433TQ5VDSCY
-7. Wikitech, Data Lake Traffic BotDetection (~5% of user pageviews reclassified as automated). https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/BotDetection
+6. Wikimedia analytics mailing list, "automated" marker: automated traffic excluded from "top" lists; ~5.6% reduction of "user" pageviews, 8–10% on English, <1% on Japanese. https://lists.wikimedia.org/hyperkitty/list/analytics@lists.wikimedia.org/message/ZOWY55HROZOA52MC3LCZH433TQ5VDSCY
+7. Wikitech, Data Lake Traffic BotDetection (now redirects to the KAPOW bot-detection page; no percentage given there). https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/BotDetection
 8. English Wikipedia, Top 25 Report/About (manual exclusion of non-human views by mobile share). https://en.wikipedia.org/wiki/Wikipedia:Top_25_Report/About
 9. GDELT GKG 2.1 Codebook (`V1PERSONS`; name recogniser designed for African, Asian and Middle Eastern names). https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf
 10. GDELT blog, "GKG Person Name Histogram 2015-2019" (77,641,688 distinct unnormalised names). https://blog.gdeltproject.org/gkg-person-name-histogram-2015-2019
 11. GDELT blog, "GDELT 2.0: Our Global World in Realtime" (translation of 65 languages). https://blog.gdeltproject.org/gdelt-2-0-our-global-world-in-realtime
-12. The GDELT Project home page (updates every 15 minutes, 100+ languages). https://gdeltproject.org
+12. The GDELT Project home page (monitors news in over 100 languages; the 15-minute update interval is stated in [11], not here). https://gdeltproject.org
 13. Wikidata:Notability. https://www.wikidata.org/wiki/Wikidata:Notability
 14. Wikidata item Q5 "human". https://www.wikidata.org/wiki/Q5
 15. QLever Wikidata SPARQL endpoint (used for all counts; API at https://qlever.dev/api/wikidata). https://qlever.dev/wikidata
@@ -221,3 +222,44 @@ The four options:
 24. GDELT 2.0 file index (latest update list; files used above live under the same path). http://data.gdeltproject.org/gdeltv2/lastupdate.txt
 25. English Wikipedia, Notability (people). https://en.wikipedia.org/wiki/Wikipedia:Notability_(people)
 26. Wikipedia, "Independence of irrelevant alternatives". https://en.wikipedia.org/wiki/Independence_of_irrelevant_alternatives
+
+## Review notes
+
+Review task rv-w1-universe, 2026-11-07.
+
+**What I checked**
+- **URLs:** I fetched all 23 external sources ([4]–[21], [23]–[26]) live, and every one returned HTTP 200. I searched each page's text for the claim it is cited for. Confirmed:
+  - [4] lists the top-1000 most-viewed endpoint, and [5] says "the 1000 most viewed articles … on any given day".
+  - [6] says automated traffic is "automatically excluded from being counted towards 'top' lists".
+  - [8] covers the mobile share "very close to 0% or 100%".
+  - The GKG codebook PDF [9] covers V1PERSONS and "specially designed to recognize the African, Asian, and Middle Eastern names".
+  - [10] gives 77,641,688 distinct names, unnormalised, "typographical errors, transliteration and spelling variants and all".
+  - [11] gives 65 languages and 15-minute updates. [12] gives over 100 languages.
+  - [13] contains "at least one valid sitelink" and "serious and publicly available references".
+  - [19] gives 11,341 biographies in more than 25 languages, and [20] gives more than 15 language editions.
+  - [21] defines `wikibase:sitelinks` and `wikiGroup "wikipedia"`.
+  - [23] asks for a descriptive User-Agent, and [25] and [26] contain the cited topics.
+- **Repository sources:** I checked [1]–[3] and [22]:
+  - SPEC criterion 3 and the frozen contract.
+  - METHOD.md: `n/(n+1)` saturation, "a 1e3x and a 1e6x pump give the same score", and missing counts as 0.
+  - The ROADMAP owner quote and W5.
+  - W9-W10 threat A4 and defence D3.
+  - `tests/acceptance/test_arbitrage_free.py` and `test_scalable.py` call `period_score`.
+- **Measurements re-run:**
+  - **QLever counts:** all of them match to within 0.001%. Humans 13,775,904 (file: 13,775,873). With ≥1 Wikipedia article 4,848,541 (4,848,524). With an English article 2,155,370 (2,155,357). The sitelink buckets match, as do Africa with any article (130,033) and North America with an English article (567,420). The small drift comes from index updates.
+  - **v1's 210 people:** minimum 19 sitelinks, median 105. Matches.
+  - **Dump sizes:** the Wikidata dump's Content-Length is 156,864,194,974, and the pageview-complete file for 2026-11-05 is 494,456,366. Both match. Hourly pageview files are 45–48 MB, consistent with "about 48 MB".
+  - **Sitematrix:** 348 open Wikipedias. Matches.
+  - **`w1_iia_toy.py`:** identical output (0.6081/0.6081 → 0.6873/0.5117 at +10).
+  - **GDELT sample:** I re-downloaded the 12 English GKG files, 60,937,282 bytes in total. They hold 14,208 articles and 24,375 distinct names, with 5,704 names in ≥2 articles, 1,645 in ≥5 and 226 in ≥20. "los angeles" is #2 with 301 articles. The translingual file has 3,027 articles and 1,444 names. All exact.
+  - **`w1_measure_top.py`:** the full 24-wiki run reproduced all 21 table rows exactly. `ar`, `sw` and `vi` had loaded by the time of the re-run, so I added their figures and the 24-wiki union (8,593) as a note. The original 21-wiki figures stay, because they were correct when measured.
+- **Structure:** the file compares entry rules (a), (b) and (c1)–(c3), and four comparability options, in a trade-offs table. It makes a recommendation and gives the idea in one plain sentence (section "One-sentence idea", plus one sentence for each owner question).
+
+**What I changed**
+1. "About 5% of user pageviews reclassified as automated, share varies by site [7]": source [7] now redirects to a KAPOW page that gives no percentage. I replaced the claim with what [6] actually says: about a 5.6% reduction of "user" pageviews over a month when the filter launched in May 2020, 8–10% on English and under 1% on Japanese. I also corrected the description of [7] in the source list.
+2. "GDELT updates every 15 minutes [12]": the home page [12] does not say this, but [11] does. I re-cited the claim to [11] and fixed the description of [12]. I now cite [12] for "over 100 languages", which it does support.
+3. The sentence saying Top 25 editors' manual exclusions mean bot traffic "gets through" is now labelled as an inference.
+4. Source [24] was listed but never cited in the text. It is now cited where the GDELT file names are used.
+5. I added the 24-wiki re-run note (see above).
+
+**Not changed:** the recommendation (entry rule (b) operated as (c2), plus a fixed reference pool), because every piece of evidence behind it reproduced. Two items stay marked [UNVERIFIED], as before: the base-year analogy and the small-wiki deletion rates.
