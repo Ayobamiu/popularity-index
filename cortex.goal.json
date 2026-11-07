@@ -52,9 +52,6 @@
       "model": "sonnet",
       "permission_mode": "auto"
     },
-    "muse": {
-      "adapter": "muse"
-    },
     "cursor-judge": {
       "adapter": "cursor",
       "extra_args": [
