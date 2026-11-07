@@ -1,35 +1,105 @@
 {
   "id": "popularity-index-v2",
   "objective": "Popularity Index v2: fix v1's known limits, as laid out in ROADMAP-v2.md (workstreams W1-W11). Open universe (everyone has an equal chance to be #1), more platforms, name resolution, typed counts with weights, a daily update, research queries by date/period/location, stronger checks, a shared-bias audit, and red-team round 2. SPEC.md's three criteria (simple, scalable, arbitrage-free) are non-negotiable, and the v1 contract (tests/acceptance/, popindex/types.py, tag contract-v1) stays frozen and must keep passing. The owner decides every method change: research each open question first, then ask the owner with a 'human' task (options, trade-offs, a recommendation, and the idea in one plain sentence). Record each answer verbatim in decisions/<topic>.md, and build only what the answers allow. Never assume an answer. Work that doesn't depend on a decision proceeds in parallel. The daily index must need no human input. Roles: researcher (cite every claim, write to research/v2/), builder, red team (each attack gets a write-up in redteam/REPORT.md and a passing test in tests/redteam/), and logbook (one file per task in logbook/).",
-  "context_files": ["SPEC.md", "ROADMAP-v2.md", "METHOD.md", "redteam/REPORT.md"],
+  "context_files": [
+    "SPEC.md",
+    "ROADMAP-v2.md",
+    "METHOD.md",
+    "redteam/REPORT.md"
+  ],
   "base_branch": "v2",
-  "protected_paths": ["tests/acceptance/", "popindex/types.py"],
+  "protected_paths": [
+    "tests/acceptance/",
+    "popindex/types.py"
+  ],
   "task_checks": [
-    { "kind": "command", "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py || (echo 'Frozen v1 contract was modified: revert tests/acceptance/ and popindex/types.py' && exit 1)" }
+    {
+      "kind": "command",
+      "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py || (echo 'Frozen v1 contract was modified: revert tests/acceptance/ and popindex/types.py' && exit 1)"
+    }
   ],
   "acceptance": [
-    { "kind": "command", "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py" },
-    { "kind": "command", "run": "uv run pytest tests -q", "timeout_min": 45 },
-    { "kind": "judge", "criterion": "Every workstream W1-W11 in ROADMAP-v2.md has a research proposal in research/v2/. Each proposal cites sources for its claims, compares options with trade-offs, makes a recommendation, and states its idea in one plain sentence. Every owner decision asked is recorded in decisions/ with the owner's answer quoted verbatim, and no method change was made without a recorded answer." },
-    { "kind": "judge", "criterion": "The parts of ROADMAP-v2.md that need no owner decision are built, tested and documented: the daily update command (idempotent, resumable, offline-tested), rank queries by date, range, month and person, name resolution with measured precision on a labelled sample, the leave-one-platform-out check, the expanded pre-registered event set, and the shared-bias audit. Anything that was approved by the owner is built too." },
-    { "kind": "judge", "criterion": "Red-team round 2 covers the three untested v1 attacks and the new attack surfaces listed in ROADMAP-v2.md W9+W10. Each attack has a write-up in redteam/REPORT.md and a passing regression test in tests/redteam/, and no existing test was weakened." }
+    {
+      "kind": "command",
+      "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py"
+    },
+    {
+      "kind": "command",
+      "run": "uv run pytest tests -q",
+      "timeout_min": 45
+    },
+    {
+      "kind": "judge",
+      "criterion": "Every workstream W1-W11 in ROADMAP-v2.md has a research proposal in research/v2/. Each proposal cites sources for its claims, compares options with trade-offs, makes a recommendation, and states its idea in one plain sentence. Every owner decision asked is recorded in decisions/ with the owner's answer quoted verbatim, and no method change was made without a recorded answer."
+    },
+    {
+      "kind": "judge",
+      "criterion": "The parts of ROADMAP-v2.md that need no owner decision are built, tested and documented: the daily update command (idempotent, resumable, offline-tested), rank queries by date, range, month and person, name resolution with measured precision on a labelled sample, the leave-one-platform-out check, the expanded pre-registered event set, and the shared-bias audit. Anything that was approved by the owner is built too."
+    },
+    {
+      "kind": "judge",
+      "criterion": "Red-team round 2 covers the three untested v1 attacks and the new attack surfaces listed in ROADMAP-v2.md W9+W10. Each attack has a write-up in redteam/REPORT.md and a passing regression test in tests/redteam/, and no existing test was weakened."
+    }
   ],
   "agents": {
-    "claude": { "adapter": "claude", "model": "opus", "permission_mode": "auto" },
-    "claude-judge": { "adapter": "claude", "model": "sonnet", "permission_mode": "auto" },
-    "muse": { "adapter": "muse" },
-    "cursor-judge": { "adapter": "cursor", "extra_args": ["--mode", "ask", "--trust"], "provider": "cursor" },
-    "cursor": { "adapter": "cursor", "extra_args": ["--force", "--trust"], "provider": "cursor" }
+    "claude": {
+      "adapter": "claude",
+      "model": "opus",
+      "permission_mode": "auto"
+    },
+    "claude-judge": {
+      "adapter": "claude",
+      "model": "sonnet",
+      "permission_mode": "auto"
+    },
+    "muse": {
+      "adapter": "muse"
+    },
+    "cursor-judge": {
+      "adapter": "cursor",
+      "extra_args": [
+        "--mode",
+        "ask",
+        "--trust"
+      ],
+      "provider": "cursor"
+    },
+    "cursor": {
+      "adapter": "cursor",
+      "extra_args": [
+        "--force",
+        "--trust"
+      ],
+      "provider": "cursor"
+    }
   },
   "routing": {
     "plan": "claude",
-    "research": ["claude", "muse"],
-    "code": ["muse", "claude","cursor"],
-    "review": ["claude", "muse","cursor"],
-    "redteam": ["claude", "muse","cursor"],
-    "judge": ["cursor-judge", "claude-judge", "muse"]
+    "research": [
+      "claude",
+      "cursor"
+    ],
+    "code": [
+      "cursor",
+      "claude"
+    ],
+    "review": [
+      "claude",
+      "cursor"
+    ],
+    "redteam": [
+      "claude",
+      "cursor"
+    ],
+    "judge": [
+      "cursor-judge",
+      "claude-judge"
+    ]
   },
-  "limits": { "soft": 0.85, "hard": 0.97 },
+  "limits": {
+    "soft": 0.85,
+    "hard": 0.97
+  },
   "budget": {
     "usd_total": 150,
     "usd_per_attempt": 5,
@@ -40,5 +110,7 @@
   },
   "concurrency": 2,
   "checkpoint_every": 6,
-  "notify": { "macos": true }
+  "notify": {
+    "macos": true
+  }
 }
