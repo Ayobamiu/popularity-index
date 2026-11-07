@@ -44,3 +44,13 @@ Date: 2026-11-07. Role: builder.
 - Re-ran gates after resume: frozen `contract-v1` paths unchanged; `tests/test_discovery.py` 8/8; full `uv run pytest tests -q` **285 passed**.
 - Live CSVs and `research/v2/w1-discovery-results.md` already present from the prior continue-from-cache attempt; no re-fetch needed.
 - No further code changes required for the reviewer criterion.
+
+## Attempt 3 of 3 (worktree b-w1-discovery-v2-6)
+Continued from preserved tree at `ec6b014`. No code changes: the prototype, fixtures, live CSVs, results doc, and logbook were already complete. Re-verified only:
+
+- `git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py` → ok
+- `uv run pytest tests/test_discovery.py -q` → 8 passed
+- `uv run pytest tests -q` → **285 passed** in ~8 min
+- `research/v2/w1-discovery-results.md` and `logbook/b-w1-discovery-v2.md` present
+
+Earlier wall-clock timeouts were from live Wikimedia/GDELT fetches under rate limits; offline tests and the full suite alone finish in under 10 minutes. Live outputs for 2026-11-05 stay as committed research data.
