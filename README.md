@@ -3,6 +3,7 @@
 A "Forbes list for popularity": ranking people by attention across every platform, with daily and monthly trends. It is designed to be simple, scalable to any platform, and arbitrage-free.
 
 - **[SPEC.md](SPEC.md)**: goal, criteria, contract, validation, roles. Start here.
+- **[docs/v2-tools.md](docs/v2-tools.md)**: finished v2 tools on this branch — daily update, rank/history queries, W7 checks (how to run, thresholds, current pass/fail).
 - **`tests/acceptance/`** plus **`popindex/types.py`**: the frozen contract (git tag `contract-v1`). Done means these pass. Only the owner changes them, by re-tagging.
 - **`cortex.goal.json`**: the goal for the [cortex](../cortex) orchestrator, which builds this unattended.
 
