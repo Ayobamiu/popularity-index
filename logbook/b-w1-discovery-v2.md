@@ -39,3 +39,8 @@ Date: 2026-11-07. Role: builder.
 - 2026-11-05 is the run date. It is a recent day whose top lists and GKG files were published when run (Wikimedia still lagged on `ko` for that day).
 - The Wikidata count has no history, so its "date" is only a label. The count is the endpoint's state at run time (2026-11-07).
 - `count` means something different for each rule (views, articles, sitelinks), and counts are not comparable across rules. This is stated in the results doc.
+
+## Verification (this worktree / continue-from-cache)
+- Re-ran gates after resume: frozen `contract-v1` paths unchanged; `tests/test_discovery.py` 8/8; full `uv run pytest tests -q` **285 passed**.
+- Live CSVs and `research/v2/w1-discovery-results.md` already present from the prior continue-from-cache attempt; no re-fetch needed.
+- No further code changes required for the reviewer criterion.
