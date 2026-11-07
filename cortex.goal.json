@@ -1,6 +1,6 @@
 {
   "id": "popularity-index-v2",
-  "objective": "Popularity Index v2: fix v1's known limits, as laid out in ROADMAP-v2.md (workstreams W1-W11). Open universe (everyone has an equal chance to be #1), more platforms, name resolution, typed counts with weights, a daily update, research queries by date/period/location, stronger checks, a shared-bias audit, and red-team round 2. SPEC.md's three criteria (simple, scalable, arbitrage-free) are non-negotiable, and the v1 contract (tests/acceptance/, popindex/types.py, tag contract-v1) stays frozen and must keep passing. The owner decides every method change: research each open question first, then ask the owner with a 'human' task (options, trade-offs, a recommendation, and the idea in one plain sentence). Record each answer verbatim in decisions/<topic>.md, and build only what the answers allow. Never assume an answer. Work that doesn't depend on a decision proceeds in parallel. The daily index must need no human input. Roles: researcher (cite every claim, write to research/v2/), builder, red team (each attack gets a write-up in redteam/REPORT.md and a passing test in tests/redteam/), and logbook (one file per task in logbook/).",
+  "objective": "Popularity Index v2: fix v1's known limits, as laid out in ROADMAP-v2.md (workstreams W1-W11). Open universe (everyone has an equal chance to be #1), more platforms, name resolution, typed counts with weights, a daily update, research queries by date/period/location, stronger checks, a shared-bias audit, and red-team round 2. SPEC.md's three criteria (simple, scalable, arbitrage-free) are non-negotiable, and the v1 contract (tests/acceptance/, popindex/types.py, tag contract-v1) stays frozen and must keep passing. The owner decides every method change: research each open question first, then ask the owner with a 'human' task (options, trade-offs, a recommendation, and the idea in one plain sentence). Record each answer verbatim in decisions/<topic>.md, and build only what the answers allow. Never assume an answer. Work that doesn't depend on a decision proceeds in parallel. The daily index must need no human input. Roles: researcher (cite every claim, write to research/v2/), builder, red team (each attack gets a write-up in redteam/REPORT.md and a passing test in tests/redteam/), and logbook (one file per task in logbook/). Tests: while working, run the fast set `uv run pytest -m 'not slow' -q` (about 2 minutes). Run a slow test only by name when your change touches it (tests/conftest.py lists them); the full suite (about 8.5 minutes) runs once at acceptance. A new test that takes more than about 3 seconds goes into the SLOW list in tests/conftest.py.",
   "context_files": [
     "SPEC.md",
     "ROADMAP-v2.md",
@@ -16,6 +16,11 @@
     {
       "kind": "command",
       "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py || (echo 'Frozen v1 contract was modified: revert tests/acceptance/ and popindex/types.py' && exit 1)"
+    },
+    {
+      "kind": "command",
+      "timeout_min": 15,
+      "run": "if git diff --quiet $(git merge-base HEAD cortex/popularity-index-v2/main) -- '*.py' pyproject.toml uv.lock; then echo 'No code changed: fast tests skipped'; else uv run pytest -m 'not slow' -q -x -p no:cacheprovider; fi"
     }
   ],
   "acceptance": [
