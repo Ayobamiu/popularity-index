@@ -2,7 +2,8 @@
 
 Status: selection committed 2026-11-07. No index scores, ranks, daily series, or
 validation metrics were looked at during selection (E-preregistration §0).
-Companion data: `data/reference/events_v2/part1.csv` (85 rows).
+Companion data: `data/reference/events_v2/part1.csv` (85 rows; v1 columns +
+`rule` + `source_quote`).
 
 ## Scope
 
@@ -200,3 +201,92 @@ was checked for an item naming the person (none found — all 5 keep
   4 internet), 32 countries, same quarter counts (each replacement is in the
   same quarter as the dropped row). Film/TV coverage is intact (27 film_tv
   rows, all `release`/`award`/`scandal_or_crime`).
+
+## Attempt 4 corrections (2026-11-07, source support + source_quote)
+
+Reviewer rejected rows whose sources did not support the date/claim, plus
+every `movieweb.com` URL (pages no longer fetch). Added a uniform
+`source_quote` column: a short verbatim excerpt from each `source_url` that
+states the event and its date (or the outlet publish date when the piece is
+same-day/"today"). Every `source_url` was re-fetched; publish dates recorded
+in `verification`. Row count stays 85; no drops. Film/TV rows remain (27).
+
+### Flagged rows
+
+- **Q158957 Priyanka Chopra / Heads of State (2025-07-02).** Old Bollywood
+  Hungama Amul piece published 2025-07-10 — outside E9's 7-day window.
+  Replaced with The Hindu interview published 2025-07-03 (updated 2025-07-05):
+  https://www.thehindu.com/entertainment/movies/interview-priyanka-chopra-jonas-john-cena-on-filming-their-action-comedy-heads-of-state/article69765503.ece
+  Quote: "MI6 operative Noel Bisset (Priyanka Chopra Jonas)" and "Heads of
+  State is currently streaming on Prime Video." Description kept to what the
+  Hindu states (Noel Bisset / MI6 / Prime Video streaming).
+
+- **Q43416 Keanu Reeves / Ballerina (2025-06-06).** Old filmfocusonline review
+  never stated a theatrical release date (byline date ≠ release date).
+  Replaced with IndieWire review published 2025-06-04:
+  https://www.indiewire.com/criticism/movies/ballerina-review-ana-de-armas-john-wick-keanu-reeves-1235129385/
+  Quote: "Keanu Reeves is very much in this movie" and 'Lionsgate will
+  release "Ballerina" in theaters on Friday, June 6.'
+
+- **Q26707663 Lisa / VMAs (2026-09-27).** Removed the unsupported "first
+  K-pop soloist" claim. Same WNCY/Reuters source
+  https://wncy.com/2026/09/27/madonna-sabrina-carpenter-and-lisa-win-at-mtvs-video-music-awards/
+  (published 2026-09-27) only supports: Lisa won best pop video for "Dream".
+  Description and `source_quote` now match that text exactly.
+
+### movieweb.com replacements (E9; live pages do not fetch)
+
+- **Q14752155 Pedro Pascal / Materialists (2025-06-13)** → BBC Culture,
+  published 2025-06-09:
+  https://www.bbc.com/culture/article/20250606-materialists-review
+  Quote names Pedro Pascal and "Materialists is released in US cinemas on 13
+  June". Softened description (dropped "Harry Castillo"; BBC does not name
+  the character).
+
+- **Q129817 Russell Crowe / Nuremberg (2025-11-07)** → Los Angeles Times,
+  published 2025-11-06:
+  https://www.latimes.com/entertainment-arts/movies/story/2025-11-06/nuremberg-review-russel-crowe-rami-malek-michael-shannon-james-vanderbilt
+  Quote: "Russell Crowe as Göring" and "wide release Friday, Nov. 7".
+
+- **Q129591 Hugh Jackman / Song Sung Blue (2025-12-25)** → IndieWire,
+  published 2025-12-24:
+  https://www.indiewire.com/criticism/movies/song-sung-blue-review-1235157619/
+  Quote: "Mike Sardina (Hugh Jackman)" and Focus Features opens/releases in
+  theaters on December 25.
+
+### Other rows repaired while re-checking every source_url
+
+- **Q495980 Bong Joon-ho / Mickey 17 (2025-03-07):** assignmentx fetch
+  returned empty → KQED review published 2025-03-06
+  https://www.kqed.org/arts/13972661/mickey-17-movie-review-bong-joon-ho
+  ("opening Friday, March 7" / "opens ... March 7, 2025").
+- **Q213854 Virat Kohli Test retirement (2025-05-12):** ESPN blocked → ICC
+  https://www.icc-cricket.com/news/era-over-as-virat-kohli-retires-from-test-cricket
+  (12 May 2025; 123 Tests).
+- **Q615 Messi 10th World Cup assist (2026-07-11):** ESPN blocked → Sports
+  Illustrated published 2026-07-12
+  https://www.si.com/soccer/lionel-messi-shatters-yet-another-world-cup-record-argentina-quarterfinal-win
+  (Saturday = 2026-07-11; 10th assist vs Switzerland).
+- **Q2239218 Verstappen / Lily birth announcement (2025-05-02):** thin
+  candorium URL → Formula1.com published 2025-05-02
+  https://www.formula1.com/en/latest/article/max-verstappen-and-kelly-piquet-announce-birth-of-baby-ahead-of-miami-grand.59yO92HUdGYz5uIFajPtmT
+- **Q28843759 Rosalía / Lux (2025-11-07):** americanonewspaper unreliable →
+  Billboard published 2025-11-07
+  https://www.billboard.com/music/latin/rosalia-lux-review-new-album-1236108042/
+  (Lux + London Symphony Orchestra).
+- **Q28843759 Rosalía Brits (2026-02-28):** kept claim; swapped to Guardian
+  published 2026-02-28 for a clearer winner quote
+  https://www.theguardian.com/music/2026/feb/28/olivia-dean-sweeps-the-board-at-2026-brit-awards-winning-four-including-artist-song-and-album-of-the-year
+- **Q80046 Charlize Theron / Old Guard 2 (2025-07-02):** ScreenRant
+  viewership piece (pub 2025-07-08) did state July 2, but character name
+  "Andy" was thin → Decider published 2025-07-01
+  https://decider.com/2025/07/01/old-guard-2-release-time-netflix-what-time-will-the-old-guard-2-be-on-netflix/
+  ("Charlize Theron is back as Andy"; "streaming on Netflix on Wednesday,
+  July 2, 2025").
+
+### Schema note for merger
+
+- New column `source_quote` must be added uniformly to the merged events file
+  (including the frozen 41 v1 rows) per E3/E14 column-extension rule; v1 rows
+  need quotes pulled from their existing `source_url`s at merge time.
+- `rule` column still needs the same uniform treatment (`v1:kept` suggested).
