@@ -314,3 +314,7 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   co-movement floor (attack 8 residual 1).
 * Timing: a pump on the last days of a month aimed at `month_change` (attack 7 bounds the gain at
   0.4 for a full-month pump, but a pump on day D alone was not measured on real data).
+  **Attacked in round 2:** [round2/rt-month-end.md](round2/rt-month-end.md). It succeeds against
+  `month_change`: one platform-day on day D gives +0.297 (#175 → #8 by month_change), and withholding
+  on D−30 gives +0.221. The period score holds (≤ 1/90 per platform-day). The fix (30-day window
+  means) is pending an owner decision. The bound is in `tests/redteam/test_r2_month_end_pump.py`.
