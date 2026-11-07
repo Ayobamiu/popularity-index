@@ -307,6 +307,9 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
 ## Not yet attacked (for later red-team tasks)
 
 * Sybil swarms with consistent-but-noisy fake orderings (see attack 2's residual risk).
+  **Attacked in round 2:** [round2/rt-sybil.md](round2/rt-sybil.md). The attack succeeds (real median
+  #105 → #0 with 20 fakes). The fix is pending an owner decision, and the measured bound is in
+  `tests/redteam/test_r2_sybil_swarm.py`.
 * Splits with heavy independent daily noise per piece, tuned to stay just under the 0.1
   co-movement floor (attack 8 residual 1).
 * Timing: a pump on the last days of a month aimed at `month_change` (attack 7 bounds the gain at
