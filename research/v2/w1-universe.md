@@ -16,7 +16,7 @@ All three rules are mechanical: the same test applies to everyone and no editor 
 
 **What it is.** Each day, admit every human that a platform puts on its own "most attention" list:
 - the Wikimedia Pageviews `top` endpoint, which returns the 1,000 most-viewed articles of one project for one day [4][5];
-- person names that GDELT's Global Knowledge Graph (GKG) extracts from news. The `V1PERSONS` field lists every person name found in each article [9], and the GKG updates every 15 minutes [11].
+- person names that GDELT's Global Knowledge Graph (GKG) extracts from news. The `V1PERSONS` field lists every person name found in each article [9], and the GKG updates every 15 minutes [11][12].
 
 **Size (measured).**
 - *Wikipedia top lists.* Command: `python3 -I research/scripts/w1_measure_top.py 2026-11-04 OUT.json en de fr es ja ru zh pt it ar fa hi id tr ko sw ha yo bn vi pl uk he th`. The script fetches each wiki's top-1000 list for 2026-11-04, maps titles to Wikidata QIDs with `action=query&prop=pageprops&ppprop=wikibase_item`, and keeps QIDs with `wdt:P31 wd:Q5` (instance of human [14]) through the QLever Wikidata SPARQL endpoint [15]. Results: 21 Wikipedias returned a list. `ar`, `sw` and `vi` returned HTTP 404 for 2026-11-04 ("not loaded yet", checked again with curl on 2026-11-07) and were skipped. Small wikis can return fewer than 1,000 articles (Hausa 650, Yoruba 320). Why was not checked [UNVERIFIED]. The last column shows the views of the last listed article:
@@ -105,14 +105,14 @@ For comparison, v1's 210 hand-picked people all have ≥19 sitelinks (median 105
 **People outside the West / without English pages.** Any language edition counts, so the 55% without an English article are in. The limit is Wikipedia coverage itself (see the continent table): a person famous only on TikTok or Douyin with no article in any language cannot enter.
 
 **How it can be gamed.**
-- An attacker has to get an article about the person accepted on some Wikipedia. A Wikidata item alone does not qualify, because Wikidata accepts any item with "at least one valid sitelink" or with "serious and publicly available references" [13]. So the rule requires a Wikipedia sitelink, not just a Wikidata item. Wikipedias apply notability policies (for English, e.g. [25]), but small editions patrol less, so one article on a small wiki is the cheapest route in. [UNVERIFIED: no measurement of deletion rates on small wikis was made.]
+- An attacker has to get an article about the person accepted on some Wikipedia. A Wikidata item alone does not qualify, because Wikidata accepts any item with "at least one valid sitelink" or with "serious and publicly available references" [13]. So the rule requires a Wikipedia sitelink, not just a Wikidata item. Wikipedias apply notability policies (for English, e.g. [25]). Whether small editions enforce them less strictly than large ones was not measured [UNVERIFIED: no source or measurement of patrolling or deletion rates on small wikis]; if they do, one article on a small wiki would be the cheapest route in.
 - Getting in only matters if the score of a fake entrant, or of the people around it, can be moved. With fixed-pool scoring (next section), a spam entrant with no real attention scores near 0 and changes nobody else's score. So entry spam becomes harmless rather than something to filter.
 
 ### (c) Union or hybrid
 
 **Options.**
 - **(c1) Union (a) ∪ (b), keyed by QID.** A human on a Wikipedia top list already has a Wikipedia article, so the Wikipedia part of (a) is a subset of (b) and adds nobody. Only GDELT names that resolve (W3) to a Wikidata human add anyone, and a resolved name has a QID by definition. So the people (c1) adds beyond (b) are only those with a Wikidata item but no Wikipedia article. They come in through news mentions, which is the cheapest route to game (see (a)).
-- **(c2) Two tiers.** The universe is (b), and everyone in it is scored daily from bulk sources (Wikipedia dumps, GDELT GKG files). A mechanical *shortlist* is fetched every day from the per-person API platforms: everyone surfaced by (a) in the last N days, plus the top K of yesterday's bulk score. People outside the shortlist score 0 on API platforms, exactly as v1 treats "not shown" [2]. Under v1's rules an absent person is never helped by being absent [2][22]. But a person who is famous only on an API platform must first show up in some bulk or surfaced source. This is a measurable gap, open for W2/W8.
+- **(c2) Two tiers.** The universe is (b), and everyone in it is scored daily from bulk sources (Wikipedia dumps, GDELT GKG files). A mechanical *shortlist* is fetched every day from the per-person API platforms: everyone surfaced by (a) in the last N days, plus the top K of yesterday's bulk score. People outside the shortlist score 0 on API platforms, exactly as v1 treats "not shown" [2]. Under v1's rules an absent person is never helped by being absent [2]. But a person who is famous only on an API platform must first show up in some bulk or surfaced source. This is a measurable gap, open for W2/W8.
 - **(c3) (b) with a minimum-sitelinks bar** (e.g. ≥5 sitelinks: 832,212 people from the distribution above). This is close to Pantheon's approach. Pantheon 1.0 kept biographies in more than 25 language editions (11,341 people) [19], and the current Pantheon uses more than 15 [20]. A bar shrinks the universe, but it is a fixed threshold an attacker can aim at by adding small-wiki articles. It also contradicts "everyone has equal chance": a person new to fame starts with one article.
 
 **Size / cost / non-Western / gaming** for (c1)–(c3) follow from (a) and (b) above and are compared in the Trade-offs table.
@@ -207,7 +207,7 @@ The four options:
 9. GDELT GKG 2.1 Codebook (`V1PERSONS`; name recogniser designed for African, Asian and Middle Eastern names). https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf
 10. GDELT blog, "GKG Person Name Histogram 2015-2019" (77,641,688 distinct unnormalised names). https://blog.gdeltproject.org/gkg-person-name-histogram-2015-2019
 11. GDELT blog, "GDELT 2.0: Our Global World in Realtime" (translation of 65 languages). https://blog.gdeltproject.org/gdelt-2-0-our-global-world-in-realtime
-12. The GDELT Project home page (monitors news in over 100 languages; the 15-minute update interval is stated in [11], not here). https://gdeltproject.org
+12. The GDELT Project home page (monitors news in over 100 languages; archives "update every 15 minutes"). https://gdeltproject.org
 13. Wikidata:Notability. https://www.wikidata.org/wiki/Wikidata:Notability
 14. Wikidata item Q5 "human". https://www.wikidata.org/wiki/Q5
 15. QLever Wikidata SPARQL endpoint (used for all counts; API at https://qlever.dev/api/wikidata). https://qlever.dev/wikidata
@@ -234,7 +234,7 @@ Review task rv-w1-universe, 2026-11-07.
   - [8] covers the mobile share "very close to 0% or 100%".
   - The GKG codebook PDF [9] covers V1PERSONS and "specially designed to recognize the African, Asian, and Middle Eastern names".
   - [10] gives 77,641,688 distinct names, unnormalised, "typographical errors, transliteration and spelling variants and all".
-  - [11] gives 65 languages and 15-minute updates. [12] gives over 100 languages.
+  - [11] gives 65 languages and 15-minute updates. [12] gives over 100 languages and also says the archives "update every 15 minutes".
   - [13] contains "at least one valid sitelink" and "serious and publicly available references".
   - [19] gives 11,341 biographies in more than 25 languages, and [20] gives more than 15 language editions.
   - [21] defines `wikibase:sitelinks` and `wikiGroup "wikipedia"`.
@@ -257,9 +257,15 @@ Review task rv-w1-universe, 2026-11-07.
 
 **What I changed**
 1. "About 5% of user pageviews reclassified as automated, share varies by site [7]": source [7] now redirects to a KAPOW page that gives no percentage. I replaced the claim with what [6] actually says: about a 5.6% reduction of "user" pageviews over a month when the filter launched in May 2020, 8–10% on English and under 1% on Japanese. I also corrected the description of [7] in the source list.
-2. "GDELT updates every 15 minutes [12]": the home page [12] does not say this, but [11] does. I re-cited the claim to [11] and fixed the description of [12]. I now cite [12] for "over 100 languages", which it does support.
+2. "GDELT updates every 15 minutes": cited to [11], which states it. (Attempt 1 of this review wrongly said the home page [12] does not state it; attempt 2 re-fetched [12] and found "Its historical archives ... update every 15 minutes", so the claim now cites [11][12] and the source-list description of [12] was corrected.) [12] is also cited for "over 100 languages", which it supports.
 3. The sentence saying Top 25 editors' manual exclusions mean bot traffic "gets through" is now labelled as an inference.
 4. Source [24] was listed but never cited in the text. It is now cited where the GDELT file names are used.
 5. I added the 24-wiki re-run note (see above).
 
 **Not changed:** the recommendation (entry rule (b) operated as (c2), plus a fixed reference pool), because every piece of evidence behind it reproduced. Two items stay marked [UNVERIFIED], as before: the base-year analogy and the small-wiki deletion rates.
+
+**Review attempt 2 (2026-11-07), changes after the judge's feedback**
+6. Corrected the false review note about [12]: re-fetching https://www.gdeltproject.org/ shows "Its historical archives stretch back to January 1, 1979 and update every 15 minutes." The 15-minute claim now cites [11][12], and the description of [12] in the source list no longer says the interval is "not here".
+7. Gaming paragraph, rule (b): "small editions patrol less" had no source. It is now stated as an untested hypothesis and marked [UNVERIFIED]; the conclusion ("cheapest route in") is conditional on it. Only the notability-policy fact keeps its citation [25].
+8. Rule (c2): removed [22] from "an absent person is never helped by being absent". W9-W10 does not say this; METHOD.md's "missing counts as 0" rule [2] does, so [2] alone is cited.
+The recommendation is still unchanged: none of these three fixes touches the evidence behind it.

@@ -17,3 +17,10 @@ Date: 2026-11-07. Role: reviewer.
   - Added the re-run with `ar`, `sw` and `vi`, which loaded later on 2026-11-07: the 24-wiki union is 8,593 humans, 19% of them without an English article.
 - The recommendation is unchanged, because all of its evidence holds. The file compares options with trade-offs, makes a recommendation and gives a one-sentence idea.
 - Details: the "## Review notes" section of research/v2/w1-universe.md. No code changed.
+
+## Attempt 2 (2026-11-07)
+The judge rejected attempt 1 for three citation problems, all now fixed in place in research/v2/w1-universe.md:
+- Wrong review note: attempt 1 said gdeltproject.org [12] does not state the 15-minute interval. A re-fetch shows it does ("update every 15 minutes"). The claim now cites [11][12], and the description of [12] in the source list and the review notes are corrected.
+- "small editions patrol less" had no citation. It is now an explicit [UNVERIFIED] hypothesis, and the "cheapest route in" conclusion is conditional on it.
+- "An absent person is never helped by being absent" no longer cites [22] (W9-W10 doesn't support it). It keeps [2] (METHOD.md: missing counts as 0).
+- The recommendation is unchanged. The changes are listed as items 6–8 in "## Review notes".
