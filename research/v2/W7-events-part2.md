@@ -1,9 +1,9 @@
 # W7 pre-registered events, part 2: politics, business, tech, religion, literature, internet
 
-Output: `data/reference/events_v2/part2.csv`: **98 rows**, 57 people, 22 countries (attempt 4, salvaged
-from attempt 3 and re-verified row by row; the "Attempt-4 verification fidelity" section at the end
+Output: `data/reference/events_v2/part2.csv`: **98 rows**, 57 people, 22 countries (attempt 5, salvaged
+from attempt 4 and re-verified row by row; the "Attempt-5 metadata fidelity" section at the end
 supersedes the earlier verification sections).
-SHA-256 at the time of writing: `cb8628aac5882e80e3d7b982224236933fa4a7162e57d80747667b83d0b0e7cf`.
+SHA-256 at the time of writing: `84ba6aa2387c50a014801442fac3e1acc36bc2088b63c33b6c3e4fce309bf1e1`.
 Rules followed: `research/v2/W7-preregistration.md` §1 (E1–E14). **No index score, rank, daily series
 or validation metric was computed, opened or consulted** during selection (§0). Inputs used:
 `data/reference/people.csv`, `data/reference/WINDOW`, `data/reference/events.csv` (v1, 41 rows, for
@@ -304,3 +304,49 @@ No rows were dropped. No URL or date was invented: every new URL and date above 
 **Caveat.** Keenable `published_at` is the publisher metadata as Keenable reports it. For pages that
 also print a visible date, the two agree. For AP pages (no visible date in the reader text), the date
 rests on `published_at` alone.
+
+## Attempt-5 metadata fidelity (2026-11-07)
+
+**Why.** The reviewer rejected attempt 4 on verification-match: Chimamanda Ngozi Adichie 2025-03-04
+claimed `page published 2025-03-01T11:30Z` (Keenable), but NYT `datePublished` /
+`article:published_time` / `firstPublished` are `2025-03-01T10:00:20.000Z` (confirmed via Wayback).
+Satya Nadella 2025-02-19 quoted scraper chrome (`Follow Satya Nadella described…`) instead of a
+verbatim body sentence. Action required: re-check every `verification` cell against live page
+metadata and body text (no scraper chrome); prefer fetchable outlets so a reviewer can confirm
+without Keenable.
+
+**Method (every row, 98 of 98).**
+1. Direct `curl -L` of every `source_url`. 52 pages returned usable HTML on first pass; URL-host
+   variants recovered 4 more (CNBC `www.`, Euronews without `www.`).
+2. For still-blocked outlets, prefer a **fetchable established outlet** covering the same event
+   within ±7 days (NPR, BBC, Guardian, Al Jazeera, DW, AA, JPost, ABC, Ars Technica, Korea Herald,
+   Kremlin, SEC Nigeria, dalailama.com, Valor, Straits Times, GameRant, etc.). Where no fetchable
+   substitute was found but the original is portal-cited, verify via **Wayback Machine** snapshot
+   and record the snapshot timestamp in `verification` (19 rows). No Keenable reads in this attempt.
+3. Publication time from JSON-LD `datePublished` / `article:published_time` / visible `Published:`
+   lines. Quoted `text:` is a contiguous body substring that string-matches the fetched HTML after
+   script/style stripping; chrome phrases (`Follow`, `Subscribe`, `Author Interviews`, …) rejected.
+4. Adichie row moved off NYT to NPR (same release day, fetchable). Nadella kept Business Insider
+   with a chrome-free verbatim sentence and the page's real `datePublished`
+   `2025-02-20T01:54:21.772Z`.
+
+**Source replacements in this attempt (fetchable preferred).** Among others: Adichie → NPR; Gaiman →
+Guardian; Bezos → DW; Altman (io) / MrBeast → `www.cnbc.com`; Meloni → Euronews host variant;
+Zelenskyy (NK POWs) → NBC; Musk Starlink → JPost; Murakami → AP (Wayback-verified); Dalai Lama →
+dalailama.com; Kim SPA → Korea Herald; Putin Easter → Kremlin; Florida/OpenAI → BBC; Musk
+trillionaire → ABC; Rushdie trial → Guardian; Lula foie gras → Straits Times; Xi/Putin Bishkek →
+Al Jazeera; Dangote IPO → SEC Nigeria; PewDiePie → GameRant; KSI/Misfits → BBC Sport; Trump
+livestream → Ars Technica; Zelenskyy–Magyar → AA; Lula runoff → BBC.
+
+**Counts after attempt 5** (98 rows, 57 people) — unchanged quotas.
+- Fields: politics 47, literature 11, business 10, tech 10, internet 10, religion 10 (all ≥10).
+- Quarters: 2025-Q1 23, Q2 18, Q3 12, Q4 12; 2026-Q1 8, Q2 8, Q3 10, Q4 7. Part 1 must still cover
+  the merged E6 gaps in 2026-Q1/Q2/Q4.
+- Countries (22): US 33, GB 11, CN 7, IN 6, AR 5, JP 4, BR 4, CA 3, RU 3, FR 3, IT 3, UA 2, MX 2,
+  NG 2, SE 2, KP 2, IL 1, NZ 1, TR 1, PK 1, CO 1, CL 1.
+- Routes: 79 direct HTTP fetch; 19 Wayback (blocked originals kept when portal-cited or no equal
+  fetchable substitute).
+- Rule checks (E1, E2, E7, E8, E11, E14) pass the task one-liner.
+
+**Not looked at.** No index scores, ranks or validation output (§0). Untouched:
+`data/reference/events.csv`, `popindex/`, `tests/`.
