@@ -21,6 +21,12 @@
 | W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic + recorded wikipedia_geo | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
+| R2-9 G4 | Geo VPN pump of s = 1/5/20% of own views into one country | real wikipedia_geo + gdelt_geo | World gain location-independent; +1/+3/+10 ranks | held outside the target country | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G5 | Wikipedia-only VPN pump vs. big and thin countries | real | big countries capped by press (US #123 → #58 at 100k/day); **works** in thin ones (PL, IS → #1) | thin countries open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G6 | DP release floor (90/day) and DP noise in tiny countries | real | **works** (#1 in Iceland for 3×90 views; PT tau 0.52 under ±36 noise) | open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G7 | GDELT source-country spoof via a few outlets | real | **works** (US #82 → #34 at 10 articles/day; capped at #19) | open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/test_geo_spoof_r2.py` |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
 offline through `popindex.sources.registry()`, September 2026 (plus August for 30-day trends), via
@@ -514,3 +520,137 @@ Round-2 attacks still pending:
 * Discovery spam into the universe (W1 / A4).
 * Alias hijacking / fake handles (W3 / A5).
 * Geo spoofing / small-country pump / DP spurious rows (W6 / A8) → **W6-G1..G3** (hooks above; full real-data round still open).
+
+---
+
+## Round 2: geo spoofing against the built per-country lens (R2-9 / A8)
+
+Task `rt-geo-spoof`, 2026-11-07. Target: `popindex/geo.py` as built in b-w6-location
+(sum-then-rank: `region_scores` sums located counts over the region, then runs the unchanged v1
+`period_score`; `region_query_allowed` refuses regions made only of Wikimedia "not published"
+countries). Threat model: research/v2/W9-W10-redteam.md A8 (success = country rank gain ≥ 5;
+global gain ≥ 2).
+
+**Data.** Everything runs offline on the two committed real located snapshots, 2026-09-15..17
+(210 people): `wikipedia_geo` (Wikimedia differentially private reader-country pageviews, 6,484
+rows, 74 countries, smallest published value 90) and `gdelt_geo` (GKG 1.0 article counts by outlet
+country, 3,059 rows, 98 countries). Attacks add rows to these lists and call the same
+`region_scores` that `popindex.queries` uses for `--country` / `--region`. Targets are picked by
+position in the World-region ranking (all located countries), so they are fixed and reproducible.
+Ranks are 1-based. All tests are in `tests/redteam/test_geo_spoof_r2.py` (8 tests, about 1.6 s).
+Tests marked MEASURED-SUCCESS assert that the attack *works* at the measured size. A fix must flip
+them on purpose, with a note here.
+
+Facts used for cost (research/v2/W6-location.md): Wikimedia releases a country × page row only
+above 90 pageviews/day in lower-risk countries (550/1000 in higher-risk tiers). It caps each device
+at 10 counted pageviews/day and adds Gaussian zCDP noise
+([README](https://analytics.wikimedia.org/published/datasets/country_project_page/00_README.html),
+[paper](https://arxiv.org/html/2308.16298v3)). GDELT assigns outlet country from a fixed
+domain → country lookup
+([GDELT blog](https://blog.gdeltproject.org/mapping-the-media-a-geographic-lookup-of-gdelts-sources-2015-2021/)).
+`scripts/refresh_gdelt_geo.py` drops domains that are not in that 2015–2021 table.
+
+### G4: VPN bot pump of a share of one's own views into one country
+
+* **Goal:** gain rank in a chosen country, and through it in the World region, by sending bot
+  pageviews through VPN exits in that country.
+* **Cost:** s × (the target's own 3-day Wikipedia views). At 10 counted views per device per day,
+  each 1,000 views/day needs ≥ 100 distinct devices or cookies in the target country. Low to medium.
+* **Method:** target = World #51. Add s ∈ {1%, 5%, 20%} of their Wikipedia views as
+  `wikipedia_geo` rows in either US or Iceland. Recompute the World-region rank.
+* **Result (held outside the target country):** the World-region score is identical (|Δ| < 1e-9)
+  whichever country the views are routed through. Routing gives no leverage, because
+  sum-then-rank is partition-invariant. World gain is +1 / +3 / +10 ranks at s = 1/5/20%. That is
+  exactly an ordinary s-sized pump and meets the A8 bound (≤ 3 at s ≤ 5%). Test:
+  `test_geo_vpn_share_pump_world_gain_is_location_independent`.
+
+### G5: Wikipedia-only VPN pump, big countries vs. thin countries
+
+* **Goal:** reach #1 in a country by buying reader traffic alone.
+* **Cost:** 100,000 views/day for 3 days (≥ 10,000 devices/day). High, chosen to find the ceiling.
+* **Method:** target = World #151. Add 100k/day `wikipedia_geo` rows in US, GB, PL or IS.
+* **Result (mixed):** in big countries the country's GDELT press still counts, and v1's
+  per-source percentile combine caps a single-platform pump. US goes #123 → #58, GB #126 → #47.
+  **In thin countries the attack works**: PL (71 people ranked) → #1, IS (1 person) → #1. When
+  10 spoofed press articles/day (G7) are added, the US cap mostly disappears (→ #20). Test:
+  `test_geo_vpn_pump_wikipedia_only_capped_by_press_in_big_countries`.
+
+### G6: DP release floor and DP noise in tiny countries
+
+* **Goal:** become #1 in a small country for close to the minimum spend, using the fact that
+  Wikimedia publishes only rows above the release floor and adds noise.
+* **Cost:** about 90 views/day for 3 days in Iceland (≥ 9 devices/day; any VPN with an Icelandic
+  exit). Very low.
+* **Method:** (a) target = World #151, who has no Iceland row. Add 90/day Iceland rows, the
+  smallest value that survives release. (b) Re-draw ±36 uniform noise (the README's approximate
+  95% error for lower-risk countries) on every Wikipedia row. Compare country rankings with
+  Kendall tau.
+* **Result (works):** (a) the target becomes **#1 in Iceland**, whose ranking otherwise holds a
+  single person. The same spend in the US gains about 5 places. (b) Noise barely moves the US
+  ranking (tau 0.994, 210 people) but scrambles Portugal (tau 0.515, 17 people). In thin countries,
+  rank order is mostly DP noise, so a spoofer only has to beat the noise. Tests:
+  `test_geo_release_floor_buys_number_one_in_tiny_country`,
+  `test_geo_dp_noise_dominates_small_country_order`.
+
+### G7: GDELT source-country spoofing by a few outlets
+
+* **Goal:** climb a country's ranking with "press in country B" placed by a few outlets that GDELT
+  locates in B.
+* **Cost:** n articles/day on outlets already in GDELT's domain → country table (new domains are
+  dropped by the bulk route). Paid placement or press-release syndication on 1–3 existing outlets
+  is enough. Low.
+* **Method:** target = World #101 (US #82). Add n ∈ {3, 10, 100} `gdelt_geo` US articles/day.
+* **Result (works, bounded):** US #82 → #58 (3/day) → #34 (10/day) → #19 (100/day). The median US
+  person-day has only 6 articles, so a few fake articles weigh heavily. The gain saturates around
+  #19 because Wikipedia readers still count, which is the same single-platform bound as v1
+  attack 7. This meets A8's "≥ 5 places" success threshold at 3 articles/day. Test:
+  `test_geo_gdelt_outlet_spoof_moves_country_rank`.
+
+### G8: GDELT-only countries and not-published press inside mixed regions
+
+* **Goal:** use countries where the only located signal is GDELT.
+* **Cost:** 3–10 articles/day. Very low.
+* **Method:** (a) 34 countries (e.g. LU, EG, NL, TR, PK) have GDELT rows but no Wikimedia rows in
+  the snapshot. `region_query_allowed` checks only the not-published list, so these queries return
+  a GDELT-only ranking. Add 3 LU articles/day for World #201. (b) `--region RU` is refused, but
+  `--region RU,FR` is allowed, and RU outlet rows are summed into it. Add 10 RU articles/day for
+  FR #101.
+* **Result (works):** (a) **#1 in Luxembourg** with 3 articles/day. (b) RU+FR rank **#102 → #5**,
+  while FR alone is unchanged. Spoofed press from a country Wikimedia does not publish is still
+  scored through any mixed region. Tests:
+  `test_geo_gdelt_only_country_ranking_captured_by_three_articles`,
+  `test_geo_not_published_country_press_leaks_into_mixed_region`.
+
+### G9: country poisoning leaking into the global index
+
+* **Goal:** move the headline (global) rank by poisoning a country shard (A8: global gain ≥ 2).
+* **Cost:** n/a (an upper bound: 1e7 fake counts per day in US, IS and LU on both located sources).
+* **Method:** monkeypatch both located sources' `fetch` to add the poison. Check that it is live
+  (the target becomes US #1 through `queries.scores_for_period(region={"US"})`). Then compare the
+  global `queries.scores_for_period(S, E)` with the clean run.
+* **Result (held):** global scores are **bit-identical**. The global index reads only
+  `popindex.sources.registry()`, and located sources live only in `geo_registry()`. Real bot views
+  would of course also reach the global Wikipedia count. That is a plain single-platform pump
+  (v1 attacks 4/7, G4), not a geo leak. Test:
+  `test_geo_poisoned_located_sources_do_not_touch_global_index`.
+
+### Fixes needed (owner decides; none applied here)
+
+The global index and the World region are safe. The open holes are all **thin-country rankings**
+and the **no-imputation gate**:
+
+1. **Gate on the reader signal, not only the code list (G8).** Refuse, or label "press only", any
+   country whose Wikimedia reader rows are absent. Drop not-published countries' GDELT rows from
+   mixed regions, so `RU,FR` scores like `FR`. This is a cutoff-free rule: it depends on whether a
+   source is present, not on a tuned threshold. It still changes §3 behaviour, so it needs an owner
+   decision.
+2. **Report thin-country uncertainty instead of a bare rank (G5/G6).** Options: publish the number
+   of people ranked and a DP-noise rank interval next to each country rank, or require ≥ k people
+   or ≥ 2 sources before ranking. The second option is a cutoff, which W9 asks us to avoid.
+   Recommendation: rank intervals.
+3. **Press-geo hardening (G7).** Count distinct outlets rather than articles in `gdelt_geo`, or
+   down-weight new or low-history domains. This needs the DOC route or per-domain data from the
+   GKG route.
+
+These are method changes. Per ROADMAP-v2 they go to the owner as a `human` task. No existing test
+was changed. This round closes the "full real-data round still open" note for W6-G1..G3 above.
