@@ -1,9 +1,9 @@
 # W7 pre-registered events, part 2: politics, business, tech, religion, literature, internet
 
-Output: `data/reference/events_v2/part2.csv`: **98 rows**, 57 people, 22 countries (attempt 3, salvaged
-from attempt 2 and re-verified row by row; see "Attempt-3 verification" at the end, which supersedes
-the "Verification status" section).
-SHA-256 at the time of writing: `abe79737cb6741fbe8ecdd3f010a95e4063fdf43abe49eef02fdc9fd2e04a057`.
+Output: `data/reference/events_v2/part2.csv`: **98 rows**, 57 people, 22 countries (attempt 4, salvaged
+from attempt 3 and re-verified row by row; the "Attempt-4 verification fidelity" section at the end
+supersedes the earlier verification sections).
+SHA-256 at the time of writing: `cb8628aac5882e80e3d7b982224236933fa4a7162e57d80747667b83d0b0e7cf`.
 Rules followed: `research/v2/W7-preregistration.md` §1 (E1–E14). **No index score, rank, daily series
 or validation metric was computed, opened or consulted** during selection (§0). Inputs used:
 `data/reference/people.csv`, `data/reference/WINDOW`, `data/reference/events.csv` (v1, 41 rows, for
@@ -245,3 +245,62 @@ E14: v1 columns plus a trailing `rule` column.
 - `build.py` from attempt 2 was not salvaged, so the CSV is now the source of truth.
   `news_rows.tsv` was updated for the Nadella source change and the 3 new rows. `picks.txt` was not
   changed; it lists portal picks only.
+
+## Attempt-4 verification fidelity (2026-11-07)
+
+**Why.** The reviewer rejected attempt 3 because many `verification` cells quoted a "headline" that was
+really the outlet name ("AP News", "CNN", "Al Jazeera", "Business News", "CNN Politics", "CNN Busi",
+"CNN B", "The", or empty). The old extractor took the first `<title>` element, and on many sites that is
+an SVG logo title. The reviewer found that the name, date and claim held on most sampled rows; the notes
+did not reflect the pages.
+
+**Method (every row, 98 of 98).**
+1. Directly fetched pages (62 rows, cached from attempt 3 and re-fetched with `curl -L` where the cache
+   was empty): the headline is now the page's `og:title`/`twitter:title` meta (else JSON-LD `headline`,
+   else `<h1>`). The publication timestamp comes from JSON-LD `datePublished` or `article:published_time`
+   (else `<time datetime>`). The quoted `text:` is a sentence from the article body that names the
+   person. A script then checked that each quoted headline and sentence appears verbatim in the fetched
+   page (meta or body text). All matched, apart from whitespace and tag boundaries.
+2. Pages that block automated clients (36 rows: Reuters, AP, France 24, NYT, USA Today, US News, Times
+   of Israel, Sky News, NDTV, RFI, Forbes, ESPN) were re-read through the Keenable page reader. Its JSON
+   output gives the page `title` and the publisher's `published_at` (a Unix time, converted to UTC). It
+   also gives the article's opening text, from which the quote is copied verbatim. Where the page shows
+   its own timestamp (e.g. France 24 "Issued on: 24/07/2025 - 21:29"), that text is quoted too.
+   Cached "Just a moment..." Cloudflare pages were not used as evidence.
+3. Each `verification` cell now has the form: `retrieved 2026-11-07 (<route>); page published
+   <timestamp> (<±n> days vs date); names <person>; headline "<verbatim page title>"; text: "<verbatim
+   sentence>"; portal day page <day> carries the item | no portal item cited.` A short note follows
+   when the row was repaired. Every page date is within 7 days of `date` (max |n| = 5: Murakami
+   2025-12-09, an AP story of 2025-12-14 that says the award was presented "on Tuesday night").
+4. Portal rows (54): each cited Current Events day page was fetched, and it names the person (for
+   Kim Jong-un, as "Kim Jong Un").
+
+**Repairs in this attempt.**
+
+| Row | Change | Why |
+|---|---|---|
+| Leo XIV 2025-10-09 (Dilexi te) | `source_url` replaced: vatican.va document text → Vatican News https://www.vaticannews.va/en/pope/news/2025-10/pope-leo-faith-cannot-be-separated-from-love-for-the-poor.html (published 2025-10-09T12:00+02:00) | The document page has no publication date (it is dated only by its 4 October signature) |
+| Xi Jinping 2026-08-30 → **2026-08-31** | date corrected; description now "holds talks with Vladimir Putin in Bishkek ... as the SCO summit begins"; portal fields cleared | RFI/AFP (issued 31/08/2026 04:10) reports talks "Monday" (31 Aug) and does not mention an arrival on 30 Aug |
+| Adichie 2025-03-04 | description: "her fourth novel" (was "first novel in over a decade") | NYT says "“Dream Count,” her fourth novel, coming out on March 4"; the decade claim is not on the page |
+| Dalai Lama 2026-02-01 | description: wins a Grammy for "Meditations: The Reflections of His Holiness The Dalai Lama" (dropped "first" and the category name) | AP winners list confirms the win and the title, but the retrieved text did not show the category or "first" |
+| Sam Altman 2026-06-01 | description: Florida's attorney general sues OpenAI and Altman, accusing ChatGPT of endangering young users | NDTV/AFP wording; "profit over safety" was not on the page |
+| Greta Thunberg 2025-08-31 | description: flotilla departs Barcelona; Thunberg speaks hours before departure | Al Jazeera page covers the Barcelona departure only, not "four cities" |
+
+No rows were dropped. No URL or date was invented: every new URL and date above comes from a fetched page.
+
+**Counts after attempt 4** (98 rows, 57 people).
+- Fields: politics 47, literature 11, business 10, tech 10, internet 10, religion 10 (all ≥10).
+- Quarters: 2025-Q1 23, Q2 18, Q3 12, Q4 12; 2026-Q1 8, Q2 8, Q3 10, Q4 7. Part 2 alone does not
+  meet E6 for 2026-Q1, Q2 and Q4. The merged file needs part 1 (and v1) to add ≥2, ≥2 and ≥3 rows there.
+- Countries (22): US 33, GB 11, CN 7, IN 6, AR 5, JP 4, BR 4, CA 3, RU 3, FR 3, IT 3, UA 2, MX 2, NG 2,
+  SE 2, KP 2, IL 1, NZ 1, TR 1, PK 1, CO 1, CL 1. E5 (≥20) holds in part 2 alone.
+- Types: announcement 36, diplomatic_or_state 16, scandal_or_crime 11, release 9,
+  election_or_appointment 7, milestone 6, award 4, retirement_or_departure 3, sports_result 2, health 1,
+  death 1, relationship 1, protest_or_movement 1.
+- Roles: 90 primary, 8 secondary. Rows with a portal item: 54.
+- Rule checks (E1, E2, E7, E8, E11, E14) pass with the task's validation one-liner: max 5 rows per
+  person, no duplicate (person, date), no two rows for one person within 7 days.
+
+**Caveat.** Keenable `published_at` is the publisher metadata as Keenable reports it. For pages that
+also print a visible date, the two agree. For AP pages (no visible date in the reader text), the date
+rests on `published_at` alone.
