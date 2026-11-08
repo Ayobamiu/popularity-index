@@ -56,3 +56,12 @@ Task: `b-geo-approved` (code). Decision: `decisions/W6-geo-fixes.md`, owner answ
 - Residual G8r (open): `LU,FR` still sums LU press rows (FR #101 → #4 with 10 LU articles/day).
   Q1 (a) as worded does not cover it; closing it needs a new owner decision.
 - G7 (press-geo hardening) remains deferred per Q3 (c).
+
+## Attempt 2 (2026-11-08)
+
+Re-checked attempt 1's committed work; no code changes needed. Verified: frozen v1 contract
+unchanged from `contract-v1`; `popindex/index.py` untouched; fast set `uv run pytest -m 'not slow'
+-q -x` → 427 passed, 69 deselected (99 s). No geo test is in the SLOW list in `tests/conftest.py`,
+so the geo red-team tests ran in the fast set. The geo registry has only `wikipedia_geo` and
+`gdelt_geo`, so "press only" (all rows from `gdelt_geo`) is the same as "no Wikimedia reader rows"
+for every real country.
