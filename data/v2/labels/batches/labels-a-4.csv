@@ -1,0 +1,81 @@
+mention_id,label_qid,rationale,labeller
+m0241,Q185724,"Wikipedia extract titled Mike Myers points to IMDb and sister projects for the Canadian comedian-actor.",AI agent: Composer
+m0242,Q13476175,"HN thread on New Zealand music media says ""8% is probably Lorde,"" naming the NZ singer-songwriter.",AI agent: Composer
+m0243,Q23215,"Swindon Wyvern Theatre hosts an Adele tribute show, cueing the British singer Adele rather than another Adele.",AI agent: Composer
+m0244,Q23215,"Count Binface's Clacton gag about nationalising Adele jokes that it would make ""her"" less productive — the pop star.",AI agent: Composer
+m0245,Q26876,"Bio line calls Taylor Swift the highest-grossing live music artist and wealthiest female musician.",AI agent: Composer
+m0246,NOT_PERSON,"Snippet disputes that historical ninja were assassins — the Japanese covert-warrior concept, not a named person.",AI agent: Composer
+m0247,Q317521,"Comment contrasts Sam Altman's RAM remark with Elon Musk's constant social-media commentary amid SpaceX/AI probes.",AI agent: Composer
+m0248,Q55800,"Essay calls Oprah Winfrey the quintessential American author who waited until 42 to publish her first book.",AI agent: Composer
+m0249,OTHER_PERSON,"Ask HN poster introduces himself as ""mike from OpenRig"" pitching a dogfood agent rig — some SaaS Mike, not a known figure with a QID here.",AI agent: Composer
+m0250,OTHER_PERSON,"Lithuanian headline says Rimtų reikalų star Adelė Teresiūtė-Aukštikalnė gave birth — a different Adele than the UK singer, without a reliable QID at hand.",AI agent: Composer
+m0251,Q26876,"Wikipedia wedding article names American singer-songwriter Taylor Swift marrying Travis Kelce in July 2026.",AI agent: Composer
+m0252,Q44833,"JJ Cale entry gives John Weldon ""JJ"" Cale's birth/death dates and guitarist-songwriter career.",AI agent: Composer
+m0253,Q3052772,"Protest page dates unrest from Emmanuel Macron's election as President of France on 7 May 2017.",AI agent: Composer
+m0254,Q23215,"Bolton Candlelight Tribute concert is billed as an Adele tribute for 2026, i.e. covers of the singer Adele.",AI agent: Composer
+m0255,Q13476175,"Melodrama album page credits New Zealand singer-songwriter Lorde's second studio album (Lava/Republic, 2017).",AI agent: Composer
+m0256,OTHER_PERSON,"CBC headline is about Adam Drake's sentence in the Pat Stay murder — a different Drake than the Toronto rapper.",AI agent: Composer
+m0257,Q17466583,"Dual-nationality thread cites Naomi Osaka publicly choosing Japanese citizenship as a tennis-star example.",AI agent: Composer
+m0258,Q3874799,"Iuliia Mendel bio places her as press secretary to Ukrainian president Volodymyr Zelenskyy (2019–2021).",AI agent: Composer
+m0259,Q33240,"Capital XTRA blurb ""Top5 ignites beef with Drake"" is hip-hop rivalry language aimed at the Canadian rapper.",AI agent: Composer
+m0260,Q5284,"Bill Gates Sr. page identifies him as father of Bill Gates, co-founder of Microsoft — the son's Microsoft cue.",AI agent: Composer
+m0261,NOT_PERSON,"Thinkrail comment about using ""jj"" once agents were viable refers to the Jujutsu VCS, not a person named JJ.",AI agent: Composer
+m0262,NOT_PERSON,"Turbo Pascal nostalgia jokes about the PC turbo button and running at the faster speed — clock speed, not a person.",AI agent: Composer
+m0263,Q33240,"Rolling Stone feature ""Drake Iceman Livestreams Explained"" is music-press coverage of the rapper's streams.",AI agent: Composer
+m0264,Q17466583,"Career-statistics page lists Naomi Osaka's Grand Slam titles starting with the 2018 US Open as a tennis player.",AI agent: Composer
+m0265,Q34660,"Ethical-billionaire aside groups J. K. Rowling with Taylor Swift, Beyoncé, and Roger Federer as non-exploitative wealth.",AI agent: Composer
+m0266,Q189489,"The Drama film synopsis stars Zendaya opposite Robert Pattinson as an engaged couple in Borgli's comedy.",AI agent: Composer
+m0267,Q567,"PhD-leaders rebuttal lists Angela Merkel among Masaryk, Draghi, and Sheinbaum as educated heads of government.",AI agent: Composer
+m0268,Q32732,"Malala Yousafzai article describes her advocacy for girls' schooling in Swat against the Pakistani Taliban ban.",AI agent: Composer
+m0269,NOT_PERSON,"Bare HN title ""Tiger Management"" names Julian Robertson's hedge-fund firm, not a person nicknamed Tiger.",AI agent: Composer
+m0270,Q27666713,"Boris Brejcha page gives the German DJ/producer's Ludwigshafen birth date and pronunciation guide.",AI agent: Composer
+m0271,Q294501,"Real Madrid bibliography cites McManaman's memoir El Macca: Four Years with Real Madrid — Steve McManaman's nickname.",AI agent: Composer
+m0272,Q317521,"Errol Musk article calls him father of Elon Musk, ""the wealthiest person in the world since 2025.""",AI agent: Composer
+m0273,NOT_PERSON,"Opening line defines the tiger as a large Panthera cat native to Asia — the animal species, not Tiger Woods.",AI agent: Composer
+m0274,OTHER_PERSON,"Oregon waterfall listing is ""Listed on RMLS by Lisa Johnson"" of Horsepower Real Estate — a local realtor Lisa.",AI agent: Composer
+m0275,Q56434717,"Thiel/Antichrist critique says he accuses Greta Thunberg, AOC, AI critics, and even the Pope of being vectors.",AI agent: Composer
+m0276,Q7520267,"Simone Biles page gives Simone Arianne Biles Owens's birth date and Olympic/World Championship medal totals.",AI agent: Composer
+m0277,NOT_PERSON,"GitHub-name joke recalls ""the lyrics of Starboy by The Weeknd"" — Starboy is the song title, not a person.",AI agent: Composer
+m0278,Q3052772,"Brigitte Macron bio states she is married to Emmanuel Macron, who has served as French president.",AI agent: Composer
+m0279,Q56434717,"Climate-time comment argues scientists were ignored for decades before Greta Thunberg entered the spotlight.",AI agent: Composer
+m0280,Q17466583,"Uefa drinks-fine thread hopes athletes follow Naomi Osaka's press-conference protest as a one-off made lasting.",AI agent: Composer
+m0281,Q13476175,"HN title that Lorde's new CD is too transparent for stereos to read is about the singer's physical album.",AI agent: Composer
+m0282,Q3052772,"Trip list covers international presidential travel by Emmanuel Macron as the 25th President of France.",AI agent: Composer
+m0283,Q193105,"James Woods bio gives James Howard Woods born 18 April 1947 in Vernal, Utah — the American actor.",AI agent: Composer
+m0284,Q17466583,"Naomi Osaka miniseries synopsis follows the life of professional tennis player Naomi Osaka under Garrett Bradley.",AI agent: Composer
+m0285,Q6383803,"Keir Starmer page names Sir Keir Rodney Starmer as UK Prime Minister from 2024 to 2026.",AI agent: Composer
+m0286,Q567,"Forbes Most Powerful Women extract lists Angela Merkel as Chancellor of Germany beside Tsai and Lagarde.",AI agent: Composer
+m0287,Q317521,"Smear dump claims Altman ""defrauded Elon Musk"" among other accusations — the Tesla/SpaceX entrepreneur.",AI agent: Composer
+m0288,Q229379,"Lil' Kim article cites ABC's ""Queen B 101: College Lessons in Stardom"" and a Hip-Hop Eshu Queen B piece about her.",AI agent: Composer
+m0289,Q7520267,"Suitcase-size joke notes Simone Biles is 4 ft 8 in, almost carry-on sized next to an oversized bag.",AI agent: Composer
+m0290,NOT_PERSON,"PR Newswire pitches Drake Software launching Drake Tax Online cloud tax software — a product line, not a person.",AI agent: Composer
+m0291,NOT_PERSON,"Angelina (PSY song) is a 1990 track by French band PSY (Perez-Vergara et al.), a group credit not Korean singer Psy.",AI agent: Composer
+m0292,Q15031,"Samsung root-shell aside asks how Xi Jinping's family became billionaires under nation-over-ROI rhetoric.",AI agent: Composer
+m0293,Q55800,"Reading-habits survey of billionaires lumps Oprah Winfrey with Gates and Obama as elite readers.",AI agent: Composer
+m0294,Q5284,"Sarcastic ""Can't wait to see bill gates stopped from telling me what to do"" targets the Microsoft philanthropist.",AI agent: Composer
+m0295,Q170172,"Boris Godunov entry gives Russian Tsar Boris Feodorovich Godunov's dates and Cyrillic name forms.",AI agent: Composer
+m0296,Q208214,"Linda Hamilton bio introduces Linda Carroll Hamilton (born 1956) as an American actress known for tough roles.",AI agent: Composer
+m0297,Q20150,"Psy page identifies Park Jae-sang, better known as Psy, as the South Korean singer behind the stage name.",AI agent: Composer
+m0298,Q554077,"High-street thread recalls retail tycoon Mike Ashley at a UK Parliament Select Committee on dying shops.",AI agent: Composer
+m0299,Q33240,"TMZ says 21 Savage told Drake not to battle Kendrick because it was a lose-lose — the Drake/Kendrick feud.",AI agent: Composer
+m0300,NOT_PERSON,"AI-stocks rant asks ""Cui bono?"" — the Latin ""who benefits?"" phrase, not U2's Bono.",AI agent: Composer
+m0301,NOT_PERSON,"Mike disambiguation lists Wiktionary senses plus Mike the cat and Mike the Headless Chicken — a listing, not one person.",AI agent: Composer
+m0302,Q36215,"Nitter-fork jab asks whether the reader thought Mark Zuckerberg is a communist — Meta's CEO.",AI agent: Composer
+m0303,Q23215,"Binface manifesto quip that every Briton is entitled to one lunch with Adele names the famous singer.",AI agent: Composer
+m0304,NOT_PERSON,"HackerTube praise feels ""like a walk in the woods"" versus YouTube clickbait — woods as forest metaphor.",AI agent: Composer
+m0305,Q317521,"Headline attributes Tesla winding down Cybertruck production in Texas to what Elon Musk says.",AI agent: Composer
+m0306,Q215026,"Debbie Harry page identifies Deborah Ann Harry as Blondie's lead vocalist born Angela Trimble in 1945.",AI agent: Composer
+m0307,Q3874799,"Assassination-attempts article says Ukrainian president Volodymyr Zelenskyy survived dozens of Russian plots.",AI agent: Composer
+m0308,Q33240,"AllHipHop claims Drake dominated Spotify with a 2025 streaming takeover — chart talk about the rapper.",AI agent: Composer
+m0309,Q17466583,"Crypto-influencer jail wish-list names Naomi Osaka beside Brady, Curry, and Ortiz as celebrity peddlers.",AI agent: Composer
+m0310,Q450675,"Pope Francis page gives Jorge Mario Bergoglio's dates as head of the Catholic Church until April 2025.",AI agent: Composer
+m0311,Q5284,"Flock-camera aside asks whether Bill Gates' daughter is in legal trouble — the Microsoft founder's family.",AI agent: Composer
+m0312,Q32732,"Apple TV+ partnership headline with Nobel laureate Malala Yousafzai is misread as a coding partnership.",AI agent: Composer
+m0313,Q7520267,"Olympics-genes digression claims Simone Biles's perfect 10s partly reflect scoring rules favouring her skillset.",AI agent: Composer
+m0314,Q615,"Poland-economy analogy compares early Polish firms to a 6-year-old soccer player versus Lionel Messi.",AI agent: Composer
+m0315,Q3606816,"Biden-stands-down thread cites Jacinda Ardern taking Labour's lead seven weeks before NZ's 2017 win.",AI agent: Composer
+m0316,NOT_PERSON,"MJ disambiguation lists megajoule, M.J. Delfino, and Mary Jane Watson — a listing page, not one person.",AI agent: Composer
+m0317,CANT_TELL,"Lone line ""Queen B is introducing car culture to a new generation"" could be Beyoncé's nickname or a brand; snippet alone does not decide.",AI agent: Composer
+m0318,Q317521,"Views of Elon Musk page calls him leader of Tesla, SpaceX, X, and xAI and the wealthiest individual.",AI agent: Composer
+m0319,Q33240,"TMZ photo package ""Drake Hits Up Oktoberfest In Germany"" is celebrity nightlife coverage of the rapper.",AI agent: Composer
+m0320,Q567,"""Why Germany Stopped Working"" comment blames Angela Merkel for destroying Germany — the former chancellor.",AI agent: Composer
