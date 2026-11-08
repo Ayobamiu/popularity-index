@@ -1,0 +1,46 @@
+# Aggregate composition shares from Pantheon 2025 person dataset (full file). Source: https://storage.googleapis.com/pantheon-public-data/person_2025_update.csv.bz2 ; https://pantheon.world/data/datasets ; licence CC BY-SA 4.0; citation Yu et al. 2016 doi:10.1038/sdata.2015.75. Retrieved 2026-11-07. W8 R2 fame-shaped reference only (audit; not a score input).
+reference,attribute,bucket,count,share
+R2_pantheon2025,gender,male,93887,0.7417089318
+R2_pantheon2025,gender,female,31960,0.2524845555
+R2_pantheon2025,gender,other,735,0.0058065128
+R2_pantheon2025,occupation,SOCCER PLAYER,21664,0.1711459765
+R2_pantheon2025,occupation,POLITICIAN,19539,0.1543584396
+R2_pantheon2025,occupation,ACTOR,13612,0.1075350366
+R2_pantheon2025,occupation,ATHLETE,12220,0.0965382124
+R2_pantheon2025,occupation,WRITER,7304,0.0577017269
+R2_pantheon2025,occupation,SINGER,4402,0.0347758765
+R2_pantheon2025,occupation,MUSICIAN,3183,0.0251457553
+R2_pantheon2025,occupation,RELIGIOUS FIGURE,3090,0.0244110537
+R2_pantheon2025,occupation,MILITARY PERSONNEL,2063,0.0162977359
+R2_pantheon2025,occupation,FILM DIRECTOR,2041,0.0161239355
+R2_pantheon2025,occupation,PAINTER,2030,0.0160370353
+R2_pantheon2025,occupation,BASKETBALL PLAYER,1897,0.0149863330
+R2_pantheon2025,occupation,CYCLIST,1830,0.0144570318
+R2_pantheon2025,occupation,TENNIS PLAYER,1593,0.0125847277
+R2_pantheon2025,occupation,COMPOSER,1453,0.0114787253
+R2_pantheon2025,occupation,NOBLEMAN,1421,0.0112259247
+R2_pantheon2025,occupation,SWIMMER,1308,0.0103332227
+R2_pantheon2025,occupation,PHILOSOPHER,1262,0.0099698219
+R2_pantheon2025,occupation,WRESTLER,1242,0.0098118216
+R2_pantheon2025,occupation,BIOLOGIST,1098,0.0086742191
+R2_pantheon2025,occupation,RACING DRIVER,1091,0.0086189190
+R2_pantheon2025,occupation,MATHEMATICIAN,1001,0.0079079174
+R2_pantheon2025,occupation,SOCIAL ACTIVIST,857,0.0067703149
+R2_pantheon2025,occupation,BUSINESSPERSON,854,0.0067466148
+R2_pantheon2025,occupation,PHYSICIST,850,0.0067150148
+R2_pantheon2025,occupation,SKIER,823,0.0065017143
+R2_pantheon2025,occupation,COMPANION,788,0.0062252137
+R2_pantheon2025,occupation,PHYSICIAN,725,0.0057275126
+R2_pantheon2025,occupation,HOCKEY PLAYER,683,0.0053957119
+R2_pantheon2025,occupation,ASTRONOMER,642,0.0050718112
+R2_pantheon2025,occupation,CHEMIST,601,0.0047479104
+R2_pantheon2025,occupation,BOXER,597,0.0047163104
+R2_pantheon2025,occupation,HISTORIAN,561,0.0044319098
+R2_pantheon2025,occupation,ASTRONAUT,556,0.0043924097
+R2_pantheon2025,occupation,GYMNAST,546,0.0043134095
+R2_pantheon2025,occupation,ARCHITECT,521,0.0041159091
+R2_pantheon2025,occupation,HANDBALL PLAYER,518,0.0040922090
+R2_pantheon2025,occupation,EXPLORER,498,0.0039342087
+R2_pantheon2025,occupation,SKATER,488,0.0038552085
+R2_pantheon2025,occupation,COACH,475,0.0037525083
+R2_pantheon2025,occupation,_other,8655,0.0683746504

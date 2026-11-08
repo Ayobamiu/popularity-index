@@ -1,0 +1,12 @@
+{
+  "dataset": "Pantheon 2025 person dataset aggregate shares (gender, occupation)",
+  "download_url": "https://storage.googleapis.com/pantheon-public-data/person_2025_update.csv.bz2",
+  "datasets_page": "https://pantheon.world/data/datasets",
+  "retrieved": "2026-11-07",
+  "rows_in_source": 126582,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "citation": "Yu, A. Z., Ronen, S., Hu, K., Lu, T. & Hidalgo, C. A. (2016). Pantheon 1.0, a manually verified dataset of globally famous biographies. Scientific Data 3, 150075. doi:10.1038/sdata.2015.75",
+  "committed_file": "data/reference/pantheon_ref_shares.csv",
+  "use": "W8 shared-bias audit R2 fame-shaped reference only; never a score input"
+}

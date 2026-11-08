@@ -75,6 +75,15 @@ def main(argv: list[str] | None = None) -> int:
     h.add_argument("--format", choices=("json", "csv"), default=None, help="output format (default: table)")
     h.add_argument("--out", default=None, help="write output to FILE instead of stdout")
     sub.add_parser("validate", help="print outside-validation metrics as JSON")
+    ab = sub.add_parser(
+        "audit-bias",
+        help="W8 shared-bias audit report (read-only; writes reports/bias-audit.md)",
+    )
+    ab.add_argument(
+        "--out-dir",
+        default=str(ROOT / "reports"),
+        help="directory for bias-audit.md + bias-audit.json (default: reports/)",
+    )
     u = sub.add_parser("update", help="fetch latest days, append vintages, recompute scores")
     u.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
     u.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
@@ -90,6 +99,10 @@ def main(argv: list[str] | None = None) -> int:
         from popindex.discovery import run_cli as run_discover
 
         return run_discover(args.rule, args.date, Path(args.out_dir))
+    if args.command == "audit-bias":
+        from popindex.audit_bias import main as run_audit_bias
+
+        return run_audit_bias([args.out_dir])
     if args.command == "update":
         from popindex.update import run_cli_args
 
