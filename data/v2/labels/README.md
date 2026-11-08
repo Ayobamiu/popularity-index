@@ -16,6 +16,23 @@ it under the fixed guide; a second, independent AI agent labels the 80-row overl
 for Cohen’s κ; the owner settles disagreements and checks a random 10% sample;
 files list the AI as the labeller; keyword-rule labelling stays forbidden.
 
+## Owner decision (adjudication)
+
+From [`decisions/w3-label-adjudication.md`](../../../decisions/w3-label-adjudication.md),
+owner answer verbatim:
+
+> not needed
+
+The owner said adjudication is **not needed**. No
+`owner_adjudication.csv` was written, no owner labels were invented, and disputed
+overlap rows (none today — `disagreements.csv` is headers only) stay marked
+`disputed` rather than being rewritten to `adjudicated`. The 10% audit sample in
+`audit.csv` was not owner-checked under this answer.
+
+**Audit error rate:** undefined — `audit_rows_checked = 0`,
+`audit_rows_wrong = 0`, `audit_error_rate = null` in `agreement.json`
+(no audit rows marked wrong because none were checked).
+
 ## Who labelled
 
 | Role | File(s) | `labeller` column value |
@@ -36,14 +53,11 @@ Computed by joining A’s labels on the overlap ids with B’s file (no labels a
 | Exact agreement | 1.0 (80 / 80) |
 | Cohen’s κ | 1.0 |
 | Disagreements | 0 |
+| Owner adjudication | not needed |
+| Audit error rate | null (0 checked) |
 
 Source file: `agreement.json`. `disagreements.csv` has headers only (no rows)
 because A and B matched on every overlap `label_qid`.
-
-**Adjudication is pending.** Even with κ = 1.0 and zero disagreements, protocol B
-still requires the owner to settle any future disputes and to check the random 10%
-audit sample in `audit.csv`. Labels are not “accepted for matching-policy scoring”
-until that owner check is done.
 
 ## Files
 
@@ -56,10 +70,13 @@ until that owner check is done.
 | `batches/labels-a-*.csv` | Labeller A labels (join keys only: `mention_id` + label fields) |
 | `batches/labels-b-overlap.csv` | Labeller B labels on the overlap |
 | `mentions.csv` | **Join** of `frame.csv` + A batches; adds `status` |
-| `agreement.json` | Exact agreement + Cohen’s κ on the overlap |
+| `agreement.json` | Exact agreement + Cohen’s κ on the overlap; owner adjudication fields |
 | `disagreements.csv` | Overlap rows where A and B differ (empty body today) |
 | `audit.csv` | Fixed-seed 10% sample of non-overlap rows for owner check |
 | `scripts/merge_labels.py` (repo root) | Join + agreement/audit writers; never assigns QIDs |
+
+There is **no** `owner_adjudication.csv`: the owner said adjudication was not
+needed, so none was created and no owner label was invented.
 
 ### `mentions.csv` columns
 
@@ -73,13 +90,15 @@ Frame columns plus:
 | `status` | `agreed` (overlap, A≡B), `disputed` (overlap, A≠B), or `single` (non-overlap) |
 
 `scripts/merge_labels.py` may only join these files. It must never compute or change
-a `label_qid`. There is no `scripts/build_labels.py`.
+a `label_qid`. There is no `scripts/build_labels.py`. Because adjudication was
+not needed, no rows have `labeller=owner` or `status=adjudicated`.
 
 ### `audit.csv`
 
 24 rows = 10% of the 240 non-overlap mentions, drawn with seed `20261107`. Columns:
-`mention_id`, `mention_text`, `alias`, `label_qid`, `rationale`. For the owner’s
-10% check under protocol B.
+`mention_id`, `mention_text`, `alias`, `label_qid`, `rationale`. Prepared for the
+owner’s 10% check under protocol B; under the owner’s “not needed” answer that
+check was not performed.
 
 ## How the sample was drawn
 
@@ -99,6 +118,7 @@ those label files — not a restoration of the rejected rule labels.
 
 ## Next steps (later tasks)
 
-1. Owner adjudicates `disagreements.csv` (none today) and reviews `audit.csv`.
-2. After owner acceptance, use `mentions.csv` to score matching policies (research
-   Q1) — still not wired into v1 scores from this step alone.
+1. Matching-policy scoring (research Q1) may use `mentions.csv` as the evaluation
+   set produced under protocol B; owner adjudication was explicitly not needed, so
+   there are no owner-overridden labels to prefer.
+2. Still not wired into v1 scores from this step alone.
