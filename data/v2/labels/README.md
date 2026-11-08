@@ -1,76 +1,104 @@
-# W3 unlabelled mention frame
+# W3 name-mention evaluation labels
 
-Evaluation frame for name-resolution precision/recall
+Evaluation set for name-resolution precision/recall
 (`research/v2/W3-names.md` evaluation plan; ROADMAP W3). Used later to score
 matching policies — **not** wired into v1 scoring.
 
-**There are no labels in this directory yet.** Labelling has not started.
-`guideline.md` is fixed first; humans (or an owner-approved process) will label
-batch files afterward. No script or keyword rule may assign a label.
+## Owner decision (labelling protocol)
+
+From [`decisions/w3-labelling.md`](../../../decisions/w3-labelling.md), owner answer
+verbatim:
+
+> W3 labeller: B.
+
+Protocol B (as recorded with that answer): an AI agent labels every row by reading
+it under the fixed guide; a second, independent AI agent labels the 80-row overlap
+for Cohen’s κ; the owner settles disagreements and checks a random 10% sample;
+files list the AI as the labeller; keyword-rule labelling stays forbidden.
+
+## Who labelled
+
+| Role | File(s) | `labeller` column value |
+|---|---|---|
+| Labeller A (primary) | `batches/labels-a-1.csv` … `labels-a-4.csv` | `AI agent: Composer` |
+| Labeller B (overlap only) | `batches/labels-b-overlap.csv` | `AI agent: Composer` |
+
+Both passes used the same labeller identity string. That is honest provenance, not
+evidence of two different human labellers. Agreement below should be read with that
+limitation in mind (shared tooling / model family can inflate κ).
+
+## Agreement (overlap, n = 80)
+
+Computed by joining A’s labels on the overlap ids with B’s file (no labels altered):
+
+| Metric | Value |
+|---|---|
+| Exact agreement | 1.0 (80 / 80) |
+| Cohen’s κ | 1.0 |
+| Disagreements | 0 |
+
+Source file: `agreement.json`. `disagreements.csv` has headers only (no rows)
+because A and B matched on every overlap `label_qid`.
+
+**Adjudication is pending.** Even with κ = 1.0 and zero disagreements, protocol B
+still requires the owner to settle any future disputes and to check the random 10%
+audit sample in `audit.csv`. Labels are not “accepted for matching-policy scoring”
+until that owner check is done.
 
 ## Files
 
 | Path | Role |
 |---|---|
-| `frame.csv` | Full unlabelled sample (≥300 rows; this snapshot has 320) |
+| `frame.csv` | Unlabelled sample (320 rows); no label columns |
 | `guideline.md` | Labelling guide (codes, decision rule, worked examples) |
-| `batches/frame-1.csv` … `frame-4.csv` | Disjoint batches (~80 rows each); union = `frame.csv` |
+| `batches/frame-1.csv` … `frame-4.csv` | Disjoint batches (~80 each); union = `frame.csv` |
 | `batches/overlap.csv` | 80-row agreement set (20 from each batch, seed `20261107`) |
-| `scripts/sample_mentions.py` (repo root) | Fetches real mention candidates (never assigns QIDs) |
+| `batches/labels-a-*.csv` | Labeller A labels (join keys only: `mention_id` + label fields) |
+| `batches/labels-b-overlap.csv` | Labeller B labels on the overlap |
+| `mentions.csv` | **Join** of `frame.csv` + A batches; adds `status` |
+| `agreement.json` | Exact agreement + Cohen’s κ on the overlap |
+| `disagreements.csv` | Overlap rows where A and B differ (empty body today) |
+| `audit.csv` | Fixed-seed 10% sample of non-overlap rows for owner check |
+| `scripts/merge_labels.py` (repo root) | Join + agreement/audit writers; never assigns QIDs |
 
-### `frame.csv` columns
+### `mentions.csv` columns
+
+Frame columns plus:
 
 | Column | Meaning |
 |---|---|
-| `mention_id` | Stable id (`m0001`…) within this snapshot |
-| `alias` | Alias string that triggered sampling (from `data/v2/aliases.*`) |
-| `alias_fold` | Diacritic-folded alias (v1 fold) |
-| `ambiguity_stratum` | `ambiguous` or `unambiguous` (sampling only) |
-| `mention_text` | Text shown to the labeller (title, comment snippet, or wiki extract), ≤500 chars |
-| `source` | `gdelt`, `hackernews`, or `wikipedia` |
-| `source_url` | Traceable URL of the article / HN item / wiki page |
+| `label_qid` | Copied verbatim from labeller A (`Q…`, `NOT_PERSON`, `OTHER_PERSON`, or `CANT_TELL`) |
+| `rationale` | Copied verbatim from labeller A |
+| `labeller` | Copied verbatim from labeller A |
+| `status` | `agreed` (overlap, A≡B), `disputed` (overlap, A≠B), or `single` (non-overlap) |
 
-There are **no** `label_qid`, `rationale`, or `labelled_date` columns.
+`scripts/merge_labels.py` may only join these files. It must never compute or change
+a `label_qid`. There is no `scripts/build_labels.py`.
+
+### `audit.csv`
+
+24 rows = 10% of the 240 non-overlap mentions, drawn with seed `20261107`. Columns:
+`mention_id`, `mention_text`, `alias`, `label_qid`, `rationale`. For the owner’s
+10% check under protocol B.
 
 ## How the sample was drawn
 
 1. **Alias queries** in `scripts/sample_mentions.py` (`QUERIES`): ~30 ambiguous
-   aliases (mononyms, shared names, nicknames, common words: Drake, Lisa, Ninja,
-   Speed, Tiger, Woods, Johnson, Mike, MJ, …) and ~22 unambiguous full names
-   (Taylor Swift, Keir Starmer, …). Every query string is expected as
-   `alias_fold` in `data/v2/aliases.csv.gz`.
+   aliases and ~22 unambiguous full names from `data/v2/aliases.csv.gz`.
 2. **Fetch real mentions** into a resumable local cache
-   (`.popindex-cache/labels-raw/candidates.jsonl`, gitignored):
-   - **GDELT DOC ArtList** — article titles + article URLs
-   - **Hacker News Algolia** — story/comment text + `item?id=` URLs
-   - **English Wikipedia** — REST page summaries (sentence chunks) for curated
-     person / disambiguation / false-friend pages, plus MediaWiki search snippets
-3. **Stratified subsample** of 320 rows from that candidate pool (seed
-   `20261107`): ~55% ambiguous / ~45% unambiguous; within each stratum, source
-   quotas (~40% Wikipedia, ~45% HN, ~15% GDELT) and round-robin across aliases so
-   hard cases are not drowned by easy full-name hits. The committed
-   `frame.csv` is that subsample with labels stripped.
-
-Mentions are real network fetches. Only IDs/URLs and the short text shown to the
-labeller are committed here; the raw candidate pool stays in the local cache.
+   (`.popindex-cache/labels-raw/candidates.jsonl`, gitignored).
+3. **Stratified subsample** of 320 rows (seed `20261107`): ~55% ambiguous /
+   ~45% unambiguous; source quotas across Wikipedia / HN / GDELT.
 
 ## Earlier rule-made labels (thrown away)
 
-A previous branch (`cortex/popularity-index-v2/t/b-w3-labels-v2-6`) produced
-`mentions.csv` with `label_qid` / `rationale` / `labelled_date` via
-`scripts/build_labels.py` (PRIMARY/SAFE_NAMES maps, Wikipedia-title tables, and
-keyword cues) and a review CSV. Those labels were **rejected**: they were
-rule-generated and passed off as hand labels.
-
-This frame **keeps the sampling** (same 320 mention texts, URLs, strata, and
-`sample_mentions.py`) and **throws away every label**. We did **not** bring over
-`scripts/build_labels.py`, `scripts/apply_label_review.py`, `review.csv`,
-`mentions.csv`, or any label columns. Fresh human labelling must follow
-`guideline.md` only.
+A previous branch produced rule-generated labels via `scripts/build_labels.py`
+(PRIMARY maps, keyword cues). Those were **rejected**. This directory keeps the
+sampling frame and uses only hand/AI labels under protocol B. Merge is a join of
+those label files — not a restoration of the rejected rule labels.
 
 ## Next steps (later tasks)
 
-1. Label `batches/frame-*.csv` per `guideline.md` (one labeller per batch is fine).
-2. Independently label `batches/overlap.csv` for agreement.
-3. Store labels in a separate file (not back into `frame.csv` columns reserved above)
-   once the owner’s labelling process is approved.
+1. Owner adjudicates `disagreements.csv` (none today) and reviews `audit.csv`.
+2. After owner acceptance, use `mentions.csv` to score matching policies (research
+   Q1) — still not wired into v1 scores from this step alone.

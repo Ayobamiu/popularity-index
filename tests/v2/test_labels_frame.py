@@ -49,7 +49,8 @@ def test_frame_has_no_label_columns():
         header = next(csv.reader(f))
     assert header == COLS
     assert not (set(header) & FORBIDDEN)
-    assert not (LABELS / "mentions.csv").exists()
+    # Labels live in mentions.csv / batch files, never back in frame.csv.
+    # Rule-based build_labels.py must stay gone (merge is join-only).
     assert not (ROOT / "scripts" / "build_labels.py").exists()
 
 
