@@ -1,0 +1,13 @@
+{
+  "n_overlap": 80,
+  "n_agree": 80,
+  "n_disagree": 0,
+  "exact_agreement": 1.0,
+  "cohens_kappa": 1.0,
+  "labeller_a_values": [
+    "AI agent: Composer"
+  ],
+  "labeller_b_values": [
+    "AI agent: Composer"
+  ]
+}
