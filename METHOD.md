@@ -161,3 +161,26 @@ Each row reports the daily score on the latest committed day `D`, plus `day_chan
 score(D−1)` and `month_change = score(D) − score(D−30)`, with a missing day counting as 0. Rows
 are sorted by score descending. `D` is the maximum observation date across the registry snapshots.
 Code: `popindex/__main__.py::rank_rows`.
+
+### Shared-bias audit (`python -m popindex audit-bias`)
+
+A **read-only** diagnostic (ROADMAP W8; recipe in `research/v2/W8-bias.md`). It never changes
+scores and never feeds reference tables into `period_score`. From committed snapshots plus
+frozen reference files under `data/reference/` it reports:
+
+* **M1** — composition of the eligible universe and top-100 / top-1000 by field, gender, country,
+  UN region, Pantheon occupation, and language footprint, versus UN World Population Prospects
+  country/region shares (**R1**) and Pantheon 2025 gender/occupation shares (**R2**): absolute
+  gaps, total variation distance, and population-normalised country presence.
+* **M2** — leave-one-platform-out: Spearman of full vs leave-i ranks, top-100 pairwise order-flip
+  fraction, and change in M1 gaps / Anglo / tech shares when each source is removed.
+* **M3** — each platform's own top-100 (raw totals) gap vectors vs the same references; mean gap
+  vector and pairwise Pearson/cosine of those vectors (high mean tilt + high correlation ⇒
+  shared bias).
+* **M4** — monthly series of TV(region), TV(gender), US / Anglo / male / tech+internet shares.
+
+Gaps are **informational only** (no CI fail bar until an owner decision records one). Attribute
+joins use `people.csv`, `wikidata_attributes.csv` (Wikidata P21 snapshot), `pantheon.csv`,
+`un_m49_regions.csv`, `un_population_2023.csv`, and `pantheon_ref_shares.csv` — each file carries
+a provenance comment and a sibling `*.meta.json`. Code: `popindex/audit_bias.py`; writes
+`reports/bias-audit.md` (+ `.json`).

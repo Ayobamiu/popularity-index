@@ -1,0 +1,10 @@
+{
+  "dataset": "Wikidata P21 (sex or gender) snapshot for reference people",
+  "property": "https://www.wikidata.org/wiki/Property:P21",
+  "endpoint": "https://query.wikidata.org/sparql",
+  "retrieved": "2026-11-07",
+  "universe": "data/reference/people.csv person_id values",
+  "committed_file": "data/reference/wikidata_attributes.csv",
+  "licence_note": "Wikidata content is CC0; labels via Wikidata Query Service",
+  "use": "W8 shared-bias audit attribute joins only; never a score input"
+}

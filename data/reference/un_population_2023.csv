@@ -1,0 +1,55 @@
+# UN World Population Prospects 2024 via Our World in Data population-unwpp (year=2023). Source CSV: https://ourworldindata.org/grapher/population-unwpp.csv ; citation: United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition. Retrieved 2026-11-07. Subset: countries in people.csv plus World and UN continental aggregates used as R1 reference.
+key,kind,iso2,iso3,name,population,world_share
+World,world,,,World,8091734933,1.0
+Africa,region,,,Africa (UN),1480770518,0.1829979022
+Americas,region,,,Americas (UN),1041794257,0.1287479466
+Asia,region,,,Asia (UN),4778004486,0.5904796098
+Europe,region,,,Europe (UN),745602870,0.0921437586
+Oceania,region,,,Oceania (UN),45562792,0.0056307816
+AR,country,AR,ARG,Argentina,45538402,0.0056277674
+AU,country,AU,AUS,Australia,26451126,0.0032689066
+BB,country,BB,BRB,Barbados,282347,0.0000348933
+BE,country,BE,BEL,Belgium,11712891,0.0014475129
+BR,country,BR,BRA,Brazil,211140731,0.0260933820
+CA,country,CA,CAN,Canada,39299098,0.0048566962
+CH,country,CH,CHE,Switzerland,8870564,0.0010962499
+CL,country,CL,CHL,Chile,19658833,0.0024294954
+CN,country,CN,CHN,China,1422584930,0.1758071590
+CO,country,CO,COL,Colombia,52321152,0.0064659992
+DE,country,DE,DEU,Germany,84548233,0.0104487151
+DK,country,DK,DNK,Denmark,5948134,0.0007350876
+EG,country,EG,EGY,Egypt,114535772,0.0141546619
+ES,country,ES,ESP,Spain,47911583,0.0059210520
+FI,country,FI,FIN,Finland,5601185,0.0006922106
+FR,country,FR,FRA,France,66438828,0.0082107025
+GB,country,GB,GBR,United Kingdom,68682965,0.0084880394
+GR,country,GR,GRC,Greece,10242910,0.0012658484
+HK,country,HK,HKG,Hong Kong,7442738,0.0009197951
+IE,country,IE,IRL,Ireland,5196629,0.0006422144
+IL,country,IL,ISR,Israel,9256311,0.0011439217
+IN,country,IN,IND,India,1438069597,0.1777207989
+IS,country,IS,ISL,Iceland,387559,0.0000478957
+IT,country,IT,ITA,Italy,59499452,0.0073531143
+JM,country,JM,JAM,Jamaica,2839785,0.0003509488
+JP,country,JP,JPN,Japan,124370947,0.0153701212
+KE,country,KE,KEN,Kenya,55339007,0.0068389545
+KP,country,KP,PRK,North Korea,26418196,0.0032648370
+KR,country,KR,KOR,South Korea,51748744,0.0063952594
+MX,country,MX,MEX,Mexico,129739761,0.0160336148
+MY,country,MY,MYS,Malaysia,35126295,0.0043410091
+NG,country,NG,NGA,Nigeria,227882949,0.0281624338
+NL,country,NL,NLD,Netherlands,18092526,0.0022359267
+NO,country,NO,NOR,Norway,5519167,0.0006820746
+NZ,country,NZ,NZL,New Zealand,5172837,0.0006392742
+PH,country,PH,PHL,Philippines,114891199,0.0141985866
+PK,country,PK,PAK,Pakistan,247504505,0.0305873224
+PT,country,PT,PRT,Portugal,10430735,0.0012890604
+RS,country,RS,SRB,Serbia,6773204,0.0008370521
+RU,country,RU,RUS,Russia,145440502,0.0179739578
+SE,country,SE,SWE,Sweden,10551493,0.0013039840
+SI,country,SI,SVN,Slovenia,2118394,0.0002617973
+TH,country,TH,THA,Thailand,71702436,0.0088611944
+TR,country,TR,TUR,Turkey,87270502,0.0107851410
+UA,country,UA,UKR,Ukraine,37732833,0.0046631326
+US,country,US,USA,United States,343477330,0.0424479216
+ZA,country,ZA,ZAF,South Africa,63212386,0.0078119694

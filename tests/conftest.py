@@ -17,7 +17,9 @@ import pytest
 SLOW = {
     "test_documented_w7_check_commands_exit_0",
     "test_committed_data_produces_report",
+    "test_run_on_committed_data_writes_report",
     "test_cli_update_end_to_end_with_no_human_input",
+
     "test_scores_bit_identical_v1_vs_v2_full_window",
     "test_v2_reads_vintages_without_derived",
     "test_documented_update_offline_exits_0",
