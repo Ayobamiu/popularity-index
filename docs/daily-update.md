@@ -25,7 +25,7 @@ Flags:
 |---|---|
 | `--date D` | Act as if today is D (UTC, `YYYY-MM-DD`). Default: the clock. |
 | `--offline` | Never fetch; diff from cache only, skip sources with no cache. Scores are still recomputed. |
-| `--sources a,b` | Update only these registered sources (scores still cover every source with v2 state). |
+| `--sources a,b` | Update only these registered sources (scores still cover every **scored** source with v2 state). Default (no flag) is every registered source **except** opt-in / key-gated plugins (`opt_in=True`). |
 | `--as-of X` | Read-only: print the index as known on day X as JSON. Fetches nothing, writes nothing. |
 | `--gaps` | Read-only: print outstanding gaps per source. Fetches nothing, writes nothing. |
 
@@ -50,6 +50,29 @@ Overrides (used the same way by tests): `POPINDEX_V2_DIR`,
 Per-source publication lag: Wikipedia 2 days, everything else 1 day, so day D
 is due on day D + lag. A source may also cap how far the updater looks
 (`latest_available`); days past the cap are "not due", never gaps.
+
+## Key-gated search-intent sources (W2 B2, opt-in)
+
+Owner-approved B2 panels (`decisions/W2-platforms.md`). They are registered
+plugins but **not** in the default update set and **not** in the scored set
+until W4 settles relative-index anchoring / type weights (`scored=False`).
+Credentials are read **only** from environment variables (never committed).
+When a key is missing, `update --sources <name>` logs a skip line and exits 0;
+the rest of the daily job is unchanged.
+
+| Source | Measures | Env vars | Opt-in |
+|---|---|---|---|
+| `naver` | Naver DataLab relative search ratio (Korea), daily | `POPINDEX_NAVER_CLIENT_ID`, `POPINDEX_NAVER_CLIENT_SECRET` | `python -m popindex update --sources naver` |
+| `yandex` | Yandex Wordstat query `count` (Russia), daily | `POPINDEX_YANDEX_OAUTH_TOKEN` (optional `POPINDEX_YANDEX_CLIENT_ID` for access registration) | `python -m popindex update --sources yandex` |
+
+Google Trends alpha was named in B2 but has **no public request/response
+schema** without alpha approval
+(https://developers.google.com/search/apis/trends), so no plugin was built;
+see `logbook/b-w2-b2-keyed.md`.
+
+Official docs: Naver
+https://developers.naver.com/docs/serviceapi/datalab/search/search.md ;
+Yandex https://yandex.com/support2/wordstat/en/content/api-structure .
 
 ## Late data, revisions, gaps
 

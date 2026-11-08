@@ -138,6 +138,13 @@ names a platform). Every plugin uses one uniform rule for everyone and stores co
 | `mastodon` | `GET https://mastodon.social/api/v1/tags/{hashtag}`, keyless; value = distinct `accounts` per UTC day; hashtag = name, NFC, case-folded, letters and digits only (`popindex/sources/mastodon.py`, `scripts/refresh_mastodon.py`) | https://mastodon.social/terms (text at https://mastodon.social/api/v1/instance/terms_of_service) | fediverse users seen by mastodon.social. No backfill: the API keeps ~7 days, so the series starts 2026-11-01 and grows only through the daily update. Nothing inside the v1 window |
 | `ccnews` | Common Crawl News WARC files listed in `https://data.commoncrawl.org/crawl-data/CC-NEWS/{YYYY}/{MM}/warc.paths.gz`, keyless, streamed (never stored); value = distinct article URLs per UTC day (by `WARC-Date`) among HTTP-200 HTML responses whose page contains the full name as a whole phrase (name NFC, lower-cased; same "quoted full name" rule as `gdelt`) (`popindex/sources/ccnews.py`, `scripts/refresh_ccnews.py`) | https://commoncrawl.org/terms-of-use (effective 2024-03-07) | news sites crawled by Common Crawl, all languages. Backfill possible to 2016, but each day costs ~13 GB of download, so the committed snapshot holds one complete day, 2026-11-05 (13 WARC files, 13 per-file summaries in `data/raw/ccnews/`); later days come from the daily update. Nothing inside the v1 window |
 
+Key-gated search-intent panels (W2 B2; `opt_in=True`, `scored=False` until W4). Not in the default `update` set or the scored set. Credentials from env only; see `docs/daily-update.md`.
+
+| Source | Route | Terms / docs | Coverage |
+|---|---|---|---|
+| `naver` | `POST https://openapi.naver.com/v1/datalab/search` (`POPINDEX_NAVER_CLIENT_ID` / `POPINDEX_NAVER_CLIENT_SECRET`); value = relative search `ratio` per day; keyword = full name NFC (`popindex/sources/naver.py`) | https://developers.naver.com/docs/serviceapi/datalab/search/search.md ; https://developers.naver.com/products/terms/ | Korea search intent. Relative per request (W4 anchoring open). No committed snapshot until keys are supplied |
+| `yandex` | `POST https://api.wordstat.yandex.net/v1/dynamics` (`POPINDEX_YANDEX_OAUTH_TOKEN`); value = absolute query `count` per day; phrase = full name NFC (`popindex/sources/yandex.py`) | https://yandex.com/support2/wordstat/en/content/api-structure ; https://yandex.ru/support2/wordstat/en/content/api-wordstat | Russia search intent. Daily history ~60 days. No committed snapshot until the token is supplied |
+
 Located sources (W6 location lens only; discovered by `popindex.geo.geo_registry()`, never by the v1 `registry()`):
 
 | Source | Route | Terms | Coverage |
