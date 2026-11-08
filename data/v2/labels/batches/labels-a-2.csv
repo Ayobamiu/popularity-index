@@ -1,0 +1,81 @@
+mention_id,label_qid,rationale,labeller
+m0081,NOT_PERSON,"The snippet debates nicknames like Peggy for Margaret as linguistic abbreviations, not any individual Margaret.",AI agent: Composer
+m0082,Q16235544,"Prime Hydration is described as co-owned by Logan Paul and Olajide ""KSI"" Olatunji, the YouTuber-boxer.",AI agent: Composer
+m0083,Q16235544,"Politics is likened to ""Logan Paul-KSI tier nonsense"" about influencers, naming KSI beside Logan Paul.",AI agent: Composer
+m0084,NOT_PERSON,"Here psy/psytrance names a trance-music subgenre with layered high-tempo melodies, not the singer Psy.",AI agent: Composer
+m0085,Q13476175,"The discography entry credits New Zealand singer-songwriter Lorde with four studio albums and EPs.",AI agent: Composer
+m0086,NOT_PERSON,"The comment calls something an innocuous Harry Potter reference, so Harry is the fictional franchise character.",AI agent: Composer
+m0087,Q10132,"The headline states Rafael Nadal retires from tennis, identifying the professional tennis champion.",AI agent: Composer
+m0088,NOT_PERSON,"The extract is a Francis Francis disambiguation listing (cricketer and angling writer), not one person.",AI agent: Composer
+m0089,Q3874799,"Trump-impeachment context cites Ukrainian president Volodymyr Zelenskyy and withheld military aid.",AI agent: Composer
+m0090,Q6383803,"A British-politics aside claims keir starmer treats nudity as indecent, pointing to the Labour leader.",AI agent: Composer
+m0091,Q189489,"Zendaya appears in The Odyssey (2026) cast beside Holland, Hathaway, Pattinson, and Theron.",AI agent: Composer
+m0092,Q567,"The drought thread blames Angela Merkel for holding Germany's nuclear phase-out through her final term.",AI agent: Composer
+m0093,Q3874799,"The line attributes Starlink/Starshield speed-limit remarks under the name Volodymyr Zelenskyy.",AI agent: Composer
+m0094,NOT_PERSON,"Wikipedia's Snoop page lists Snoop Conner and Snoop Dogg as alternate referents—a disambiguation extract.",AI agent: Composer
+m0095,Q6383803,"The bio says he led Labour 2020–2026 and was Leader of the Opposition 2020–2024—Keir Starmer.",AI agent: Composer
+m0096,Q36215,"Threads coverage names Meta Platforms CEO Mark Zuckerberg seeking Twitter-like Instagram features.",AI agent: Composer
+m0097,Q11571,"The title tracks Cristiano Ronaldo's Road to 1,000 Goals, the footballer's scoring milestone chase.",AI agent: Composer
+m0098,Q55800,"The Oprah Winfrey article gives her birth name Orpah Gail Winfrey and media-mogul biography.",AI agent: Composer
+m0099,Q3874799,"Clean News discussion quotes Ukrainian President Volodymyr Zelenskyy as making claims on X.",AI agent: Composer
+m0100,Q809019,"Barry Knapp Bostwick is introduced as the American actor famous as Brad Majors in Rocky Horror.",AI agent: Composer
+m0101,NOT_PERSON,"Commenters debate jj as an independent source-control tool with git compatibility, not a person named JJ.",AI agent: Composer
+m0102,Q6096,"Missionary is called the twentieth studio album by American rapper Snoop Dogg on Death Row/Aftermath.",AI agent: Composer
+m0103,NOT_PERSON,"Johnson (surname) explains the patronym ""son of John,"" a surname article rather than a person mention.",AI agent: Composer
+m0104,Q13476175,"Solar Power is identified as the third studio album by New Zealand singer-songwriter Lorde.",AI agent: Composer
+m0105,Q12897,"Pelé: Birth of a Legend is a biopic about Brazilian footballer Pelé and the 1958 World Cup path.",AI agent: Composer
+m0106,Q10993,"The Tiger Woods page cites PGA Tour wins, majors record, and World Golf Hall of Fame induction.",AI agent: Composer
+m0107,Q19880665,"House swearing-in delays are blamed on Speaker Mike Johnson's ""skullduggery,"" the current House leader.",AI agent: Composer
+m0108,OTHER_PERSON,"Boris Cherney is named as tagged in a Threads thread about Claude Code, but no reliable QID was available.",AI agent: Composer
+m0109,Q142794,"Neymar: The Perfect Chaos is a Netflix docuseries about Brazilian footballer Neymar.",AI agent: Composer
+m0110,Q75834402,"The Express headline covers Adele Roberts' health update with an intestine injury—the BBC Radio DJ, not Adele Adkins.",AI agent: Composer
+m0111,Q615,"MLS season notes cite Lionel Messi's Goal of Matchday and Inter Miami's Lionel Messi.",AI agent: Composer
+m0112,NOT_PERSON,"Pele here is a Mermaid-diagram SVG rendering tool for static sites, not the footballer.",AI agent: Composer
+m0113,Q178903,"The joke asks whether someone doubts ""Mr. Alexander Hamilton's New York Post,"" the Founding Father.",AI agent: Composer
+m0114,Q7520267,"Sunisa Lee's DWTS blurb groups Hernandez, Simone Biles, and Mary Lou Retton among gymnast partners.",AI agent: Composer
+m0115,Q11571,"The visa rant treats Cristiano Ronaldo as a celebrity idol alongside influencers and porn stars.",AI agent: Composer
+m0116,Q3606816,"A New Zealanders list groups Jacinda Ardern with Russell Crowe, Keith Urban, and Jane Campion.",AI agent: Composer
+m0117,Q36153,"Brokers allegedly bought millions of tickets to Beyoncé and Post Malone concerts.",AI agent: Composer
+m0118,Q6759197,"Creativity talk cites cognitive scientist Margaret Boden's three categories of creativity.",AI agent: Composer
+m0119,Q23215,"Just Jared's ""Adele Keeps Low Profile"" Rome dinner item is celebrity gossip about the singer Adele.",AI agent: Composer
+m0120,Q33240,"Stern's German lifestyle piece shows Drake celebrating Oktoberfest in odd overalls as a star appearance.",AI agent: Composer
+m0121,Q33240,"The clip story has Drake liking Halsey and Kendrick Lamar rapping—rapper Drake in the feud orbit.",AI agent: Composer
+m0122,Q43274,"Never-complain history notes Prince Charles (future King Charles III) and Diana abandoned the mantra.",AI agent: Composer
+m0123,Q36153,"Prior-art cites 2016 Uber staff spying on ex-partners, politicians, and Beyoncé.",AI agent: Composer
+m0124,Q979387,"The Chaz Bono bio names Salvatore/Chastity Bono, child of Sonny Bono and Cher—the entertainer Chaz.",AI agent: Composer
+m0125,Q36153,"UbuWeb praise links a ""stellar cover of Beyoncé,"" meaning the singer's song being covered.",AI agent: Composer
+m0126,NOT_PERSON,"Urner Barry is the firm collecting egg-producer bids on Egg Clearinghouse, a company not a person Barry.",AI agent: Composer
+m0127,Q302762,"Barry Manilow's page gives birth name Barry Alan Pincus and his singer-songwriter career.",AI agent: Composer
+m0128,NOT_PERSON,"""Ninja editing"" is defined as stealth HN edits inside the window, a site practice not a person called Ninja.",AI agent: Composer
+m0129,Q615,"The archive praise singles out FiveThirtyEight's piece on Lionel Messi as still awesome.",AI agent: Composer
+m0130,NOT_PERSON,"""Not out of the woods yet"" uses woods as an idiom for remaining trouble, not anyone surnamed Woods.",AI agent: Composer
+m0131,Q15031,"CCP AI policy is framed around Xi Jinping caring more about manufacturing than open-weight models.",AI agent: Composer
+m0132,NOT_PERSON,"Mac UI nostalgia names Mac OS X Tiger among classic themes—the OS codename, not Tiger Woods.",AI agent: Composer
+m0133,Q36215,"The headline says Mark Zuckerberg pushed Meta to shield him from California's wealth tax.",AI agent: Composer
+m0134,Q126810950,"Charlie Woods' article identifies the 2009-born amateur golfer, son of Tiger Woods.",AI agent: Composer
+m0135,Q32732,"Nobel Peace Prize rebuttal notes winners such as Malala Yousafzai as counterexamples.",AI agent: Composer
+m0136,Q6096,"The Google-search example is the query ""snoop dog real name,"" meaning rapper Snoop Dogg.",AI agent: Composer
+m0137,OTHER_PERSON,"Kellogg names an executive center to honor Ann M. Drake, a distinct honoree without a usable QID here.",AI agent: Composer
+m0138,Q4864056,"DIY tunnel talk points to Barry Bucknell (Bodger Bucknell) as the TV presenter behind bodged work.",AI agent: Composer
+m0139,Q23215,"Curitiba's Guairão hosts a tribute concert to Adele—homage to the singer's repertoire.",AI agent: Composer
+m0140,Q3606816,"Rocket Lab success is contrasted with Jacinda Ardern, invoking the former New Zealand PM.",AI agent: Composer
+m0141,OTHER_PERSON,"Harry Ente is criticized for painful Big Board drawing lag; the odd spelling blocks a confident QID.",AI agent: Composer
+m0142,Q15031,"The article describes a personality cult around Xi Jinping since he became CCP General Secretary in 2012.",AI agent: Composer
+m0143,Q10132,"Misleading Siri headlines include a fake ""Rafael Nadal has come out as gay"" alert about the tennis star.",AI agent: Composer
+m0144,Q3052772,"Chat Control debate notes Emmanuel Macron sits on the EU Council as a national head of government.",AI agent: Composer
+m0145,Q3052772,"The Emmanuel Macron bio states he has been President of France since 2017.",AI agent: Composer
+m0146,Q7520267,"Neuroplasticity talk recalls the body-position sense Simone Biles temporarily lost (the twisties).",AI agent: Composer
+m0147,Q56434717,"The jab says Greta Thunberg can be Thiel's antichrist only if Thiel thinks he is Christ.",AI agent: Composer
+m0148,Q2825427,"Portuguese coverage has French actress Adèle Exarchopoulos filing a domestic-violence complaint against Doums.",AI agent: Composer
+m0149,Q615,"The title pairs Lionel Messi bathing baby Lamine Yamal—Messi with the young footballer.",AI agent: Composer
+m0150,Q26876,"Speech-group sarcasm lists the Taylor Swift fandom beside PETA and fursuit fans as important blocs.",AI agent: Composer
+m0151,Q16142686,"Carnival coverage says Imperatriz's muse revives Adele Fátima after a knee fracture and effusion.",AI agent: Composer
+m0152,Q183492,"Cat-purr healing is recalled from Margaret Atwood's MaddAddam trilogy as once-dismissed fiction.",AI agent: Composer
+m0153,Q189489,"Influencer-tag gripes say Zendaya is not known for travel blogging, naming the actress among mis-tags.",AI agent: Composer
+m0154,Q15031,"Soft-power prestige in the AI race is something ""Xi Jinping wants,"" naming China's leader.",AI agent: Composer
+m0155,NOT_PERSON,"King Charles Spaniel is defined as a small toy spaniel breed combined by the Kennel Club in 1903.",AI agent: Composer
+m0156,Q10132,"Career statistics cover former tennis pro Rafael Nadal's 92 ATP singles titles per ATP Tour data.",AI agent: Composer
+m0157,Q34660,"The thought experiment asks what if the speaker were J. K. Rowling of Harry Potter fame.",AI agent: Composer
+m0158,Q495980,"Lee Jung-eun is noted for work with Bong Joon-ho from Mother through voicing Okja the pig.",AI agent: Composer
+m0159,Q16235544,"The KSI article adds that he has judged Britain's Got Talent since 2025—the same entertainer.",AI agent: Composer
+m0160,Q450675,"Sedevacantist banter floats that Pope Francis might also be the antichrist beside other popes.",AI agent: Composer
