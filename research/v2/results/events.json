@@ -1,0 +1,237 @@
+{
+  "blindness": {
+    "clean_freeze_commit": "ce46d64",
+    "computed_blind": false,
+    "first_seen_at": "2026-11-07T18:10:55-08:00",
+    "first_seen_commit": "8277829",
+    "measurement_of_record_commit": "2117ed8",
+    "statement": "Recall was NOT computed blind. It was first seen on 2026-11-07 at 18:10:55 -08:00 in commit 8277829 (attempt 1), which computed M2 in the same commit as the first freeze, contrary to preregistration section 0.1. Commit ce46d64 (attempt 2) then froze the same bytes with no metrics, and commit 2117ed8 (attempt 3) measured M2 once on that file with the same result (0.92, 184/200). The file is byte-identical across all three commits, so no row was tuned after recall was seen; the owner accepted this measurement as the one of record."
+  },
+  "decision": {
+    "e6_waived_quarters": [
+      "2026-Q4"
+    ],
+    "file": "decisions/w7-events.md",
+    "owner_answer": "A",
+    "status": "decided",
+    "summary": "Owner answer 'A' (decisions/w7-events.md): waive E6 for the truncated 2026-Q4 only; keep the frozen 200-row file unchanged; accept the single attempt-3 M2 measurement as the measurement of record without re-running it. The mapping of 'A' to this option is the recorder's reading, flagged as unverified in the decision file."
+  },
+  "m2_status": "recorded (measured once in commit 2117ed8; not re-run per decisions/w7-events.md)",
+  "passed": true,
+  "preconditions_met": true,
+  "recall": {
+    "event_recall": 0.92,
+    "event_recall_per_field": {
+      "business": 0.6923076923076923,
+      "film_tv": 1.0,
+      "internet": 1.0,
+      "literature": 0.9166666666666666,
+      "music": 0.9696969696969697,
+      "politics": 0.8297872340425532,
+      "religion": 0.8181818181818182,
+      "sport": 1.0,
+      "tech": 1.0
+    },
+    "event_recall_primary": 0.9209039548022598,
+    "events_file": "data/reference/events_v2.csv",
+    "events_rows": 200,
+    "events_sha256": "d13c32ca8b08890eec4c7feb9898ce5d116a865568f1b1ddf0f497303245495b",
+    "hits": 184,
+    "misses": [
+      {
+        "date": "2025-01-17",
+        "field": "politics",
+        "name": "Joe Biden",
+        "person_id": "Q6279",
+        "subject_role": "secondary"
+      },
+      {
+        "date": "2025-01-20",
+        "field": "politics",
+        "name": "Donald Trump",
+        "person_id": "Q22686",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-01-20",
+        "field": "business",
+        "name": "Elon Musk",
+        "person_id": "Q317521",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-01-21",
+        "field": "religion",
+        "name": "Pope Francis",
+        "person_id": "Q450675",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-02-04",
+        "field": "politics",
+        "name": "Volodymyr Zelenskyy",
+        "person_id": "Q3874799",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2026-04-16",
+        "field": "politics",
+        "name": "Benjamin Netanyahu",
+        "person_id": "Q43723",
+        "subject_role": "secondary"
+      },
+      {
+        "date": "2025-01-04",
+        "field": "music",
+        "name": "Bono",
+        "person_id": "Q834621",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-01-06",
+        "field": "religion",
+        "name": "Pope Francis",
+        "person_id": "Q450675",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-06-14",
+        "field": "business",
+        "name": "Elon Musk",
+        "person_id": "Q317521",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-07-24",
+        "field": "politics",
+        "name": "Emmanuel Macron",
+        "person_id": "Q3052772",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2025-12-09",
+        "field": "literature",
+        "name": "Haruki Murakami",
+        "person_id": "Q134798",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2026-03-20",
+        "field": "business",
+        "name": "Elon Musk",
+        "person_id": "Q317521",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2026-03-22",
+        "field": "politics",
+        "name": "Kim Jong-un",
+        "person_id": "Q56226",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2026-06-12",
+        "field": "business",
+        "name": "Elon Musk",
+        "person_id": "Q317521",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2026-07-13",
+        "field": "politics",
+        "name": "Donald Trump",
+        "person_id": "Q22686",
+        "subject_role": "primary"
+      },
+      {
+        "date": "2026-10-15",
+        "field": "politics",
+        "name": "Donald Trump",
+        "person_id": "Q22686",
+        "subject_role": "primary"
+      }
+    ],
+    "n_events": 200,
+    "n_observations": 558180,
+    "n_primary": 177,
+    "passed": true,
+    "per_field_hits": {
+      "business": 9,
+      "film_tv": 27,
+      "internet": 12,
+      "literature": 11,
+      "music": 32,
+      "politics": 39,
+      "religion": 9,
+      "sport": 34,
+      "tech": 11
+    },
+    "per_field_n": {
+      "business": 13,
+      "film_tv": 27,
+      "internet": 12,
+      "literature": 12,
+      "music": 33,
+      "politics": 47,
+      "religion": 11,
+      "sport": 34,
+      "tech": 11
+    },
+    "primary_hits": 163,
+    "sources": [
+      "bluesky",
+      "ccnews",
+      "gdelt",
+      "hackernews",
+      "mastodon",
+      "wikipedia"
+    ],
+    "threshold": 0.8,
+    "window": "2025-01-01..2026-10-31"
+  },
+  "recall_passed": true,
+  "rules": {
+    "events_file": "data/reference/events_v2.csv",
+    "events_sha256": "d13c32ca8b08890eec4c7feb9898ce5d116a865568f1b1ddf0f497303245495b",
+    "field_counts": {
+      "business": 13,
+      "film_tv": 27,
+      "internet": 12,
+      "literature": 12,
+      "music": 33,
+      "politics": 47,
+      "religion": 11,
+      "sport": 34,
+      "tech": 11
+    },
+    "max_per_person": 5,
+    "n_countries": 40,
+    "n_rows": 200,
+    "passed": true,
+    "quarter_counts": {
+      "2025-Q1": 46,
+      "2025-Q2": 41,
+      "2025-Q3": 31,
+      "2025-Q4": 22,
+      "2026-Q1": 16,
+      "2026-Q2": 14,
+      "2026-Q3": 21,
+      "2026-Q4": 9
+    },
+    "quotas": {
+      "max_per_person": 5,
+      "max_rows": 200,
+      "min_countries": 20,
+      "min_per_field": 10,
+      "min_per_quarter": 10,
+      "min_rows": 150
+    },
+    "violations": {},
+    "waived": {
+      "E6": [
+        "2026-Q4=9 < 10 (waived: decisions/w7-events.md)"
+      ]
+    },
+    "window": "2025-01-01..2026-10-31"
+  }
+}
