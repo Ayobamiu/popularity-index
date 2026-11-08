@@ -86,12 +86,14 @@ the W4 decision record; new platforms need a new file in this format.
 
 ## How many platforms are there?
 
-Generated from `data/v2/sources.toml` via `popindex.kinds.count_table()` /
-`platform_counts()` (re-check with tests when the registry changes).
+Generated from `data/v2/sources.toml` by `python -m popindex.kinds --table`
+(`popindex.kinds.render_count_table_markdown`). Rewrite the marked block with
+`python -m popindex.kinds --write-admission`. Tests compare the block to the
+generator so counts, operators, and source names cannot drift by hand.
 
-**Answer:** **8** registered source plugins (platforms), **8** distinct
-operators, **6** taxonomy kinds, **3** pinned-active kinds, **3** kinds
-populated with at least one source.
+<!-- BEGIN GENERATED: kinds-count-table -->
+
+**Answer:** **8** registered source plugins (platforms), **8** distinct operators, **6** taxonomy kinds, **3** pinned-active kinds, **3** kinds populated with at least one source.
 
 ### Kinds × sources × operators
 
@@ -111,6 +113,8 @@ populated with at least one source.
 | Taxonomy kinds | 6 |
 | Pinned kinds | 3 |
 | Populated kinds | 3 |
+
+<!-- END GENERATED: kinds-count-table -->
 
 ## What the daily step must never do
 

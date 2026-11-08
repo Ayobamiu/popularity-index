@@ -222,9 +222,19 @@ def _day_scores(by_source: dict[str, dict[str, float]], prior: dict | None = Non
 
 
 def daily_scores(observations: Iterable[Observation]) -> dict[str, dict[date, float]]:
-    """person_id -> {date: daily score in (0, 1)} for every day the person appears on at least one source."""
+    """person_id -> {date: daily score in (0, 1)} for every day the person appears on at least one source.
+
+    Before scoring, production sources (live plugins or kind-registry rows) must
+    pass the W4 kind gate: registered and pinned-active. Synthetic harness
+    source names are unchanged. Weight formulas below are untouched.
+    """
+    # Materialize once so the kind gate and scoring see the same observations.
+    obs_list = list(observations)
+    from popindex.kinds import refuse_unscorable_sources
+
+    refuse_unscorable_sources({o.source for o in obs_list})
     out: dict[str, dict[date, float]] = defaultdict(dict)
-    cells = _cell_totals(observations)
+    cells = _cell_totals(obs_list)
     prior = _comovement(cells)
     for day, by_source in sorted(cells.items()):
         for person, score in _day_scores(by_source, prior.get(day)).items():

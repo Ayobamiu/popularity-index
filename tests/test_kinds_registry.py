@@ -2,22 +2,27 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date
 from pathlib import Path
 
 import pytest
 
 from popindex import kinds
+from popindex.index import daily_scores
 from popindex.kinds import (
     KindRegistryError,
     count_table,
+    extract_count_table_block,
     follower_daily_change,
     load_registry,
     platform_counts,
+    render_count_table_markdown,
     require_scorable,
     scorable_sources,
     validate_registry,
 )
+from popindex.types import Observation
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "v2" / "sources.toml"
@@ -37,6 +42,7 @@ EXPECTED = {
 PINNED = frozenset(
     {"consumption", "news_mentions", "social_post_mentions"}
 )
+D0 = date(2026, 1, 1)
 
 
 @pytest.fixture(autouse=True)
@@ -167,17 +173,21 @@ def test_count_table_and_platform_counts_match_registry():
     }
 
 
-def test_admission_doc_exists_and_states_human_only_not_daily():
+def test_admission_doc_count_table_matches_generator():
     text = ADMISSION.read_text(encoding="utf-8")
     assert "never inside a daily update" in text
     assert "human" in text.lower()
-    assert "**8** registered source plugins" in text
-    assert "pinned" in text.lower()
     assert "decisions/admission/" in text
-    # Count table rows stay in sync with the registry helper.
+    assert "pinned" in text.lower()
+    expected = render_count_table_markdown()
+    assert extract_count_table_block(text) == expected
+    # Per-row operators and source names must appear (not just kind labels).
     for row in count_table():
-        assert row["kind"] in text
-        assert f"| {row['kind']} |" in text
+        assert f"| {row['kind']} |" in expected
+        for name in row["source_names"]:
+            assert name in expected
+        for op in row["operator_names"]:
+            assert op in expected
 
 
 def test_follower_daily_change_helper_q2b():
@@ -195,12 +205,76 @@ def test_follower_daily_change_helper_q2b():
     assert follower_daily_change({}) == {}
 
 
-def test_index_scoring_module_untouched_by_kinds_import():
-    """This task must not change score formulas; kinds is a data-layer only."""
-    import popindex.index as index
-    import inspect
+def test_scoring_refuses_unregistered_plugin_source(monkeypatch: pytest.MonkeyPatch):
+    """Gate runs on daily_scores, not only on require_scorable directly."""
+    real_plugins = kinds.plugin_source_names()
 
-    src = inspect.getsource(index._source_weights)
-    assert "agreement" in src
-    assert "kinds" not in src
-    assert "pinned" not in src
+    def plugins_with_ghost() -> set[str]:
+        return set(real_plugins) | {"ghost_sybil_platform"}
+
+    monkeypatch.setattr(kinds, "plugin_source_names", plugins_with_ghost)
+    obs = [
+        Observation("p0", "ghost_sybil_platform", D0, 10.0),
+        Observation("p1", "ghost_sybil_platform", D0, 1.0),
+    ]
+    with pytest.raises(KindRegistryError, match="missing from kind registry|unregistered"):
+        daily_scores(obs)
+
+
+def test_scoring_refuses_unpinned_kind_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    path = tmp_path / "sources.toml"
+    # Full plugin coverage so validate_registry can pass; engagement left unpinned.
+    rows = "\n".join(
+        f'[sources.{name}]\nkind = "{kind}"\noperator = "{op}"\nmeasure = "{meas}"\n'
+        for name, (kind, op, meas) in EXPECTED.items()
+    )
+    path.write_text(
+        f"""
+taxonomy = ["consumption", "news_mentions", "social_post_mentions",
+            "engagement", "creation", "following"]
+pinned_kinds = ["consumption", "news_mentions", "social_post_mentions"]
+
+{rows}
+[sources.fake_eng]
+kind = "engagement"
+operator = "attacker"
+measure = "actions"
+""",
+        encoding="utf-8",
+    )
+    kinds.clear_registry_cache()
+    reg = load_registry(path)
+    monkeypatch.setattr(kinds, "load_registry", lambda path=None: reg)
+    monkeypatch.setattr(
+        kinds,
+        "plugin_source_names",
+        lambda: set(EXPECTED) | {"fake_eng"},
+    )
+    obs = [
+        Observation("p0", "fake_eng", D0, 10.0),
+        Observation("p1", "fake_eng", D0, 1.0),
+    ]
+    with pytest.raises(KindRegistryError, match="not pinned-active"):
+        daily_scores(obs)
+
+
+def test_scoring_registered_pinned_sources_unchanged_vs_synthetic_names():
+    """Kind gate is a no-op for admitted sources: same scores as synthetic aliases."""
+    synthetic = [
+        Observation("a", "x", D0, 10.0),
+        Observation("b", "x", D0, 1.0),
+        Observation("a", "y", D0, 1.0),
+        Observation("b", "y", D0, 5.0),
+        Observation("c", "y", D0, 7.0),
+    ]
+    admitted = [
+        Observation("a", "wikipedia", D0, 10.0),
+        Observation("b", "wikipedia", D0, 1.0),
+        Observation("a", "gdelt", D0, 1.0),
+        Observation("b", "gdelt", D0, 5.0),
+        Observation("c", "gdelt", D0, 7.0),
+    ]
+    d_syn = daily_scores(synthetic)
+    d_adm = daily_scores(admitted)
+    for person in ("a", "b", "c"):
+        assert math.isclose(d_syn[person][D0], d_adm[person][D0])

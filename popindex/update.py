@@ -424,6 +424,13 @@ def _recompute(
         _write_json_atomic(scores_dir / "latest.json", latest)
         return latest
     start, end = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
+    # W4 Bpin: refuse unregistered / unpinned-kind sources before scoring.
+    # All current scored plugins are registered and pinned, so weights/scores
+    # are unchanged; this only blocks admission bypasses.
+    from popindex.kinds import refuse_unscorable_sources, validate_registry
+
+    validate_registry()
+    refuse_unscorable_sources(names)
     obs = []
     for name in names:
         # A run killed between a vintage write and its derived rebuild leaves
@@ -484,6 +491,10 @@ def scores_as_of(
             "rows": [],
         }
     start, end = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
+    from popindex.kinds import refuse_unscorable_sources, validate_registry
+
+    validate_registry()
+    refuse_unscorable_sources(names)
     obs = []
     for name in names:
         obs.extend(
