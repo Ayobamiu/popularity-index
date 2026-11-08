@@ -1,0 +1,29 @@
+{
+  "_provenance": "Recorded TimelineSourceCountry JSON shape from a successful public DOC fetch (gist https://gist.github.com/geotheory/3608b710261e95eb75f9ceac67a863bf ; query flood with sourcecountry filters). Used only to exercise the parser offline; not person-level popindex data.",
+  "timeline": [
+    {
+      "series": "Spain",
+      "data": [
+        {"date": "20171212T000000Z", "value": 0.462},
+        {"date": "20171213T000000Z", "value": 0.453},
+        {"date": "20171214T000000Z", "value": 0.445}
+      ]
+    },
+    {
+      "series": "France",
+      "data": [
+        {"date": "20171212T000000Z", "value": 0.310},
+        {"date": "20171213T000000Z", "value": 0.298},
+        {"date": "20171214T000000Z", "value": 0.305}
+      ]
+    },
+    {
+      "series": "Gambia",
+      "data": [
+        {"date": "20171212T000000Z", "value": 0.012},
+        {"date": "20171213T000000Z", "value": 0.011},
+        {"date": "20171214T000000Z", "value": 0.014}
+      ]
+    }
+  ]
+}

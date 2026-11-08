@@ -67,6 +67,24 @@ daily-update doc).
 Wikidata QID or a name (case-insensitive; a unique substring match works).
 `--format json|csv` and `--out FILE` export the same rows.
 
+### Location lens (`--country` / `--region`)
+
+Owner-approved W6 contract (`decisions/W6-location.md`, research §3): located
+sources live in `popindex.geo.geo_registry()` (`wikipedia_geo`, `gdelt_geo`) and
+never enter the v1 `registry()`, so global scores stay bit-identical. A country
+or region query **sums** each platform's counts over the ISO codes, then runs
+the unchanged v1 recipe (sum-then-rank).
+
+```sh
+uv run python -m popindex rank --date 2026-09-15 --country FR --top 5
+uv run python -m popindex rank --date 2026-09-15 --region FR,DE,IT --top 5
+uv run python -m popindex history --person Q26876 --from 2026-09-15 --to 2026-09-17 --country US
+```
+
+Not-published Wikimedia countries (e.g. `--country CN`) exit 2 with "no located
+reader data". Refresh: `scripts/refresh_wikipedia_geo.py`,
+`scripts/refresh_gdelt_geo.py`.
+
 Outputs below were captured on this branch from the committed data
 (2026-11-07).
 

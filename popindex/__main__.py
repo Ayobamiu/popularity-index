@@ -66,12 +66,32 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--to", default=None, help="period end B (YYYY-MM-DD; with --from)")
     r.add_argument("--month", default=None, help="rank by the period score over month YYYY-MM")
     r.add_argument("--person", default=None, help="show one person's rank and score (QID or name)")
+    r.add_argument(
+        "--country",
+        default=None,
+        help="location lens: ISO 3166-1 alpha-2 country (e.g. FR); uses located sources only",
+    )
+    r.add_argument(
+        "--region",
+        default=None,
+        help="location lens: comma-separated ISO countries (e.g. FR,DE,IT); sum-then-rank",
+    )
     r.add_argument("--format", choices=("json", "csv"), default=None, help="output format (default: table)")
     r.add_argument("--out", default=None, help="write output to FILE instead of stdout")
     h = sub.add_parser("history", help="one person's daily score series")
     h.add_argument("--person", required=True, help="person QID or name")
     h.add_argument("--from", dest="from_", default=None, help="series start (YYYY-MM-DD; default: window start)")
     h.add_argument("--to", default=None, help="series end (YYYY-MM-DD; default: window end)")
+    h.add_argument(
+        "--country",
+        default=None,
+        help="location lens: ISO 3166-1 alpha-2 country (e.g. FR)",
+    )
+    h.add_argument(
+        "--region",
+        default=None,
+        help="location lens: comma-separated ISO countries (e.g. FR,DE,IT)",
+    )
     h.add_argument("--format", choices=("json", "csv"), default=None, help="output format (default: table)")
     h.add_argument("--out", default=None, help="write output to FILE instead of stdout")
     sub.add_parser("validate", help="print outside-validation metrics as JSON")
@@ -108,7 +128,17 @@ def main(argv: list[str] | None = None) -> int:
 
         return run_cli_args(args.date, args.offline, args.sources, args.as_of, args.gaps)
     if args.command == "rank":
-        if args.date or args.from_ or args.to or args.month or args.person or args.format or args.out:
+        if (
+            args.date
+            or args.from_
+            or args.to
+            or args.month
+            or args.person
+            or args.format
+            or args.out
+            or args.country
+            or args.region
+        ):
             return run_rank(args, latest_rows=rank_rows)
         rows = rank_rows(args.top)
         if args.json:

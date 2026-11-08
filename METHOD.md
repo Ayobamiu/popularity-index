@@ -2,7 +2,7 @@
 
 ## Definition
 
-Each day, each platform ranks the people it sees from least to most attention. Only the order matters, so extra fake views cannot push the top person any higher. If a person beats 90 of 100 people on a platform, they score about 0.9 there. A person a platform does not show scores 0 there. Platforms that mostly agree with the rest count more; platforms that just copy each other count as one. A person's score for the day blends their platform scores, giving each platform its share of the vote. A month or any other stretch scores as the average over its days, with days nobody saw them counting as zero.
+Each day, each platform ranks the people it sees from least to most attention. Only the order matters, so extra fake views cannot push the top person any higher. If a person beats 90 of 100 people on a platform, they score about 0.9 there. A person a platform does not show scores 0 there. Platforms that mostly agree with the rest count more; platforms that just copy each other count as one. A person's score for the day blends their platform scores, giving each platform its share of the vote. A month scores as the average of its days (absent days count zero). A country's ranking uses the same recipe on attention counted from that place.
 
 ## Details
 
@@ -137,6 +137,13 @@ names a platform). Every plugin uses one uniform rule for everyone and stores co
 | `bluesky` | `app.bsky.feed.searchPosts` (`scripts/refresh_bluesky.py`) | https://bsky.social/about/support/tos | 2025-01-01..2026-10-31 |
 | `mastodon` | `GET https://mastodon.social/api/v1/tags/{hashtag}`, keyless; value = distinct `accounts` per UTC day; hashtag = name, NFC, case-folded, letters and digits only (`popindex/sources/mastodon.py`, `scripts/refresh_mastodon.py`) | https://mastodon.social/terms (text at https://mastodon.social/api/v1/instance/terms_of_service) | fediverse users seen by mastodon.social. No backfill: the API keeps ~7 days, so the series starts 2026-11-01 and grows only through the daily update. Nothing inside the v1 window |
 | `ccnews` | Common Crawl News WARC files listed in `https://data.commoncrawl.org/crawl-data/CC-NEWS/{YYYY}/{MM}/warc.paths.gz`, keyless, streamed (never stored); value = distinct article URLs per UTC day (by `WARC-Date`) among HTTP-200 HTML responses whose page contains the full name as a whole phrase (name NFC, lower-cased; same "quoted full name" rule as `gdelt`) (`popindex/sources/ccnews.py`, `scripts/refresh_ccnews.py`) | https://commoncrawl.org/terms-of-use (effective 2024-03-07) | news sites crawled by Common Crawl, all languages. Backfill possible to 2016, but each day costs ~13 GB of download, so the committed snapshot holds one complete day, 2026-11-05 (13 WARC files, 13 per-file summaries in `data/raw/ccnews/`); later days come from the daily update. Nothing inside the v1 window |
+
+Located sources (W6 location lens only; discovered by `popindex.geo.geo_registry()`, never by the v1 `registry()`):
+
+| Source | Route | Terms | Coverage |
+|---|---|---|---|
+| `wikipedia_geo` | Wikimedia DP per-country pageviews TSV (`scripts/refresh_wikipedia_geo.py`); value = Σ `gbc` for QID×ISO country×day | https://analytics.wikimedia.org/published/datasets/country_project_page/00_README.html (CC0 dumps) | Reader country; 16 not-published countries absent. Committed: 2026-09-15..2026-09-17 |
+| `gdelt_geo` | GDELT DOC `timelinesourcecountry` (`scripts/refresh_gdelt_geo.py`); press attention by outlet country | https://www.gdeltproject.org/about.html#termsofuse | Filled when the DOC API is reachable; header-only snapshot until then |
 
 ## Validation
 

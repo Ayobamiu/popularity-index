@@ -29,6 +29,9 @@ POPINDEX_COMMANDS = [
     ["history", "--person", "Q26876", "--from", "2026-09-01", "--to", "2026-09-07"],
     ["rank", "--month", "2026-09", "--top", "3", "--format", "csv"],
     ["history", "--person", "Taylor Swift", "--from", "2026-09-01", "--to", "2026-09-03", "--format", "json"],
+    ["rank", "--date", "2026-09-15", "--country", "FR", "--top", "5"],
+    ["rank", "--date", "2026-09-15", "--region", "FR,DE,IT", "--top", "5"],
+    ["history", "--person", "Q26876", "--from", "2026-09-15", "--to", "2026-09-17", "--country", "US"],
 ]
 
 W7_MODULES = ("check_lopo", "check_surveys", "check_stability")

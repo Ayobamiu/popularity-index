@@ -1,0 +1,7 @@
+{
+  "source_url_template": "https://api.gdeltproject.org/api/v2/doc/doc?query={quoted_name}&mode=timelinesourcecountry&startdatetime={start}&enddatetime={end}&format=json",
+  "docs": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "retrieved": "2026-11-07",
+  "window": "none",
+  "notes": "Press attention by outlet source country (TimelineSourceCountry). Snapshot is filled by scripts/refresh_gdelt_geo.py. On 2026-11-07 the DOC API returned only the 5-second rate-limit page from this network (same throttle that forced v1 gdelt onto the bulk GKG route), so the committed csv.gz is header-only until a successful refresh. Parser fixtures under tests/fixtures/geo/ record a real TimelineSourceCountry JSON shape from a public successful fetch. Terms: https://www.gdeltproject.org/about.html#termsofuse"
+}

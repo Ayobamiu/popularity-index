@@ -1,12 +1,14 @@
 """Research queries over committed snapshots (ROADMAP-v2 W6).
 
 Read-only views on top of the core scoring: rank by day, period or month,
-single-person lookup, a person's daily history series, and CSV/JSON export.
+single-person lookup, a person's daily history series, CSV/JSON export, and
+(with ``--country`` / ``--region``) the location lens from :mod:`popindex.geo`.
 
-All scores come from ``period_score`` / ``daily_scores`` / ``rank`` in
-:mod:`popindex.index`; this module implements no scoring of its own. Every
-query fetches a little leading context (see ``_LEAD_DAYS``) so a day scores
-exactly as it would inside a full-window computation.
+Global scores come from ``period_score`` / ``daily_scores`` / ``rank`` in
+:mod:`popindex.index`. Country/region scores sum located counts then call the
+same functions (sum-then-rank; research/v2/W6-location.md §3). Every query
+fetches a little leading context (see ``_LEAD_DAYS``) so a day scores exactly
+as it would inside a full-window computation.
 """
 
 from __future__ import annotations
@@ -20,6 +22,14 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from popindex.geo import (
+    NOT_PUBLISHED,
+    load_located_observations,
+    region_daily_scores,
+    region_query_allowed,
+    region_scores,
+    to_iso3166,
+)
 from popindex.index import daily_scores, period_score, rank
 from popindex.sources import registry
 from popindex.validate import END as WINDOW_END
@@ -95,23 +105,62 @@ def load_observations(start: date, end: date) -> list:
     return obs
 
 
-def scores_for_date(day: date) -> dict[str, float]:
+def parse_region(spec: str) -> set[str]:
+    """Parse ``FR`` or ``FR,DE,IT`` into a set of ISO 3166-1 alpha-2 codes."""
+    if not (spec or "").strip():
+        raise ValueError("empty country/region")
+    codes: set[str] = set()
+    for part in spec.split(","):
+        token = part.strip()
+        if not token:
+            continue
+        iso = to_iso3166(token)
+        if iso is None or len(iso) != 2:
+            raise ValueError(f"unknown country/region token {token!r}")
+        codes.add(iso)
+    if not codes:
+        raise ValueError("empty country/region")
+    return codes
+
+
+def load_located(start: date, end: date):
+    """Located observations over [start, end] plus leading context days."""
+    fetch_start = start - timedelta(days=_LEAD_DAYS)
+    return load_located_observations(fetch_start, end)
+
+
+def scores_for_date(day: date, region: set[str] | None = None) -> dict[str, float]:
     """Daily score on ``day`` for everyone observed that day (cf. daily_scores)."""
+    if region is not None:
+        if not region_query_allowed(region):
+            raise ValueError(
+                f"no located reader data for {sorted(region)} "
+                f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
+            )
+        daily = region_daily_scores(load_located(day, day), region)
+        return {p: days[day] for p, days in daily.items() if day in days}
     daily = daily_scores(load_observations(day, day))
     return {p: days[day] for p, days in daily.items() if day in days}
 
 
-def scores_for_period(start: date, end: date) -> dict[str, float]:
+def scores_for_period(start: date, end: date, region: set[str] | None = None) -> dict[str, float]:
     """Mean daily score over every calendar day in [start, end]."""
     if end < start:
         raise ValueError(f"empty period: {start} is after {end}")
+    if region is not None:
+        if not region_query_allowed(region):
+            raise ValueError(
+                f"no located reader data for {sorted(region)} "
+                f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
+            )
+        return region_scores(load_located(start, end), region, start, end)
     return period_score(load_observations(start, end), start, end)
 
 
-def scores_for_month(month: str) -> dict[str, float]:
+def scores_for_month(month: str, region: set[str] | None = None) -> dict[str, float]:
     """Period score over one calendar month given as YYYY-MM."""
     start, end = parse_month(month)
-    return scores_for_period(start, end)
+    return scores_for_period(start, end, region=region)
 
 
 def ranked_rows(scores: dict[str, float], people: dict[str, str], top: int = 20) -> list[dict]:
@@ -141,12 +190,26 @@ def person_row(scores: dict[str, float], person_id: str, people: dict[str, str])
     }
 
 
-def history_series(person_id: str, start: date, end: date, people: dict[str, str] | None = None) -> list[dict]:
+def history_series(
+    person_id: str,
+    start: date,
+    end: date,
+    people: dict[str, str] | None = None,
+    region: set[str] | None = None,
+) -> list[dict]:
     """One row per calendar day in [start, end]; days with no data score 0."""
     if end < start:
         raise ValueError(f"empty period: {start} is after {end}")
     people = people if people is not None else load_people()
-    days = daily_scores(load_observations(start, end)).get(person_id, {})
+    if region is not None:
+        if not region_query_allowed(region):
+            raise ValueError(
+                f"no located reader data for {sorted(region)} "
+                f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
+            )
+        days = region_daily_scores(load_located(start, end), region).get(person_id, {})
+    else:
+        days = daily_scores(load_observations(start, end)).get(person_id, {})
     name = people.get(person_id, person_id)
     rows = []
     day = start
@@ -213,7 +276,20 @@ def _emit(rows: list[dict], args) -> int:
     return 0
 
 
-def _select_period_scores(args) -> dict[str, float]:
+def _region_from_args(args) -> set[str] | None:
+    """Resolve ``--country`` / ``--region`` (mutually exclusive) to an ISO set."""
+    country = getattr(args, "country", None)
+    region = getattr(args, "region", None)
+    if country and region:
+        raise ValueError("choose only one of --country, --region")
+    if country:
+        return parse_region(country)
+    if region:
+        return parse_region(region)
+    return None
+
+
+def _select_period_scores(args, region: set[str] | None = None) -> dict[str, float]:
     """Scores for the date/period selector on rank args (raises ValueError)."""
     selectors = [bool(args.date), bool(args.month), bool(args.from_ or args.to)]
     if sum(selectors) > 1:
@@ -221,11 +297,11 @@ def _select_period_scores(args) -> dict[str, float]:
     if (args.from_ is None) != (args.to is None):
         raise ValueError("--from and --to must be given together")
     if args.date:
-        return scores_for_date(parse_date(args.date))
+        return scores_for_date(parse_date(args.date), region=region)
     if args.month:
-        return scores_for_month(args.month)
+        return scores_for_month(args.month, region=region)
     start, end = parse_date(args.from_), parse_date(args.to)
-    return scores_for_period(start, end)
+    return scores_for_period(start, end, region=region)
 
 
 def run_rank(args, latest_rows) -> int:
@@ -233,8 +309,17 @@ def run_rank(args, latest_rows) -> int:
     try:
         people = load_people()
         person_id = resolve_person(args.person, people) if args.person else None
+        region = _region_from_args(args)
         if args.date or args.month or args.from_ or args.to:
-            scores = _select_period_scores(args)
+            scores = _select_period_scores(args, region=region)
+            rows = [person_row(scores, person_id, people)] if person_id else ranked_rows(scores, people, args.top)
+        elif region is not None:
+            # Location lens without an explicit window: use the located snapshot span.
+            located = load_located_observations(WINDOW_START, WINDOW_END)
+            if not located:
+                raise ValueError("no located observations in the committed snapshots")
+            latest = max(o.date for o in located)
+            scores = scores_for_date(latest, region=region)
             rows = [person_row(scores, person_id, people)] if person_id else ranked_rows(scores, people, args.top)
         elif person_id:
             latest = max(o.date for o in load_observations(WINDOW_END, WINDOW_END))
@@ -249,13 +334,14 @@ def run_rank(args, latest_rows) -> int:
 
 
 def run_history(args) -> int:
-    """Implement `history --person P [--from A] [--to B]`."""
+    """Implement `history --person P [--from A] [--to B] [--country CC]`."""
     try:
         people = load_people()
         person_id = resolve_person(args.person, people)
         start = parse_date(args.from_) if args.from_ else WINDOW_START
         end = parse_date(args.to) if args.to else WINDOW_END
-        rows = history_series(person_id, start, end, people)
+        region = _region_from_args(args)
+        rows = history_series(person_id, start, end, people, region=region)
     except ValueError as e:
         print(f"popindex history: error: {e}", file=sys.stderr)
         return 2
