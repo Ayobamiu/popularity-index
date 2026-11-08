@@ -3,56 +3,32 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import sys
-from datetime import timedelta
 from pathlib import Path
 
-from popindex.index import daily_scores, rank
-from popindex.queries import run_history, run_rank
+from popindex.index import MONTH_DAYS
+from popindex.queries import day_trend_rows, load_people, run_history, run_rank
 from popindex.sources import registry
 from popindex.validate import END, START, run
 
 ROOT = Path(__file__).resolve().parents[1]
-
-MONTH_DAYS = 30  # month_change compares the latest score with the score 30 days earlier
-
-
-def _names() -> dict[str, str]:
-    with (ROOT / "data" / "reference" / "people.csv").open(newline="", encoding="utf-8") as f:
-        return {r["person_id"]: r["name"] for r in csv.DictReader(f)}
 
 
 def rank_rows(top: int) -> list[dict]:
     """Top-`top` rank rows from committed data (see METHOD.md "CLI trends").
 
     score is the daily score on the latest committed day D; day_change is
-    score(D) - score(D-1) and month_change is score(D) - score(D-30), with a
-    missing day counting as 0. Rows are sorted by score descending.
+    score(D) - score(D-1) and month_change is period_score(D-29..D) -
+    period_score(D-59..D-30) (option B; decisions/redteam-fixes.md), with a
+    missing day counting as 0 inside each window. Rows are sorted by score
+    descending. Built via :func:`popindex.queries.day_trend_rows`.
     """
     sources = registry()
     obs = []
     for name in sorted(sources):
         obs.extend(sources[name].fetch(None, START, END))
-    if not obs:
-        return []
-    latest = max(o.date for o in obs)
-    prev_day, prev_month = latest - timedelta(days=1), latest - timedelta(days=MONTH_DAYS)
-    daily = daily_scores(obs)
-    names = _names()
-    scored = {p: days.get(latest, 0.0) for p, days in daily.items()}
-    rows = [
-        {
-            "person": names.get(p, p),
-            "person_id": p,
-            "score": scored[p],
-            "day_change": scored[p] - daily[p].get(prev_day, 0.0),
-            "month_change": scored[p] - daily[p].get(prev_month, 0.0),
-        }
-        for p in rank(scored)[: max(0, top)]
-    ]
-    return rows
+    return day_trend_rows(obs, load_people(), top)
 
 
 def main(argv: list[str] | None = None) -> int:

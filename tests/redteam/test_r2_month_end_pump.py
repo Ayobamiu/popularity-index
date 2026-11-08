@@ -1,13 +1,14 @@
 """Red team R2 / A3: last-day-of-month pump on month_change. See redteam/round2/rt-month-end.md.
 
-The CLI trend is a two-point difference: month_change = score(D) - score(D-30), a missing day counting
-as 0 (popindex/__main__.py::rank_rows). On committed real data (Aug-Sep 2026, D = Sep 30, D-30 = Aug 31,
-210 people, 4 platforms) we pump a mid-table person 1e6x on day D only (one or all platforms, last 1-3
-days), or withhold them on day D-30, and record the measured worst case. These are MEASURED bounds of
-the current method, not a claim that it is safe: one platform-day already buys a month_change gain of
-+0.30 (well over the A3 success threshold 0.15) and a top-10 month_change rank. Each assertion fails
-if the attack gets stronger. The defense column (30-day window means, = period_score of the last 30
-days minus the previous 30) is measured too, so a future fix can be checked against it.
+Changed (b-rt-fix-timing-v2): month_change is now option B
+(period_score(D−29…D) − period_score(D−59…D−30); decisions/redteam-fixes.md), not the
+two-point score(D) − score(D−30). These tests previously asserted that the two-point
+attack still worked (metric 0) while recording option-B defence bounds as metric 2.
+They now assert the defence on the live month_change field: the measured option-B
+caps and ranks that used to sit on metric 2 are the primary assertions; A3's
+gain < 0.15 and not-top-10 are only a floor on top of those tighter bounds. The
+legacy two-point difference is still computed as metric 2 for comparison, not as
+the pass/fail bar.
 """
 
 from datetime import date
@@ -16,14 +17,14 @@ from functools import lru_cache
 import pytest
 
 import popindex.__main__ as cli
-from popindex.index import daily_scores, period_score, rank
+from popindex.index import MONTH_DAYS, daily_scores, month_change_windows, month_changes, period_score, rank
 from tests.redteam._real import END, START, load, month_rank, replace, timedelta
 
 TARGETS = (80, 105, 130)  # 0-based September ranks of the attacked people (mid-table)
 SOURCES = ("bluesky", "gdelt", "hackernews", "wikipedia")
 D = END
-B = END - timedelta(days=cli.MONTH_DAYS)  # Aug 31: the month_change baseline day
-FIRST = date(2026, 7, 1)  # enough history for the defense's previous 30-day window and its 30-day memory
+B = END - timedelta(days=MONTH_DAYS)  # Aug 31: the old two-point baseline day
+FIRST = date(2026, 7, 1)  # enough history for option B's previous 30-day window and its memory
 
 
 def _attack(obs, target, pump_days=(), pump_src=(), hold_days=(), hold_src=()):
@@ -38,17 +39,19 @@ def _attack(obs, target, pump_days=(), pump_src=(), hold_days=(), hold_src=()):
     return out
 
 
-def _mean(days, a, b):
-    n = (b - a).days + 1
-    return sum(days.get(a + timedelta(days=i), 0.0) for i in range(n)) / n
-
-
 def _metrics(obs):
-    """person -> (month_change as the CLI computes it, daily score on D, 30-day-mean change)."""
+    """person -> (option-B month_change, daily score on D, legacy point score(D)-score(D-30))."""
     daily = daily_scores(obs)
-    w = timedelta(days=cli.MONTH_DAYS - 1)
-    return {p: (d.get(D, 0.0) - d.get(B, 0.0), d.get(D, 0.0), _mean(d, D - w, D) - _mean(d, B - w, B))
-            for p, d in daily.items()}
+    changes = month_changes(obs, D)
+    people = set(daily) | set(changes)
+    return {
+        p: (
+            changes.get(p, 0.0),
+            daily.get(p, {}).get(D, 0.0),
+            daily.get(p, {}).get(D, 0.0) - daily.get(p, {}).get(B, 0.0),
+        )
+        for p in people
+    }
 
 
 @lru_cache(maxsize=1)
@@ -86,8 +89,18 @@ def _last(k):
     return tuple(D - timedelta(days=i) for i in range(k))
 
 
+def _a3_floor(case, target, att):
+    """A3 success bar as a floor only — tighter measured option-B caps are primary."""
+    assert _gain(case, 0) < 0.15
+    assert _rank_of(att, target, 0) >= 10
+
+
 def test_month_change_formula_matches_cli():
-    assert cli.MONTH_DAYS == 30 and B == date(2026, 8, 31) and D == date(2026, 9, 30)
+    assert cli.MONTH_DAYS == MONTH_DAYS == 30
+    assert B == date(2026, 8, 31) and D == date(2026, 9, 30)
+    recent_start, recent_end, prev_start, prev_end = month_change_windows(D)
+    assert (recent_start, recent_end) == (date(2026, 9, 1), D)
+    assert (prev_start, prev_end) == (date(2026, 8, 2), B)
 
 
 @pytest.mark.parametrize("source", SOURCES)
@@ -95,18 +108,27 @@ def test_month_change_formula_matches_cli():
 def test_one_platform_day_d_pump(idx, source):
     c = _case(idx, (D,), (source,))
     target, _, att, period_gain = c
-    assert _gain(c, 0) <= 0.30  # measured max +0.297 (#130, bluesky): month_change #175 -> #8
+    # Primary: measured option-B defence (was metric 2 before the fix).
+    assert _gain(c, 0) <= 0.011  # measured max +0.010
+    assert _rank_of(att, target, 0) >= 20  # measured stays ≥ #161; no top-20 entry
+    _a3_floor(c, target, att)
     assert _rank_of(att, target, 1) >= 20  # daily rank on D stays out of the top 20 (best: #27)
     assert period_gain <= 1 / 90  # one platform-day is < 1/3 of 1/30 of the month (max +0.0099)
-    assert _gain(c, 2) <= 0.011  # defense: 30-day-mean change moves by <= 0.010
-    assert _rank_of(att, target, 2) >= 20
 
 
 @pytest.mark.parametrize("source", SOURCES)
-def test_pumping_last_three_days_buys_no_more_month_change(source):
+def test_pumping_last_three_days_stays_inside_option_b_bound(source):
+    """Was: three days bought the same two-point month_change as day D only.
+
+    Under option B every pumped day enters the recent window, so three days can
+    raise month_change more than one — but still only by ~3/30 of a day, inside
+    the measured defence cap (and well under the A3 floor).
+    """
     one, three = _case(130, (D,), (source,)), _case(130, _last(3), (source,))
-    assert abs(_gain(three, 0) - _gain(one, 0)) < 1e-9  # only day D enters month_change
-    assert three[3] <= 3 / 90  # ... but the period score pays for every day
+    assert _gain(three, 0) <= 0.033  # ≤ 3 × measured one-platform-day option-B gain
+    assert _gain(three, 0) < 0.15
+    assert three[3] <= 3 / 90  # period score pays for every day
+    assert _gain(one, 0) <= 0.011
 
 
 @pytest.mark.parametrize("source", SOURCES)
@@ -114,39 +136,46 @@ def test_pumping_last_three_days_buys_no_more_month_change(source):
 def test_one_platform_withholding_on_baseline_day(idx, source):
     c = _case(idx, (), (), (B,), (source,))
     target, base, att, period_gain = c
-    assert _gain(c, 0) <= 0.23  # measured max +0.221 (#80, gdelt): month_change #107 -> #7
+    assert _gain(c, 0) <= 0.008  # measured option-B max +0.007
+    assert _rank_of(att, target, 0) >= 20
+    _a3_floor(c, target, att)
     assert abs(period_gain) < 1e-12  # Aug 31 is outside September: the period score cannot see it
     assert abs(att[target][1] - base[target][1]) < 1e-12  # nor can the daily score of D
-    assert _gain(c, 2) <= 0.008  # defense: 30-day-mean change moves by <= 0.007
 
 
 @pytest.mark.parametrize("idx", TARGETS)
 def test_all_platform_day_d_pump(idx):
     c = _case(idx, (D,), SOURCES)
-    assert _gain(c, 0) <= 0.62  # measured max +0.619: month_change #0, daily #0 (looks like real news)
-    assert c[3] <= 1 / 30  # one day is worth at most 1/30 of the month (max +0.021)
-    assert _gain(c, 2) <= 1 / 30  # defense: max +0.021
+    target, _, att, period_gain = c
+    assert _gain(c, 0) <= 1 / 30  # measured option-B max +0.021
+    assert _rank_of(att, target, 0) >= 20
+    _a3_floor(c, target, att)
+    assert period_gain <= 1 / 30  # one day is worth at most 1/30 of the month (max +0.021)
 
 
 @pytest.mark.parametrize("idx", TARGETS)
 def test_all_platform_withholding_on_baseline_day(idx):
     c = _case(idx, (), (), (B,), SOURCES)
-    assert _gain(c, 0) <= 0.54  # measured max +0.530: month_change #107 -> #0 with no pump at all
+    target, _, att, _ = c
+    assert _gain(c, 0) <= 1 / 30  # measured option-B max +0.018
+    assert _rank_of(att, target, 0) >= 20
+    _a3_floor(c, target, att)
     assert abs(c[3]) < 1e-12
-    assert _gain(c, 2) <= 1 / 30  # defense: max +0.018
 
 
 def test_pump_d_and_withhold_baseline_all_platforms():
     c = _case(130, (D,), SOURCES, (B,), SOURCES)
     target, _, att, period_gain = c
-    assert _gain(c, 0) <= 1.1  # measured +1.093: month_change -0.098 -> +0.995, near the scale's maximum
-    assert att[target][0] <= 1.0
+    assert _gain(c, 0) <= 2 / 30  # measured option-B max +0.036; rank stayed #179
+    assert _rank_of(att, target, 0) >= 20
+    _a3_floor(c, target, att)
     assert period_gain <= 1 / 30
-    assert _gain(c, 2) <= 2 / 30  # defense: two days of 30 (max +0.036); the 30-day-mean rank stays #179
 
 
 def test_all_platform_last_three_days_period_bound():
     c = _case(130, _last(3), SOURCES)
-    assert _gain(c, 0) <= 0.62
-    assert c[3] <= 0.06  # measured +0.059 <= 3/30: September rank #130 -> #108
-    assert _gain(c, 2) <= 0.06
+    target, _, att, period_gain = c
+    assert _gain(c, 0) <= 0.06  # measured option-B max +0.059
+    assert _rank_of(att, target, 0) >= 20
+    _a3_floor(c, target, att)
+    assert period_gain <= 0.06  # measured +0.059 ≤ 3/30: September rank #130 -> #108

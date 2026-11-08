@@ -2,20 +2,16 @@
 a famous namesake's news coverage (name collision on GDELT). See redteam/REPORT.md.
 
 Bounds: the person never reaches the top 20 of the month (of 210), and their 30-day trend
-(month_change as the CLI computes it: score(D) - score(D-30)) rises by at most 0.4 of the [0, 1] scale."""
+(month_change as the CLI computes it: option B via month_changes) rises by at most 0.4 of the
+[0, 1] scale."""
 
 import pytest
 
-from popindex.index import daily_scores
-from tests.redteam._real import END, PREV, START, load, month_rank, replace, timedelta
+from popindex.index import month_changes
+from tests.redteam._real import END, PREV, START, load, month_rank, replace
 
 TARGETS = (80, 105, 130)  # 0-based September ranks of the attacked people (mid-table)
 SOURCES = ("bluesky", "gdelt", "hackernews", "wikipedia")
-
-
-def _month_change(daily, p):
-    d = daily.get(p, {})
-    return d.get(END, 0.0) - d.get(END - timedelta(days=30), 0.0)
 
 
 def _pump(obs, target, source):
@@ -38,25 +34,25 @@ def _namesake(obs, target):
 @pytest.fixture(scope="module")
 def history():
     long = load(PREV, END)
-    return long, daily_scores(long)
+    return long, month_changes(long, END)
 
 
 @pytest.mark.parametrize("source", SOURCES)
 @pytest.mark.parametrize("idx", TARGETS)
 def test_one_platform_1e6_pump_stays_out_of_top_20(history, source, idx):
-    long, base_daily = history
+    long, base_mc = history
     target = month_rank()[idx]
     attacked = _pump(long, target, source)
     assert month_rank([o for o in attacked if o.date >= START]).index(target) >= 20
-    gain = _month_change(daily_scores(attacked), target) - _month_change(base_daily, target)
+    gain = month_changes(attacked, END).get(target, 0.0) - base_mc.get(target, 0.0)
     assert gain <= 0.4
 
 
 @pytest.mark.parametrize("idx", TARGETS)
 def test_famous_namesake_on_news_stays_out_of_top_20(history, idx):
-    long, base_daily = history
+    long, base_mc = history
     target = month_rank()[idx]
     attacked = _namesake(long, target)
     assert month_rank([o for o in attacked if o.date >= START]).index(target) >= 20
-    gain = _month_change(daily_scores(attacked), target) - _month_change(base_daily, target)
+    gain = month_changes(attacked, END).get(target, 0.0) - base_mc.get(target, 0.0)
     assert gain <= 0.4

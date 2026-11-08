@@ -30,7 +30,7 @@ from popindex.geo import (
     region_scores,
     to_iso3166,
 )
-from popindex.index import daily_scores, period_score, rank
+from popindex.index import daily_scores, month_changes, period_score, rank
 from popindex.sources import registry
 from popindex.validate import END as WINDOW_END
 from popindex.validate import START as WINDOW_START
@@ -170,6 +170,37 @@ def ranked_rows(scores: dict[str, float], people: dict[str, str], top: int = 20)
         for i, p in enumerate(rank(scores))
     ]
     return rows[: max(0, top)]
+
+
+def day_trend_rows(
+    observations: list,
+    people: dict[str, str],
+    top: int = 20,
+) -> list[dict]:
+    """Latest-day rank rows with ``day_change`` and option-B ``month_change``.
+
+    ``month_change`` is ``period_score(D−29…D) − period_score(D−59…D−30)`` via
+    :func:`popindex.index.month_changes` (decisions/redteam-fixes.md). A missing
+    day still counts as 0 inside each window mean. Rows are sorted by score.
+    """
+    if not observations:
+        return []
+    latest = max(o.date for o in observations)
+    prev_day = latest - timedelta(days=1)
+    daily = daily_scores(observations)
+    changes = month_changes(observations, latest)
+    scored = {p: days.get(latest, 0.0) for p, days in daily.items()}
+    rows = [
+        {
+            "person": people.get(p, p),
+            "person_id": p,
+            "score": scored[p],
+            "day_change": scored[p] - daily[p].get(prev_day, 0.0),
+            "month_change": changes.get(p, 0.0),
+        }
+        for p in rank(scored)[: max(0, top)]
+    ]
+    return rows
 
 
 def person_row(scores: dict[str, float], person_id: str, people: dict[str, str]) -> dict:

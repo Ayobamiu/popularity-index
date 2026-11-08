@@ -67,7 +67,7 @@ from pathlib import Path
 from typing import Iterable
 
 from popindex import storage
-from popindex.index import daily_scores, rank
+from popindex.index import MONTH_DAYS, daily_scores, month_changes, rank
 from popindex.sources._keyed import (
     credentials_hint,
     credentials_ready,
@@ -83,7 +83,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LAG = {"wikipedia": 2, "gdelt": 1, "hackernews": 1, "bluesky": 1}
 LOOKBACK_DAYS = 7
 MISSING_RETRY_DAYS = 30
-MONTH_DAYS = 30  # month_change compares the latest score with the score 30 days earlier
 
 
 class SimulatedCrash(RuntimeError):
@@ -178,12 +177,16 @@ def _read_cache(path: Path, day: date) -> dict | None:
     return payload
 
 
-def _fetch_day(source, day: date, cache_dir: Path, today: date, offline: bool) -> dict[str, float] | None:
+def _fetch_day(
+    source, day: date, cache_dir: Path, today: date, offline: bool
+) -> tuple[dict[str, float] | None, int]:
     """Fetched ``{person_id: value}`` for one day, via the raw cache.
 
-    Returns None only in offline mode when no cache entry exists (the source
-    is then skipped). Non-finite and negative values are dropped, mirroring
-    the index's cell totals; duplicates are summed.
+    Returns ``(None, 0)`` only in offline mode when no cache entry exists (the
+    source is then skipped). Non-finite and negative values are dropped,
+    mirroring the index's cell totals. Duplicate person-ids keep the **last**
+    value (Q-LD1 option b; decisions/redteam-fixes.md); the returned int is
+    how many repeated rows were discarded (0 when serving from cache).
     """
     name = source.name
     path = _cache_path(cache_dir, name, day)
@@ -191,17 +194,20 @@ def _fetch_day(source, day: date, cache_dir: Path, today: date, offline: bool) -
     if payload is not None and (
         payload.get("retrieved") == today.isoformat() or offline
     ):
-        return {pid: float(v) for pid, v in payload["values"].items()}
+        return {pid: float(v) for pid, v in payload["values"].items()}, 0
     if offline:
-        return None
+        return None, 0
     values: dict[str, float] = {}
+    n_duplicates = 0
     for o in fetch_latest(source, None, day, day):
         if o.date != day:
             continue
         v = float(o.value)
         if not math.isfinite(v) or v < 0:
             continue
-        values[o.person_id] = values.get(o.person_id, 0.0) + v
+        if o.person_id in values:
+            n_duplicates += 1
+        values[o.person_id] = v  # last value wins; plugins must pre-sum partials
     _write_json_atomic(
         path,
         {
@@ -211,7 +217,7 @@ def _fetch_day(source, day: date, cache_dir: Path, today: date, offline: bool) -
             "values": {pid: fmt(v) for pid, v in sorted(values.items())},
         },
     )
-    return values
+    return values, n_duplicates
 
 
 def _seed_if_empty(source, v2: Path, today: date) -> Path | None:
@@ -237,9 +243,16 @@ def _plan_targets(
     stored_days: set[str],
     lookback: int,
     retry_days: int,
+    missing_days: set[str] | None = None,
 ) -> list[date]:
-    """Target days: new days, the look-back window, and recent gap days."""
+    """Target days: new days, the look-back window, and recent gap / partial days.
+
+    ``missing_days`` are calendar days that still have outstanding person-level
+    ``missing`` markers (Q-LD2 option b): they are retried for ``retry_days``
+    even when the day already holds some valued rows.
+    """
     one = timedelta(days=1)
+    missing_days = missing_days or set()
     targets: set[date] = set()
     if last_stored is None:
         first_new = due - timedelta(days=lookback - 1)
@@ -252,9 +265,10 @@ def _plan_targets(
     for back in range(lookback):  # re-check recent days for late/revised numbers
         targets.add(due - back * one)
     if last_stored is not None:  # fresh sources fetch only the look-back window
-        for back in range(lookback, retry_days):  # retry older gap days still missing
+        for back in range(lookback, retry_days):  # retry older gap / partial days
             d = due - back * one
-            if d.isoformat() not in stored_days:
+            iso = d.isoformat()
+            if iso not in stored_days or iso in missing_days:
                 targets.add(d)
     # Never reach before the first stored day: days before genesis are "not yet
     # due", not gaps (re-fetching them would manufacture spurious missing rows).
@@ -336,13 +350,19 @@ def _latest_payload(
     people: dict[str, str],
     start: date,
     end: date,
+    observations: list | None = None,
     as_of: date | None = None,
 ) -> dict:
-    """`latest.json`-shaped payload from daily scores (shared with as-of)."""
+    """`latest.json`-shaped payload from daily scores (shared with as-of).
+
+    ``month_change`` is option B via :func:`popindex.index.month_changes`
+    (``period_score(D−29…D) − period_score(D−59…D−30)``). ``observations`` must
+    cover both windows (callers already load the full stored span).
+    """
     latest_day = max(day for per in daily.values() for day in per)
     prev_day = latest_day - timedelta(days=1)
-    prev_month = latest_day - timedelta(days=MONTH_DAYS)
     scored = {p: per.get(latest_day, 0.0) for p, per in daily.items()}
+    changes = month_changes(observations or [], latest_day) if observations else {}
     payload = {
         "date": latest_day.isoformat(),
         "window": [start.isoformat(), end.isoformat()],
@@ -353,7 +373,7 @@ def _latest_payload(
                 "person_id": p,
                 "score": scored[p],
                 "day_change": scored[p] - daily[p].get(prev_day, 0.0),
-                "month_change": scored[p] - daily[p].get(prev_month, 0.0),
+                "month_change": changes.get(p, 0.0),
             }
             for p in rank(scored)
         ],
@@ -437,7 +457,7 @@ def _recompute(
         for day, score in per.items()
     )
     storage.write_csv_gz(scores_dir / "history.csv.gz", ("person_id", "date", "score"), rows)
-    latest = _latest_payload(daily, names, _names(people_path), start, end)
+    latest = _latest_payload(daily, names, _names(people_path), start, end, observations=obs)
     _write_json_atomic(scores_dir / "latest.json", latest)
     return latest
 
@@ -500,7 +520,9 @@ def scores_as_of(
             "sources": names,
             "rows": [],
         }
-    return _latest_payload(daily, names, _names(people_path), start, end, as_of=as_of)
+    return _latest_payload(
+        daily, names, _names(people_path), start, end, observations=obs, as_of=as_of
+    )
 
 
 def run(
@@ -586,7 +608,11 @@ def run(
         folded = storage.fold_vintages(name, v2, policy=policy)
         stored_days = {day for _, day in folded}
         last_stored = max((date.fromisoformat(d) for d in stored_days), default=None)
-        targets = _plan_targets(last_stored, due, stored_days, lookback, retry_days)
+        already_missing = _recorded_missing(name, v2)
+        missing_days = {day for _, day in already_missing}
+        targets = _plan_targets(
+            last_stored, due, stored_days, lookback, retry_days, missing_days=missing_days
+        )
         plan[name] = [d.isoformat() for d in targets]
         if repaired:
             entry["repaired_manifest"] = repaired
@@ -597,6 +623,7 @@ def run(
                     "targets": [],
                     "gaps": storage.gaps(name, v2, through=due),
                     "largest_revision": None,
+                    "n_duplicates": 0,
                 }
             )
             report_sources[name] = entry
@@ -605,12 +632,14 @@ def run(
         vintages_before = set(storage.list_vintages(name, v2))
         fetched: dict[tuple[str, str], float] = {}
         fetched_days: list[date] = []
+        n_duplicates = 0
         skipped_offline = False
         for day in targets:
-            values = _fetch_day(src, day, cache, today, offline)
+            values, dup = _fetch_day(src, day, cache, today, offline)
             if values is None:
                 skipped_offline = True
                 break
+            n_duplicates += dup
             for pid, value in values.items():
                 fetched[(pid, day.isoformat())] = value
             fetched_days.append(day)
@@ -629,12 +658,13 @@ def run(
                     "fetched": [d.isoformat() for d in fetched_days],
                     "gaps": storage.gaps(name, v2, through=due),
                     "largest_revision": None,
+                    "n_duplicates": n_duplicates,
                 }
             )
             report_sources[name] = entry
             continue
         rows: list[storage.VintageRow] = []
-        if fetched:
+        if fetched or fetched_days:
             have_rows = {day for _, day in fetched}
             people = sorted({pid for pid, _ in folded} | {pid for pid, _ in fetched})
             for (pid, day), value in sorted(fetched.items()):
@@ -643,13 +673,23 @@ def run(
                     rows.append(storage.VintageRow(pid, day, fmt(value), "", "new"))
                 elif float(prev) != value:
                     rows.append(storage.VintageRow(pid, day, fmt(value), prev, "revised"))
-            gap_days = [d for d in fetched_days if d.isoformat() not in have_rows]
-            already = _recorded_missing(name, v2) if gap_days else set()
-            for day in gap_days:
-                for pid in people:  # a gap day: explicit missing rows, never 0
-                    key = (pid, day.isoformat())
-                    if key not in folded and key not in already:
-                        rows.append(storage.VintageRow(pid, day.isoformat(), "", "", "missing"))
+            # Full gap days (no one reported): explicit missing for everyone known.
+            # Partial days (Q-LD2 option b): person on day d−1 but absent on d.
+            # One missing row per (person, day) even when both rules apply.
+            queued_missing: set[tuple[str, str]] = set()
+            gap_days = {d for d in fetched_days if d.isoformat() not in have_rows}
+            for day in fetched_days:
+                iso = day.isoformat()
+                prev_iso = (day - timedelta(days=1)).isoformat()
+                expected = {pid for pid, d in folded if d == prev_iso}
+                present = {pid for pid, d in fetched if d == iso}
+                absent = set(people) - present if day in gap_days else expected - present
+                for pid in sorted(absent):
+                    key = (pid, iso)
+                    if key in folded or key in already_missing or key in queued_missing:
+                        continue
+                    rows.append(storage.VintageRow(pid, iso, "", "", "missing"))
+                    queued_missing.add(key)
         raw = [
             {
                 "day": day.isoformat(),
@@ -670,6 +710,7 @@ def run(
                 "n_new": sum(1 for r in rows if r.status == "new"),
                 "n_revised": sum(1 for r in rows if r.status == "revised"),
                 "n_missing": sum(1 for r in rows if r.status == "missing"),
+                "n_duplicates": n_duplicates,
                 "vintage": _rel(vintage, v2) if vintage else None,
                 "no_data": not fetched,
                 "gaps": storage.gaps(name, v2, through=due),
