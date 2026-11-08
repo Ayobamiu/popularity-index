@@ -144,7 +144,25 @@ uv run python -m popindex history --person Q26876 --from 2026-09-15 --to 2026-09
 ```
 
 Not-published Wikimedia countries (e.g. `--country CN`) exit 2 with "no located
-reader data". Refresh: `scripts/refresh_wikipedia_geo.py`,
+reader data".
+
+Owner-approved geo-spoofing fixes (`decisions/W6-geo-fixes.md`, "Q1 a, Q2 a, Q3 c"):
+
+* **Press-only countries are refused.** A country (or region) whose only located
+  rows in the window are press (`gdelt_geo`, no Wikimedia reader rows) exits 2
+  with "press only: …" instead of a GDELT-only ranking (e.g. `--country LU` on the
+  committed snapshot). The gate is presence-based, not a count threshold.
+* **Not-published countries are dropped from mixed regions.** `--region RU,FR`
+  scores exactly like `--country FR`.
+* **Every country rank shows its uncertainty.** Country/region `rank` rows carry
+  `n_people` (people ranked in that region) and `rank_lo`..`rank_hi`, the central
+  95% of the person's rank when Wikimedia's DP noise is re-drawn 50 times
+  (Gaussian, σ = the README's 95% half-width / 1.96: 35.7, 176.5 or 352.5 views
+  by risk tier, read off the country's smallest released row; fixed seed, so
+  output is reproducible). Press rows are not DP and stay fixed. The table view
+  prints them as "DP rank range … of N".
+* **Not built (Q3 c, deferred):** `gdelt_geo` still counts articles, so a few
+  outlets geolocated to a country can still move its ranking (red-team G7). Refresh: `scripts/refresh_wikipedia_geo.py`,
 `scripts/refresh_gdelt_geo.py` (default `--route bulk` = GKG 1.0 + domain→country
 lookup; `--route doc` = TimelineSourceCountry when the DOC API is not 429'd).
 FIPS codes live in `data/reference/fips_to_iso3166.csv`; English series-name

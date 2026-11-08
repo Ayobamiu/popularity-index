@@ -22,10 +22,11 @@
 | W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
 | R2-9 G4 | Geo VPN pump of s = 1/5/20% of own views into one country | real wikipedia_geo + gdelt_geo | World gain location-independent; +1/+3/+10 ranks | held outside the target country | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G5 | Wikipedia-only VPN pump vs. big and thin countries | real | big countries capped by press (US #123 → #58 at 100k/day); **works** in thin ones (PL, IS → #1) | thin countries open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G6 | DP release floor (90/day) and DP noise in tiny countries | real | **works** (#1 in Iceland for 3×90 views; PT tau 0.52 under ±36 noise) | open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G7 | GDELT source-country spoof via a few outlets | real | **works** (US #82 → #34 at 10 articles/day; capped at #19) | open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | open, awaiting owner decision | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G5 | Wikipedia-only VPN pump vs. big and thin countries | real | big countries capped by press (US #123 → #58 at 100k/day); **works** in thin ones (PL, IS → #1) | **labelled** (Q2 a, decisions/W6-geo-fixes.md): rank still won, row now shows n_people (IS: 2) and DP rank range | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G6 | DP release floor (90/day) and DP noise in tiny countries | real | **works** (#1 in Iceland for 3×90 views; PT tau 0.52 under ±36 noise) | **labelled** (Q2 a, decisions/W6-geo-fixes.md): "#1 of 2" plus DP rank interval (PT wide, US tight) | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G7 | GDELT source-country spoof via a few outlets | real | **works** (US #82 → #34 at 10 articles/day; capped at #19) | **deferred** (Q3 c, decisions/W6-geo-fixes.md); still works | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | **fixed** (Q1 a, decisions/W6-geo-fixes.md): LU refused as press only; RU+FR = FR. Residual: LU+FR #101 → #4 (not covered) | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-9 G8r | Press-only published country inside a mixed region (`LU,FR`) | real | **works** (FR #101 → #4 with 10 LU articles/day) | open; outside decisions/W6-geo-fixes.md Q1 a, needs a new owner decision | `tests/redteam/test_geo_spoof_r2.py` |
 | R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/test_geo_spoof_r2.py` |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
@@ -689,3 +690,48 @@ and the **no-imputation gate**:
 
 These are method changes. Per ROADMAP-v2 they go to the owner as a `human` task. No existing test
 was changed. This round closes the "full real-data round still open" note for W6-G1..G3 above.
+
+### Status after the owner decision (b-geo-approved, 2026-11-08)
+
+Owner answer, verbatim from [decisions/W6-geo-fixes.md](../decisions/W6-geo-fixes.md):
+"Q1 a, Q2 a, Q3 c". Only those items were built, in `popindex/geo.py` (`scored_region`,
+`region_reader_status`, `region_rank_intervals`, `region_rank_table`) and `popindex/queries.py`
+(country `rank` rows). `popindex/index.py` and the global index are unchanged (G9 test still
+bit-identical); the frozen v1 contract and `tests/acceptance_v2/` pass unchanged.
+
+* **G4 — held, no change.** World-region gain is still location-independent. Note: the World
+  region now excludes not-published countries' press rows (Q1 a applies to every mixed region),
+  so the red-team fixture picks targets from the R2-9 raw-sum World order to keep each attack on
+  the person it was measured on.
+* **G5 — labelled (Q2 a).** The Wikipedia-only pump still takes #1 in PL and IS: Q2 (a) publishes
+  uncertainty, it does not set a cutoff (option b was not chosen). The published row now says
+  `n_people` = 2 in IS and 72 in PL, next to the DP rank interval. Test:
+  `test_geo_vpn_pump_wikipedia_only_capped_by_press_in_big_countries` (MEASURED-SUCCESS kept,
+  label assertions added).
+* **G6 — labelled (Q2 a).** The release-floor pump still gives "#1 in Iceland", now published as
+  rank 1 of `n_people` = 2. Each country rank carries `rank_lo`..`rank_hi`: the central 95% of
+  the rank over 50 seeded re-draws of Gaussian DP noise (σ = README 95% half-width / 1.96;
+  35.7 / 176.5 / 352.5 by risk tier, read off the country's smallest released row). Measured:
+  mean interval width is 0.33 of the table in PT (17 people) vs 0.010 in US (210 people), and the
+  interval covers an independent ±36 uniform re-draw for 82% of PT and 98.6% of US people. Tests:
+  `test_geo_release_floor_buys_number_one_in_tiny_country`,
+  `test_geo_dp_rank_interval_labels_noise_dominated_countries` (new).
+* **G7 — deferred (Q3 c).** `gdelt_geo` still counts articles; distinct-outlet counting and
+  domain down-weighting were not approved. The test stays MEASURED-SUCCESS
+  (`test_geo_gdelt_outlet_spoof_moves_country_rank`).
+* **G8 — fixed (Q1 a).** (a) Any country with no Wikimedia reader rows in the window is refused
+  and labelled "press only" (`region_reader_status` = `press_only`; CLI exits 2 with
+  "press only: …"). The gate is presence-based. All 34 GDELT-only countries in the snapshot are
+  now refused, poisoned or not; replaying the 3-articles/day attack on the raw sum still gives
+  #1, which the gate blocks. (b) Not-published countries' rows are dropped from mixed regions:
+  `RU,FR` scores exactly like `FR`, and the 10-articles/day RU attack leaves the target at #101.
+  Tests flipped on purpose: `test_geo_gdelt_only_country_refused_as_press_only`,
+  `test_geo_not_published_country_press_dropped_from_mixed_region` (each still replays the
+  original attack on the ungated sum to keep the record).
+* **G8 residual — open, needs a new owner decision.** Q1 (a) refuses whole press-only *queries*
+  and drops only *not-published* countries from mixed regions. A mixed region of a reader country
+  and a press-only published country (`LU,FR`) is still answered with LU's press rows summed in:
+  10 spoofed LU articles/day lift FR #101 to **#4**. Possible fix (not built): drop the rows of
+  any member country with no reader rows from a mixed region. Test (MEASURED-SUCCESS):
+  `test_geo_press_only_country_press_still_counts_in_mixed_published_region`.
+* **G9 — held, no change.**

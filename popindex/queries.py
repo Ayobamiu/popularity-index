@@ -27,6 +27,8 @@ from popindex.geo import (
     load_located_observations,
     region_daily_scores,
     region_query_allowed,
+    region_rank_table,
+    region_reader_status,
     region_scores,
     to_iso3166,
 )
@@ -129,15 +131,80 @@ def load_located(start: date, end: date):
     return load_located_observations(fetch_start, end)
 
 
+def _check_region(region: set[str]) -> None:
+    """Refuse a region made only of Wikimedia not-published countries (§3 no imputation)."""
+    if not region_query_allowed(region):
+        raise ValueError(
+            f"no located reader data for {sorted(region)} "
+            f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
+        )
+
+
+def _check_reader(located, region: set[str], start: date, end: date) -> None:
+    """Refuse press-only regions, labelled as such (decisions/W6-geo-fixes.md Q1 a)."""
+    status = region_reader_status(located, region, start, end)
+    if status == "press_only":
+        raise ValueError(
+            f"press only: no Wikimedia reader rows for {sorted(region - NOT_PUBLISHED)} "
+            f"in {start}..{end}; a press-only country ranking is not published"
+        )
+    # "no_data" falls through: the query returns no rows, as before the fix.
+
+
+def region_rank_rows(
+    region: set[str],
+    start: date,
+    end: date,
+    people: dict[str, str],
+    top: int = 20,
+    person_id: str | None = None,
+) -> list[dict]:
+    """Country/region rank rows with ``n_people`` and a DP-noise rank interval.
+
+    decisions/W6-geo-fixes.md Q2 (a): every published country rank carries the
+    number of people ranked and ``rank_lo``..``rank_hi`` from re-drawn DP noise.
+    """
+    _check_region(region)
+    located = load_located(start, end)
+    _check_reader(located, region, start, end)
+    table = region_rank_table(located, region, start, end)
+    rows = [
+        {
+            "person": people.get(r["person_id"], r["person_id"]),
+            "person_id": r["person_id"],
+            "score": r["score"],
+            "rank": r["rank"],
+            "n_people": r["n_people"],
+            "rank_lo": r["rank_lo"],
+            "rank_hi": r["rank_hi"],
+        }
+        for r in table
+    ]
+    if person_id is not None:
+        hit = [r for r in rows if r["person_id"] == person_id]
+        if hit:
+            return hit
+        return [
+            {
+                "person": people.get(person_id, person_id),
+                "person_id": person_id,
+                "score": 0.0,
+                "rank": None,
+                "n_people": len(rows),
+                "rank_lo": None,
+                "rank_hi": None,
+            }
+        ]
+    return rows[: max(0, top)]
+
+
 def scores_for_date(day: date, region: set[str] | None = None) -> dict[str, float]:
     """Daily score on ``day`` for everyone observed that day (cf. daily_scores)."""
     if region is not None:
-        if not region_query_allowed(region):
-            raise ValueError(
-                f"no located reader data for {sorted(region)} "
-                f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
-            )
-        daily = region_daily_scores(load_located(day, day), region)
+        _check_region(region)
+        located = load_located(day, day)
+        _check_reader(located, region, day, day)
+        daily = region_daily_scores(located, region)
         return {p: days[day] for p, days in daily.items() if day in days}
     daily = daily_scores(load_observations(day, day))
     return {p: days[day] for p, days in daily.items() if day in days}
@@ -148,12 +215,10 @@ def scores_for_period(start: date, end: date, region: set[str] | None = None) ->
     if end < start:
         raise ValueError(f"empty period: {start} is after {end}")
     if region is not None:
-        if not region_query_allowed(region):
-            raise ValueError(
-                f"no located reader data for {sorted(region)} "
-                f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
-            )
-        return region_scores(load_located(start, end), region, start, end)
+        _check_region(region)
+        located = load_located(start, end)
+        _check_reader(located, region, start, end)
+        return region_scores(located, region, start, end)
     return period_score(load_observations(start, end), start, end)
 
 
@@ -233,12 +298,10 @@ def history_series(
         raise ValueError(f"empty period: {start} is after {end}")
     people = people if people is not None else load_people()
     if region is not None:
-        if not region_query_allowed(region):
-            raise ValueError(
-                f"no located reader data for {sorted(region)} "
-                f"(not-published countries: {sorted(region & NOT_PUBLISHED)})"
-            )
-        days = region_daily_scores(load_located(start, end), region).get(person_id, {})
+        _check_region(region)
+        located = load_located(start, end)
+        _check_reader(located, region, start, end)
+        days = region_daily_scores(located, region).get(person_id, {})
     else:
         days = daily_scores(load_observations(start, end)).get(person_id, {})
     name = people.get(person_id, person_id)
@@ -268,6 +331,10 @@ def to_csv(rows: list[dict], fieldnames: list[str] | None = None) -> str:
     return buf.getvalue()
 
 
+def _fmt(v) -> str:
+    return "-" if v is None else str(v)
+
+
 def format_table(rows: list[dict]) -> str:
     """Rows as a small human-readable text table."""
     if not rows:
@@ -280,6 +347,14 @@ def format_table(rows: list[dict]) -> str:
         lines = [f"{'person':<{width}} {'score':>7} {'day':>7} {'month':>7}"]
         lines += [
             f"{r['person']:<{width}} {r['score']:>7.4f} {r['day_change']:>+7.4f} {r['month_change']:>+7.4f}"
+            for r in rows
+        ]
+    elif "n_people" in rows[0]:
+        width = max([len(r["person"]) for r in rows] + [6])
+        lines = [f"{'rank':>4}  {'person':<{width}} {'score':>7}  {'DP rank range':>13}  {'of':>4}"]
+        lines += [
+            f"{_fmt(r['rank']):>4}  {r['person']:<{width}} {r['score']:>7.4f}  "
+            f"{_fmt(r['rank_lo']) + '-' + _fmt(r['rank_hi']):>13}  {r['n_people']:>4}"
             for r in rows
         ]
     else:
@@ -320,6 +395,24 @@ def _region_from_args(args) -> set[str] | None:
     return None
 
 
+def _select_window(args) -> tuple[date, date]:
+    """(start, end) for the date/period selector on rank args (raises ValueError)."""
+    selectors = [bool(args.date), bool(args.month), bool(args.from_ or args.to)]
+    if sum(selectors) > 1:
+        raise ValueError("choose only one of --date, --month, --from/--to")
+    if (args.from_ is None) != (args.to is None):
+        raise ValueError("--from and --to must be given together")
+    if args.date:
+        day = parse_date(args.date)
+        return day, day
+    if args.month:
+        return parse_month(args.month)
+    start, end = parse_date(args.from_), parse_date(args.to)
+    if end < start:
+        raise ValueError(f"empty period: {start} is after {end}")
+    return start, end
+
+
 def _select_period_scores(args, region: set[str] | None = None) -> dict[str, float]:
     """Scores for the date/period selector on rank args (raises ValueError)."""
     selectors = [bool(args.date), bool(args.month), bool(args.from_ or args.to)]
@@ -341,7 +434,10 @@ def run_rank(args, latest_rows) -> int:
         people = load_people()
         person_id = resolve_person(args.person, people) if args.person else None
         region = _region_from_args(args)
-        if args.date or args.month or args.from_ or args.to:
+        if region is not None and (args.date or args.month or args.from_ or args.to):
+            start, end = _select_window(args)
+            rows = region_rank_rows(region, start, end, people, args.top, person_id)
+        elif args.date or args.month or args.from_ or args.to:
             scores = _select_period_scores(args, region=region)
             rows = [person_row(scores, person_id, people)] if person_id else ranked_rows(scores, people, args.top)
         elif region is not None:
@@ -350,8 +446,7 @@ def run_rank(args, latest_rows) -> int:
             if not located:
                 raise ValueError("no located observations in the committed snapshots")
             latest = max(o.date for o in located)
-            scores = scores_for_date(latest, region=region)
-            rows = [person_row(scores, person_id, people)] if person_id else ranked_rows(scores, people, args.top)
+            rows = region_rank_rows(region, latest, latest, people, args.top, person_id)
         elif person_id:
             latest = max(o.date for o in load_observations(WINDOW_END, WINDOW_END))
             scores = scores_for_date(latest)

@@ -152,6 +152,8 @@ Located sources (W6 location lens only; discovered by `popindex.geo.geo_registry
 | `wikipedia_geo` | Wikimedia DP per-country pageviews TSV (`scripts/refresh_wikipedia_geo.py`); value = Σ `gbc` for QID×ISO country×day | https://analytics.wikimedia.org/published/datasets/country_project_page/00_README.html (CC0 dumps) | Reader country; 16 not-published countries absent. Committed: 2026-09-15..2026-09-17 |
 | `gdelt_geo` | GDELT DOC `timelinesourcecountry` (`scripts/refresh_gdelt_geo.py`); press attention by outlet country | https://www.gdeltproject.org/about.html#termsofuse | Filled when the DOC API is reachable; header-only snapshot until then |
 
+Country/region gates and labels (owner decision `decisions/W6-geo-fixes.md`, "Q1 a, Q2 a, Q3 c"; global index unaffected): not-published countries are dropped from any region (`RU,FR` = `FR`); a region with no Wikimedia reader rows in the window is refused as "press only" (presence-based, no threshold); each published country rank carries `n_people` and a DP-noise rank interval `rank_lo`..`rank_hi` (central 95% over 50 seeded re-draws of Gaussian noise at Wikimedia's 95% half-width for the country's risk tier). `gdelt_geo` still counts articles (press-geo hardening deferred, Q3 c).
+
 ## Validation
 
 ### Event spikes
