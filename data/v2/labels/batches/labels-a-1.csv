@@ -1,0 +1,81 @@
+mention_id,label_qid,rationale,labeller
+m0001,Q3606816,"Prime Minister Jacinda Ardern leading Labour to a landslide in the 2020 New Zealand election identifies the former NZ PM.",AI agent: Composer
+m0002,NOT_PERSON,"Macca sits beside protein, collagen and vitamins in a smoothie powders list, so it is maca root, not a person.",AI agent: Composer
+m0003,Q142794,"The LaLiga footballer Boeing 747 quip uses Neymar as the rich-player contrast, fixing the Brazilian footballer.",AI agent: Composer
+m0004,NOT_PERSON,"The snippet is a King Charles disambiguation listing (Charles I/II/III), not a single-person mention.",AI agent: Composer
+m0005,Q505476,"Posthumous greatest-hits album by Swedish electronic producer Avicii names the DJ Tim Bergling.",AI agent: Composer
+m0006,Q369109,"Jonathan Clay JJ Redick bio as basketball coach and former player pins the Lakers coach, not a random JJ.",AI agent: Composer
+m0007,Q299149,"Frank Drake appears in a list of AI/SETI-era experts with Hofstadter and Kurzweil, so the astronomer, not the rapper.",AI agent: Composer
+m0008,NOT_PERSON,"That tiger in the capitalist-worlds aside is ordinary wording, not a named person called Tiger.",AI agent: Composer
+m0009,NOT_PERSON,"Adele rings from number theory are a math object; the comment is about conjectures, not the singer.",AI agent: Composer
+m0010,NOT_PERSON,"Taylor & Francis Group is described as a British academic publisher, so Francis is a company name.",AI agent: Composer
+m0011,Q55800,"The foundation established in 1987 is explicitly the Oprah Winfrey Foundation, naming the media figure who founded it.",AI agent: Composer
+m0012,Q32732,"The list is of things named after Malala Yousafzai, the Pakistani girls-education activist and Nobel laureate.",AI agent: Composer
+m0013,Q36153,"Beyoncé: Year of 4 and her Good Morning America appearance during album 4 production identify the singer.",AI agent: Composer
+m0014,Q34660,"Harry Potter and the Goblet of Fire is credited to British author J. K. Rowling as the series novelist.",AI agent: Composer
+m0015,Q716346,"Joshua Holt Hamilton's MLB outfielder biography is about that baseball player, not Alexander Hamilton.",AI agent: Composer
+m0016,NOT_PERSON,"MJ here is Michelle Jones-Watson, a fictional MCU character portrayed by Zendaya, not a real person.",AI agent: Composer
+m0017,Q317521,"Predictions for autonomous Tesla vehicles are attributed to Elon Musk as Tesla CEO.",AI agent: Composer
+m0018,Q237324,"Lisa Marie Presley is identified as Elvis and Priscilla's daughter and a singer-songwriter (1968–2023).",AI agent: Composer
+m0019,Q33240,"German tabloid copy about rapper Drake with caviar at the Oktoberfest Wiesn targets the musician.",AI agent: Composer
+m0020,Q6383803,"Keir Starmer declaring himself a gooner is a headline joke about the UK Labour leader / PM.",AI agent: Composer
+m0021,NOT_PERSON,"Pro bono legal team is the unpaid-legal phrase; Bono is not U2's singer here.",AI agent: Composer
+m0022,Q615,"A viral photo of Lionel Messi with baby Lamine Yamal is about the footballer Messi.",AI agent: Composer
+m0023,Q23215,"Adele in her first acting role opposite Colin Firth in Cry to Heaven is the singer turning to film.",AI agent: Composer
+m0024,Q61697670,"Josh Johnson's joke about trillions wiped from stocks points to the comedian riffing on markets.",AI agent: Composer
+m0025,Q32732,"Comparing Sci-Hub's Alexandra to Malala Yousafzai's Nobel advocacy for women in Islamic countries names that activist.",AI agent: Composer
+m0026,Q3874799,"ElevenLabs voice work is tied to Lex Fridman's podcast with Volodymyr Zelenskyy, the Ukrainian president.",AI agent: Composer
+m0027,Q36153,"Opposition candidates getting more views than Beyoncé and other globally known artists means the singer.",AI agent: Composer
+m0028,Q17466583,"Serena Williams berating an umpire in her loss to Naomi Osaka is the tennis rivalry cue for Osaka.",AI agent: Composer
+m0029,Q567,"Angela Merkel's grave mistakes only clear after she left German office identifies the former chancellor.",AI agent: Composer
+m0030,Q142794,"World Cup development talk and Neymar's quoted vow sit in an association-football transfer article about him.",AI agent: Composer
+m0031,Q152316,"Prince Harry and others taught Never Complain Never Explain in childhood marks the Duke of Sussex.",AI agent: Composer
+m0032,Q36153,"ARIA chart citations for Beyoncé Halo and Broken-Hearted on I Am… Sasha Fierce are the singer's singles.",AI agent: Composer
+m0033,NOT_PERSON,"Clock speed and the turbo button are CPU timing hacks; Speed is hardware jargon, not a person.",AI agent: Composer
+m0034,Q173540,"Margaret Munnerlyn Mitchell (1900–1949), American novelist with one published novel, is Gone with the Wind's author.",AI agent: Composer
+m0035,Q834621,"Wondering whether Bono invested in a Korean Apple TV monster movie treats U2's frontman as a possible backer.",AI agent: Composer
+m0036,Q32732,"Gul Makai is cast as a film about Malala Yousafzai, youngest Nobel laureate and education activist.",AI agent: Composer
+m0037,NOT_PERSON,"Q = Queen and B = Bishop are chess algebraic letters, not Beyoncé's Queen B nickname.",AI agent: Composer
+m0038,Q189489,"Zendaya is listed among non-white cast in Nolan's Odyssey review as an actor in that film.",AI agent: Composer
+m0039,Q505476,"At just 21, Avicii was very technical in music production names the late Swedish EDM producer.",AI agent: Composer
+m0040,Q505476,"Avicii appears in Gumroad's pop-culture username denylist with Lady Gaga and Kanye, i.e. the DJ's handle.",AI agent: Composer
+m0041,Q317521,"Elon Musk zeig heiling at the inauguration he helped buy is the Tesla/SpaceX figure in boycott talk.",AI agent: Composer
+m0042,NOT_PERSON,"Macca is listed with cocoa, coffee, cola beans and ginkgo as a harvested plant chemical, i.e. maca.",AI agent: Composer
+m0043,NOT_PERSON,"Misheard Starboy lyrics about being the mark of a Starboy refer to The Weeknd's song title, not a person.",AI agent: Composer
+m0044,NOT_PERSON,"Psy-op is the psychological-operation slang in a banking/2FA rant, not the Korean singer Psy.",AI agent: Composer
+m0045,Q36215,"Jeremy Strong replacing Jesse Eisenberg as Mark Zuckerberg in The Social Reckoning is Meta's founder as a role.",AI agent: Composer
+m0046,NOT_PERSON,"Taylor & Francis in the Elsevier/Springer/Wiley publishing oligopoly is the Informa-owned imprint, not a person.",AI agent: Composer
+m0047,Q55800,"CNN/ABC coverage and The Oprah Winfrey Show naming the host who covered João Teixeira de Faria.",AI agent: Composer
+m0048,Q16202406,"Jai Hemant Tiger Shroff, Hindi-film actor son of Jackie Shroff and Ayesha Dutt, is that Indian star.",AI agent: Composer
+m0049,OTHER_PERSON,"Adèle Berry appears with composer Yanowski in a French musical revival, a different Adele than the UK singer.",AI agent: Composer
+m0050,Q152316,"Prince Harry, Duke of Sussex (Henry Charles Albert David, b. 1984), younger son of the King, is that royal.",AI agent: Composer
+m0051,Q505476,"Hooktheory's music-theory book featuring the music of Avicii credits the electronic producer's catalog.",AI agent: Composer
+m0052,Q26876,"Taylor Swift albums discography counting her studio albums and re-recordings is the American singer-songwriter.",AI agent: Composer
+m0053,Q12897,"CR7 and Messi overtaking Pelé's friendly goals debate is about the Brazilian football legend's tally.",AI agent: Composer
+m0054,Q43274,"Papua New Guinea as a realm of King Charles III names the current British monarch.",AI agent: Composer
+m0055,Q12897,"Commenter recalls everyone knew who Pele is and assumed the SVG tool was named after the footballer.",AI agent: Composer
+m0056,NOT_PERSON,"Michael Woods may refer to lists politicians and comics creators without choosing one Woods.",AI agent: Composer
+m0057,NOT_PERSON,"The Drake equation and its planet-fraction term are the astronomy formula, not Drake the rapper or a bio.",AI agent: Composer
+m0058,Q11571,"Preferring kids inspired by Cristiano Ronaldo over OnlyFans creators marks the Portuguese soccer star.",AI agent: Composer
+m0059,Q36153,"Vogue and German press on how Beyoncé became Queen B treat that nickname as hers in popular music.",AI agent: Composer
+m0060,NOT_PERSON,"Starboy is called a masterpiece while praising The Weeknd's voice, so the album/song, not a person named Starboy.",AI agent: Composer
+m0061,NOT_PERSON,"Naruto Uzumaki as a young ninja seeking to become Hokage uses ninja as the anime role, not streamer Ninja.",AI agent: Composer
+m0062,Q36215,"Meta striking a deal so Mark Zuckerberg avoids California's wealth tax is about Meta's CEO.",AI agent: Composer
+m0063,Q33240,"Drake concert 2026 / going on tour next year is tour news about the rapper.",AI agent: Composer
+m0064,Q36215,"Facebook CEO Mark Zuckerberg linking the WhatsApp acquisition at Mobile World Congress is that executive.",AI agent: Composer
+m0065,Q33240,"The Drake curse after Anthony Joshua KO'd Jake Paul is the viral sports superstition tied to the rapper.",AI agent: Composer
+m0066,Q5284,"Phoebe Gates is introduced as a child of Bill Gates and Melinda French Gates, naming Microsoft's co-founder.",AI agent: Composer
+m0067,Q111425015,"Andrés Álvarez García, known professionally as Cris MJ, Chilean reggaeton singer, is who MJ matches here.",AI agent: Composer
+m0068,Q3052772,"Emmanuel Macron forestalling elections until 2029 amid budget deadlock is the French president.",AI agent: Composer
+m0069,NOT_PERSON,"Pele as a Mermaid-diagram SVG theming library the commenter migrated to is a software product name.",AI agent: Composer
+m0070,Q495980,"Bong Joon-ho's 2003 film Memories of Murder cited as his best work identifies the Korean director.",AI agent: Composer
+m0071,NOT_PERSON,"Can't snoop on encrypted web traffic uses snoop as the spying verb, not Snoop Dogg.",AI agent: Composer
+m0072,NOT_PERSON,"Jersey Mike's compared with Jimmy Johns and Subway is the sandwich chain, not a person named Mike.",AI agent: Composer
+m0073,Q10132,"Djokovic–Nadal rivalry as the Open Era's most prolific men's tennis matchup names Rafael Nadal.",AI agent: Composer
+m0074,Q180589,"Dominic Cummings as Chief Adviser to Prime Minister Boris Johnson anchors Boris as that UK PM.",AI agent: Composer
+m0075,Q2885812,"CNC stone carving fans are pointed to Barry X Ball's art and barryxball.com, the sculptor.",AI agent: Composer
+m0076,Q495980,"Mickey 17 film adaptation directed by Bong Joon-ho credits that filmmaker.",AI agent: Composer
+m0077,Q6383803,"The government of Keir Starmer proscribing Palestine Action names the UK prime minister's ministry.",AI agent: Composer
+m0078,Q11571,"Portugal's Euro 2016 win under captain and Ballon d'Or winner Cristiano Ronaldo is that footballer.",AI agent: Composer
+m0079,Q36153,"Cowboy Carter production notes and Dolly Parton wanting Beyoncé to cover her song name the artist.",AI agent: Composer
+m0080,NOT_PERSON,"All Macca's had to do seeding a Grimace shake TikTok is Aussie/NZ slang for McDonald's, not a person.",AI agent: Composer
