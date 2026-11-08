@@ -1,0 +1,23 @@
+{
+  "startDate": "2026-10-08",
+  "endDate": "2026-11-06",
+  "timeUnit": "date",
+  "results": [
+    {
+      "title": "Q1",
+      "keywords": ["Alice Example"],
+      "data": [
+        {"period": "2026-11-05", "ratio": 42.5},
+        {"period": "2026-11-06", "ratio": 100.0}
+      ]
+    },
+    {
+      "title": "Q2",
+      "keywords": ["Bob Example"],
+      "data": [
+        {"period": "2026-11-05", "ratio": 10.0},
+        {"period": "2026-11-06", "ratio": 55.25}
+      ]
+    }
+  ]
+}

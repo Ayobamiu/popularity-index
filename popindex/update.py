@@ -17,7 +17,12 @@ For every registered source the updater:
    ``data/scores/latest.json`` plus ``data/scores/history.csv.gz``.
 
 The run needs no human input: every default is fixed, unknown ``--sources``
-names fail loudly (exit 2), and there are no prompts.
+names fail loudly (exit 2), and there are no prompts. Key-gated opt-in
+sources (``opt_in=True``, W2 B2) are excluded from the default source set;
+pass ``--sources naver`` (etc.) to fetch them. Missing API credentials skip
+that source with a clear log line and still exit 0. Sources with
+``scored=False`` store vintages when opted in but never enter the scored set
+(W4 relative-index / type-weight questions still open).
 
 Late data, backfills and gaps: a revision is always a NEW vintage (committed
 files are never edited); the per-source revision history is derived from the
@@ -63,6 +68,12 @@ from typing import Iterable
 
 from popindex import storage
 from popindex.index import daily_scores, rank
+from popindex.sources._keyed import (
+    credentials_hint,
+    credentials_ready,
+    is_opt_in,
+    is_scored,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -359,6 +370,36 @@ def _present_sources(v2: Path) -> set[str]:
     return {p.stem for p in manifest_dir.glob("*.json")}
 
 
+def _default_sources(registry_sources: dict) -> dict:
+    """Registered sources that run on a plain ``update`` (excludes opt-in)."""
+    return {name: src for name, src in registry_sources.items() if not is_opt_in(src)}
+
+
+def _lookup_source(name: str, sources: dict):
+    """Source object from this run's map, else the global registry."""
+    src = sources.get(name)
+    if src is not None:
+        return src
+    from popindex.sources import registry
+
+    return registry().get(name)
+
+
+def _scored_names(sources: dict, v2: Path) -> list[str]:
+    """Source names that may enter period/daily scores.
+
+    Includes every source with v2 state except those marked ``scored=False``
+    (B2 search-intent panels awaiting a W4 anchoring / weight decision).
+    """
+    names: list[str] = []
+    for name in sorted(set(sources) | _present_sources(v2)):
+        src = _lookup_source(name, sources)
+        if src is not None and not is_scored(src):
+            continue
+        names.append(name)
+    return names
+
+
 def _recompute(
     sources: dict,
     v2: Path,
@@ -369,10 +410,11 @@ def _recompute(
 ) -> dict:
     """Score the full stored window; write history.csv.gz + latest.json.
 
-    Scores cover every source with v2 state, not just the ones this run
-    fetched, so a filtered run (``--sources a``) cannot narrow the index.
+    Scores cover every scored source with v2 state, not just the ones this
+    run fetched, so a filtered run (``--sources a``) cannot narrow the index.
+    Opt-in ``scored=False`` sources are stored when fetched but never scored.
     """
-    names = sorted(set(sources) | _present_sources(v2))
+    names = _scored_names(sources, v2)
     folded_all = {name: storage.fold_vintages(name, v2, policy=policy) for name in names}
     days = sorted({day for folded in folded_all.values() for _, day in folded})
     if not days:
@@ -421,14 +463,14 @@ def scores_as_of(
     if sources is None:
         from popindex.sources import registry
 
-        sources = registry()
+        sources = _default_sources(registry())
     v2, derived, _, _ = resolve_dirs(v2_dir, derived_dir, None, None)
     if people_path == "auto":
         candidate = ROOT / "data" / "reference" / "people.csv"
         people_path = candidate if candidate.exists() else None
     elif people_path is not None:
         people_path = Path(people_path)
-    names = sorted(set(sources) | _present_sources(v2))
+    names = _scored_names(sources, v2)
     folded_all = {
         name: storage.fold_vintages(name, v2, policy=policy, as_of=as_of) for name in names
     }
@@ -478,16 +520,16 @@ def run(
 ) -> dict:
     """Run the daily update for ``today`` (default: current UTC date).
 
-    ``sources`` defaults to the registered plugins. ``crash_after`` is a
-    test-only hook: raise :class:`SimulatedCrash` after that many day-units.
-    Returns a report dict (also written to the run log).
+    ``sources`` defaults to registered plugins that are not ``opt_in``.
+    ``crash_after`` is a test-only hook: raise :class:`SimulatedCrash` after
+    that many day-units. Returns a report dict (also written to the run log).
     """
     if today is None:
         today = _utc_today()
     if sources is None:
         from popindex.sources import registry
 
-        sources = registry()
+        sources = _default_sources(registry())
     v2, derived, scores, cache = resolve_dirs(v2_dir, derived_dir, scores_dir, cache_dir)
     if people_path == "auto":
         candidate = ROOT / "data" / "reference" / "people.csv"
@@ -517,18 +559,35 @@ def run(
         cap = latest_available(src)
         if cap is not None:
             due = min(due, cap)
+        entry: dict = {
+            "lag": lag,
+            "due": due.isoformat(),
+            "seeded": False,
+        }
+        ready = credentials_ready(src)
+        if ready is False:
+            hint = credentials_hint(src)
+            print(f"{name}: skipped (missing API credentials; {hint})", flush=True)
+            entry.update(
+                {
+                    "status": "skipped-no-key",
+                    "targets": [],
+                    "gaps": [],
+                    "largest_revision": None,
+                    "hint": hint,
+                }
+            )
+            report_sources[name] = entry
+            plan[name] = []
+            continue
         seeded = _seed_if_empty(src, v2, today)
+        entry["seeded"] = seeded is not None
         repaired = storage.repair_manifest(name, v2)  # orphan from a killed run
         folded = storage.fold_vintages(name, v2, policy=policy)
         stored_days = {day for _, day in folded}
         last_stored = max((date.fromisoformat(d) for d in stored_days), default=None)
         targets = _plan_targets(last_stored, due, stored_days, lookback, retry_days)
         plan[name] = [d.isoformat() for d in targets]
-        entry: dict = {
-            "lag": lag,
-            "due": due.isoformat(),
-            "seeded": seeded is not None,
-        }
         if repaired:
             entry["repaired_manifest"] = repaired
         if not targets:
@@ -652,7 +711,11 @@ def cli(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
     ap.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
-    ap.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
+    ap.add_argument(
+        "--sources",
+        default=None,
+        help="comma-separated source names (default: registered non-opt-in sources)",
+    )
     ap.add_argument(
         "--as-of",
         default=None,
@@ -679,12 +742,16 @@ def _parse_cli_date(value: str | None, flag: str) -> date | None:
 
 
 def _select_cli_sources(sources_arg: str | None) -> dict | None:
-    """Registered sources filtered by `--sources`, or None after an error."""
+    """Registered sources filtered by `--sources`, or None after an error.
+
+    With no ``--sources``, opt-in (key-gated) plugins are excluded so the
+    daily job needs no keys. Name them explicitly to fetch into v2 storage.
+    """
     from popindex.sources import registry
 
     sources = registry()
     if not sources_arg:
-        return sources
+        return _default_sources(sources)
     wanted = [s.strip() for s in sources_arg.split(",") if s.strip()]
     unknown = [s for s in wanted if s not in sources]
     if unknown:
@@ -753,6 +820,8 @@ def run_cli_args(
     report = run(today, sources=sources, offline=offline)
     for name in sorted(report["sources"]):
         entry = report["sources"][name]
+        if entry.get("status") == "skipped-no-key":
+            continue  # already printed at skip time
         print(
             f"{name}: {entry['status']} "
             f"(due {entry['due']}, +{entry.get('n_new', 0)} new, "

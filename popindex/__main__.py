@@ -107,7 +107,11 @@ def main(argv: list[str] | None = None) -> int:
     u = sub.add_parser("update", help="fetch latest days, append vintages, recompute scores")
     u.add_argument("--date", default=None, help="today D (YYYY-MM-DD; default: current UTC date)")
     u.add_argument("--offline", action="store_true", help="use cached data only; never hit the network")
-    u.add_argument("--sources", default=None, help="comma-separated source names (default: all registered)")
+    u.add_argument(
+        "--sources",
+        default=None,
+        help="comma-separated source names (default: registered non-opt-in sources)",
+    )
     u.add_argument("--as-of", default=None, help="print the index as known on day X (YYYY-MM-DD); read-only")
     u.add_argument("--gaps", action="store_true", help="print outstanding gaps per source; read-only")
     dv = sub.add_parser("discover", help="W1 research: list candidate people per entry rule (research data only)")

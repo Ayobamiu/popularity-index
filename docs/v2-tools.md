@@ -22,7 +22,7 @@ flags or bad dates exit 2.
 |---|---|
 | `--date D` | Act as if today is D (`YYYY-MM-DD`, UTC). Default: the clock. |
 | `--offline` | Never fetch; diff from cache only; skip sources with no cache. Scores still recompute. |
-| `--sources a,b` | Update only these registered sources (scores still cover every source with v2 state). |
+| `--sources a,b` | Update only these registered sources (scores still cover every **scored** source with v2 state). Default excludes opt-in / key-gated plugins. |
 | `--as-of X` | Read-only: print the index as known on day X as JSON. Writes nothing. |
 | `--gaps` | Read-only: print outstanding gaps per source. Writes nothing. |
 
@@ -42,8 +42,8 @@ changed values become `revised` rows (with `prev_value`) in a **new** vintage
 
 Full operator guide (schedule, recovery table, env overrides
 `POPINDEX_V2_DIR` / `POPINDEX_DERIVED_DIR` / `POPINDEX_SCORES_DIR` /
-`POPINDEX_CACHE`): **[docs/daily-update.md](daily-update.md)**. Do not
-duplicate that file here.
+`POPINDEX_CACHE`, and W2 B2 key-gated sources `naver` / `yandex`):
+**[docs/daily-update.md](daily-update.md)**. Do not duplicate that file here.
 
 Offline examples (no network):
 
