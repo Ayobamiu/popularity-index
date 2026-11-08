@@ -9,5 +9,9 @@
   ],
   "labeller_b_values": [
     "AI agent: Composer"
-  ]
+  ],
+  "owner_adjudication": "not needed",
+  "audit_rows_checked": 0,
+  "audit_rows_wrong": 0,
+  "audit_error_rate": null
 }

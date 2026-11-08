@@ -155,6 +155,21 @@ def write_agreement(
         "labeller_a_values": labellers_a,
         "labeller_b_values": labellers_b,
     }
+    # Preserve owner-adjudication / audit-error fields written by the
+    # adjudication recorder (never invent owner labels here).
+    if AGREEMENT.exists():
+        try:
+            prior = json.loads(AGREEMENT.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prior = {}
+        for key in (
+            "owner_adjudication",
+            "audit_rows_checked",
+            "audit_rows_wrong",
+            "audit_error_rate",
+        ):
+            if key in prior:
+                payload[key] = prior[key]
     AGREEMENT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     disagree_rows: list[dict[str, str]] = []

@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import random
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -16,6 +17,8 @@ MENTIONS = LABELS / "mentions.csv"
 AGREEMENT = LABELS / "agreement.json"
 DISAGREEMENTS = LABELS / "disagreements.csv"
 AUDIT = LABELS / "audit.csv"
+OWNER_ADJUDICATION_CSV = LABELS / "owner_adjudication.csv"
+DECISION_ADJUDICATION = ROOT / "decisions" / "w3-label-adjudication.md"
 
 FRAME_COLS = [
     "mention_id",
@@ -127,6 +130,36 @@ def test_kappa_from_batch_files_matches_agreement_json():
         assert row["label_qid_b"] == labels_b[mid]["label_qid"]
         assert row["rationale_a"] == labels_a[mid]["rationale"]
         assert row["rationale_b"] == labels_b[mid]["rationale"]
+
+
+def test_owner_adjudication_not_needed_is_recorded_verbatim():
+    """Owner said 'not needed': no invented owner labels; disputed stay disputed."""
+    text = DECISION_ADJUDICATION.read_text(encoding="utf-8")
+    # Verbatim owner answer appears in a blockquote (allow leading '> ').
+    assert re.search(r"(?m)^>\s*not needed\s*$", text), (
+        "decisions/w3-label-adjudication.md must quote the owner answer verbatim"
+    )
+
+    assert not OWNER_ADJUDICATION_CSV.exists(), (
+        "owner_adjudication.csv must not be invented when the owner said not needed"
+    )
+
+    payload = json.loads(AGREEMENT.read_text(encoding="utf-8"))
+    assert payload["owner_adjudication"] == "not needed"
+    assert payload["audit_rows_checked"] == 0
+    assert payload["audit_rows_wrong"] == 0
+    assert payload["audit_error_rate"] is None
+
+    labels_a = _labels_a()
+    overlap_ids = {r["mention_id"] for r in _read(BATCHES / "overlap.csv")}
+    labels_b = {r["mention_id"]: r for r in _read(BATCHES / "labels-b-overlap.csv")}
+
+    for row in _read(MENTIONS):
+        assert row["labeller"] != "owner"
+        assert row["status"] != "adjudicated"
+        mid = row["mention_id"]
+        if mid in overlap_ids and labels_b[mid]["label_qid"] != labels_a[mid]["label_qid"]:
+            assert row["status"] == "disputed"
 
 
 def test_audit_is_fixed_seed_ten_percent_of_non_overlap():
