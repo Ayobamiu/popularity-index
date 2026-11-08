@@ -24,3 +24,8 @@ Task: `d-geo-fixes` (code). Record only; no method or product code changed.
 - Do **not** build distinct-outlet counting or domain down-weighting from this file; Q3 is deferred.
 - Flip R2-9 MEASURED-SUCCESS geo tests on purpose when approved fixes land; do not weaken other tests.
 - Do not edit `tests/acceptance/` or `popindex/types.py`.
+
+## Attempt 2 (2026-11-08)
+
+- Attempt 1 timed out after both files had been written and committed. Attempt 2 reviewed `decisions/W6-geo-fixes.md` against the format of `decisions/redteam-fixes.md` and against `redteam/REPORT.md` "Fixes needed" (items 1–3, G8, G5/G6, G7). The option wording matches. No content changes were needed.
+- Acceptance checks run locally: the decision file exists and contains a `>` blockquote, the logbook entry exists, and the frozen v1 contract is unchanged against `contract-v1`. No `.py` files were changed, so the fast tests are skipped by the check.
