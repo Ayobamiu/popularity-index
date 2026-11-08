@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import csv
 import re
-from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
@@ -108,11 +107,6 @@ def _read_csv(name: str) -> list[dict[str, str]]:
 def run(offline: bool = True) -> dict:
     """Run outside validation; returns n_people, yougov_spearman, n_events, event_recall.
 
-    The four v1 keys stay computed on ``events.csv`` exactly as before. When
-    ``events_v2.csv`` is present, also report ``event_recall_primary`` and
-    ``event_recall_per_field`` on that frozen expanded set (W7 M2 diagnostics;
-    see ``research/v2/W7-preregistration.md`` §3).
-
     ``offline`` is accepted for interface compatibility; the registry sources
     read committed snapshots, so validation is offline by construction.
     """
@@ -131,38 +125,9 @@ def run(offline: bool = True) -> dict:
     events = _read_csv("events.csv")
     hits = sum(is_spike(daily.get(e["person_id"], {}), date.fromisoformat(e["date"])) for e in events)
 
-    out: dict = {
+    return {
         "n_people": len(common),
         "yougov_spearman": rho,
         "n_events": len(events),
         "event_recall": hits / len(events) if events else 0.0,
     }
-
-    # W7 §3 extras: primary / per-field recall on the expanded frozen set.
-    # Measured on the frozen file as committed; selection-rule status (E3-E7)
-    # is reported separately by popindex.check_events, never fixed here.
-    events_v2_path = REFERENCE_DIR / "events_v2.csv"
-    if events_v2_path.exists():
-        people = {r["person_id"]: r for r in _read_csv("people.csv")}
-        events_v2 = _read_csv("events_v2.csv")
-        if events_v2:
-            primary_hits = primary_n = 0
-            field_hits: Counter[str] = Counter()
-            field_n: Counter[str] = Counter()
-            for e in events_v2:
-                pid = e["person_id"]
-                hit = is_spike(daily.get(pid, {}), date.fromisoformat(e["date"]))
-                field = people.get(pid, {}).get("field", "unknown")
-                field_n[field] += 1
-                if hit:
-                    field_hits[field] += 1
-                if (e.get("subject_role") or "").strip() == "primary":
-                    primary_n += 1
-                    if hit:
-                        primary_hits += 1
-            out["event_recall_primary"] = (primary_hits / primary_n) if primary_n else 0.0
-            out["event_recall_per_field"] = {
-                f: (field_hits[f] / field_n[f] if field_n[f] else 0.0) for f in sorted(field_n)
-            }
-
-    return out
