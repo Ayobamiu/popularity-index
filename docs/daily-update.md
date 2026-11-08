@@ -39,7 +39,7 @@ Flags:
 |---|---|
 | `--date D` | Act as if today is D (UTC, `YYYY-MM-DD`). Default: the clock. |
 | `--offline` | Never fetch; diff from cache only, skip sources with no cache. Scores are still recomputed. |
-| `--sources a,b` | Update only these registered sources (scores still cover every source with v2 state). |
+| `--sources a,b` | Update only these registered sources (scores still cover every **scored** source with v2 state). Default (no flag) is every registered source **except** opt-in / key-gated plugins (`opt_in=True`). |
 | `--as-of X` | Read-only: print the index as known on day X as JSON. Fetches nothing, writes nothing. |
 | `--gaps` | Read-only: print outstanding gaps per source. Fetches nothing, writes nothing. |
 
@@ -69,6 +69,46 @@ Overrides (used the same way by tests): `POPINDEX_V2_DIR`,
 Per-source publication lag: Wikipedia 2 days, everything else 1 day, so day D
 is due on day D + lag. A source may also cap how far the updater looks
 (`latest_available`); days past the cap are "not due", never gaps.
+
+## Key-gated search-intent sources (W2 B2, opt-in)
+
+Owner-approved B2 panels (`decisions/W2-platforms.md`). They are registered
+plugins but **not** in the default update set and **not** in the scored set
+until W4 settles relative-index anchoring / type weights (`scored=False`).
+Credentials are read **only** from environment variables (never committed).
+When a key is missing, `update --sources <name>` logs a skip line and exits 0;
+the rest of the daily job is unchanged.
+
+| Source | Measures | Env vars | Opt-in |
+|---|---|---|---|
+| `naver` | Naver DataLab relative search ratio (Korea), daily | `POPINDEX_NAVER_CLIENT_ID`, `POPINDEX_NAVER_CLIENT_SECRET` | `python -m popindex update --sources naver` |
+| `yandex` | Yandex Wordstat query `count` (Russia), daily | `POPINDEX_YANDEX_OAUTH_TOKEN` (optional `POPINDEX_YANDEX_CLIENT_ID` for access registration) | `python -m popindex update --sources yandex` |
+
+Google Trends alpha was named in B2 but has **no public request/response
+schema** without alpha approval
+(https://developers.google.com/search/apis/trends), so no plugin was built;
+see `logbook/b-w2-b2-keyed.md`.
+
+Official docs: Naver
+https://developers.naver.com/docs/serviceapi/datalab/search/search.md ;
+Yandex https://yandex.com/support2/wordstat/en/content/api-structure .
+
+## W1 rule-D bootstrap (fresh checkout)
+
+A non-empty rule-D snapshot is required before the update may claim entry
+rule D. On a **live** (non-`--offline`) run with network access, the cron
+job **self-heals**: if no dump/cache exists, it materializes the universe via
+paginated QLever SPARQL and writes both
+`.popindex-cache/universe/rule-d-latest.csv.gz` and
+`data/v2/universe/snapshots/latest.csv.gz`. Later offline runs reuse that
+cache with no further human input.
+
+`--offline` (or a live run whose SPARQL call fails with no prior cache)
+**exits 2** rather than inventing a false-D universe from `people.csv` +
+wiki-tops. To pre-seed without waiting for SPARQL, drop a CSV/TSV dump at
+`data/v2/universe/snapshots/latest.csv.gz` or set `POPINDEX_W1_SNAPSHOT` to
+its path. One successful live SPARQL run **or** one dump drop is enough;
+after that, daily update needs no human input.
 
 ## Late data, revisions, gaps
 
@@ -143,7 +183,7 @@ incomplete units is skipped for that run and retried on the next one.
 | Cache deleted or suspect | Safe to delete `.popindex-cache/` entirely: the next run re-fetches. Idempotency does not depend on the cache. |
 | Leftover `*.tmp` files after a kill | Harmless; the writers use temp-file + atomic rename, so a `*.tmp` file is always an incomplete write. Delete them or leave them — they are ignored. |
 | Scores look wrong | Re-run with the same `--date` (must be a no-op), then compare against `update --as-of <earlier date>` to see whether a late revision moved history, and check the run log's `largest_revision`. Scoring itself reads only committed vintages, so any past result is reproducible. |
-| No v2 state at all (fresh clone) | Run the update once: each source is seeded from its committed v1 snapshot, giving bit-identical scores (see `tests/test_storage.py`). |
+| No v2 state at all (fresh clone) | Run the update once (live, not `--offline`): each source is seeded from its committed v1 snapshot, and the W1 step self-heals by fetching the rule-D SPARQL snapshot into cache (see above). `--offline` on a fresh clone with no dump/cache exits 2 on the W1 step. |
 
 ## Schedule it (instructions only — nothing here installs anything)
 

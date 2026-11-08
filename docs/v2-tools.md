@@ -24,7 +24,7 @@ universe step (below). No prompts; unknown flags or bad dates exit 2.
 |---|---|
 | `--date D` | Act as if today is D (`YYYY-MM-DD`, UTC). Default: the clock. |
 | `--offline` | Never fetch; diff from cache only; skip sources with no cache. Scores still recompute. |
-| `--sources a,b` | Update only these registered sources (scores still cover every source with v2 state). |
+| `--sources a,b` | Update only these registered sources (scores still cover every **scored** source with v2 state). Default excludes opt-in / key-gated plugins. |
 | `--as-of X` | Read-only: print the index as known on day X as JSON. Writes nothing. |
 | `--gaps` | Read-only: print outstanding gaps per source. Writes nothing. |
 
@@ -44,8 +44,8 @@ changed values become `revised` rows (with `prev_value`) in a **new** vintage
 
 Full operator guide (schedule, recovery table, env overrides
 `POPINDEX_V2_DIR` / `POPINDEX_DERIVED_DIR` / `POPINDEX_SCORES_DIR` /
-`POPINDEX_CACHE`): **[docs/daily-update.md](daily-update.md)**. Do not
-duplicate that file here.
+`POPINDEX_CACHE`, and W2 B2 key-gated sources `naver` / `yandex`):
+**[docs/daily-update.md](daily-update.md)**. Do not duplicate that file here.
 
 Offline examples (no network):
 
@@ -86,14 +86,17 @@ newcomers cannot move anyone else's score.
 Resolution (no human input; first match wins): injected path/rows (tests) →
 `POPINDEX_W1_SNAPSHOT` → `data/v2/universe/snapshots/latest.csv(.gz)` →
 `.popindex-cache/universe/rule-d-latest.csv.gz` → live paginated QLever SPARQL
-(when not `--offline` / not under pytest). On live success the full
-materialization is always written to the cache **and** to
-`data/v2/universe/snapshots/latest.csv.gz` so later offline runs need no human
-dump drop. If none of those sources yields a non-empty snapshot, the W1/update
-step **fails loudly** (exit 2) — it does **not** seed `people.csv` or admit
-wiki-tops as the universe. Seed / wiki-tops remain optional overlays only
-**after** snapshot ingest. Full ~4.85M dump stays out of git; refresh cadence
-provisional `SNAPSHOT_REFRESH_DAYS=7`.
+(when not `--offline` / not under pytest). **Bootstrap / self-heal:** a live
+cron on a fresh checkout with no dump or cache fetches SPARQL once and
+persists the full materialization to the cache **and**
+`data/v2/universe/snapshots/latest.csv.gz`, so later offline runs need no
+human dump drop. One live SPARQL success **or** one dropped dump file is
+enough; after that the daily job needs no human input. If none of those
+sources yields a non-empty snapshot (e.g. `--offline` with empty cache), the
+W1/update step **fails loudly** (exit 2) — it does **not** seed `people.csv`
+or admit wiki-tops as the universe. Seed / wiki-tops remain optional overlays
+only **after** snapshot ingest. Full ~4.85M dump stays out of git; refresh
+cadence provisional `SNAPSHOT_REFRESH_DAYS=7`.
 
 **Provisional parameters** (research examples; not in the owner's verbatim
 words — see `popindex/universe/params.py`): `TOP_N_PER_SOURCE=500`,
