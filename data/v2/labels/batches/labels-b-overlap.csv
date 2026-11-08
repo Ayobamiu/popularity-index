@@ -1,0 +1,81 @@
+mention_id,label_qid,rationale,labeller
+m0027,Q36153,"Opposition candidates getting more views than Beyoncé and other globally known artists pins the alias on the singer.",AI agent: Composer
+m0010,NOT_PERSON,"Taylor & Francis is introduced as a British book and journal publishing company, not a person named Francis.",AI agent: Composer
+m0064,Q36215,"The snippet names Facebook CEO Mark Zuckerberg discussing the WhatsApp acquisition at Mobile World Congress.",AI agent: Composer
+m0076,Q495980,"Mickey 17 is described as a film adaptation directed by Bong Joon-ho, identifying the Korean filmmaker.",AI agent: Composer
+m0047,Q55800,"Media coverage is said to come personally from The Oprah Winfrey Show, naming Oprah via her talk show.",AI agent: Composer
+m0019,Q33240,"The German headline opens with Rapper and then Drake at the Wiesn with Jimi Blue’s ex, so it is the musician.",AI agent: Composer
+m0078,Q11571,"Portugal’s captaincy of Ballon d’Or winner Cristiano Ronaldo for Euro 2016 points to the footballer.",AI agent: Composer
+m0043,NOT_PERSON,"The comment is about misunderstood lyrics of the Starboy song, treating Starboy as a track title not a person.",AI agent: Composer
+m0023,Q23215,"Adele in her first acting role in Cry to Heaven with Colin Firth is the singer moving into film.",AI agent: Composer
+m0070,Q495980,"The comment cites Bong Joon-ho’s 2003 film Memories of Murder as his best work, naming the director.",AI agent: Composer
+m0038,Q189489,"Zendaya is listed among non-white actors cast in Nolan’s Odyssey alongside Lupita Nyong’o and others.",AI agent: Composer
+m0072,NOT_PERSON,"Jersey Mike’s is compared to Subway as a sandwich chain, so Mike here is a restaurant brand not a person.",AI agent: Composer
+m0018,Q237324,"The bio states Lisa Marie Presley was an American singer-songwriter and daughter of Elvis Presley.",AI agent: Composer
+m0066,Q5284,"Phoebe Gates is identified as a child of Bill Gates and Melinda French Gates, naming the Microsoft founder.",AI agent: Composer
+m0029,Q567,"The comment says Angela Merkel made grave mistakes that Germans only learned after she left German office.",AI agent: Composer
+m0025,Q32732,"Malala Yousafzai is praised for advocating women’s rights in Islamic countries and compared for a Nobel.",AI agent: Composer
+m0026,Q3874799,"ElevenLabs is said to have brought the president’s voice to life on Lex Fridman’s podcast with Zelenskyy.",AI agent: Composer
+m0003,Q142794,"The joke about each LaLiga footballer needing a private Boeing 747 like Neymar targets the footballer.",AI agent: Composer
+m0063,Q33240,"Drake concert 2026 and asking whether Drake is going on tour next year is clearly the touring musician.",AI agent: Composer
+m0051,Q505476,"Hooktheory’s music theory book is said to feature the music of Avicii, naming the late DJ/producer.",AI agent: Composer
+m0121,Q33240,"Drake seemingly liking a Halsey–Kendrick Lamar rapping clip places him in a hip-hop peer context.",AI agent: Composer
+m0131,Q15031,"The CCP AI debate notes Xi Jinping cares more about the real economy and manufacturing than open models.",AI agent: Composer
+m0116,Q3606816,"Jacinda Ardern is listed with Russell Crowe, Keith Urban and Jane Campion as high-achieving New Zealanders.",AI agent: Composer
+m0155,NOT_PERSON,"King Charles Spaniel is defined as a small dog breed of the spaniel type, not the British monarch.",AI agent: Composer
+m0089,Q3874799,"The Wikipedia excerpt names Ukrainian president Volodymyr Zelenskyy in Trump’s first impeachment story.",AI agent: Composer
+m0108,OTHER_PERSON,"Boris Cherney is tagged in a Threads discussion about Claude Code; he is a distinct person without a needed QID here.",AI agent: Composer
+m0143,Q10132,"Misleading Siri headlines allegedly claimed Rafael Nadal had come out as gay, targeting the tennis star.",AI agent: Composer
+m0105,Q12897,"Pelé: Birth of a Legend is summarized as a biopic of Brazilian footballer Pelé’s path to the 1958 World Cup.",AI agent: Composer
+m0102,Q6096,"Missionary is called the twentieth studio album by American rapper Snoop Dogg on Death Row/Aftermath.",AI agent: Composer
+m0132,NOT_PERSON,"Mac OS X Tiger is praised as a classic Mac interface, so Tiger is an operating-system codename.",AI agent: Composer
+m0103,NOT_PERSON,"Johnson (surname) is explained as a patronym meaning son of John, a surname article not a specific person.",AI agent: Composer
+m0154,Q15031,"The comment says Xi Jinping wants the prestige and soft power of topping a scientific or tech field.",AI agent: Composer
+m0142,Q15031,"The article describes a cult of personality developing around Xi Jinping since he became CCP General Secretary.",AI agent: Composer
+m0158,Q495980,"Lee Jung-eun is known for work with Bong Joon-ho from Mother through voicing the pig in Okja.",AI agent: Composer
+m0099,Q3874799,"The news-curation example quotes Ukrainian President Volodymyr Zelenskyy saying X as a factual headline claim.",AI agent: Composer
+m0156,Q10132,"The career-statistics page covers former professional tennis player Rafael Nadal and his 92 ATP titles.",AI agent: Composer
+m0151,Q16142686,"Musa da Imperatriz reviving Adele Fátima after a knee fracture names the Brazilian carnival muse, not Adele Adkins.",AI agent: Composer
+m0139,Q23215,"A Curitiba venue hosting a tribute show to Adele on 8 March points to the internationally famous singer.",AI agent: Composer
+m0117,Q36153,"A broker is accused of illegally buying millions of tickets to Beyoncé and Post Malone concerts.",AI agent: Composer
+m0088,NOT_PERSON,"Francis Francis may refer to lists a cricketer and an angling writer, a disambiguation dump not one person.",AI agent: Composer
+m0221,NOT_PERSON,"We don’t psy people simply to chase knowledge is a misspelled pay, not the Korean singer Psy.",AI agent: Composer
+m0216,NOT_PERSON,"Eth classic was a psy op from cardano guy uses psy as psychological-operation slang, not a person.",AI agent: Composer
+m0175,Q34660,"A hypothetical 1920 boy-wizard estate suing J. K. Rowling in 1998 for copyright clearly means the Harry Potter author.",AI agent: Composer
+m0211,Q17466583,"Mari Osaka is introduced as the older sister of Naomi Osaka who collaborates with her on fashion projects.",AI agent: Composer
+m0200,NOT_PERSON,"Done at speed and scale with FOSS tools uses speed as an ordinary noun for pace, not a named person.",AI agent: Composer
+m0172,NOT_PERSON,"Have you seen any KSI statistics in a bike-safety thread means killed-or-seriously-injured road stats.",AI agent: Composer
+m0193,NOT_PERSON,"Speed flying and speed riding are defined as mountain-slope flight sports, not a person called Speed.",AI agent: Composer
+m0176,Q7520267,"An Olympics Visa commercial shows Simone Biles next to a disturbingly large suitcase, naming the gymnast.",AI agent: Composer
+m0219,Q178903,"The New York Post lineage contrasts Rupert Murdoch’s tabloid with Alexander Hamilton’s Federalist NY Post.",AI agent: Composer
+m0192,Q6383803,"A Times citation about Labour under Keir Starmer names the British Labour Party leader.",AI agent: Composer
+m0207,Q23215,"Album 30 is described as Adele’s first studio album in six years after 25, naming the singer.",AI agent: Composer
+m0229,Q142794,"Barça’s 2014 lineup with Xavi, Busquets, Iniesta and Neymar, then Messi as GOAT, is footballer Neymar.",AI agent: Composer
+m0166,Q26876,"The Wikipedia lead calls Taylor Swift an influential figure known for autobiographical songwriting.",AI agent: Composer
+m0169,Q567,"Jean-Claude Juncker and German chancellor Angela Merkel both made statements supporting the vote.",AI agent: Composer
+m0223,Q3874799,"On 21 December 2022 Volodymyr Zelenskyy, president of Ukraine, visited the United States and met Biden.",AI agent: Composer
+m0217,Q33240,"Bild’s stars coverage of Drake celebrating in a Chanel dungaree at the Wiesn is the celebrity musician.",AI agent: Composer
+m0194,Q11571,"The bio opens Cristiano Ronaldo dos Santos Aveiro as a Portuguese forward captaining the Saudi Pro League side.",AI agent: Composer
+m0205,Q79031,"Mike Tyson is introduced as a former pro boxer nicknamed Iron Mike and Kid Dynamite.",AI agent: Composer
+m0234,Q36153,"Renaissance (Beyoncé album) citations quote Beyoncé wants you to quit your job, naming the recording artist.",AI agent: Composer
+m0177,Q26876,"Affordable Midwest property a couple hours from anywhere Taylor Swift would play means her concert circuit.",AI agent: Composer
+m0264,Q17466583,"Career statistics list Naomi Osaka as champion of the 2018 US Open and 2019 Australian Open.",AI agent: Composer
+m0306,Q215026,"Debbie Harry (born Angela Trimble) is identified as Blondie’s lead vocalist, so Harry is that singer.",AI agent: Composer
+m0248,Q55800,"Calling Oprah Winfrey a quintessential American author who first wrote a book at 42 names the media figure.",AI agent: Composer
+m0281,Q13476175,"Lorde’s new CD being too transparent for stereos to read is about the musician’s physical release.",AI agent: Composer
+m0284,Q17466583,"The documentary miniseries follows the life of professional tennis player Naomi Osaka.",AI agent: Composer
+m0290,NOT_PERSON,"Drake Software launching Drake Tax Online cloud tax software is a product company, not the rapper.",AI agent: Composer
+m0307,Q3874799,"Ukrainian officials report President Volodymyr Zelenskyy survived dozens of Russian assassination attempts.",AI agent: Composer
+m0257,Q17466583,"Despite Naomi Osaka publicly choosing Japanese citizenship, dual-nationality enforcement is discussed.",AI agent: Composer
+m0292,Q15031,"How do you think Xi Jinping’s family became billionaires names China’s leader in a wealth aside.",AI agent: Composer
+m0270,Q27666713,"Boris Brejcha is introduced as a German DJ and record producer born in Ludwigshafen am Rhein.",AI agent: Composer
+m0302,Q36215,"The retort asking whether mark Zuckerberg is a communist targets the Meta founder by name.",AI agent: Composer
+m0308,Q33240,"Drake dominated Spotify with a 2025 streaming takeover is chart/streaming coverage of the musician.",AI agent: Composer
+m0310,Q450675,"Pope Francis (Jorge Mario Bergoglio) is described as head of the Catholic Church until April 2025.",AI agent: Composer
+m0313,Q7520267,"Simone Biles’ perfect 10s are partly attributed to scoring-rule changes that favour her skillset.",AI agent: Composer
+m0266,Q189489,"The Drama stars Zendaya and Robert Pattinson as an engaged couple in Borgli’s dark comedy.",AI agent: Composer
+m0296,Q208214,"Linda Carroll Hamilton is introduced as an American actress known for tough, resilient characters.",AI agent: Composer
+m0265,Q34660,"Ethical billionaires listed include Taylor Swift, Beyonce, J. K. Rowling and Roger Federer.",AI agent: Composer
+m0271,Q294501,"El Macca: Four Years with Real Madrid by Steve McManaman uses Macca as McManaman’s nickname.",AI agent: Composer
+m0311,Q5284,"Asking whether Bill Gates’ daughter is in legal trouble clearly refers to the Microsoft co-founder.",AI agent: Composer
+m0256,OTHER_PERSON,"Adam Drake must serve 17 years for the Pat Stay murder is a criminal defendant, not Drake the rapper.",AI agent: Composer
