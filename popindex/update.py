@@ -2,6 +2,10 @@
 
 ``python -m popindex update [--date D] [--offline] [--sources a,b]``
 
+After scoring, runs the W1 open-universe step (mandatory rule-D SPARQL/dump
+snapshot → membership, fixed reference pool, shortlist, miss audit). A
+missing snapshot fails the run loudly (no seed+wiki-tops false-D universe).
+
 For every registered source the updater:
 
 1. seeds v2 from the source's v1 snapshot on first contact (``status=new`` rows),
@@ -390,6 +394,31 @@ def _present_sources(v2: Path) -> set[str]:
     return {p.stem for p in manifest_dir.glob("*.json")}
 
 
+def _w1_prior_quarter_observations(
+    sources: dict,
+    v2: Path,
+    derived: Path,
+    policy: str,
+    today: date,
+) -> list[tuple[str, str, float]]:
+    """Load ``(source, person_id, value)`` rows for the prior calendar quarter.
+
+    Uses the same sources and ``storage.load_observations`` path as score
+    recompute, so a real ``python -m popindex update`` can build pool rule A's
+    top-N-per-source half from stored vintages (no human input).
+    """
+    from popindex.universe.pool import prior_quarter_bounds
+
+    start, end, _ = prior_quarter_bounds(today)
+    names = sorted(set(sources) | _present_sources(v2))
+    out: list[tuple[str, str, float]] = []
+    for name in names:
+        storage.ensure_derived_fresh(name, v2, derived, policy)
+        for o in storage.load_observations(name, start, end, None, v2, derived, policy):
+            out.append((o.source, o.person_id, float(o.value)))
+    return out
+
+
 def _default_sources(registry_sources: dict) -> dict:
     """Registered sources that run on a plain ``update`` (excludes opt-in)."""
     return {name: src for name, src in registry_sources.items() if not is_opt_in(src)}
@@ -731,6 +760,35 @@ def run(
         report_sources[name] = entry
 
     latest = _recompute(sources, v2, derived, scores, policy, people_path)
+
+    # W1 open universe (owner-approved D / C / A-quarterly + miss audit): grow
+    # membership from a mandatory rule-D SPARQL/dump snapshot, refresh the fixed
+    # reference pool on quarter boundaries, write the API shortlist, and publish
+    # the miss audit. Runs after score recompute so shortlist top-K can read
+    # yesterday's rows from history.csv.gz. Scoring itself stays unchanged until
+    # N/K are locked. A missing snapshot fails the update loudly (no false-D
+    # seed+wiki-tops universe). Prior-quarter observations feed pool rule A's
+    # top-N-per-source half from stored vintages.
+    from popindex.universe import UniverseError, run_w1_daily
+    from popindex.universe.pool import needs_refresh as pool_needs_refresh
+
+    people_for_w1 = people_path if isinstance(people_path, Path) else None
+    w1_obs: list[tuple[str, str, float]] | None = None
+    if pool_needs_refresh(v2, today):
+        w1_obs = _w1_prior_quarter_observations(sources, v2, derived, policy, today)
+    try:
+        w1_report = run_w1_daily(
+            today,
+            v2_dir=v2,
+            scores_dir=scores,
+            cache_dir=cache,
+            people_path=people_for_w1,
+            offline=offline,
+            observations=w1_obs,
+        )
+    except UniverseError as exc:
+        raise UpdateError(str(exc)) from exc
+
     finished = datetime.now(timezone.utc).isoformat()
     report = {
         "date": today.isoformat(),
@@ -738,6 +796,7 @@ def run(
         "finished_at": finished,
         "offline": offline,
         "sources": report_sources,
+        "w1": w1_report,
         "scores": {
             "date": latest["date"],
             "window": latest["window"],
@@ -869,7 +928,11 @@ def run_cli_args(
     sources = _select_cli_sources(sources_arg)
     if sources is None:
         return 2
-    report = run(today, sources=sources, offline=offline)
+    try:
+        report = run(today, sources=sources, offline=offline)
+    except UpdateError as exc:
+        print(f"error: {exc}", flush=True)
+        return 2
     for name in sorted(report["sources"]):
         entry = report["sources"][name]
         if entry.get("status") == "skipped-no-key":
@@ -879,6 +942,14 @@ def run_cli_args(
             f"(due {entry['due']}, +{entry.get('n_new', 0)} new, "
             f"{entry.get('n_revised', 0)} revised, {entry.get('n_missing', 0)} missing, "
             f"{len(entry.get('gaps', []))} gaps)"
+        )
+    w1 = report.get("w1") or {}
+    if w1:
+        print(
+            f"w1: entry_rule={w1.get('entry_rule')} "
+            f"n_members={w1.get('n_members')} "
+            f"n_via_snapshot={w1.get('n_via_snapshot')} "
+            f"pool={w1.get('pool_version')}"
         )
     print(f"scores for {report['scores']['date']} -> data/scores/latest.json")
     return 0

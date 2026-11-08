@@ -11,7 +11,23 @@ Marking a test slow never skips it from the full suite. If you add a test that t
 than about 3 seconds, add its name below.
 """
 
+from pathlib import Path
+
 import pytest
+
+# Offline rule-D SPARQL/dump fixture so ``python -m popindex update`` tests can
+# claim entry rule D without network or a human dump drop. Tests that assert
+# the missing-snapshot failure clear ``POPINDEX_W1_SNAPSHOT`` explicitly.
+_RULE_D_FIXTURE = (
+    Path(__file__).resolve().parent / "fixtures" / "universe" / "rule-d-snapshot.csv"
+)
+
+
+@pytest.fixture(autouse=True)
+def _w1_rule_d_snapshot_env(monkeypatch):
+    if _RULE_D_FIXTURE.is_file():
+        monkeypatch.setenv("POPINDEX_W1_SNAPSHOT", str(_RULE_D_FIXTURE))
+
 
 # Test function names (parameters ignored) that took 3 s or more, measured 2026-11-07.
 SLOW = {
