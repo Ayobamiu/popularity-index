@@ -373,3 +373,53 @@ film_tv rows are still present (27), and E3–E7 counts are unchanged from attem
   them. A later pass can swap them if the owner wants national outlets only.
 - Khaby Lame's quote is 777 characters, because the detention and the voluntary
   departure come from two ICE statements in the same paragraph.
+
+## Attempt 7 corrections (2026-11-07, fix-5: quotes must pin the date)
+
+Reviewer (cursor-judge) rejected attempt 6 on two named rows and required a
+full re-check of every quote that lacked a calendar date or a same-day
+relative weekday/`today` anchored by `verification` publish date:
+
+1. **Q14752155 Pedro Pascal / Materialists (2025-06-13).** BBC Culture quote
+   was only the "starry love triangle" sentence; the page does state
+   "Materialists is released in US cinemas on 13 June" ~5k characters later,
+   but that was not in `source_quote`. Replaced source with The Hollywood
+   Reporter review published 2025-06-09 (inside E9):
+   https://www.hollywoodreporter.com/movies/movie-reviews/materialists-review-dakota-johnson-chris-evans-pedro-pascal-1236257284/
+   Contiguous quote: "Materialists The Bottom Line … Release date: Friday,
+   June 13 Cast: Dakota Johnson, Chris Evans, Pedro Pascal". Description
+   trimmed to claims that quote supports (dropped "US cinemas").
+2. **Q17305712 Burna Boy / No Sign of Weakness (2025-07-11).** NME page
+   states "Release Date: July 11, 2025" but the old quote omitted it (pub
+   2025-07-15 cannot pin July 11 alone). Expanded the contiguous NME excerpt
+   to run from the closing "No Signs Of Weakness" sentence through
+   "Details Release Date: July 11, 2025 Record Label: …".
+
+### Other NO_DATE quotes expanded or re-sourced (same audit)
+
+Every row was re-fetched (85/85 HTTP 200). Quotes that had neither a calendar
+date nor a relative weekday/`today`/`tonight` were expanded so the quote
+itself pins the event, or the source was swapped:
+
+| Row | Fix |
+|---|---|
+| Q6096 Snoop Dogg 2025-05-15 | Quote now includes Rolling Stone byline "May 15, 2025" + "album has arrived … 21st solo studio album". |
+| Q1225 Springsteen 2025-06-27 | Contiguous LA Times span from "Tracks II" dek through "June 27, 2025" byline and "Tracks II: The Lost Albums … 83 songs". |
+| Q34086 Bieber 2025-07-11 | Quote: "Justin Bieber drops surprise album 11 July 2025 … titled Swag." |
+| Q28843759 Rosalía LUX 2025-11-07 | Quote starts at Billboard dateline "11/7/2025 Why Rosalía's 'Lux'…" through London Symphony Orchestra body. |
+| Q28843759 Rosalía Brits 2026-02-28 | Quote starts at Guardian byline "Sat 28 Feb 2026" through "international artist" win over Taylor Swift / Bad Bunny. |
+| Q21621995 Mbappé 2025-05-25 | SI page buried "Published May 25, 2025" after the body, so the date was not near the award text. Swapped to [BBC Sport](https://www.bbc.com/sport/football/articles/cdr562z5xdmo) published 2025-05-26 (within E9): "Published 26 May 2025 … Golden Shoe … 31 league goals … La Liga's top scorer prize." Description aligned to BBC wording. |
+| Q10520 Beckham 2025-06-14 | Quote: "14th June 2025 Sir David Beckham has been made a knight in the King's Birthday Honours." |
+| Q486359 Pacquiao 2025-07-19 | Quote includes "On July 19 at the MGM Grand Arena…" through "majority draw." |
+| Q16235544 KSI 2025-03-21 | Quote includes "Published 17:05 21 Mar 2025" through March 29 bout + "struggling with illness." |
+| Q615 Messi Cape Verde 2026-07-03 | Quote includes "on Friday" + "30 World Cup appearances" (beIN pub 2026-07-04 → Friday = 2026-07-03). |
+| Q180453 Dolly Parton 2026-08-25 | Quote includes "Published : Aug. 25, 2026" + "has died in Nashville." |
+| Q26876 Taylor Swift VMA 2026-09-27 | Expanded WNCY/Reuters quote from "LOS ANGELES, Sept 27" through "was named video of the year." |
+| Q26707663 Lisa VMA 2026-09-27 | Swapped WNCY → [Billboard](https://www.billboard.com/music/awards/blackpink-lisa-wins-best-pop-vmas-award-2026-1236348648/) (Sunday Sept. 27): "won the Moon Person for best pop" for "Dream". Description now says "best pop" (not "best pop video") to match the cited source; still no "first K-pop soloist". |
+| Q8927 Cotillard 2026-05-15 | Quote includes Deadline "May 15, 2026 11:59am" + "Karma, premiering … tonight at the Cannes Film Festival". |
+
+Named rows that already passed the prior spot-check were left on their sources:
+Q158957 (Deadline Heads of State), Q43416 (IndieWire Ballerina), Q129817
+(LA Times Nuremberg), Q129591 (IndieWire Song Sung Blue). Film/TV coverage
+unchanged (27 `film_tv` rows). No rows dropped or redated; still 85 rows.
+All 85 `source_quote` values string-match their re-fetched page text.
