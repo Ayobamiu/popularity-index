@@ -1,0 +1,5 @@
+{
+  "purpose": "English country-name → ISO 3166-1 alpha-2 for GDELT TimelineSourceCountry series labels.",
+  "notes": "Separate from fips_to_iso3166.csv so name aliases are not stuffed into a fips column. Includes common aliases (USA, Great Britain, Türkiye, …). Normalisation for lookup is alphanumeric casefold (popindex.geo._norm_name).",
+  "retrieved": "2026-11-07"
+}

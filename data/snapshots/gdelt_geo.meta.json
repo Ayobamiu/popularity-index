@@ -1,0 +1,9 @@
+{
+  "source_url_template": "https://data.gdeltproject.org/gkg/{YYYYMMDD}.gkg.csv.zip",
+  "docs": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "domain_country_lookup": "https://blog.gdeltproject.org/wp-content/uploads/2021-news-outlets-by-countrycode-2015-2021.csv",
+  "domain_country_lookup_blog": "https://blog.gdeltproject.org/mapping-the-media-a-geographic-lookup-of-gdelts-sources-2015-2021/",
+  "retrieved": "2026-11-08",
+  "window": "2026-09-15..2026-09-17",
+  "notes": "Press attention by outlet source country, GKG-derived (DOC timelinesourcecountry API 429-throttled from this network, same as v1 gdelt DOC route). Each GKG 1.0 row whose PERSONS field contains a folded universe name contributes NUMARTS split across resolved SOURCES domains; domain\u2192FIPS from the 2015-2021 geographic lookup (top country per domain); FIPS\u2192ISO via data/reference/fips_to_iso3166.csv. Same PERSONS match rule as scripts/refresh_gdelt.py. DOC TimelineSourceCountry remains the preferred refresh path in scripts/refresh_gdelt_geo.py when the API accepts traffic."
+}

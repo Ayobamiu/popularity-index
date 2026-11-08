@@ -36,9 +36,12 @@ uv run python -m popindex rank --from 2026-09-01 --to 2026-09-30 --top 10  # per
 uv run python -m popindex rank --month 2026-09 --top 10      # same as --from/--to over the month
 uv run python -m popindex rank --month 2026-09 --person "Taylor Swift"  # one person's rank and score
 uv run python -m popindex history --person Q26876 --from 2026-09-01 --to 2026-09-30  # daily series
+uv run python -m popindex rank --date 2026-09-15 --country FR --top 10   # attention from France
+uv run python -m popindex rank --date 2026-09-15 --region FR,DE,IT --top 10  # sum-then-rank over a region
+uv run python -m popindex history --person Q26876 --from 2026-09-15 --to 2026-09-17 --country US
 ```
 
-`--person` takes a Wikidata QID or a name (case-insensitive; a unique partial match works). Add `--format json|csv` to change the output, or `--out FILE` to write it to a file (format defaults to JSON, or CSV for a `.csv` name):
+`--person` takes a Wikidata QID or a name (case-insensitive; a unique partial match works). `--country CC` / `--region A,B,…` switch to the **location lens** (Wikimedia DP per-country pageviews + GDELT source country when present): the same scoring recipe on attention counted from that place. Global `rank` without those flags is unchanged. Countries on Wikimedia's not-published list (e.g. `CN`) return an error rather than a GDELT-only ranking. Add `--format json|csv` to change the output, or `--out FILE` to write it to a file (format defaults to JSON, or CSV for a `.csv` name):
 
 ```sh
 uv run python -m popindex rank --month 2026-09 --top 5 --format csv
