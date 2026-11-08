@@ -1,0 +1,31 @@
+qid,name,region,field
+Q1,Universe Ada,US,tech
+Q2,Universe Bea,US,music
+Q3,Universe Cal,GB,tech
+Q4,Universe Deb,GB,music
+Q5,Universe Eve,NG,politics
+Q6,Universe Fay,NG,sport
+Q7,Universe Gus,BR,politics
+Q8,Universe Han,BR,sport
+Q9,Universe Ivy,FR,literature
+Q10,Universe Jed,FR,film
+Q11,Universe Kai,JP,film
+Q12,Universe Lia,JP,literature
+Q13,Universe Mo,IN,politics
+Q14,Universe Nel,IN,tech
+Q15,Universe Ola,DE,music
+Q16,Universe Pia,DE,sport
+Q17,Universe Quin,CN,tech
+Q18,Universe Rio,CN,film
+Q19,Universe Sam,MX,music
+Q20,Universe Tess,MX,literature
+Q900001,Snapshot Only Alpha,KE,sport
+Q900002,Snapshot Only Beta,KE,politics
+Q900003,Snapshot Only Gamma,EG,literature
+Q900004,Snapshot Only Delta,EG,film
+Q900005,Snapshot Only Epsilon,AU,tech
+Q900006,Snapshot Only Zeta,AU,music
+Q900007,Snapshot Only Eta,CA,sport
+Q900008,Snapshot Only Theta,CA,politics
+Q900009,Snapshot Only Iota,KR,film
+Q900010,Snapshot Only Kappa,KR,literature

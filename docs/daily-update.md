@@ -1,8 +1,10 @@
 # Daily update: run, resume, recover, schedule
 
 How to run the popularity index's daily update (`python -m popindex update`),
-what to do when it is interrupted, and how the owner can schedule it. No
-scheduler is installed by anything here; the last section is instructions only.
+including the W1 open-universe step (membership, reference pool, shortlist,
+miss audit), what to do when it is interrupted, and how the owner can schedule
+it. Scoring (`popindex/index.py`) is unchanged. No scheduler is installed by
+anything here; the last section is instructions only.
 
 ## What one run does
 
@@ -15,9 +17,21 @@ due day plus a 7-day look-back (which catches late and corrected numbers) and
 recent gap days, append **one new immutable vintage** holding only new,
 revised or newly-missing rows, rebuild that source's derived partitions, then
 recompute scores into `data/scores/latest.json` and
-`data/scores/history.csv.gz`. The run needs no human input: unknown
-`--sources` names and bad dates exit 2, there are no prompts, and stdin is
-never read.
+`data/scores/history.csv.gz`, then run the W1 open-universe step
+(rule-D SPARQL/dump snapshot → membership, reference pool, shortlist,
+miss audit). A non-empty rule-D snapshot is **required**: without
+`POPINDEX_W1_SNAPSHOT`, `data/v2/universe/snapshots/latest.csv(.gz)`, a
+cache under `.popindex-cache/universe/`, or a successful live SPARQL
+materialization, the update **exits 2** and does not invent a universe
+from `people.csv` + wiki-tops. On live SPARQL success the full dump is
+always cached for later offline runs. Membership is
+`admitted_via=sparql-snapshot` (seed/wiki-tops optional overlays only).
+On a quarter boundary the pool refresh loads prior-quarter observations
+from the same stored vintages/derived partitions the scorer uses, so
+pool rule A is top-N-per-source ∪ stratified sample **from that rule-D
+membership** (not a `people.csv` dump). The run needs no human input:
+unknown `--sources` names, bad dates, and a missing rule-D snapshot
+exit 2; there are no prompts, and stdin is never read.
 
 Flags:
 
@@ -30,7 +44,8 @@ Flags:
 | `--gaps` | Read-only: print outstanding gaps per source. Fetches nothing, writes nothing. |
 
 Exit codes: 0 on success, 2 on bad flags (`--date`, `--as-of`, unknown
-sources, or `--as-of` together with `--gaps`).
+sources, or `--as-of` together with `--gaps`) or when the W1 step lacks a
+rule-D snapshot.
 
 ## Where state lives
 
@@ -42,10 +57,14 @@ sources, or `--as-of` together with `--gaps`).
 | `data/v2/runs/<D>.progress.json` | Resume marker; exists only while a run is incomplete | no (transient) |
 | `data/v2-derived/obs/…` | Month partitions rebuilt from vintages | no (gitignored) |
 | `data/scores/latest.json`, `history.csv.gz` | Latest index and full daily history | yes |
+| `data/v2/universe/members.csv.gz` | Rule-D membership (`sparql-snapshot` + optional seed / wiki-top) | yes when small |
+| `data/v2/universe/snapshots/latest.csv.gz` | Optional drop-in rule-D dump (~4.85M; keep out of git) | no (local / cache) |
 | `.popindex-cache/<source>/<day>.json` | Raw per-day fetch cache | no (gitignored) |
+| `.popindex-cache/universe/rule-d-latest.csv.gz` | Cached SPARQL materialization of rule D | no (gitignored) |
 
 Overrides (used the same way by tests): `POPINDEX_V2_DIR`,
-`POPINDEX_DERIVED_DIR`, `POPINDEX_SCORES_DIR`, `POPINDEX_CACHE`.
+`POPINDEX_DERIVED_DIR`, `POPINDEX_SCORES_DIR`, `POPINDEX_CACHE`,
+`POPINDEX_W1_SNAPSHOT` (path to a rule-D CSV/TSV dump).
 
 Per-source publication lag: Wikipedia 2 days, everything else 1 day, so day D
 is due on day D + lag. A source may also cap how far the updater looks
@@ -73,6 +92,23 @@ see `logbook/b-w2-b2-keyed.md`.
 Official docs: Naver
 https://developers.naver.com/docs/serviceapi/datalab/search/search.md ;
 Yandex https://yandex.com/support2/wordstat/en/content/api-structure .
+
+## W1 rule-D bootstrap (fresh checkout)
+
+A non-empty rule-D snapshot is required before the update may claim entry
+rule D. On a **live** (non-`--offline`) run with network access, the cron
+job **self-heals**: if no dump/cache exists, it materializes the universe via
+paginated QLever SPARQL and writes both
+`.popindex-cache/universe/rule-d-latest.csv.gz` and
+`data/v2/universe/snapshots/latest.csv.gz`. Later offline runs reuse that
+cache with no further human input.
+
+`--offline` (or a live run whose SPARQL call fails with no prior cache)
+**exits 2** rather than inventing a false-D universe from `people.csv` +
+wiki-tops. To pre-seed without waiting for SPARQL, drop a CSV/TSV dump at
+`data/v2/universe/snapshots/latest.csv.gz` or set `POPINDEX_W1_SNAPSHOT` to
+its path. One successful live SPARQL run **or** one dump drop is enough;
+after that, daily update needs no human input.
 
 ## Late data, revisions, gaps
 
@@ -147,7 +183,7 @@ incomplete units is skipped for that run and retried on the next one.
 | Cache deleted or suspect | Safe to delete `.popindex-cache/` entirely: the next run re-fetches. Idempotency does not depend on the cache. |
 | Leftover `*.tmp` files after a kill | Harmless; the writers use temp-file + atomic rename, so a `*.tmp` file is always an incomplete write. Delete them or leave them — they are ignored. |
 | Scores look wrong | Re-run with the same `--date` (must be a no-op), then compare against `update --as-of <earlier date>` to see whether a late revision moved history, and check the run log's `largest_revision`. Scoring itself reads only committed vintages, so any past result is reproducible. |
-| No v2 state at all (fresh clone) | Run the update once: each source is seeded from its committed v1 snapshot, giving bit-identical scores (see `tests/test_storage.py`). |
+| No v2 state at all (fresh clone) | Run the update once (live, not `--offline`): each source is seeded from its committed v1 snapshot, and the W1 step self-heals by fetching the rule-D SPARQL snapshot into cache (see above). `--offline` on a fresh clone with no dump/cache exits 2 on the W1 step. |
 
 ## Schedule it (instructions only — nothing here installs anything)
 

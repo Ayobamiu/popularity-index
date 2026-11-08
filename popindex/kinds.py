@@ -125,8 +125,14 @@ def load_registry(path: str | Path | None = None) -> KindRegistry:
 
 
 def clear_registry_cache() -> None:
-    """Drop the load cache (tests that rewrite a temp registry)."""
-    load_registry.cache_clear()
+    """Drop the load cache (tests that rewrite a temp registry).
+
+    Safe when tests monkeypatch ``load_registry`` with a plain callable:
+    only the real ``lru_cache`` wrapper exposes ``cache_clear``.
+    """
+    clear = getattr(load_registry, "cache_clear", None)
+    if clear is not None:
+        clear()
 
 
 def plugin_source_names() -> set[str]:

@@ -1,9 +1,11 @@
 # v2 tools (built on this branch)
 
 Reference for the finished v2 tooling that does not wait on owner method
-decisions: the daily updater (W5), research rank/history queries (W6), and the
-W7 outside checks. Scoring itself is unchanged (`METHOD.md`,
-`popindex/index.py`).
+decisions: the daily updater (W5), research rank/history queries (W6), the
+W7 outside checks, and the W1 open-universe pipeline (entry / pool /
+shortlist / miss audit). Scoring itself is unchanged (`METHOD.md`,
+`popindex/index.py`) until provisional pool N/K are owner-locked for a
+Step 2 switch.
 
 Run everything from the repo root with `uv run`. Rank/history and the W7
 checks are offline on committed snapshots. The updater's `--offline`,
@@ -14,9 +16,9 @@ checks are offline on committed snapshots. The updater's `--offline`,
 ## Daily update (`python -m popindex update`)
 
 Fetches each source's due days (plus a 7-day look-back for late/corrected
-numbers), appends **immutable vintages**, rebuilds derived partitions, and
-recomputes `data/scores/latest.json` + `history.csv.gz`. No prompts; unknown
-flags or bad dates exit 2.
+numbers), appends **immutable vintages**, rebuilds derived partitions,
+recomputes `data/scores/latest.json` + `history.csv.gz`, then runs the W1
+universe step (below). No prompts; unknown flags or bad dates exit 2.
 
 | Flag | Meaning |
 |---|---|
@@ -57,6 +59,66 @@ uv run python -m popindex update --offline --date 2026-11-07
 first non-offline (or cache-seeded offline) run creates vintages under
 `data/v2/`; bulky derived/cache trees are normally left uncommitted (see the
 daily-update doc).
+
+---
+
+## W1 open universe (`popindex/universe/`)
+
+Owner decision [`decisions/w1-universe.md`](../decisions/w1-universe.md):
+entry **D**, comparability **C**, pool rule **A** refreshed **quarterly**,
+plus a published miss audit. Wired into every `update` run (not into
+`--as-of` / `--gaps`). Idea in one sentence: anyone with a Wikipedia article
+in any language can be ranked, scored later against a fixed panel so
+newcomers cannot move anyone else's score.
+
+| Artifact under `data/v2/universe/` | Role |
+|---|---|
+| `members.csv.gz` | Rule **D** membership. Primary fill: dated SPARQL/dump snapshot (`admitted_via=sparql-snapshot`). Optional: v1 `people.csv` seed, Wikimedia top-list humans as redundant shortlist surface. |
+| `snapshot.json` | Last snapshot ingest meta (source, n_rows, retrieved). |
+| `snapshots/latest.csv(.gz)` | Optional drop-in dump of rule-D QIDs (kept out of git when large). |
+| `population.json` | Population size: SPARQL COUNT when known, else snapshot row count / materialized size. |
+| `surfaced/<D>.csv` | That day's surfaced human QIDs (feeds the shortlist window). |
+| `shortlist/<D>.csv` | Mechanical API shortlist = pool ∪ last-30-days surfaced ∪ yesterday's top 100. |
+| `pool/current.json` + `pool/<YYYY-Qn>.csv` | Fixed reference pool = **only** top 500/source over the prior quarter ∪ stratified region×field sample drawn from **rule-D membership** (rule A; not a `people.csv` dump). Refreshed on quarter boundaries. |
+| `miss-audit/latest.md` (+ `.json`, `open.csv`, `resolved.csv`) | Published check: high-attention GDELT names with no Wikipedia match, and days-to-entry when they later join. |
+
+**Rule-D snapshot is mandatory** before the update may claim `entry_rule: D`.
+Resolution (no human input; first match wins): injected path/rows (tests) →
+`POPINDEX_W1_SNAPSHOT` → `data/v2/universe/snapshots/latest.csv(.gz)` →
+`.popindex-cache/universe/rule-d-latest.csv.gz` → live paginated QLever SPARQL
+(when not `--offline` / not under pytest). **Bootstrap / self-heal:** a live
+cron on a fresh checkout with no dump or cache fetches SPARQL once and
+persists the full materialization to the cache **and**
+`data/v2/universe/snapshots/latest.csv.gz`, so later offline runs need no
+human dump drop. One live SPARQL success **or** one dropped dump file is
+enough; after that the daily job needs no human input. If none of those
+sources yields a non-empty snapshot (e.g. `--offline` with empty cache), the
+W1/update step **fails loudly** (exit 2) — it does **not** seed `people.csv`
+or admit wiki-tops as the universe. Seed / wiki-tops remain optional overlays
+only **after** snapshot ingest. Full ~4.85M dump stays out of git; refresh
+cadence provisional `SNAPSHOT_REFRESH_DAYS=7`.
+
+**Provisional parameters** (research examples; not in the owner's verbatim
+words — see `popindex/universe/params.py`): `TOP_N_PER_SOURCE=500`,
+`STRATIFIED_SAMPLE_SIZE=500`, `SHORTLIST_SURFACED_DAYS=30`,
+`YESTERDAY_TOP_K=100`. **`popindex/index.py` is unchanged**; v1 still
+percentiles inside the live observation set. A later task switches Step 2
+to the fixed pool once N/K are locked.
+
+Offline update still runs the W1 step when a snapshot file/cache is present
+(pool/shortlist/miss-audit; no network). Surface signals (wiki-tops / GDELT
+names for shortlist + miss audit) soft-fail if APIs are down; set
+`POPINDEX_W1_SURFACE=cache` to skip the live surface fetch. Under pytest the
+live SPARQL/surface fetch is skipped; tests inject
+`tests/fixtures/universe/rule-d-snapshot.csv` (also via `POPINDEX_W1_SNAPSHOT`
+in `tests/conftest.py`).
+
+```sh
+uv run python -m popindex update --offline --date 2026-11-07
+# then inspect: data/v2/universe/miss-audit/latest.md
+#               data/v2/universe/pool/current.json
+#               data/v2/universe/shortlist/2026-11-07.csv
+```
 
 ---
 
