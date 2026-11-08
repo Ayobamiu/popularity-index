@@ -288,3 +288,88 @@ remain (27). Schema: `source_quote` inserted after `source_url`.
   (including the frozen 41 v1 rows) per E3/E14 column-extension rule; v1 rows
   need quotes pulled from their existing `source_url`s at merge time.
 - `rule` column still needs the same uniform treatment (`v1:kept` suggested).
+
+## Attempt 6 corrections (2026-11-07, fix-4 attempt 2: quote/claim alignment + outlets)
+
+Reviewer findings on the attempt-5 file: (1) some quotes did not support every
+claim in their description; (2) several quotes were not clean verbatim excerpts
+(`...` splices, mid-word starts/ends, backticks, page chrome); (3) ten rows cited
+outlets that are not clearly established. All three are fixed for **every** row,
+not only the named ones.
+
+### Method (applies to all 85 rows)
+- Every `source_url` was re-fetched on 2026-11-07. HTML was turned into text:
+  inline tags (`a`, `em`, `strong`, `span` …) were removed without adding a
+  space, and block tags became a single space.
+- Every `source_quote` is now **one contiguous verbatim span** of that page text,
+  normally whole sentences. A script checks this: `quote in page_text`. It passes
+  85/85, and all 85 URLs return HTTP 200. The quotes have no `...`, `…`, splices or
+  backticks.
+- Every `description` was trimmed or rewritten so that each claim in it is
+  stated by the quote. A few film/sport rows have the person's name and the date
+  far apart on the page (more than about 1,500 characters). For these, the
+  description keeps only what the quote states, plus the person's involvement.
+  That involvement is backed by a **second verbatim excerpt from the same page**,
+  recorded in `verification` as `second verbatim excerpt on the same page: "..."`
+  and also string-checked. These rows are Yeoh, Keanu Reeves, Theron, Jackman,
+  Messi final, Messi Cape Verde, Messi Algeria, Daniel Craig, Pacquiao, Salah,
+  del Toro and The Weeknd.
+- `verification` now opens with `source published YYYY-MM-DD (outlet)`. The
+  earlier portal note is kept.
+- Rows whose quote gives a weekday instead of a date ("on Tuesday", "today")
+  rely on the publish date in `verification`. This follows the task rule for
+  'today'/'this week' stories. Every such publish date falls within 0–2 days
+  of the row date.
+
+### Unsupported claims removed (reviewer's named rows)
+| Row | Change |
+|---|---|
+| Q34424 Shakira 2025-02-16 | "hospitalised in Lima with an abdominal issue" became "postpones her February 16 concert at the National Stadium in Lima because of a medical emergency that put her in a hospital emergency room". The quote is three contiguous sentences from [Collider](https://collider.com/shakira-cancels-peru-concert/) (pub 2025-02-17). |
+| Q36153 Beyoncé 2025-08-12 | The quote now starts at "Beyoncé has won her first Primetime Emmy Award…" and runs to "…Outstanding Costumes for a Variety, Nonfiction or Reality Program." in [Black Enterprise](https://www.blackenterprise.com/beyonce-wins-first-emmy-for-beyonce-bowl-costume-design-edging-closer-to-egot-status/) (pub 2025-08-14). It states "first", the category and "announced Aug. 12". |
+| Q44333953 Bad Bunny 2026-02-01 | The quote is the AP caption ("…68th annual Grammy Awards on Sunday, Feb. 1, 2026…") through "It is the first time a Spanish-language album has taken home the top prize." ([SHOOT/AP](https://www.shootonline.com/shoot_column/bad-bunny-wins-album-of-the-year-at-the-2026-grammy-awards-a-first-for-a-spanish-language-album/), pub 2026-02-02). |
+| Q11571 Ronaldo 2026-06-23 | "5-0" removed. The quote ("On Tuesday, as he took the field against Uzbekistan … the first player (man or woman) to score in six World Cups.") is from [NPR Illinois/NPR](https://www.nprillinois.org/2026-06-23/portugals-ronaldo-shakes-off-world-cup-doubters-scores-2-after-sluggish-start), pub 2026-06-23. |
+| Q142794 Neymar 2025-01-31 | The quote is now the body text: "Santos have confirmed they have re-signed Neymar … terminated his contract with Al-Hilal earlier this week by mutual consent … six-month deal." ([SoccerNews](http://soccernews.com/santos-confirm-stunning-neymar-return/381344/), pub 2025-01-31). |
+| Q21621995 Mbappé 2026-07-18 | voc.systems was replaced by [DW](https://www.dw.com/en/frances-mbappe-sets-world-cup-scoring-record-with-22-goals/a-78022308) (pub 2026-07-18): "…became the top scorer in World Cup history on Saturday after netting a 22nd goal in the third-place play-off against England. However, his team suffered a 6-4 defeat…". "Scores twice" was dropped because DW's quoted span does not say it. |
+| Q39476 Emma Watson | The backtick run is gone. The quote is the single sentence "Emma Watson was banned from driving for six months on Wednesday after being caught speeding." "Fined"/"High Wycombe" were dropped from the description. |
+| Q26707663 Lisa 'Alter Ego' | popjournalofficial was replaced by the [NME review](https://www.nme.com/reviews/album/lisa-blackpink-alter-ego-review-3842131) (pub 2025-02-28; "Record label: LLOUD / RCA Records Release date: February 28, 2025"). |
+
+### Non-established outlets replaced (date and person re-checked)
+| Row | Old | New source (publish date) |
+|---|---|---|
+| Lisa 2025-02-28 | popjournalofficial.com | NME (2025-02-28) |
+| Karol G 2025-05-08 | truffleculture.com | [Billboard](https://www.billboard.com/culture/tv-film/karol-g-tomorrow-was-beautiful-documentary-special-fans-1235964836/) (2025-05-07): "premiering on Netflix Thursday (May 8)" |
+| Snoop Dogg 2025-05-15 | usatoday.com (HTTP 402 to scripted fetch) | [Rolling Stone](https://www.rollingstone.com/music/music-news/snoop-dogg-iz-it-a-crime-album-1235339622/) (2025-05-15). "via Death Row and Gamma" was dropped from the description because it is not in the quoted span. |
+| Springsteen 2025-06-27 | bestclassicbands.com (fetch failed) | [Los Angeles Times](https://www.latimes.com/entertainment-arts/music/story/2025-06-27/bruce-springsteen-tracks-ii-lost-albums-california-trump) (2025-06-27). "Seven records" became "83 mostly unheard songs". |
+| Taylor Swift 2025-10-03 | preprod.thewrap.com | the live [thewrap.com](https://www.thewrap.com/taylor-swift-the-life-of-a-showgirl-album-reactions-reviews-roundup/) article (2025-10-03). It says "released … Thursday night", which is the midnight-ET release on 3 Oct. "Via Republic" was dropped. |
+| Shakira 2025-11-26 | scottmendelson.substack.com | [Deadline](https://deadline.com/2025/11/zootopia-2-review-disney-1236627513/) (2025-11-25): "Release date: November 26, 2025 … Voice cast: … Shakira". The "Gazelle" role was dropped from the description. |
+| Daniel Craig 2025-09-06 | technosports.co.in | [Variety](https://variety.com/2025/film/news/wake-up-dead-man-rian-johnson-daniel-craig-knives-out-tiff-1236510479/) (Sep 6 2025, 6:32pm PT): "…the Saturday night showing. In the latest installment, Craig returns as detective Benoit Blanc…" |
+| DiCaprio 2025-09-26 | theonlycritic.com | [Variety](https://variety.com/2025/film/news/leonardo-dicaprio-ex-agent-name-too-ethnic-lenny-williams-1236528713/) (2025-09-25): "…'One Battle After Another,' which hits theaters Sept. 26." |
+| Cotillard 2026-05-15 | lepetitseptieme.ca | [Deadline](https://deadline.com/2026/05/karma-review-marion-cotillard-religious-cult-cannes-festival-1236906021/) (2026-05-15): "Karma, premiering out of competition tonight at the Cannes Film Festival" |
+| Mbappé 2026-07-18 | voc.systems | DW (2026-07-18), as above |
+| Messi 2026-10-23 | chronicle.ng | [Al Jazeera](https://www.aljazeera.com/sports/2026/10/24/lionel-messi-receives-top-spanish-award-in-recognition-of-social-work) (2026-10-24): "received Spain's most prestigious sports award on Friday … Princess of Asturias Award for Sports". "Oviedo" was dropped. |
+| The Weeknd 2025-01-31 | universalmusic.ca (label press release, not an outlet) | [NME](https://www.nme.com/reviews/album/the-weeknd-hurry-up-tomorrow-review-3833573) (2025-01-31): "Release date: January 31, 2025 Record label: XO/Republic Records" |
+
+### Other descriptions trimmed to their quote
+These rows only had descriptive extras removed, such as ordinal album counts
+("sixth", "eighth"), labels, "first Japanese-born", "10-part", "fined",
+"Chennai", "Oviedo" and roles: Bono, Bad Bunny 2025, McCartney, Drake, Rahman,
+Elton John, Lorde, Bieber, Burna Boy, Ed Sheeran, Rihanna, Rosalía (both),
+Depardieu (both), Yeoh, Ejiofor, Tom Hanks, Bong, Blanchett, Pascal (both),
+Attenborough, Jackie Chan, Keanu Reeves, Priyanka Chopra, Theron, SRK,
+Cumberbatch, del Toro, Kidman, Crowe, Jackman, Zendaya, Lupita, Cotillard
+(October), Ichiro, Dončić, LeBron, Woods, McGregor, Ohtani (both), Salah,
+Verstappen (both), Kohli, Djokovic (both), Mbappé 2025, Ronaldo 2025, Beckham,
+Pacquiao, Messi (final, Algeria, Cape Verde, Switzerland), Jake Paul,
+Khaby Lame, Addison Rae, Taylor Swift (Feb 2026, VMAs), Bolt, Parton and
+Federer. No row was dropped and no row was redated. The row count is still 85,
+film_tv rows are still present (27), and E3–E7 counts are unchanged from attempt 5.
+
+### Residual caveats (open, not hidden)
+- Some outlets are niche or trade titles rather than national titles, though
+  they are editorial news sites that E10 step 3 allows: Rock Cellar Magazine,
+  The Upcoming, The GATE, Memorable TV, music-news.com / film-news.co.uk,
+  SoccerNews, Yardbarker, SPORTbible, Royal Central, Tennis Industry, Indulge
+  Express, Riviera Radio and Qiushi (Xinhua copy). The reviewer did not flag
+  them. A later pass can swap them if the owner wants national outlets only.
+- Khaby Lame's quote is 777 characters, because the detention and the voluntary
+  departure come from two ICE statements in the same paragraph.
