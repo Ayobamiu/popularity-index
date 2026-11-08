@@ -1,0 +1,12 @@
+{
+  "dataset": "UN World Population Prospects 2024 (via Our World in Data population-unwpp)",
+  "year": 2023,
+  "source_csv": "https://ourworldindata.org/grapher/population-unwpp.csv",
+  "citation": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.",
+  "owid_page": "https://ourworldindata.org/grapher/population-unwpp",
+  "retrieved": "2026-11-07",
+  "committed_subset": "data/reference/un_population_2023.csv (countries in people.csv + World + UN continental aggregates)",
+  "region_crosswalk": "data/reference/un_m49_regions.csv",
+  "region_crosswalk_source": "https://unstats.un.org/unsd/methodology/m49/overview/",
+  "use": "W8 shared-bias audit R1 only; never a score input"
+}
