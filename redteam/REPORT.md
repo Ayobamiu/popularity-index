@@ -504,6 +504,41 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   declared type and operator. **Input to the W4 owner decision** (`decisions/weights.md`, not yet
   written).
 
+### R2-7: Discovery spam into the universe
+
+* **Attacker's goal.** Get attacker-chosen entries (fake or obscure) admitted by the W1
+  mechanical entry rules, or flood the candidate universe so downstream percentiles shift.
+  Threat A4 / W1 surface (`research/v2/W9-W10-redteam.md`). Full write-up:
+  [round2/discovery-spam.md](round2/discovery-spam.md).
+* **How it works.** Offline synthetic fetchers shaped like the real feeds drive
+  `popindex.discovery` (`wiki-top`, `gdelt-persons`, `wikidata-humans`). Wiki-top plants a
+  P31=Q5 stub on a small-wiki top list; GDELT plants a name in 0/1/2 GKG articles; Wikidata
+  places a 1-sitelink stub first ahead of committed live top-N rows from
+  `discovery-wikidata-humans-2026-11-05.csv`, with the fake sorting only when the query asks
+  for `ORDER BY DESC(?s)`. No live spam; no changes to `popindex/` scoring or METHOD.md.
+* **Cost.** Low on the two rule-(a) routes measured below; Wikidata stubs miss the sample.
+* **Measured result.** Admission rates per route (scored top-100 displacement and top-1000
+  reach are **not measured** — discovery is research-only):
+
+  | Route | Measured admission |
+  |---|---|
+  | wiki-top stub at 4 views vs `views_last_listed` 3 | admitted (count 4); 1-view entry also admitted (no discovery min-views filter) |
+  | wiki-top 200-entry flood | **200/200** admitted |
+  | wiki-top non-human article | dropped (P31=Q5 only content check) |
+  | GDELT name in 2 articles | CSV candidate (count 2, empty QID); population +1 |
+  | GDELT name in 1 article | in population only (below CSV `min_articles=2`) |
+  | GDELT "los angeles" in 3 articles | admitted (count 3; no human check) |
+  | Wikidata 1-sitelink stub vs live sample (min sitelinks **113**, 994 rows) | misses sample under discovery's ORDER BY; admitted if that ORDER BY is stripped |
+  | Bare Wikidata item (no sitelink) | excluded by COUNT query text |
+  | Wikidata `--date` change | identical SPARQL (retrieval label only) |
+
+* **Works today?** **Yes against the discovery prototype** (research-only). Breaks open-universe
+  entry cheaply on rule (a). `popindex/index.py` unchanged.
+* **Regression test.** `tests/redteam/test_discovery_spam.py` (13 cases).
+* **Proposed fix / status.** **None built; the entry rule is the owner's call, W1 Q1.**
+  Recommended cutoff-free path (write-up): fixed reference-pool scoring (owner Q2) plus smooth
+  corroboration metadata inside discovery after Q1 — not fixed bars.
+
 ## Not yet attacked (for later red-team tasks)
 
 Covered in round 2 (see ## Round 2 above):
@@ -514,10 +549,10 @@ Covered in round 2 (see ## Round 2 above):
 * Timing: last-day / D−30 games aimed at `month_change` (v1 attack 7 follow-up) → **R2-3**.
 * Late-data and backfill games against the daily update (W5 / A7; extends attack 9) → **R2-4**.
 * Weight gaming against the W4 candidate schemes (A6) → **R2-5** (prototypes, synthetic).
+* Discovery spam into the universe (W1 / A4) → **R2-7**.
 
 Round-2 attacks still pending:
 
-* Discovery spam into the universe (W1 / A4).
 * Alias hijacking / fake handles (W3 / A5).
 * Geo spoofing / small-country pump / DP spurious rows (W6 / A8) → **W6-G1..G3** (hooks above; full real-data round still open).
 
