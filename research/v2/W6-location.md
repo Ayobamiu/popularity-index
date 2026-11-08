@@ -273,6 +273,13 @@ index* must equal that World region.
   from "read less than 90 times".
 - **Excluded countries.** Never impute. Queries for the 16 not-published countries [S6] should
   return "no located data" rather than a ranking built only from GDELT.
+  *Built since (b-geo-approved, owner decision `decisions/W6-geo-fixes.md`, "Q1 a, Q2 a, Q3 c"):*
+  not-published countries are also dropped from mixed regions (`RU,FR` = `FR`); any country with
+  no Wikimedia reader rows in the window is refused as "press only"; and each country rank is
+  published with the number of people ranked and a DP-noise rank interval (Monte Carlo re-draws
+  of Gaussian noise at the [S1] 95% half-widths 35.7 / 176.5 / 352.5). Press-geo hardening
+  (distinct outlets, domain weighting) is deferred (Q3 c). Red-team record: redteam/REPORT.md
+  R2-9 G5–G8.
 - **Code system.** Use ISO 3166-1 alpha-2 for all places. Map GDELT's FIPS 10-4 [S13] through
   one frozen crosswalk committed as data.
 

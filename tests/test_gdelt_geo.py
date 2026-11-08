@@ -75,7 +75,12 @@ def test_gkg_derived_us_ranking_uses_real_counts():
     src = geo_registry()["gdelt_geo"]
     day = date(2026, 9, 15)
     obs = src.fetch(None, day, day)
-    scores = region_scores(obs, {"US"}, day, day)
+    # decisions/W6-geo-fixes.md Q1 (a): GDELT rows alone are "press only" and are refused...
+    assert region_scores(obs, {"US"}, day, day) == {}
+    # ...so the real GKG counts are scored together with the US reader rows, and they matter.
+    wiki = geo_registry()["wikipedia_geo"].fetch(None, day, day)
+    scores = region_scores(wiki + obs, {"US"}, day, day)
     assert scores
+    assert scores != region_scores(wiki, {"US"}, day, day)
     top = max(scores, key=scores.get)
     assert any(o.person_id == top and o.location == "US" for o in obs)
