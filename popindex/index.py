@@ -257,6 +257,35 @@ def period_score(observations: Iterable[Observation], start: date, end: date) ->
     return {p: sum(v) / n_days for p, v in inside.items() if v}
 
 
+# Length of each window in option-B month_change (decisions/redteam-fixes.md).
+MONTH_DAYS = 30
+
+
+def month_change_windows(end: date) -> tuple[date, date, date, date]:
+    """(recent_start, recent_end, prev_start, prev_end) for option-B ``month_change``.
+
+    recent = [end − 29 … end], previous = [end − 59 … end − 30].
+    """
+    recent_end = end
+    recent_start = end - timedelta(days=MONTH_DAYS - 1)
+    prev_end = end - timedelta(days=MONTH_DAYS)
+    prev_start = prev_end - timedelta(days=MONTH_DAYS - 1)
+    return recent_start, recent_end, prev_start, prev_end
+
+
+def month_changes(observations: Iterable[Observation], end: date) -> dict[str, float]:
+    """person_id -> ``period_score(D−29…D) − period_score(D−59…D−30)`` (option B).
+
+    Shared by the CLI rank path, the daily updater's ``latest.json``, and research
+    queries. Absent people in either window count as 0 on that side.
+    """
+    recent_start, recent_end, prev_start, prev_end = month_change_windows(end)
+    obs = list(observations)
+    recent = period_score(obs, recent_start, recent_end)
+    previous = period_score(obs, prev_start, prev_end)
+    return {p: recent.get(p, 0.0) - previous.get(p, 0.0) for p in set(recent) | set(previous)}
+
+
 def rank(scores: dict[str, float]) -> list[str]:
     """Most popular first; ties (and NaN, treated as lowest) broken by person_id ascending."""
 

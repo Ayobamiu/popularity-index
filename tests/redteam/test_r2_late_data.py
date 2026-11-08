@@ -206,42 +206,62 @@ def test_c_future_dated_rows_are_dropped(tmp_path):
     assert w.latest()["date"] == due.isoformat()
 
 
-def test_c_duplicated_rows_are_summed(tmp_path):
-    """OPEN (needs owner decision): a row served k times counts k times."""
+def test_c_duplicated_rows_keep_one_and_log_n_duplicates(tmp_path):
+    """CLOSED (Q-LD1 option b): one row per person-day; repeats logged as n_duplicates.
+
+    Was: a row served k times was summed (10× lifted P0's score). The owner approved
+    last-wins + n_duplicates (decisions/redteam-fixes.md); this test now asserts the
+    defence, not the open hole.
+    """
     w = World(tmp_path).boot()
     today = D0 + (BOOT_LAST + 1) * ONE
     due = today - ONE
     v = w.alpha.data[due]["P0"]
     w.alpha.extra[due] = [Observation("P0", "alpha", due, v) for _ in range(9)]  # 10 copies total
-    w.run(today)
-    assert float(w.folded("alpha")[("P0", due.isoformat())]) == pytest.approx(10 * v)
-    # 10x on the smallest person lifts them above everyone on alpha that day.
+    report = w.run(today)
+    assert float(w.folded("alpha")[("P0", due.isoformat())]) == pytest.approx(v)
+    assert report["sources"]["alpha"]["n_duplicates"] == 9
     clean = World(tmp_path / "clean").boot()
     clean.run(today)
-    assert _row(w.latest(), "P0")["score"] > _row(clean.latest(), "P0")["score"]
+    assert _row(w.latest(), "P0")["score"] == pytest.approx(_row(clean.latest(), "P0")["score"])
 
 
 # --- D: partial days ---------------------------------------------------------
 
 
-def test_d_partial_day_is_not_a_gap_and_heals_only_inside_lookback(tmp_path):
+def test_d_partial_day_writes_missing_and_retries_30_days(tmp_path):
+    """CLOSED (Q-LD2 option b): missing rows for absent people + 30-day retry; no score change.
+
+    Was: a partial day was invisible (not a gap) and healed only inside the 7-day
+    look-back. The owner approved explicit missing rows plus a 30-day retry with
+    scores unchanged (decisions/redteam-fixes.md).
+    """
     w = World(tmp_path).boot()
     today = D0 + (BOOT_LAST + 1) * ONE
     due = today - ONE
     full = dict(w.alpha.data[due])
     w.alpha.data[due] = {"P0": full["P0"]}  # only the attacker's row
-    w.run(today)
+    report = w.run(today)
     partial = w.latest()
-    assert storage.gaps("alpha", w.dirs["v2_dir"]) == []  # partial day is not flagged
+    assert storage.gaps("alpha", w.dirs["v2_dir"]) == []  # valued day is still not a full gap
+    assert report["sources"]["alpha"]["n_missing"] == 5  # P1..P5 expected from d-1
+    missing_keys = storage.recorded_missing("alpha", w.dirs["v2_dir"])
+    assert {(f"P{j}", due.isoformat()) for j in range(1, 6)} <= missing_keys
     assert not [k for k in w.folded("alpha") if k[1] == due.isoformat() and k[0] != "P0"]
     clean = World(tmp_path / "clean").boot()
     clean.run(today)
+    # Q-LD2: scores stay unchanged by the missing markers themselves; P0 is still
+    # alone on alpha that day, so the lift from the partial report remains (visibility
+    # + retry only — no scoring-side coverage cutoff).
     assert _row(partial, "P0")["score"] > _row(clean.latest(), "P0")["score"]
-    # The rest arrives the next day: re-check inside the look-back heals it.
+    # Outside the 7-day look-back but inside the 30-day missing retry: heal.
+    later = today + 10 * ONE
     w.alpha.data[due] = full
-    w.run(today + ONE)
-    clean.run(today + ONE)
+    w.run(later)
+    clean.run(later)
     assert w.history()[("P0", due.isoformat())] == clean.history()[("P0", due.isoformat())]
+    for j in range(1, 6):
+        assert (f"P{j}", due.isoformat()) in w.folded("alpha")
     # ...but what was published on `today` stays reproducible.
     assert _strip(w.as_of(today)) == partial
 

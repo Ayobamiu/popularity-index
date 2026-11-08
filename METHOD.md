@@ -172,9 +172,12 @@ sub-margin wiggles by construction. Smoothing bursty counts to cut daily-score n
 ### CLI trends (`python -m popindex rank`)
 
 Each row reports the daily score on the latest committed day `D`, plus `day_change = score(D) −
-score(D−1)` and `month_change = score(D) − score(D−30)`, with a missing day counting as 0. Rows
+score(D−1)` and `month_change = period_score(D−29…D) − period_score(D−59…D−30)` (option B;
+`decisions/redteam-fixes.md`), with a missing day counting as 0 inside each window mean. Rows
 are sorted by score descending. `D` is the maximum observation date across the registry snapshots.
-Code: `popindex/__main__.py::rank_rows`.
+The same helper (`popindex.index.month_changes`) feeds the updater's `latest.json` and the
+research-query trend rows. Code: `popindex/__main__.py::rank_rows`,
+`popindex/queries.py::day_trend_rows`.
 
 ### Shared-bias audit (`python -m popindex audit-bias`)
 

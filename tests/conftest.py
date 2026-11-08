@@ -38,6 +38,12 @@ SLOW = {
     "test_real_exact_consensus_copies_share_one_vote",
     "test_target_gain_does_not_exceed_measured_bound",
     "test_one_platform_day_d_pump",
+    "test_pumping_last_three_days_stays_inside_option_b_bound",
+    "test_one_platform_withholding_on_baseline_day",
+    "test_all_platform_day_d_pump",
+    "test_all_platform_withholding_on_baseline_day",
+    "test_pump_d_and_withhold_baseline_all_platforms",
+    "test_all_platform_last_three_days_period_bound",
     "test_v1_still_accepted_when_no_v2",
 }
 
