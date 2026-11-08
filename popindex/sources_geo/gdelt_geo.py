@@ -1,18 +1,18 @@
-"""GDELT DOC 2.0 press attention by source country (outlet location).
+"""GDELT press attention by source country (outlet location).
 
-Upstream: ``mode=timelinesourcecountry`` on the DOC 2.0 API, documented at
+Preferred upstream: DOC 2.0 ``mode=timelinesourcecountry``, documented at
 https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/ :
 
     TimelineSourceCountry … breaks coverage volume down by source country
 
 Series labels are English country names (sometimes FIPS via ``sourcecountry:``
 filters). We map names through ``popindex.geo.name_to_iso`` / ``fips_to_iso``
-into ISO 3166-1 alpha-2. Values are volume intensity (share of monitored
-coverage); within one country-day, ranking people by share matches ranking by
-raw article count because the global denominator is shared.
+into ISO 3166-1 alpha-2.
 
-Committed snapshot: ``data/snapshots/gdelt_geo.csv.gz`` (filled by
-``scripts/refresh_gdelt_geo.py`` when the DOC API is reachable).
+Committed snapshot: ``data/snapshots/gdelt_geo.csv.gz``, built by
+``scripts/refresh_gdelt_geo.py``. Default refresh route is GKG 1.0 bulk + the
+geographic domain→FIPS lookup (same corpus family; DOC API is often 429 from
+this network). DOC TimelineSourceCountry remains ``--route doc`` when reachable.
 """
 
 from __future__ import annotations

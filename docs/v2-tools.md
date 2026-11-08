@@ -83,7 +83,10 @@ uv run python -m popindex history --person Q26876 --from 2026-09-15 --to 2026-09
 
 Not-published Wikimedia countries (e.g. `--country CN`) exit 2 with "no located
 reader data". Refresh: `scripts/refresh_wikipedia_geo.py`,
-`scripts/refresh_gdelt_geo.py`.
+`scripts/refresh_gdelt_geo.py` (default `--route bulk` = GKG 1.0 + domain→country
+lookup; `--route doc` = TimelineSourceCountry when the DOC API is not 429'd).
+FIPS codes live in `data/reference/fips_to_iso3166.csv`; English series-name
+aliases in `data/reference/country_name_to_iso3166.csv`.
 
 Outputs below were captured on this branch from the committed data
 (2026-11-07).

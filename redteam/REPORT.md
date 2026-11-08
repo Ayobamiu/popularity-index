@@ -18,9 +18,9 @@
 | R2-2 | Noisy split tuned under the 0.1 co-movement floor | real | **works** (Wikipedia share 0.295 → 0.722 at k=5) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_split_under_floor.py` |
 | R2-3 | Last-day-of-month pump on `month_change` | real | **works** on trend (+0.297; period holds) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_month_end_pump.py` |
 | R2-4 | Late-data and backfill games against the daily update | offline update fixtures | mixed (3 storage holes fixed; 2 source games open) | storage fixed; scoring open, awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_late_data.py` |
-| W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic located | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/test_geo_pump.py::test_vpn_geo_spoof_only_moves_spoofed_country` |
-| W6-G2 | Small-country pump of identical absolute fake counts | synthetic located | Larger-region gain equal across countries | held | `tests/redteam/test_geo_pump.py::test_small_country_pump_bounded_in_larger_region` |
-| W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic located | Cannot crown #1 in a busy country | held | `tests/redteam/test_geo_pump.py::test_dp_spurious_row_injection_bounded` |
+| W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic + recorded wikipedia_geo | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
+| W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
+| W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
 offline through `popindex.sources.registry()`, September 2026 (plus August for 30-day trends), via

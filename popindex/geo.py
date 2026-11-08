@@ -25,7 +25,8 @@ from popindex.types import Observation
 from popindex.types_v2 import LocatedObservation, LocatedSource
 
 ROOT = Path(__file__).resolve().parents[1]
-_CROSSWALK_PATH = ROOT / "data" / "reference" / "fips_to_iso3166.csv"
+_FIPS_PATH = ROOT / "data" / "reference" / "fips_to_iso3166.csv"
+_NAME_PATH = ROOT / "data" / "reference" / "country_name_to_iso3166.csv"
 
 # ISO 3166-1 alpha-2 codes with no Wikimedia DP reader rows ("not published").
 # Source: https://foundation.wikimedia.org/wiki/Legal:Country_and_Territory_Protection_List
@@ -56,19 +57,30 @@ _NAME_TO_ISO: dict[str, str] | None = None
 
 
 def _load_crosswalk() -> tuple[dict[str, str], dict[str, str]]:
-    """FIPS 10-4 → ISO and normalised English name → ISO (committed table)."""
+    """Load FIPS→ISO and English-name→ISO tables (two committed files).
+
+    ``fips_to_iso3166.csv`` holds only real FIPS 10-4 codes. Name aliases for
+    TimelineSourceCountry series labels live in ``country_name_to_iso3166.csv``
+    so the FIPS column is never stuffed with invented keys.
+    """
     global _FIPS_TO_ISO, _NAME_TO_ISO
     if _FIPS_TO_ISO is not None and _NAME_TO_ISO is not None:
         return _FIPS_TO_ISO, _NAME_TO_ISO
     fips: dict[str, str] = {}
     names: dict[str, str] = {}
-    with _CROSSWALK_PATH.open(newline="", encoding="utf-8") as f:
+    with _FIPS_PATH.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             iso = row["iso3166"].strip().upper()
             code = row["fips"].strip().upper()
-            name = row["name"].strip()
-            if code and iso:
+            name = row.get("name", "").strip()
+            if len(code) == 2 and code.isalpha() and iso:
                 fips[code] = iso
+            if name and iso:
+                names[_norm_name(name)] = iso
+    with _NAME_PATH.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            iso = row["iso3166"].strip().upper()
+            name = row["name"].strip()
             if name and iso:
                 names[_norm_name(name)] = iso
     _FIPS_TO_ISO, _NAME_TO_ISO = fips, names
