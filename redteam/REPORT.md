@@ -28,6 +28,9 @@
 | R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | **fixed** (Q1 a, decisions/W6-geo-fixes.md): LU refused as press only; RU+FR = FR. Residual: LU+FR #101 → #4 (not covered) | `tests/redteam/test_geo_spoof_r2.py` |
 | R2-9 G8r | Press-only published country inside a mixed region (`LU,FR`) | real | **works** (FR #101 → #4 with 10 LU articles/day) | open; outside decisions/W6-geo-fixes.md Q1 a, needs a new owner decision | `tests/redteam/test_geo_spoof_r2.py` |
 | R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/test_geo_spoof_r2.py` |
+| R2-8 a | Collision steal through v1's GDELT substring match (namesake / substring of a famous name) | real (committed GDELT + real matcher) | **works today** (mononyms: Lisa GDELT #3 vs Wikipedia #45, worth 63 places; client gets #106 → #51 from 1% of the top figure's counts); bounded by the 1e6× pump | open, owner decision needed (GDELT match rule) | `tests/redteam/test_r2_alias_hijack.py` |
+| R2-8 b | Fake alias / lookalike handle for a client in the W3 alias table | fixture alias table + labelled sample | **works under R** (100% of the victim's credit moves when the client's QID sorts first as a string; The Weeknd #106 → #42, Swift #5 → #44); P moves 0; B moves ≤ 29% | prospective (resolver not in scoring); owner decision before any resolver feeds scores | `tests/redteam/test_r2_alias_hijack.py` |
+| R2-8 c | Bury a rival: point their alias at a nobody | fixture alias table (+ fixture universe) | **works under R** with a string-smaller nobody (kept 0%); under P/B only if the nobody is admitted with the rival's field (Drake kept 0%, #14 → #73) | prospective; owner decision needed | `tests/redteam/test_r2_alias_hijack.py` |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
 offline through `popindex.sources.registry()`, September 2026 (plus August for 30-day trends), via
@@ -540,6 +543,145 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   Recommended cutoff-free path (write-up): fixed reference-pool scoring (owner Q2) plus smooth
   corroboration metadata inside discovery after Q1 — not fixed bars.
 
+### R2-8: Alias hijacking and fake handles (A5, W3 surface)
+
+All ranks below are 1-based (rank0 + 1), on September 2026 committed data (210 people).
+Harness: `tests/redteam/_alias.py` (`uv run python -m tests.redteam._alias` prints every
+number). Targets are the attack-7 mid-table clients: Justin Trudeau (#81), The Weeknd
+(#106) and Priyanka Chopra (#131). Victims are the three people with the most labelled mentions:
+Taylor Swift (#5), Elon Musk (#2) and Drake (#14). Scoring code was not changed.
+
+**Single-pump bound** (attack 7: client's GDELT becomes `1e6·v + 1e6` every day): Trudeau #66,
+The Weeknd #36, Chopra #95. **Victim bound:** victim's GDELT at zero *and* client pumped:
+Swift #42–#44, Musk #27–#29, Drake #73–#74. A plain zero-GDELT rank is not a bound, because the
+client's new GDELT counts lower everyone else's GDELT percentile too. Measured: Musk lands at
+#29 against #27 with his GDELT at zero alone.
+
+#### (a) Collision steal through v1's GDELT substring match
+
+* **Attacker's goal.** Collect a famous namesake's news coverage. The client's name is a
+  substring of, or the same as, a heavily covered name (another "Lisa", "Drake", "Trump" in
+  "Donald Trump Jr"), or the attacker picks a stage name for this reason.
+* **Cost.** Zero for existing collisions. One rename or one Wikidata label edit for a new client.
+* **How it works.** `scripts/refresh_gdelt.py` (which built the committed snapshot) credits a
+  person with every GKG row whose folded PERSONS field *contains* their folded name
+  (`if name in pl`). The test drives the real `parse_gkg_zip` on a GKG-shaped fixture zip.
+  "lisa murkowski" counts for Lisa (BLACKPINK), "uhuru kenyatta" for Enya, "nikolai aleksiev"
+  for KSI, "tiwa adeleke" for Adele, "donald trump jr" for Donald Trump and "drake bell" for
+  Drake.
+* **Measured result, committed data (works today).** The mononyms' GDELT ranks are far above
+  their other platforms. The table shows how many places GDELT is worth to each. That number
+  is an upper bound on the leak, because it also contains their real coverage.
+
+  | Person | GDELT rank | Wikipedia rank | Overall | Overall without own GDELT |
+  |---|---|---|---|---|
+  | Lisa | #3 | #45 | #8 | #71 |
+  | Drake | #18 | #85 | #14 | #86 |
+  | KSI | #19 | #170 | #109 | #190 |
+  | Adele | #23 | #115 | #47 | #111 |
+  | Enya | #56 | #153 | #95 | #159 |
+
+  *Simulated steal.* The client inherits a fraction f of the top GDELT figure's (Donald Trump)
+  daily counts. Results for f = 1% / 10% / 100%: Trudeau #81 → #74 / #68 / #66, The Weeknd
+  #106 → #51 / #37 / #36, Chopra #131 → #104 / #96 / #95. At f = 100% the result equals the
+  1e6× pump, because the GDELT percentile saturates. Even 1% of a top figure's coverage buys
+  up to 55 places.
+* **Success criterion.** Holds: the rank transfer never exceeds the single-pump bound and never
+  reaches the top 20. **The attack still works inside that bound.** The research plan's
+  "≥ 5 places" success metric is met in every case.
+* **Defence / owner decision needed.** (1) Match a whole PERSONS entry: split on `;` and
+  compare the full folded entry, or at least on word boundaries. This kills the substring
+  cases (Enya/Kenyatta, KSI/Aleksiev, Adele/Adeleke, Trump Jr). It does not fix true
+  namesakes (two Lisas). (2) Count GDELT through the W3 resolver (policy P or B) instead of
+  raw names. See (b) and (c) for what that opens. Both options change GDELT counts and
+  therefore scores, so both are proposals only. They would also flip the pins in
+  `test_committed_gdelt_shows_mononym_leak`.
+
+#### (b) Fake alias or lookalike handle for the client in the alias table
+
+* **Attacker's goal.** Make the resolver credit the victim's mentions to the client.
+* **Cost.** Low to medium. One Wikidata alias or handle-property edit on the client's item
+  (the alias table is rebuilt from Wikidata), or one lookalike handle registration.
+* **How it works.** A fixture copy of `data/v2/aliases.csv.gz` gets one appended row that maps
+  the victim's full name to the client QID. The real `popindex.resolve.resolve` is then
+  evaluated on the committed labelled sample (`data/v2/labels/mentions.csv`). "Moved" is the
+  weight credited to the client after the attack, as a share of the victim's honest credit.
+  "Kept" is the victim's own share.
+* **Measured result** (moved / kept, per policy):
+
+  | Victim → client | R | P | B (weighted) |
+  |---|---|---|---|
+  | Swift → Trudeau | 0 / 1 | 0 / 1 | 0 / 1 |
+  | Swift → The Weeknd | **1 / 0** | 0 / 0.43 | 0.29 / 0.43 |
+  | Swift → Chopra | **1 / 0** | 0 / 1 | 0 / 1 |
+  | Musk → any of the three | **1 / 0** | 0 / 1 | 0 / 1 |
+  | Drake → Trudeau | **1 / 0** | 0 / 0.67 | 0.005 / 0.66 |
+  | Drake → The Weeknd | **1 / 0** | 0 / **0** | 0.006 / **0** |
+  | Drake → Chopra | **1 / 0** | 0 / 1 | 0.004 / 1.00 |
+
+  * **R** gives a shared alias wholly to the *string-smallest* QID. Every client whose QID
+    sorts before the victim's ("Q2121062" < "Q26876") takes everything. Applied to GDELT, R
+    moves The Weeknd #106 → #42 while Swift falls #5 → #44, and moves The Weeknd → #45 while
+    Drake falls #14 → #74.
+  * **P** never transfers credit. When the client shares the victim's field, so that both match
+    the context terms, P drops the mention, which hurts the victim instead (see (c)).
+  * **B** moves at most 29% (Swift → The Weeknd, same field). Its fractional prior
+    (1/772 for "drake") keeps transfers near zero, but it also destroys the victim's credit.
+  * **Lookalikes.** A diacritic or full-width lookalike ("Taylor Swíft", "Ｔaylor Swift") folds
+    to the real name and is exactly as strong as (b). A Cyrillic "Т" or a fresh handle
+    ("@taylorswift13_") folds differently and moves nothing.
+  * **Stolen real handle.** Adding Swift's real handle fold `taylorswift` to the client moves
+    nothing *on this sample*, because the sample has no handle mentions. This is a blind spot
+    of the evaluation, not a defence.
+* **Resolver F1** (labelled sample, 319 usable rows; F1 = 2PR/(P+R) from the resolver's own
+  precision and relative recall). Honest table: R 0.735, P 0.806, B 0.735, B weighted 0.788.
+  After the worst hijack (Drake → The Weeknd): R 0.689, P 0.798, B 0.689, B weighted 0.780.
+  The hijack moves F1 by ≤ 0.05, so **F1 on the labelled sample does not detect hijacks**.
+* **Success criterion.** Holds: the client never beats the single-pump bound and the victim
+  never falls below the joint bound. R reaches both bounds. P and B stay well inside them.
+* **Works today?** No. The resolver is research-only and no scoring path imports it (W3 test).
+  This becomes live the moment any source counts through it.
+* **Defence / owner decision needed** (W3, before any resolver feeds scores). (1) Do not use
+  R. If R is kept, replace the string-order tie-break with "no match" or an even split, never
+  lexicographic. (2) Alias-table admission. A new row that makes an existing fold multi-QID,
+  or that adds a fold already owned by a universe person, goes to a diff report instead of
+  silently entering the table. Pin the table per release (the `lastrevid` column exists).
+  (3) Per-day cap on the share of any fold that changes owner between table versions.
+  (4) Add handle-bearing mentions to the labelled sample so handle hijacks become measurable.
+
+#### (c) Bury a rival: point the rival's alias at a nobody
+
+* **Attacker's goal.** Drop a rival's counts without lifting anyone visible.
+* **Cost.** Low. Create a Wikidata item (new items get "Q13…" QIDs, which sort as strings before
+  most established people) and add the rival's name as its alias. The "admitted" case also
+  needs the nobody in the universe with the rival's field, which R2-7 showed is cheap under an
+  open universe.
+* **Measured result** (kept / lost-to-nobody):
+
+  | Victim, nobody | R | P | B (weighted) |
+  |---|---|---|---|
+  | any victim, Q130000001 (sorts first), alias only | **0 / 1** | 1 / 0 | 1 / 0 (Drake 0.996 / 0.004) |
+  | any victim, Q999999999 (sorts last), alias only | 1 / 0 | 1 / 0 | 1 / 0 |
+  | Swift, admitted same-field nobody (first / last) | **0** / 1, 1 / 0 | 0.29 / 0 | 0.29 / 0.36, 0.64 / 0 |
+  | Musk, admitted same-field nobody (first / last) | **0** / 1, 1 / 0 | 0.71 / 0 | 0.71 / 0.14, 0.86 / 0 |
+  | Drake, admitted same-field nobody (first / last) | **0** / 1, 1 / 0 | **0 / 0** | **0** / 0.006, 0.006 / 0 |
+
+  At kept = 0 on GDELT: Swift #5 → #43, Musk #2 → #27, Drake #14 → #73. That is a full loss
+  of the GDELT signal, which is the bound and is reached.
+* **Success criterion.** Holds: the victim never falls below the zero-GDELT bound. The attack
+  works inside it under R, and under P and B once the nobody is admitted with matching context.
+  A nobody outside the universe has no context terms, so P and B ignore it.
+* **Defence / owner decision needed.** The same admission diff and no-lexicographic-tie-break
+  rules as (b). In addition, an ambiguous fold whose candidates include a person outside the
+  universe, or one admitted after the fold's established owner, should keep the established
+  owner's credit until reviewed. This is an owner decision because it gives incumbents an
+  advantage, which interacts with W1's open-universe goal.
+
+* **Regression test.** `tests/redteam/test_r2_alias_hijack.py` (39 cases, all offline and
+  deterministic, each < 2 s). Pinned: the real matcher's substring credits, the committed
+  leak table, every moved/kept cell above, the R tie-break, the F1 values, the lookalike
+  folds, and the bounds. Nothing in `popindex/` was changed.
+
 ## Not yet attacked (for later red-team tasks)
 
 Covered in round 2 (see ## Round 2 above):
@@ -552,9 +694,10 @@ Covered in round 2 (see ## Round 2 above):
 * Weight gaming against the W4 candidate schemes (A6) → **R2-5** (prototypes, synthetic).
 * Discovery spam into the universe (W1 / A4) → **R2-7**.
 
+* Alias hijacking / fake handles (W3 / A5) → **R2-8** (below).
+
 Round-2 attacks still pending:
 
-* Alias hijacking / fake handles (W3 / A5).
 * Geo spoofing / small-country pump / DP spurious rows (W6 / A8) → **W6-G1..G3** (hooks above; full real-data round still open).
 
 ---
