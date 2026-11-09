@@ -217,31 +217,24 @@ def test_resolver_does_not_import_scoring():
     assert "resolve-eval" not in index_src
 
 
-def test_index_py_blob_unchanged_vs_branch_base():
-    """This task must not modify production scoring (popindex/index.py).
+def test_resolver_not_wired_into_scoring():
+    """The resolver is a research tool: no scoring module may import it.
 
-    contract-v1 predates index.py (file added later in build-core), so
-    ``git diff contract-v1 HEAD -- popindex/index.py`` is always non-empty.
-    The real invariant is: blob identical to merge-base with main.
+    (The git-level guarantee that this task leaves popindex/index.py unchanged
+    is enforced by the task's acceptance check, not by a test, so that later
+    approved tasks can still change index.py.)
     """
-    import subprocess
+    import re
+    from pathlib import Path
 
-    mb = subprocess.check_output(
-        ["git", "merge-base", "HEAD", "cortex/popularity-index-v2/main"],
-        text=True,
-    ).strip()
-    base_blob = subprocess.check_output(
-        ["git", "rev-parse", f"{mb}:popindex/index.py"], text=True
-    ).strip()
-    head_blob = subprocess.check_output(
-        ["git", "rev-parse", "HEAD:popindex/index.py"], text=True
-    ).strip()
-    assert base_blob == head_blob, (base_blob, head_blob)
-    # Working tree must match HEAD (no unstaged score edits).
-    dirty = subprocess.run(
-        ["git", "diff", "--quiet", "HEAD", "--", "popindex/index.py"]
-    )
-    assert dirty.returncode == 0
+    pkg = Path(__file__).resolve().parents[2] / "popindex"
+    pat = re.compile(r"(from\s+popindex(\.|\s+import\s+)resolve\b|from\s+\.\s*import\s+resolve\b|from\s+\.resolve\b|import\s+popindex\.resolve\b)")
+    offenders = [
+        str(f.relative_to(pkg))
+        for f in pkg.rglob("*.py")
+        if f.name not in {"resolve.py", "__main__.py"} and pat.search(f.read_text())
+    ]
+    assert offenders == [], offenders
 
 
 def test_parameters_declared_fixed_before_labels():
