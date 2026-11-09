@@ -1,4 +1,4 @@
-"""Command line: `python -m popindex rank --top N --json`, `history` queries and `validate`."""
+"""Command line: `python -m popindex rank --top N --json`, `history`, `validate`, research CLIs (e.g. `resolve-eval`)."""
 
 from __future__ import annotations
 
@@ -94,7 +94,28 @@ def main(argv: list[str] | None = None) -> int:
     dv.add_argument("--rule", required=True, help="wiki-top, gdelt-persons, wikidata-humans, or all")
     dv.add_argument("--date", required=True, help="day D (YYYY-MM-DD)")
     dv.add_argument("--out-dir", default=str(ROOT / "research" / "v2" / "data"), help="CSV output directory")
+    re_ = sub.add_parser(
+        "resolve-eval",
+        help="W3 research: evaluate name-resolver policies R/P/B on labelled mentions (no score changes)",
+    )
+    re_.add_argument("--aliases", default=None, help="aliases.csv.gz path (default: data/v2/aliases.csv.gz)")
+    re_.add_argument("--people", default=None, help="people.csv path")
+    re_.add_argument("--mentions", default=None, help="mentions.csv path")
+    re_.add_argument("--out-json", default=None, help="results JSON path")
+    re_.add_argument("--out-md", default=None, help="results Markdown path")
     args = ap.parse_args(argv)
+    if args.command == "resolve-eval":
+        from popindex import resolve
+
+        return resolve.main(
+            [
+                "--aliases", args.aliases or str(resolve.DEFAULT_ALIASES),
+                "--people", args.people or str(resolve.DEFAULT_PEOPLE),
+                "--mentions", args.mentions or str(resolve.DEFAULT_MENTIONS),
+                "--out-json", args.out_json or str(resolve.DEFAULT_RESULTS_JSON),
+                "--out-md", args.out_md or str(resolve.DEFAULT_RESULTS_MD),
+            ]
+        )
     if args.command == "discover":
         from popindex.discovery import run_cli as run_discover
 
