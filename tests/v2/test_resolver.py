@@ -234,10 +234,14 @@ def test_resolver_not_wired_into_scoring():
 
     pkg = Path(__file__).resolve().parents[2] / "popindex"
     pat = re.compile(r"(from\s+popindex(\.|\s+import\s+)resolve\b|from\s+\.\s*import\s+resolve\b|from\s+\.resolve\b|import\s+popindex\.resolve\b)")
+    # W3 owner approval (decisions/w3-names.md, "Q1 P ... Q3 yes"): the single
+    # approved-policy module may import the resolver; it exposes policy P only
+    # (tests/v2/test_w3_policy.py). Every other module stays off it.
+    allowed = {"resolve.py", "__main__.py", "names/policy.py"}
     offenders = [
         str(f.relative_to(pkg))
         for f in pkg.rglob("*.py")
-        if f.name not in {"resolve.py", "__main__.py"} and pat.search(f.read_text())
+        if f.relative_to(pkg).as_posix() not in allowed and pat.search(f.read_text())
     ]
     assert offenders == [], offenders
 
