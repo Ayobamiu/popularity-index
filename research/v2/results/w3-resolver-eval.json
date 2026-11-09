@@ -1,18 +1,324 @@
 {
   "n_mentions": 320,
+  "parameter_provenance": {
+    "builder_choices_not_in_research_doc": [
+      "FIELD_CONTEXT word lists keyed by people.csv `field` (stand-in for P106 occupations; band/team/party not used)",
+      "COUNTRY_CONTEXT demonym lists keyed by people.csv `country` (stand-in for P27)",
+      "enwiki title parenthetical (e.g. 'Drake (musician)' -> 'musician') as an extra term",
+      "uniform prior instead of pageview share; weight 1/max(ambiguity_global, n_qids, 2); lex-smallest QID as the prior pick",
+      "missing ambiguity_global does not veto uniqueness"
+    ],
+    "from_research_doc": {
+      "context_rule": "research/v2/W3-names.md C3: context term chosen by rule from occupation (P106), band/team/party, country (P27), or the full name. The doc gives the rule, not word lists.",
+      "prior_rule": "research/v2/W3-names.md C5: split ambiguous mentions by a fixed prior '(e.g. pageview share among items sharing the alias)'. The doc gives no formula.",
+      "uniqueness_rule": "research/v2/W3-names.md C2: an alias counts only if it names exactly one entity; enwiki disambiguation pageprops flag. Implemented on the alias table (ambiguity_global, enwiki_disambiguation, universe QID count)."
+    },
+    "labels_first_committed": "6da4b92 2026-11-07T20:45:03-08:00 (data/v2/labels/mentions.csv)",
+    "order_verified": false,
+    "resolver_first_committed": "afae9db 2026-11-08T17:20:20-08:00 (popindex/resolve.py)",
+    "statement": "The labels already existed in the repo when these parameters were written, and no earlier commit or document records the word lists or the prior, so 'fixed before looking at the labels' cannot be verified. What can be checked: (1) no code path reads label_qid when building parameters (they come only from people.csv field/country/name/enwiki_title and the alias table); (2) the parameter block is unchanged since its first commit afae9db, and parameters_sha256 is pinned by tests/v2/test_resolver.py, so any later change after the results were seen fails a test. One later change is recorded: policy R now counts multi-QID aliases via the prior pick (reviewer request: R must count any alias), which does not touch the context lists or the prior."
+  },
   "parameters": {
     "context_terms": {
-      "field_keys": [
-        "business",
-        "film_tv",
-        "internet",
-        "literature",
-        "music",
-        "politics",
-        "religion",
-        "sport",
-        "tech"
-      ],
+      "COUNTRY_CONTEXT": {
+        "AR": [
+          "argentina",
+          "argentine",
+          "argentinian"
+        ],
+        "AU": [
+          "australia",
+          "australian"
+        ],
+        "BB": [
+          "barbados"
+        ],
+        "BE": [
+          "belgium",
+          "belgian"
+        ],
+        "BR": [
+          "brazil",
+          "brazilian"
+        ],
+        "CA": [
+          "canada",
+          "canadian"
+        ],
+        "CH": [
+          "switzerland",
+          "swiss"
+        ],
+        "CL": [
+          "chile",
+          "chilean"
+        ],
+        "CN": [
+          "china",
+          "chinese"
+        ],
+        "CO": [
+          "colombia",
+          "colombian"
+        ],
+        "DE": [
+          "germany",
+          "german"
+        ],
+        "DK": [
+          "denmark",
+          "danish"
+        ],
+        "EG": [
+          "egypt",
+          "egyptian"
+        ],
+        "ES": [
+          "spain",
+          "spanish"
+        ],
+        "FI": [
+          "finland",
+          "finnish"
+        ],
+        "FR": [
+          "france",
+          "french"
+        ],
+        "GB": [
+          "united kingdom",
+          "british",
+          "uk",
+          "england",
+          "english"
+        ],
+        "GR": [
+          "greece",
+          "greek"
+        ],
+        "HK": [
+          "hong kong"
+        ],
+        "IE": [
+          "ireland",
+          "irish"
+        ],
+        "IL": [
+          "israel",
+          "israeli"
+        ],
+        "IN": [
+          "india",
+          "indian"
+        ],
+        "IS": [
+          "iceland",
+          "icelandic"
+        ],
+        "IT": [
+          "italy",
+          "italian"
+        ],
+        "JM": [
+          "jamaica",
+          "jamaican"
+        ],
+        "JP": [
+          "japan",
+          "japanese"
+        ],
+        "KE": [
+          "kenya",
+          "kenyan"
+        ],
+        "KP": [
+          "north korea"
+        ],
+        "KR": [
+          "south korea",
+          "korean"
+        ],
+        "MX": [
+          "mexico",
+          "mexican"
+        ],
+        "MY": [
+          "malaysia",
+          "malaysian"
+        ],
+        "NG": [
+          "nigeria",
+          "nigerian"
+        ],
+        "NL": [
+          "netherlands",
+          "dutch"
+        ],
+        "NO": [
+          "norway",
+          "norwegian"
+        ],
+        "NZ": [
+          "new zealand"
+        ],
+        "PH": [
+          "philippines",
+          "filipino"
+        ],
+        "PK": [
+          "pakistan",
+          "pakistani"
+        ],
+        "PT": [
+          "portugal",
+          "portuguese"
+        ],
+        "RS": [
+          "serbia",
+          "serbian"
+        ],
+        "RU": [
+          "russia",
+          "russian"
+        ],
+        "SE": [
+          "sweden",
+          "swedish"
+        ],
+        "SI": [
+          "slovenia",
+          "slovenian"
+        ],
+        "TH": [
+          "thailand",
+          "thai"
+        ],
+        "TR": [
+          "turkey",
+          "turkish"
+        ],
+        "UA": [
+          "ukraine",
+          "ukrainian"
+        ],
+        "US": [
+          "united states",
+          "american",
+          "usa",
+          "u.s."
+        ],
+        "ZA": [
+          "south africa",
+          "south african"
+        ]
+      },
+      "FIELD_CONTEXT": {
+        "business": [
+          "ceo",
+          "business",
+          "entrepreneur",
+          "company",
+          "billionaire",
+          "founder"
+        ],
+        "film_tv": [
+          "actor",
+          "actress",
+          "film",
+          "movie",
+          "cinema",
+          "television",
+          "tv",
+          "director",
+          "oscar",
+          "netflix"
+        ],
+        "internet": [
+          "streamer",
+          "youtube",
+          "youtuber",
+          "twitch",
+          "tiktok",
+          "influencer",
+          "gamer",
+          "gaming",
+          "content creator",
+          "internet"
+        ],
+        "literature": [
+          "author",
+          "writer",
+          "novel",
+          "novelist",
+          "book",
+          "poet",
+          "literature"
+        ],
+        "music": [
+          "music",
+          "musician",
+          "singer",
+          "rapper",
+          "album",
+          "song",
+          "songs",
+          "concert",
+          "band",
+          "hip hop",
+          "hip-hop",
+          "pop star",
+          "songwriter"
+        ],
+        "politics": [
+          "politician",
+          "politics",
+          "president",
+          "prime minister",
+          "minister",
+          "parliament",
+          "election",
+          "government",
+          "senator",
+          "mp",
+          "mayor"
+        ],
+        "religion": [
+          "pope",
+          "priest",
+          "religious",
+          "church",
+          "vatican",
+          "imam",
+          "rabbi"
+        ],
+        "sport": [
+          "sport",
+          "sports",
+          "athlete",
+          "football",
+          "footballer",
+          "soccer",
+          "tennis",
+          "golf",
+          "golfer",
+          "basketball",
+          "olympic",
+          "olympics",
+          "championship",
+          "match",
+          "player"
+        ],
+        "tech": [
+          "tech",
+          "technology",
+          "software",
+          "engineer",
+          "programmer",
+          "startup"
+        ]
+      },
+      "min_term_len": 2,
+      "short_term_word_boundary_below_len": 4,
       "sources": [
         "multi_word_people_csv_name",
         "enwiki_title_parenthetical",
@@ -20,7 +326,11 @@
         "COUNTRY_CONTEXT[country]"
       ]
     },
-    "note": "Parameters locked from alias-table schema + people.csv before reading mentions.csv labels; not tuned on the evaluation set.",
+    "intervals": {
+      "hard_counts": "95% Wilson score",
+      "weighted_counts": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108"
+    },
+    "policy_R": "any table alias at weight 1; multi-QID folds -> prior pick",
     "prior": {
       "PRIOR_FLOOR": 2,
       "fractional_weight": "1 / max(ambiguity_global, n_qids, PRIOR_FLOOR)",
@@ -33,7 +343,8 @@
       "universe_qids": 1
     }
   },
-  "parameters_fixed_before_labels": true,
+  "parameters_fixed_before_labels_verified": false,
+  "parameters_sha256": "08f55cd3a0a03ad2fc90eb2cdf3697a7423215e6dcf4bf64ac67c011cf495f37",
   "policies": {
     "B": {
       "by_source": {
@@ -212,20 +523,22 @@
         "gdelt": {
           "gold_qid_mentions": 21,
           "precision": {
-            "high": null,
+            "high": 0.8668109658276218,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 7.012953367875648,
-            "low": null,
+            "low": 0.28672884464165266,
+            "n": 26,
             "n_eff": 12.018134715025898,
-            "note": "weighted; Wilson omitted",
             "p": 0.5835309333908174
           },
           "predictions": 26,
           "relative_recall": {
-            "high": null,
+            "high": 0.5457518841262364,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 7.012953367875648,
-            "low": null,
+            "low": 0.14320242581252943,
+            "n": 21,
             "n_eff": 21.0,
-            "note": "weighted; Wilson omitted",
             "p": 0.33395016037503084
           },
           "routes": {
@@ -240,20 +553,22 @@
         "hackernews": {
           "gold_qid_mentions": 109,
           "precision": {
-            "high": null,
+            "high": 0.8672551676205442,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 94.54976851851852,
-            "low": null,
+            "low": 0.7334888853800878,
+            "n": 153,
             "n_eff": 117.41238480267734,
-            "note": "weighted; Wilson omitted",
             "p": 0.8052793466159331
           },
           "predictions": 153,
           "relative_recall": {
-            "high": null,
+            "high": 0.9259331597222222,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 94.54976851851852,
-            "low": null,
+            "low": 0.804333700521971,
+            "n": 109,
             "n_eff": 109.0,
-            "note": "weighted; Wilson omitted",
             "p": 0.8674290689772342
           },
           "routes": {
@@ -268,20 +583,22 @@
         "wikipedia": {
           "gold_qid_mentions": 117,
           "precision": {
-            "high": null,
+            "high": 0.8518386233914995,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 94.0,
-            "low": null,
+            "low": 0.7074533128348609,
+            "n": 140,
             "n_eff": 120.13041010667209,
-            "note": "weighted; Wilson omitted",
             "p": 0.7824829692709024
           },
           "predictions": 140,
           "relative_recall": {
-            "high": null,
+            "high": 0.875,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 94.0,
-            "low": null,
+            "low": 0.7288135593220338,
+            "n": 117,
             "n_eff": 117.0,
-            "note": "weighted; Wilson omitted",
             "p": 0.8034188034188035
           },
           "routes": {
@@ -298,20 +615,22 @@
         "ambiguous": {
           "gold_qid_mentions": 104,
           "precision": {
-            "high": null,
+            "high": 0.5931437008791027,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 52.56272188639416,
-            "low": null,
+            "low": 0.4057322913405467,
+            "n": 175,
             "n_eff": 105.5609296243753,
-            "note": "weighted; Wilson omitted",
             "p": 0.49793727729977083
           },
           "predictions": 175,
           "relative_recall": {
-            "high": null,
+            "high": 0.6006694730682983,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 52.56272188639416,
-            "low": null,
+            "low": 0.4063766247394018,
+            "n": 104,
             "n_eff": 104.0,
-            "note": "weighted; Wilson omitted",
             "p": 0.5054107873691746
           },
           "routes": {
@@ -326,20 +645,22 @@
         "unambiguous": {
           "gold_qid_mentions": 143,
           "precision": {
-            "high": null,
+            "high": 1.0,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 143.0,
-            "low": null,
+            "low": 0.9791666666666666,
+            "n": 144,
             "n_eff": 144.0,
-            "note": "weighted; Wilson omitted",
             "p": 0.9930555555555556
           },
           "predictions": 144,
           "relative_recall": {
-            "high": null,
+            "high": 1.0,
+            "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
             "k_eff": 143.0,
-            "low": null,
+            "low": 1.0,
+            "n": 143,
             "n_eff": 143.0,
-            "note": "weighted; Wilson omitted",
             "p": 1.0
           },
           "routes": {
@@ -364,20 +685,22 @@
       "overall": {
         "gold_qid_mentions": 247,
         "precision": {
-          "high": null,
+          "high": 0.8310954475537162,
+          "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
           "k_eff": 195.56272188639417,
-          "low": null,
+          "low": 0.7326173092131866,
+          "n": 319,
           "n_eff": 249.56092962437518,
-          "note": "weighted; Wilson omitted",
           "p": 0.7836271574270218
         },
         "predictions": 319,
         "relative_recall": {
-          "high": null,
+          "high": 0.8400567903233545,
+          "interval": "95% percentile bootstrap over mentions, 2000 resamples, seed 20261108",
           "k_eff": 195.56272188639417,
-          "low": null,
+          "low": 0.7400974290661266,
+          "n": 247,
           "n_eff": 247.0,
-          "note": "weighted; Wilson omitted",
           "p": 0.7917519104712315
         },
         "routes": {
@@ -592,13 +915,13 @@
         "hackernews": {
           "gold_qid_mentions": 109,
           "precision": {
-            "high": 0.7186273490951536,
+            "high": 0.7061653033370472,
             "k": 97,
-            "low": 0.5673813792235438,
-            "n": 150,
-            "p": 0.6466666666666666
+            "low": 0.5552451700689189,
+            "n": 153,
+            "p": 0.6339869281045751
           },
-          "predictions": 150,
+          "predictions": 153,
           "relative_recall": {
             "high": 0.9358919605788925,
             "k": 97,
@@ -607,8 +930,8 @@
             "p": 0.8899082568807339
           },
           "routes": {
-            "none": 3,
-            "recall": 150
+            "recall": 150,
+            "recall_prior_pick": 3
           },
           "tp": 97,
           "tp_recall": 97,
@@ -617,13 +940,13 @@
         "wikipedia": {
           "gold_qid_mentions": 117,
           "precision": {
-            "high": 0.7578634712691418,
+            "high": 0.7437442846844748,
             "k": 94,
-            "low": 0.6042458140722459,
-            "n": 137,
-            "p": 0.6861313868613139
+            "low": 0.5899564466174406,
+            "n": 140,
+            "p": 0.6714285714285714
           },
-          "predictions": 137,
+          "predictions": 140,
           "relative_recall": {
             "high": 0.8652837242696096,
             "k": 94,
@@ -632,8 +955,8 @@
             "p": 0.8034188034188035
           },
           "routes": {
-            "none": 3,
-            "recall": 137
+            "recall": 137,
+            "recall_prior_pick": 3
           },
           "tp": 94,
           "tp_recall": 94,
@@ -644,13 +967,13 @@
         "ambiguous": {
           "gold_qid_mentions": 104,
           "precision": {
-            "high": 0.4597540156043767,
+            "high": 0.4450596788485682,
             "k": 65,
-            "low": 0.3146056764157039,
-            "n": 169,
-            "p": 0.38461538461538464
+            "low": 0.30332081247186515,
+            "n": 175,
+            "p": 0.37142857142857144
           },
-          "predictions": 169,
+          "predictions": 175,
           "relative_recall": {
             "high": 0.7120272803913829,
             "k": 65,
@@ -659,8 +982,8 @@
             "p": 0.625
           },
           "routes": {
-            "none": 6,
-            "recall": 169
+            "recall": 169,
+            "recall_prior_pick": 6
           },
           "tp": 65,
           "tp_recall": 65,
@@ -704,13 +1027,13 @@
       "overall": {
         "gold_qid_mentions": 247,
         "precision": {
-          "high": 0.7145688322479425,
+          "high": 0.7022184388701,
           "k": 208,
-          "low": 0.6105148874880197,
-          "n": 313,
-          "p": 0.6645367412140575
+          "low": 0.5982386348723207,
+          "n": 319,
+          "p": 0.6520376175548589
         },
-        "predictions": 313,
+        "predictions": 319,
         "relative_recall": {
           "high": 0.8822940984859521,
           "k": 208,
@@ -719,8 +1042,8 @@
           "p": 0.8421052631578947
         },
         "routes": {
-          "none": 6,
-          "recall": 313
+          "recall": 313,
+          "recall_prior_pick": 6
         },
         "tp": 208,
         "tp_recall": 208,

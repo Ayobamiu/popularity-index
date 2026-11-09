@@ -5,17 +5,22 @@ imported by ``popindex.index`` or any scoring path; production scores are
 unchanged.
 
 Policy parameters (uniqueness rule, context-term lexicon, fractional prior)
-were fixed from the alias-table schema and ``people.csv`` fields **before**
-reading ``data/v2/labels/mentions.csv`` labels. They are not tuned on that
-evaluation set.
+are built from the alias-table schema and ``people.csv`` fields only; no code
+path reads labels to choose them. The *order* is not verifiable from the repo:
+``mentions.csv`` (6da4b92, 2026-11-07) was committed before this module first
+appeared (afae9db, 2026-11-08). See ``parameter_provenance`` in the eval JSON.
+The parameter block is hashed (``parameters_sha256``) and a test pins the hash,
+so any later change to the parameters is visible and must be deliberate.
 """
 
 from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import json
 import math
+import random
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,7 +39,7 @@ Policy = Literal["R", "P", "B"]
 POLICIES: tuple[Policy, ...] = ("R", "P", "B")
 
 # ---------------------------------------------------------------------------
-# Fixed parameters (locked before looking at mention labels)
+# Fixed parameters (frozen since afae9db; hash pinned by tests)
 # ---------------------------------------------------------------------------
 
 # Uniqueness uses the committed alias table only:
@@ -137,6 +142,9 @@ COUNTRY_CONTEXT: dict[str, tuple[str, ...]] = {
 }
 
 WILSON_Z = 1.959963984540054  # ~95%
+# Percentile bootstrap over mentions for weighted (policy B soft-count) cells.
+BOOTSTRAP_RESAMPLES = 2000
+BOOTSTRAP_SEED = 20261108
 _PAREN_RE = re.compile(r"\(([^)]+)\)")
 _QID_RE = re.compile(r"^Q\d+$")
 
@@ -319,11 +327,13 @@ def resolve(
         return ResolveHit(None, 0.0, "none")
 
     if policy == "R":
-        # Recall-first: any table alias counts when it names exactly one QID.
-        # Multi-QID folds cannot return a single QID without context (R uses none).
+        # Recall-first: any table alias counts, at full weight, no context.
+        # Multi-QID folds still count: the mention goes to the fixed-prior pick
+        # (same rule as policy B: uniform prior, lex-smallest QID on ties).
         if len(cands) == 1:
             return ResolveHit(cands[0], 1.0, "recall")
-        return ResolveHit(None, 0.0, "none")
+        qid, _ = prior_qid_and_weight(index, alias)
+        return ResolveHit(qid, 1.0, "recall_prior_pick")
 
     # P and B share uniqueness + context.
     if index.is_unique(alias):
@@ -367,6 +377,60 @@ def wilson_interval(k: int, n: int, z: float = WILSON_Z) -> dict[str, float | No
         "n": n,
         "k": k,
     }
+
+
+BOOTSTRAP_NOTE = (
+    f"95% percentile bootstrap over mentions, {BOOTSTRAP_RESAMPLES} resamples, "
+    f"seed {BOOTSTRAP_SEED}"
+)
+
+
+def _percentile(sorted_vals: list[float], q: float) -> float:
+    """Linear-interpolated percentile of a sorted list (q in [0, 1])."""
+    pos = q * (len(sorted_vals) - 1)
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (pos - lo)
+
+
+def bootstrap_ratio_intervals(
+    contrib: list[tuple[float, float, float, float]],
+    *,
+    resamples: int = BOOTSTRAP_RESAMPLES,
+    seed: int = BOOTSTRAP_SEED,
+) -> dict[str, tuple[float | None, float | None]]:
+    """95% percentile bootstrap for weighted precision and relative recall.
+
+    Each row contributes (pred_w, correct_w, gold, correct_on_gold_w).
+    Precision = sum correct_w / sum pred_w; recall = sum correct_on_gold_w /
+    sum gold. Resamples whose denominator is zero are skipped.
+    """
+    n = len(contrib)
+    if n == 0:
+        return {"precision": (None, None), "recall": (None, None)}
+    rng = random.Random(seed)
+    precs: list[float] = []
+    recs: list[float] = []
+    for _ in range(resamples):
+        sp = sc = sg = sr = 0.0
+        for _j in range(n):
+            pw, cw, g, rw = contrib[rng.randrange(n)]
+            sp += pw
+            sc += cw
+            sg += g
+            sr += rw
+        if sp > 0:
+            precs.append(sc / sp)
+        if sg > 0:
+            recs.append(sr / sg)
+    out: dict[str, tuple[float | None, float | None]] = {}
+    for key, vals in (("precision", precs), ("recall", recs)):
+        if not vals:
+            out[key] = (None, None)
+        else:
+            vals.sort()
+            out[key] = (_percentile(vals, 0.025), _percentile(vals, 0.975))
+    return out
 
 
 def _is_qid(label: str) -> bool:
@@ -415,6 +479,9 @@ def evaluate_policy(
         # Weighted (policy B)
         w_tp = w_pred = 0.0
         w_gold = w_tp_recall = 0.0
+        # Per-row weighted contributions for the bootstrap:
+        # (pred weight, correct weight, gold indicator, correct-on-gold weight)
+        contrib: list[tuple[float, float, float, float]] = []
         routes: dict[str, int] = {}
         for r in subset:
             hit = resolve(r["alias"], r["mention_text"], policy, index)
@@ -424,10 +491,15 @@ def evaluate_policy(
             if gold_is_qid:
                 gold_n += 1
                 w_gold += 1.0
-            if hit.qid is None:
-                continue
-            w = hit.weight if weighted else 1.0
-            if w <= 0:
+            w = (hit.weight if weighted else 1.0) if hit.qid is not None else 0.0
+            is_correct = hit.qid is not None and hit.qid == label
+            contrib.append((
+                w,
+                w if is_correct else 0.0,
+                1.0 if gold_is_qid else 0.0,
+                w if (is_correct and gold_is_qid) else 0.0,
+            ))
+            if hit.qid is None or w <= 0:
                 continue
             pred_n += 1
             w_pred += w
@@ -438,28 +510,29 @@ def evaluate_policy(
                 if gold_is_qid:
                     tp_recall += 1
                     w_tp_recall += w
-            elif gold_is_qid and hit.qid == label:
-                pass  # unreachable
         if weighted:
-            # Wilson on rounded weighted counts is awkward; report rates + effective n.
+            # Soft counts: 95% percentile bootstrap over mentions (fixed seed).
             p_prec = (w_tp / w_pred) if w_pred else None
             p_rec = (w_tp_recall / w_gold) if w_gold else None
+            ci = bootstrap_ratio_intervals(contrib)
             return {
                 "precision": {
                     "p": p_prec,
-                    "low": None,
-                    "high": None,
+                    "low": ci["precision"][0],
+                    "high": ci["precision"][1],
+                    "n": pred_n,
                     "n_eff": w_pred,
                     "k_eff": w_tp,
-                    "note": "weighted; Wilson omitted",
+                    "interval": BOOTSTRAP_NOTE,
                 },
                 "relative_recall": {
                     "p": p_rec,
-                    "low": None,
-                    "high": None,
+                    "low": ci["recall"][0],
+                    "high": ci["recall"][1],
+                    "n": gold_n,
                     "n_eff": w_gold,
                     "k_eff": w_tp_recall,
-                    "note": "weighted; Wilson omitted",
+                    "interval": BOOTSTRAP_NOTE,
                 },
                 "tp": tp,
                 "predictions": pred_n,
@@ -498,6 +571,90 @@ def load_mentions(path: Path = DEFAULT_MENTIONS) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+PARAMETER_PROVENANCE: dict = {
+    "labels_first_committed": "6da4b92 2026-11-07T20:45:03-08:00 (data/v2/labels/mentions.csv)",
+    "resolver_first_committed": "afae9db 2026-11-08T17:20:20-08:00 (popindex/resolve.py)",
+    "order_verified": False,
+    "statement": (
+        "The labels already existed in the repo when these parameters were written, "
+        "and no earlier commit or document records the word lists or the prior, so "
+        "'fixed before looking at the labels' cannot be verified. What can be checked: "
+        "(1) no code path reads label_qid when building parameters (they come only from "
+        "people.csv field/country/name/enwiki_title and the alias table); "
+        "(2) the parameter block is unchanged since its first commit afae9db, and "
+        "parameters_sha256 is pinned by tests/v2/test_resolver.py, so any later change "
+        "after the results were seen fails a test. One later change is recorded: policy R "
+        "now counts multi-QID aliases via the prior pick (reviewer request: R must "
+        "count any alias), which does not touch the context lists or the prior."
+    ),
+    "from_research_doc": {
+        "uniqueness_rule": (
+            "research/v2/W3-names.md C2: an alias counts only if it names exactly one "
+            "entity; enwiki disambiguation pageprops flag. Implemented on the alias table "
+            "(ambiguity_global, enwiki_disambiguation, universe QID count)."
+        ),
+        "context_rule": (
+            "research/v2/W3-names.md C3: context term chosen by rule from occupation (P106), "
+            "band/team/party, country (P27), or the full name. The doc gives the rule, not "
+            "word lists."
+        ),
+        "prior_rule": (
+            "research/v2/W3-names.md C5: split ambiguous mentions by a fixed prior "
+            "'(e.g. pageview share among items sharing the alias)'. The doc gives no formula."
+        ),
+    },
+    "builder_choices_not_in_research_doc": [
+        "FIELD_CONTEXT word lists keyed by people.csv `field` (stand-in for P106 occupations; "
+        "band/team/party not used)",
+        "COUNTRY_CONTEXT demonym lists keyed by people.csv `country` (stand-in for P27)",
+        "enwiki title parenthetical (e.g. 'Drake (musician)' -> 'musician') as an extra term",
+        "uniform prior instead of pageview share; weight 1/max(ambiguity_global, n_qids, 2); "
+        "lex-smallest QID as the prior pick",
+        "missing ambiguity_global does not veto uniqueness",
+    ],
+}
+
+
+def policy_parameters() -> dict:
+    """Every parameter that affects R/P/B output, as plain JSON data."""
+    return {
+        "uniqueness": {
+            "universe_qids": 1,
+            "enwiki_disambiguation_must_be_false": True,
+            "ambiguity_global_max_when_present": GLOBAL_UNIQUE_MAX,
+            "missing_ambiguity_global": "does_not_veto",
+        },
+        "context_terms": {
+            "sources": [
+                "multi_word_people_csv_name",
+                "enwiki_title_parenthetical",
+                "FIELD_CONTEXT[field]",
+                "COUNTRY_CONTEXT[country]",
+            ],
+            "FIELD_CONTEXT": {k: list(v) for k, v in sorted(FIELD_CONTEXT.items())},
+            "COUNTRY_CONTEXT": {k: list(v) for k, v in sorted(COUNTRY_CONTEXT.items())},
+            "short_term_word_boundary_below_len": 4,
+            "min_term_len": 2,
+        },
+        "prior": {
+            "rule": "uniform over table QIDs for the folded alias; lex-smallest QID on ties",
+            "fractional_weight": "1 / max(ambiguity_global, n_qids, PRIOR_FLOOR)",
+            "PRIOR_FLOOR": PRIOR_FLOOR,
+        },
+        "policy_R": "any table alias at weight 1; multi-QID folds -> prior pick",
+        "intervals": {
+            "hard_counts": "95% Wilson score",
+            "weighted_counts": BOOTSTRAP_NOTE,
+        },
+    }
+
+
+def parameters_sha256(params: dict) -> str:
+    """SHA-256 of the canonical JSON of the parameter block."""
+    blob = json.dumps(params, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(blob.encode("ascii")).hexdigest()
+
+
 def run_eval(
     *,
     aliases_path: Path = DEFAULT_ALIASES,
@@ -507,35 +664,15 @@ def run_eval(
     """Evaluate R, P, B (plus B weighted) on the labelled sample."""
     index = load_alias_index(aliases_path, people_path)
     rows = load_mentions(mentions_path)
+    params = policy_parameters()
     results = {
-        "parameters_fixed_before_labels": True,
+        # Honest status: labels were committed before this module existed, and
+        # no earlier record of the parameters exists. Not claimed as verified.
+        "parameters_fixed_before_labels_verified": False,
+        "parameter_provenance": PARAMETER_PROVENANCE,
         "scoring_untouched": True,
-        "parameters": {
-            "uniqueness": {
-                "universe_qids": 1,
-                "enwiki_disambiguation_must_be_false": True,
-                "ambiguity_global_max_when_present": GLOBAL_UNIQUE_MAX,
-                "missing_ambiguity_global": "does_not_veto",
-            },
-            "context_terms": {
-                "sources": [
-                    "multi_word_people_csv_name",
-                    "enwiki_title_parenthetical",
-                    "FIELD_CONTEXT[field]",
-                    "COUNTRY_CONTEXT[country]",
-                ],
-                "field_keys": sorted(FIELD_CONTEXT),
-            },
-            "prior": {
-                "rule": "uniform over table QIDs for the folded alias; lex-smallest QID on ties",
-                "fractional_weight": "1 / max(ambiguity_global, n_qids, PRIOR_FLOOR)",
-                "PRIOR_FLOOR": PRIOR_FLOOR,
-            },
-            "note": (
-                "Parameters locked from alias-table schema + people.csv before "
-                "reading mentions.csv labels; not tuned on the evaluation set."
-            ),
-        },
+        "parameters": params,
+        "parameters_sha256": parameters_sha256(params),
         "n_mentions": len(rows),
         "policies": {},
     }
@@ -551,7 +688,12 @@ def _fmt_pct(cell: dict | None) -> str:
     p = cell["p"]
     low, high = cell.get("low"), cell.get("high")
     if low is None or high is None:
-        return f"{100 * p:.1f}% (n_eff={cell.get('n_eff', cell.get('n'))})"
+        return f"{100 * p:.1f}% (no interval, n={cell.get('n')})"
+    if "n_eff" in cell:
+        return (
+            f"{100 * p:.1f}% [{100 * low:.1f}, {100 * high:.1f}] "
+            f"(n={cell['n']}, n_eff={cell['n_eff']:.2f})"
+        )
     return f"{100 * p:.1f}% [{100 * low:.1f}, {100 * high:.1f}] (n={cell['n']}, k={cell['k']})"
 
 
@@ -562,13 +704,23 @@ def render_markdown(results: dict) -> str:
         "Research-only matching policies R / P / B on `data/v2/labels/mentions.csv`",
         "using `data/v2/aliases.csv.gz`. **Not wired into scoring.**",
         "",
-        "## Parameters (fixed before labels)",
+        "## Parameters and whether they were fixed before the labels",
         "",
-        results["parameters"]["note"],
+        "**Not verified.** " + results["parameter_provenance"]["statement"],
         "",
-        "```json",
-        json.dumps(results["parameters"], indent=2),
-        "```",
+        f"- Labels first committed: {results['parameter_provenance']['labels_first_committed']}",
+        f"- Resolver first committed: {results['parameter_provenance']['resolver_first_committed']}",
+        f"- `parameters_sha256`: `{results['parameters_sha256']}` (pinned by a test)",
+        "",
+        "Taken from research/v2/W3-names.md (rules only):",
+        "",
+        *[f"- {k}: {v}" for k, v in results["parameter_provenance"]["from_research_doc"].items()],
+        "",
+        "Builder choices that the research doc does not specify:",
+        "",
+        *[f"- {c}" for c in results["parameter_provenance"]["builder_choices_not_in_research_doc"]],
+        "",
+        "Full parameter block (including word lists) is in the JSON under `parameters`.",
         "",
         f"Mentions: **{results['n_mentions']}**. Disputed and `CANT_TELL` rows are",
         "held out of precision/recall and listed under each policy's `held_out`.",
@@ -582,7 +734,7 @@ def render_markdown(results: dict) -> str:
             f"Usable rows: {block['n_usable']} "
             f"(held out: disputed={held['disputed']}, CANT_TELL={held['cant_tell']}).",
             "",
-            "| slice | precision (95% Wilson) | relative recall (95% Wilson) |",
+            "| slice | precision (95% CI) | relative recall (95% CI) |",
             "|---|---|---|",
         ]
         overall = block["overall"]
@@ -597,7 +749,8 @@ def render_markdown(results: dict) -> str:
             lines.append(
                 f"| source={s} | {_fmt_pct(cell['precision'])} | {_fmt_pct(cell['relative_recall'])} |"
             )
-        lines += ["", f"Routes: `{overall.get('routes')}`", ""]
+        ci_kind = BOOTSTRAP_NOTE if overall.get("weighted") else "95% Wilson score interval"
+        lines += ["", f"Intervals: {ci_kind}.", "", f"Routes: `{overall.get('routes')}`", ""]
         if held["cant_tell_ids"] or held["disputed_ids"]:
             lines += [
                 "Held-out ids:",
@@ -610,10 +763,18 @@ def render_markdown(results: dict) -> str:
         "",
         "- Uniqueness is read from the alias table (`ambiguity_global`,",
         "  `enwiki_disambiguation`, universe QID count), not from the sampling stratum.",
-        "- Policy R returns a QID only when the folded alias maps to exactly one table QID.",
+        "- Policy R counts any table alias at weight 1 with no context. When the folded",
+        "  alias maps to several table QIDs, R returns the fixed-prior pick (lex-smallest",
+        "  QID, same rule as B); route `recall_prior_pick`.",
         "- Policy P requires uniqueness or exactly one context-term hit.",
         "- Policy B equals P, and otherwise returns the prior QID at fractional weight",
         "  (`B_weighted` soft-counts that weight; hard `B` treats prior hits as predictions).",
+        "- Weighted cells have no Wilson interval (counts are fractional); they use a",
+        f"  {BOOTSTRAP_NOTE}, resampling the mentions in each cell.",
+        "  A percentile bootstrap gives a zero-width interval when no resample contains",
+        "  an error (e.g. 100% recall on the unambiguous stratum). That means 'no errors",
+        "  observed', not certainty; the hard-count Wilson interval for the same slice",
+        "  under policy B is the more honest bound there.",
         "- Relative recall denominator = usable rows whose `label_qid` is a QID.",
         "- `popindex/index.py` and v1 scores were not modified (`scoring_untouched`).",
         "  Blob matches merge-base with `cortex/popularity-index-v2/main`. The tag",

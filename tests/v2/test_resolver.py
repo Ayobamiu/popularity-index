@@ -17,9 +17,12 @@ from popindex.resolve import (
     FoldInfo,
     PersonInfo,
     build_context_folds,
+    bootstrap_ratio_intervals,
     evaluate_policy,
     load_alias_index,
     load_mentions,
+    parameters_sha256,
+    policy_parameters,
     resolve,
     run_eval,
     wilson_interval,
@@ -75,9 +78,9 @@ def test_policy_r_recall_first():
     assert hit.qid == "Q2" and hit.route == "recall" and hit.weight == 1.0
     hit = resolve("Ada Unique", "hello", "R", idx)
     assert hit.qid == "Q1"
-    # Multi-QID fold: R cannot pick one QID without context.
+    # Multi-QID fold: any alias counts; R gives it to the fixed-prior pick.
     hit = resolve("Mike", "Mike scored twice", "R", idx)
-    assert hit.qid is None and hit.route == "none"
+    assert hit.qid == "Q3" and hit.route == "recall_prior_pick" and hit.weight == 1.0
     # Unknown alias.
     assert resolve("Nobody", "x", "R", idx).qid is None
 
@@ -174,7 +177,9 @@ def test_committed_eval_json_reproducible():
     assert RESULTS_JSON.is_file() and RESULTS_JSON.stat().st_size > 0
     committed = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
     fresh = run_eval()
-    assert fresh["parameters_fixed_before_labels"] is True
+    assert fresh["parameters_fixed_before_labels_verified"] is False
+    assert fresh["parameters_sha256"] == committed["parameters_sha256"]
+    assert fresh["parameters"] == committed["parameters"]
     assert fresh["scoring_untouched"] is True
     assert committed["scoring_untouched"] is True
     assert fresh["n_mentions"] == committed["n_mentions"] == len(load_mentions())
@@ -237,10 +242,26 @@ def test_resolver_not_wired_into_scoring():
     assert offenders == [], offenders
 
 
-def test_parameters_declared_fixed_before_labels():
+# Pinned hash of the policy parameter block (context word lists, prior,
+# uniqueness rule, R rule, interval methods). Changing any parameter after the
+# results were seen must fail here and be justified in the logbook.
+EXPECTED_PARAMETERS_SHA256 = "08f55cd3a0a03ad2fc90eb2cdf3697a7423215e6dcf4bf64ac67c011cf495f37"
+
+
+def test_parameters_hash_pinned():
+    assert parameters_sha256(policy_parameters()) == EXPECTED_PARAMETERS_SHA256
     committed = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
-    assert committed["parameters_fixed_before_labels"] is True
-    assert "not tuned" in committed["parameters"]["note"].lower()
+    assert committed["parameters_sha256"] == EXPECTED_PARAMETERS_SHA256
+
+
+def test_parameter_provenance_is_honest():
+    committed = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+    assert committed["parameters_fixed_before_labels_verified"] is False
+    prov = committed["parameter_provenance"]
+    assert prov["order_verified"] is False
+    assert "6da4b92" in prov["labels_first_committed"]
+    assert "afae9db" in prov["resolver_first_committed"]
+    assert prov["builder_choices_not_in_research_doc"]
     # Held-out honesty present for every policy block.
     for key, block in committed["policies"].items():
         assert "held_out" in block, key
@@ -256,3 +277,27 @@ def test_real_alias_table_loads():
     assert not idx.is_unique("Drake")  # high ambiguity_global / disambiguation
     hit = resolve("Taylor Swift", "Taylor Swift won", "P", idx)
     assert hit.qid == "Q26876"
+
+
+def test_weighted_cells_have_intervals():
+    committed = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+    block = committed["policies"]["B_weighted"]
+    cells = [block["overall"], *block["by_stratum"].values(), *block["by_source"].values()]
+    for cell in cells:
+        for metric in ("precision", "relative_recall"):
+            m = cell[metric]
+            if m["p"] is None:
+                continue
+            assert m["low"] is not None and m["high"] is not None
+            assert m["low"] <= m["p"] + 1e-9 and m["p"] - 1e-9 <= m["high"]
+            assert "bootstrap" in m["interval"]
+
+
+def test_bootstrap_deterministic_and_bounds():
+    contrib = [(1.0, 1.0, 1.0, 1.0)] * 8 + [(0.5, 0.0, 1.0, 0.0)] * 2
+    a = bootstrap_ratio_intervals(contrib, resamples=200)
+    b = bootstrap_ratio_intervals(contrib, resamples=200)
+    assert a == b
+    lo, hi = a["precision"]
+    assert 0.0 <= lo <= 8 / 9 <= hi <= 1.0
+    assert bootstrap_ratio_intervals([]) == {"precision": (None, None), "recall": (None, None)}
