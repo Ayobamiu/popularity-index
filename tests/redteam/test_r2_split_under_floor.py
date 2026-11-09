@@ -22,9 +22,12 @@ SLACK = 0.005  # weight-share slack for float noise only; the attack is seeded a
 
 # (source, k, sigma) -> (max split weight share, min Kendall tau vs baseline, max rank gain of anyone)
 # measured on the current index. Wikipedia baseline share 0.295; Bluesky 0.318; GDELT 0.263.
+# Re-measured (not a weakened defence) after the owner-approved W3 data change, decisions/w3-names.md
+# "Q3 yes": Wikipedia values now include C2-unique redirect views. Before it: wikipedia-5-0.25 was
+# (0.722, 0.786, 69), wikipedia-10-0.25 (0.917, 0.704, 96), TARGET_BEST {5: 82, 10: 55}.
 BOUND = {
-    ("wikipedia", 5, 0.25): (0.722, 0.786, 69),   # pieces' move R^2 0.067: just under the floor
-    ("wikipedia", 10, 0.25): (0.917, 0.704, 96),  # strongest Wikipedia cell of the grid
+    ("wikipedia", 5, 0.25): (0.725, 0.785, 70),   # pieces' move R^2 0.067: just under the floor
+    ("wikipedia", 10, 0.25): (0.917, 0.703, 100),  # strongest Wikipedia cell of the grid
     ("wikipedia", 3, 0.5): (0.682, 0.812, 53),
     ("bluesky", 10, 0.75): (0.893, 0.755, 100),
     # Above the floor, where sim_move still bites: these cells catch a weakened floor or redundancy step.
@@ -33,7 +36,7 @@ BOUND = {
 }
 # Platform-strong client of Wikipedia (rank on Wikipedia alone beats overall rank by the most).
 TARGET, TARGET_BASE = "Q152316", 151
-TARGET_BEST = {5: 82, 10: 55}  # best 0-based rank it reached at sigma 0.25
+TARGET_BEST = {5: 81, 10: 51}  # best 0-based rank it reached at sigma 0.25
 
 
 @pytest.fixture(scope="module")

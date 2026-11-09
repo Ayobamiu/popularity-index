@@ -22,7 +22,9 @@ Values written are exactly what the API returned (summed across languages);
 nothing is edited, smoothed or imputed beyond treating missing days as 0.
 
 Outputs:
-  data/snapshots/wikipedia.csv.gz        person_id,date,value (all 669 days x people)
+  data/snapshots/wikipedia.csv.gz        person_id,date,value (all 669 days x people);
+                                         W3: plus C2-unique redirect views from
+                                         data/snapshots/wikipedia_redirects.csv.gz when present
   data/snapshots/wikipedia.meta.json     provenance
 
 Raw responses are cached under data/raw/wikipedia/ so re-runs resume without
@@ -276,6 +278,14 @@ def refresh(limit: int | None = None, offline: bool = False) -> Path:
     # A limited (smoke-test) run must never overwrite the real snapshot.
     snap_path = SNAPSHOT_DIR / (
         "wikipedia.csv.gz" if limit is None else "wikipedia.smoke.csv.gz")
+    # W3 (owner answer Q3, decisions/w3-names.md): add views of redirects that
+    # pass the uniqueness rule C2 (built by scripts/refresh_wikipedia_redirects.py).
+    redirects: dict[tuple[str, str], int] = {}
+    redirects_path = SNAPSHOT_DIR / "wikipedia_redirects.csv.gz"
+    if limit is None and redirects_path.exists():
+        with gzip.open(redirects_path, "rt", newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                redirects[(row["person_id"], row["date"])] = int(row["value"])
     with gzip.open(snap_path, "wt", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["person_id", "date", "value"])
@@ -283,7 +293,8 @@ def refresh(limit: int | None = None, offline: bool = False) -> Path:
             pid = person["person_id"]
             per_day = totals.get(pid, {})
             for d in days:
-                w.writerow([pid, d.isoformat(), per_day.get(d.isoformat(), 0)])
+                key = d.isoformat()
+                w.writerow([pid, key, per_day.get(key, 0) + redirects.get((pid, key), 0)])
 
     n_langs_fetched = sum(
         1 for p in people
@@ -302,6 +313,11 @@ def refresh(limit: int | None = None, offline: bool = False) -> Path:
             f"{n_langs_fetched} article fetches, missing days recorded as 0. "
             f"Values are exactly what the API returned (summed); nothing edited. "
             f"User-Agent: {USER_AGENT}."
+            + (" W3 redirects: value = main-article views + views of Wikipedia redirects that "
+               "pass the W3 uniqueness rule C2 (owner answer Q3 'yes', decisions/w3-names.md); "
+               "the redirect part is data/snapshots/wikipedia_redirects.csv.gz (see its "
+               "meta.json), so main-article views alone = this file minus that one."
+               if redirects else "")
             + (f" Built offline from the raw cache; {len(excluded)} reference people "
                f"excluded because not all their editions were fetched before the "
                f"run's time budget ran out (re-run the script to add them): "

@@ -131,7 +131,7 @@ names a platform). Every plugin uses one uniform rule for everyone and stores co
 
 | Source | Route | Terms | Coverage |
 |---|---|---|---|
-| `wikipedia` | Wikimedia pageviews API (`scripts/refresh_wikipedia.py`) | https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use | 2025-01-01..2026-10-31 |
+| `wikipedia` | Wikimedia pageviews API (`scripts/refresh_wikipedia.py`); value = main-article views + views of redirects that pass the W3 uniqueness rule C2 (`scripts/refresh_wikipedia_redirects.py`, see "W3 name matching") | https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use | 2025-01-01..2026-10-31 |
 | `gdelt` | GDELT DOC 2.0 API (`scripts/refresh_gdelt.py`) | https://www.gdeltproject.org/about.html#termsofuse | 2025-01-01..2026-10-31 |
 | `hackernews` | Algolia HN search API (`scripts/refresh_hackernews.py`) | https://hn.algolia.com/api | 2025-01-01..2026-10-31 |
 | `bluesky` | `app.bsky.feed.searchPosts` (`scripts/refresh_bluesky.py`) | https://bsky.social/about/support/tos | 2025-01-01..2026-10-31 |
@@ -153,6 +153,46 @@ Located sources (W6 location lens only; discovered by `popindex.geo.geo_registry
 | `gdelt_geo` | GDELT DOC `timelinesourcecountry` (`scripts/refresh_gdelt_geo.py`); press attention by outlet country | https://www.gdeltproject.org/about.html#termsofuse | Filled when the DOC API is reachable; header-only snapshot until then |
 
 Country/region gates and labels (owner decision `decisions/W6-geo-fixes.md`, "Q1 a, Q2 a, Q3 c"; global index unaffected): not-published countries are dropped from any region (`RU,FR` = `FR`); a region with no Wikimedia reader rows in the window is refused as "press only" (presence-based, no threshold); each published country rank carries `n_people` and a DP-noise rank interval `rank_lo`..`rank_hi` (central 95% over 50 seeded re-draws of Gaussian noise at Wikimedia's 95% half-width for the country's risk tier). `gdelt_geo` still counts articles (press-geo hardening deferred, Q3 c).
+
+### W3 name matching (owner decision `decisions/w3-names.md`)
+
+Owner answer, verbatim: "Q1 P (precision-first), Q2 0.7, Q3 yes, Q4 yes." Only what that answer
+allows is built; the approved policy is reachable from code only through `popindex/names/policy.py`
+(policy P; policies R and B and any model-based linker L stay research-only in `popindex/resolve.py`,
+whose pinned parameters `parameters_sha256` are unchanged).
+
+* **Wikipedia redirect pageviews (Q3, changes scores).** A Wikipedia redirect's daily views count for
+  a person only if the redirect title passes P's uniqueness rule C2: in the committed alias table
+  (`data/v2/aliases.csv.gz`) its folded title maps to exactly one QID (that person), is not an enwiki
+  disambiguation title, and its global label-collision count, where known, is at most 1. Redirects
+  that fail C2 never count. The redirect list is the alias table's `kind=redirect` rows (main
+  namespace, no section fragment, the same top-10 language editions as v1). Views come from the same
+  pageviews endpoint and window as v1, one request per redirect. The `wikipedia` value is
+  main-article views + these redirect views per person and day; the redirect part is kept separately
+  in `data/snapshots/wikipedia_redirects.csv.gz` (raw cache `data/raw/wikipedia/redirects/`), so
+  v1's main-article views = `wikipedia.csv.gz` minus that file. Score impact (Spearman, top-50 rank
+  changes): `research/v2/results/w3-impact.md`. Tests: `tests/v2/test_w3_policy.py`.
+  Known limit: C2 is a title rule, so a unique redirect that names a product, song or relative
+  (e.g. "Taylor (fragrance)", "Andrea Finlay" for Taylor Swift) still counts; it cannot be retuned
+  without a new sealed evaluation (decision, "does not allow" 4). Its size is in the impact report.
+  `wikipedia_geo` (per-country views) is unchanged: main articles only.
+* **P on name-queried sources (Q1): approved, not yet applied.** P lets a name count only if it is
+  unique (C2) or a fixed context term in the same document proves the person (C3), counts verified
+  handles by stable ID, and counts each document once. Applying C3 needs each matched document's text;
+  the committed `gdelt`, `bluesky`, `hackernews`, `ccnews` and `mastodon` snapshots hold only daily
+  counts per person (`data/raw/*` caches hold counts and URLs, not texts), so P cannot be applied to
+  them offline without inventing a rule P does not contain (for example, dropping every count of the
+  13 people whose full name fails C2, such as "Ed Sheeran" or "Drake", which would also drop their real
+  mentions that P's context rule would keep). Those sources therefore still use v1's quoted-full-name
+  rule and their scores are unchanged by W3. Applying P there needs new pulls that keep document text
+  (or context-term queries) for those 13 names, and for GDELT a re-read of the GKG files with whole-name
+  matching inside `PERSONS` (the decision allows the GDELT fix only as part of P). That is later work.
+* **Recall floor 0.7 (Q2).** P's relative recall on people with shared names must be at least 0.7 on a
+  sealed test split; below it, an entity-linking model (L) may be researched and evaluated, not used for
+  scores without a new owner approval. On the current unsealed sample it is 0.50 [0.41, 0.59] (n=104,
+  `research/v2/results/w3-resolver-eval.md`), so this escalation is open. The floor is not used by
+  any scoring code.
+* **Labelling (Q4).** Unchanged: protocol B (`decisions/w3-labelling.md`).
 
 ## Validation
 
