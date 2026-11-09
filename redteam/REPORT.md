@@ -398,6 +398,14 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   `test_target_gain_does_not_exceed_measured_bound`,
   `test_control_one_noisy_piece_gains_no_votes`,
   `test_sparse_platform_cannot_be_split_this_way`.
+* **Re-measured after W3 (2026-11-08, owner answer "Q3 yes", `decisions/w3-names.md`).** Wikipedia
+  values now include C2-unique redirect views. Same attack, same seeds, new data:
+  - k = 5: (share 0.722 → 0.725, τ 0.786 → 0.785, max gain 69 → 70);
+  - k = 10: (τ 0.704 → 0.703, max gain 96 → 100);
+  - target Q152316's best rank: 82 → 81 at k = 5 and 55 → 51 at k = 10 (0-based).
+
+  The pins pass on the old snapshot and fail by exactly these amounts on the new one, so this is a
+  data change, not a weaker defence. The method is unchanged.
 * **Proposed fix / status.** One vote per operator (A), with 30-day `sim_level` (B) as defense in
   depth ([research/v2/redteam-fixes/rt-split-floor.md](../research/v2/redteam-fixes/rt-split-floor.md)).
   **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/split-floor.md`.
@@ -556,6 +564,15 @@ The Weeknd #36, Chopra #95. **Victim bound:** victim's GDELT at zero *and* clien
 Swift #42–#44, Musk #27–#29, Drake #73–#74. A plain zero-GDELT rank is not a bound, because the
 client's new GDELT counts lower everyone else's GDELT percentile too. Measured: Musk lands at
 #29 against #27 with his GDELT at zero alone.
+
+*Re-pin after W3 (2026-11-08, owner answer "Q3 yes", `decisions/w3-names.md`).* Wikipedia views
+now include C2-unique redirects. This moved some pinned ranks by 1 to 3 places: Lisa Wikipedia
+44 → 41, KSI 169 → 170, Enya overall 94 → 95, Trudeau at f = 10% 67 → 68. GDELT ranks and the
+leak sizes did not change. The joint victim bound is not a true bound either. Before the change,
+Musk under the Trudeau hijack tied it (rank0 26 = 26). Afterwards his attacked rank is still 26,
+the same as with his GDELT at zero, while the joint case shifted to 25 on a near-tie elsewhere.
+The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins live in
+`tests/redteam/test_r2_alias_hijack.py`.
 
 #### (a) Collision steal through v1's GDELT substring match
 

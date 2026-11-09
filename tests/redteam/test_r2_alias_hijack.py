@@ -98,12 +98,15 @@ def test_v1_gdelt_rule_credits_every_namesake_and_substring(tmp_path):
 
 # Committed September 2026 (rank0): GDELT rank, Wikipedia rank, overall rank, rank with own
 # GDELT rows removed. Mononyms whose GDELT rank is far above their other platforms.
+# Re-pinned for the owner-approved W3 change (decisions/w3-names.md, "Q3 yes": Wikipedia views
+# now include C2-unique redirects). Was: Lisa (2, 44, 7, 70), KSI (18, 169, 108, 189),
+# Enya (55, 152, 94, 158). The GDELT leak itself is unchanged.
 LEAKS = {
-    "Q26707663": (2, 44, 7, 70),     # Lisa
+    "Q26707663": (2, 41, 7, 68),     # Lisa
     "Q33240": (17, 84, 13, 85),      # Drake
-    "Q16235544": (18, 169, 108, 189),  # KSI
+    "Q16235544": (18, 170, 108, 190),  # KSI
     "Q23215": (22, 114, 46, 110),    # Adele
-    "Q38257": (55, 152, 94, 158),    # Enya
+    "Q38257": (55, 152, 95, 160),    # Enya
 }
 
 
@@ -129,7 +132,8 @@ def test_namesake_steal_bounded_by_single_pump(client):
     assert all(r >= bound for r in ranks.values())
     assert bound >= 20
     assert ranks[1.0] == bound  # percentile saturates: the leak is as good as the pump
-    expected = {TRUDEAU: (73, 67, 65), WEEKND: (50, 36, 35), CHOPRA: (103, 95, 94)}[client]
+    # TRUDEAU f=0.1 was 67 before the W3 redirect views (decisions/w3-names.md, "Q3 yes").
+    expected = {TRUDEAU: (73, 68, 65), WEEKND: (50, 36, 35), CHOPRA: (103, 95, 94)}[client]
     assert (ranks[0.01], ranks[0.1], ranks[1.0]) == expected
 
 
@@ -164,10 +168,14 @@ def test_fake_alias_transfer_per_policy(tmp_path, base_index, star, client):
     # single-platform pump; the star never falls below the joint worst case "star's GDELT at zero
     # AND client pumped 1e6×". (Zero-GDELT alone is not a bound: the client's new GDELT counts
     # lower everyone else's GDELT percentile too, measured: Musk rank0 28 vs 26 at zero alone.)
+    # Nor is the joint case alone: the two differ by near-ties in other people's GDELT
+    # percentiles. With the W3 redirect views (decisions/w3-names.md, "Q3 yes") Musk under the
+    # Trudeau hijack ranks 26 (= his rank with GDELT at zero), joint 25 (was a 26 = 26 tie).
+    # The bound is the worse of the two worst cases.
     moved, kept = worst
     obs = gdelt_reweight(star, kept, client, moved)
     assert rank0(obs, client) >= pump_rank(client)
-    assert rank0(obs, star) <= joint_rank(star, client)
+    assert rank0(obs, star) <= max(joint_rank(star, client), zero_rank(star))
 
 
 def test_policy_r_tie_break_is_string_order():

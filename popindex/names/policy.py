@@ -10,7 +10,8 @@ What is wired into scores today:
 * **Wikipedia redirect pageviews (owner Q3: yes)** — a redirect's views count
   for a person only if the redirect title passes P's uniqueness rule (C2).
   ``counted_redirects()`` selects them; ``scripts/refresh_wikipedia_redirects.py``
-  fetches their views; ``popindex/sources/wikipedia.py`` adds them.
+  fetches their views; ``scripts/refresh_wikipedia.py`` adds them to the
+  ``wikipedia`` snapshot that ``popindex/sources/wikipedia.py`` serves.
 
 What is not wired yet (see METHOD.md, "W3 name matching"): P's context rule for
 name-queried sources (Bluesky, Hacker News, GDELT, CC-News, Mastodon) needs the

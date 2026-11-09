@@ -11,5 +11,5 @@
   },
   "people": 210,
   "people_missing_from_cache": [],
-  "notes": "Daily pageviews (agent=user, all-access) of Wikipedia redirects whose title passes the W3 uniqueness rule C2 (popindex.resolve.AliasIndex.is_unique, parameters pinned), summed per person; only nonzero days are written (absent = 0). Redirect list = kind=redirect rows of data/v2/aliases.csv.gz (main namespace, no fragment, v1 top-10 languages). Values are exactly what the API returned. Added to the main-article Wikipedia snapshot by popindex/sources/wikipedia.py. User-Agent: popindex/0.2 (+https://github.com/ayobamiu; W3 redirect pageviews)"
+  "notes": "Daily pageviews (agent=user, all-access) of Wikipedia redirects whose title passes the W3 uniqueness rule C2 (popindex.resolve.AliasIndex.is_unique, parameters pinned), summed per person; only nonzero days are written (absent = 0). Redirect list = kind=redirect rows of data/v2/aliases.csv.gz (main namespace, no fragment, v1 top-10 languages). Values are exactly what the API returned. Added to the main-article Wikipedia snapshot by scripts/refresh_wikipedia.py. User-Agent: popindex/0.2 (+https://github.com/ayobamiu; W3 redirect pageviews)"
 }

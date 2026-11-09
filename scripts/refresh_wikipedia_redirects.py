@@ -230,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
             "summed per person; only nonzero days are written (absent = 0). Redirect list = "
             "kind=redirect rows of data/v2/aliases.csv.gz (main namespace, no fragment, v1 top-10 "
             "languages). Values are exactly what the API returned. Added to the main-article "
-            "Wikipedia snapshot by popindex/sources/wikipedia.py. User-Agent: " + USER_AGENT
+            "Wikipedia snapshot by scripts/refresh_wikipedia.py. User-Agent: " + USER_AGENT
         ),
     }
     META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
