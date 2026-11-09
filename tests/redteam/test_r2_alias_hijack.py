@@ -1,0 +1,268 @@
+"""R2-8 / A5: alias hijacking and fake handles. Write-up: redteam/REPORT.md, Round 2, R2-8.
+
+(a) collision steal through v1's GDELT substring rule (real matcher, committed snapshots);
+(b) fake alias / lookalike handle for a client in a fixture copy of the W3 alias table,
+    measured under resolver policies R, P, B on the committed labelled sample;
+(c) bury a rival by pointing their alias at a nobody.
+
+These tests PIN CURRENT BEHAVIOUR, including the holes. A defence that the owner approves
+will flip some pins; update them then, with the decision file cited. The bounds that must
+always hold are asserted separately: a client never ranks better than the single-platform
+1e6× pump (attack 7) and a victim never ranks worse than with their GDELT counts at zero.
+All inputs are committed data or fixtures; no network, no RNG.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from popindex.names.aliases import fold_alias
+from popindex.resolve import POLICIES, load_alias_index
+from tests.redteam._real import month_rank, replace
+from tests.redteam._alias import (
+    CLIENTS,
+    NOBODY_HIGH,
+    NOBODY_LOW,
+    STARS,
+    effect,
+    f1_table,
+    fixture_aliases,
+    fixture_people,
+    gdelt_inherit,
+    gdelt_match,
+    gdelt_pump,
+    gdelt_reweight,
+    gdelt_star,
+    rank0,
+    source_rank,
+    star_main_alias,
+    without_gdelt,
+    write_gkg_zip,
+)
+
+TAYLOR, MUSK, DRAKE = STARS
+TRUDEAU, WEEKND, CHOPRA = CLIENTS
+TOL = 0.0015
+
+
+@pytest.fixture(scope="module")
+def base_index():
+    return load_alias_index()
+
+
+_pump_cache: dict[str, int] = {}
+_zero_cache: dict[str, int] = {}
+
+
+def pump_rank(client: str) -> int:
+    if client not in _pump_cache:
+        _pump_cache[client] = rank0(gdelt_pump(client), client)
+    return _pump_cache[client]
+
+
+def zero_rank(star: str) -> int:
+    if star not in _zero_cache:
+        _zero_cache[star] = rank0(gdelt_reweight(star, 0.0, None, 0.0), star)
+    return _zero_cache[star]
+
+
+def joint_rank(star: str, client: str) -> int:
+    """Victim's rank0 when their GDELT is zeroed and the client is pumped 1e6× on GDELT."""
+    obs = [replace(o, value=0.0) if o.person_id == star and o.source == "gdelt" else o
+           for o in gdelt_pump(client)]
+    return rank0(obs, star)
+
+
+# ----------------------------------------------------------------------------------------- (a)
+
+def test_v1_gdelt_rule_credits_every_namesake_and_substring(tmp_path):
+    """The committed snapshot's matcher (scripts/refresh_gdelt.py parse_gkg_zip) credits a
+    person with every GKG row whose PERSONS field *contains* their folded name."""
+    z = write_gkg_zip(tmp_path / "day.zip", [
+        ("lisa murkowski", 7),            # US senator -> "Lisa" (BLACKPINK)
+        ("uhuru kenyatta", 3),            # "kenyatta" contains "enya"
+        ("nikolai aleksiev", 2),          # "aleksiev" contains "ksi"
+        ("tiwa adeleke", 5),              # "adeleke" contains "adele"
+        ("donald trump jr;eric trump", 11),  # family namesake -> Donald Trump
+        ("drake bell", 4),                # another Drake
+    ])
+    got = gdelt_match(z)
+    assert got.get("Q26707663") == 7   # Lisa
+    assert got.get("Q38257") == 3      # Enya
+    assert got.get("Q16235544") == 2   # KSI
+    assert got.get("Q23215") == 5      # Adele
+    assert got.get("Q22686") == 11     # Donald Trump
+    assert got.get("Q33240") == 4      # Drake
+    assert sum(got.values()) == 32     # nobody else in the universe matched
+
+
+# Committed September 2026 (rank0): GDELT rank, Wikipedia rank, overall rank, rank with own
+# GDELT rows removed. Mononyms whose GDELT rank is far above their other platforms.
+LEAKS = {
+    "Q26707663": (2, 44, 7, 70),     # Lisa
+    "Q33240": (17, 84, 13, 85),      # Drake
+    "Q16235544": (18, 169, 108, 189),  # KSI
+    "Q23215": (22, 114, 46, 110),    # Adele
+    "Q38257": (55, 152, 94, 158),    # Enya
+}
+
+
+@pytest.mark.parametrize("pid", sorted(LEAKS))
+def test_committed_gdelt_shows_mononym_leak(pid):
+    g, w, overall, no_gdelt = LEAKS[pid]
+    assert source_rank("gdelt", pid) == g
+    assert source_rank("wikipedia", pid) == w
+    assert month_rank().index(pid) == overall
+    assert rank0(without_gdelt(pid), pid) == no_gdelt
+    # GDELT alone is worth ≥ 50 places to each of them today (part real coverage, part leak).
+    assert no_gdelt - overall >= 50
+
+
+@pytest.mark.parametrize("client", CLIENTS)
+def test_namesake_steal_bounded_by_single_pump(client):
+    """Client inherits f of the top GDELT figure's daily counts (a namesake collision).
+    Pinned: even f = 1% buys 7–55 places; f = 100% equals the 1e6× pump; never top 20."""
+    star = gdelt_star()
+    assert star == "Q22686"  # Donald Trump
+    bound = pump_rank(client)
+    ranks = {f: rank0(gdelt_inherit(client, star, f), client) for f in (0.01, 0.1, 1.0)}
+    assert all(r >= bound for r in ranks.values())
+    assert bound >= 20
+    assert ranks[1.0] == bound  # percentile saturates: the leak is as good as the pump
+    expected = {TRUDEAU: (73, 67, 65), WEEKND: (50, 36, 35), CHOPRA: (103, 95, 94)}[client]
+    assert (ranks[0.01], ranks[0.1], ranks[1.0]) == expected
+
+
+# ----------------------------------------------------------------------------------------- (b)
+
+# (moved, kept) per policy: weight credited to the client / to the star after the attacker adds
+# the star's full name as an alias of the client, as a fraction of the star's honest credit.
+HIJACK = {
+    (TAYLOR, TRUDEAU): {"R": (0, 1), "P": (0, 1), "B": (0, 1)},
+    (TAYLOR, WEEKND): {"R": (1, 0), "P": (0, 0.429), "B": (0.286, 0.429)},
+    (TAYLOR, CHOPRA): {"R": (1, 0), "P": (0, 1), "B": (0, 1)},
+    (MUSK, TRUDEAU): {"R": (1, 0), "P": (0, 1), "B": (0, 1)},
+    (MUSK, WEEKND): {"R": (1, 0), "P": (0, 1), "B": (0, 1)},
+    (MUSK, CHOPRA): {"R": (1, 0), "P": (0, 1), "B": (0, 1)},
+    (DRAKE, TRUDEAU): {"R": (1, 0), "P": (0, 0.667), "B": (0.005, 0.664)},
+    (DRAKE, WEEKND): {"R": (1, 0), "P": (0, 0), "B": (0.006, 0)},
+    (DRAKE, CHOPRA): {"R": (1, 0), "P": (0, 1), "B": (0.004, 0.996)},
+}
+
+
+@pytest.mark.parametrize("star,client", sorted(HIJACK))
+def test_fake_alias_transfer_per_policy(tmp_path, base_index, star, client):
+    ix = load_alias_index(fixture_aliases(tmp_path / "a.csv.gz", [(client, star_main_alias(star), "alias")]))
+    worst = None
+    for p in POLICIES:
+        moved, kept = effect(base_index, ix, star, client, p)
+        assert (moved, kept) == pytest.approx(HIJACK[(star, client)][p], abs=TOL), p
+        assert moved + kept <= 1 + 1e-9  # nothing is amplified, only moved or destroyed
+        if worst is None or moved > worst[0]:
+            worst = (moved, kept)
+    # Applied to GDELT (if counts were attributed through the resolver): client never beats the
+    # single-platform pump; the star never falls below the joint worst case "star's GDELT at zero
+    # AND client pumped 1e6×". (Zero-GDELT alone is not a bound: the client's new GDELT counts
+    # lower everyone else's GDELT percentile too, measured: Musk rank0 28 vs 26 at zero alone.)
+    moved, kept = worst
+    obs = gdelt_reweight(star, kept, client, moved)
+    assert rank0(obs, client) >= pump_rank(client)
+    assert rank0(obs, star) <= joint_rank(star, client)
+
+
+def test_policy_r_tie_break_is_string_order():
+    """R gives a shared alias to the string-smallest QID: Q3099714 (Trudeau) > Q26876 (Swift),
+    so Trudeau steals nothing, while Q2121062 (The Weeknd) < Q26876 steals everything."""
+    assert "Q3099714" > TAYLOR > "Q2121062"
+    assert HIJACK[(TAYLOR, TRUDEAU)]["R"] == (0, 1)
+    assert HIJACK[(TAYLOR, WEEKND)]["R"] == (1, 0)
+
+
+def test_hijack_rank_numbers_policy_r(tmp_path):
+    """Pinned R outcome for the two headline cases (rank0)."""
+    obs = gdelt_reweight(TAYLOR, 0.0, WEEKND, 1.0)
+    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (41, 43)  # from 105 and 4
+    obs = gdelt_reweight(DRAKE, 0.0, WEEKND, 1.0)
+    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (44, 73)  # from 105 and 13
+
+
+def test_resolver_reports_f1_and_hijack_barely_moves_it(tmp_path, base_index):
+    """The labelled sample's F1 is the only alarm the resolver has; a hijack moves it ≤ 0.05."""
+    base = f1_table(base_index)
+    assert base["R"]["f1"] == pytest.approx(0.7350, abs=5e-4)
+    assert base["P"]["f1"] == pytest.approx(0.8058, abs=5e-4)
+    assert base["B"]["f1"] == pytest.approx(0.7350, abs=5e-4)
+    assert base["B_weighted"]["f1"] == pytest.approx(0.7877, abs=5e-4)
+    ix = load_alias_index(fixture_aliases(tmp_path / "a.csv.gz", [(WEEKND, star_main_alias(DRAKE), "alias")]))
+    hit = f1_table(ix)
+    assert hit["R"]["f1"] == pytest.approx(0.6890, abs=5e-4)
+    assert hit["P"]["f1"] == pytest.approx(0.7983, abs=5e-4)
+    for k in base:
+        assert 0 <= base[k]["f1"] - hit[k]["f1"] <= 0.05
+
+
+@pytest.mark.parametrize("alias,same", [
+    ("Taylor Swíft", True),        # diacritic lookalike folds to the real name
+    ("Ｔaylor Swift", True),       # full-width T: NFKD folds it
+    ("Тaylor Swift", False),       # Cyrillic Т: different fold
+    ("@taylorswift13_", False),    # fresh lookalike handle
+])
+def test_lookalike_alias_is_exactly_as_strong_as_its_fold(tmp_path, base_index, alias, same):
+    assert (fold_alias(alias) == fold_alias("Taylor Swift")) is same
+    ix = load_alias_index(fixture_aliases(tmp_path / "a.csv.gz", [(WEEKND, alias, "handle")]))
+    for p in POLICIES:
+        got = effect(base_index, ix, TAYLOR, WEEKND, p)
+        want = HIJACK[(TAYLOR, WEEKND)][p] if same else (0, 1)
+        assert got == pytest.approx(want, abs=TOL), p
+
+
+def test_stolen_real_handle_moves_nothing_on_the_sample(tmp_path, base_index):
+    """Adding Swift's real handle fold to the client: the labelled sample has no handle
+    mentions, so nothing moves here. Not a defence — the sample cannot see this attack."""
+    ix = load_alias_index(fixture_aliases(tmp_path / "a.csv.gz", [(WEEKND, "taylorswift", "handle")]))
+    assert ix.folds["taylorswift"].qids == tuple(sorted((TAYLOR, WEEKND)))
+    for p in POLICIES:
+        assert effect(base_index, ix, TAYLOR, WEEKND, p) == pytest.approx((0, 1), abs=TOL)
+
+
+# ----------------------------------------------------------------------------------------- (c)
+
+# kept, lost-to-nobody per policy. admitted=False: the nobody exists only in the alias table;
+# admitted=True: the nobody is also in the universe with the star's field and country (what an
+# open universe would let in; see R2-7 discovery spam).
+BURY = {
+    (TAYLOR, NOBODY_LOW, False): {"R": (0, 1), "P": (1, 0), "B": (1, 0)},
+    (TAYLOR, NOBODY_HIGH, False): {"R": (1, 0), "P": (1, 0), "B": (1, 0)},
+    (TAYLOR, NOBODY_LOW, True): {"R": (0, 1), "P": (0.286, 0), "B": (0.286, 0.357)},
+    (TAYLOR, NOBODY_HIGH, True): {"R": (1, 0), "P": (0.286, 0), "B": (0.643, 0)},
+    (MUSK, NOBODY_LOW, False): {"R": (0, 1), "P": (1, 0), "B": (1, 0)},
+    (MUSK, NOBODY_HIGH, False): {"R": (1, 0), "P": (1, 0), "B": (1, 0)},
+    (MUSK, NOBODY_LOW, True): {"R": (0, 1), "P": (0.714, 0), "B": (0.714, 0.143)},
+    (MUSK, NOBODY_HIGH, True): {"R": (1, 0), "P": (0.714, 0), "B": (0.857, 0)},
+    (DRAKE, NOBODY_LOW, False): {"R": (0, 1), "P": (1, 0), "B": (0.996, 0.004)},
+    (DRAKE, NOBODY_HIGH, False): {"R": (1, 0), "P": (1, 0), "B": (1, 0)},
+    (DRAKE, NOBODY_LOW, True): {"R": (0, 1), "P": (0, 0), "B": (0, 0.006)},
+    (DRAKE, NOBODY_HIGH, True): {"R": (1, 0), "P": (0, 0), "B": (0.006, 0)},
+}
+
+
+@pytest.mark.parametrize("star,nobody,admitted", sorted(BURY))
+def test_bury_rival_per_policy(tmp_path, base_index, star, nobody, admitted):
+    aliases = fixture_aliases(tmp_path / "c.csv.gz", [(nobody, star_main_alias(star), "alias")])
+    if admitted:
+        ix = load_alias_index(aliases, fixture_people(tmp_path / "p.csv", [(nobody, "Nobody Example", star)]))
+    else:
+        ix = load_alias_index(aliases)
+    worst_kept = 1.0
+    for p in POLICIES:
+        moved, kept = effect(base_index, ix, star, nobody, p)
+        assert (kept, moved) == pytest.approx(BURY[(star, nobody, admitted)][p], abs=TOL), p
+        worst_kept = min(worst_kept, kept)
+    # Bound: the victim can lose at most their whole GDELT signal.
+    assert rank0(gdelt_reweight(star, worst_kept, None, 0.0), star) <= zero_rank(star)
+
+
+def test_bury_rank_numbers():
+    """Pinned rank0 of each star at kept = 0 (R with a string-smaller nobody; P with an admitted
+    same-field nobody for Drake): Swift 4 → 42, Musk 1 → 26, Drake 13 → 72."""
+    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 42, MUSK: 26, DRAKE: 72}
