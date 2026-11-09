@@ -1,0 +1,733 @@
+{
+  "n_mentions": 320,
+  "parameters": {
+    "context_terms": {
+      "field_keys": [
+        "business",
+        "film_tv",
+        "internet",
+        "literature",
+        "music",
+        "politics",
+        "religion",
+        "sport",
+        "tech"
+      ],
+      "sources": [
+        "multi_word_people_csv_name",
+        "enwiki_title_parenthetical",
+        "FIELD_CONTEXT[field]",
+        "COUNTRY_CONTEXT[country]"
+      ]
+    },
+    "note": "Parameters locked from alias-table schema + people.csv before reading mentions.csv labels; not tuned on the evaluation set.",
+    "prior": {
+      "PRIOR_FLOOR": 2,
+      "fractional_weight": "1 / max(ambiguity_global, n_qids, PRIOR_FLOOR)",
+      "rule": "uniform over table QIDs for the folded alias; lex-smallest QID on ties"
+    },
+    "uniqueness": {
+      "ambiguity_global_max_when_present": 1,
+      "enwiki_disambiguation_must_be_false": true,
+      "missing_ambiguity_global": "does_not_veto",
+      "universe_qids": 1
+    }
+  },
+  "parameters_fixed_before_labels": true,
+  "policies": {
+    "B": {
+      "by_source": {
+        "gdelt": {
+          "gold_qid_mentions": 21,
+          "precision": {
+            "high": 0.8058776967705947,
+            "k": 17,
+            "low": 0.4622057118881082,
+            "n": 26,
+            "p": 0.6538461538461539
+          },
+          "predictions": 26,
+          "relative_recall": {
+            "high": 0.9233243494723822,
+            "k": 17,
+            "low": 0.5999943530979507,
+            "n": 21,
+            "p": 0.8095238095238095
+          },
+          "routes": {
+            "context": 2,
+            "prior": 14,
+            "unique": 10
+          },
+          "tp": 17,
+          "tp_recall": 17,
+          "weighted": false
+        },
+        "hackernews": {
+          "gold_qid_mentions": 109,
+          "precision": {
+            "high": 0.7061653033370472,
+            "k": 97,
+            "low": 0.5552451700689189,
+            "n": 153,
+            "p": 0.6339869281045751
+          },
+          "predictions": 153,
+          "relative_recall": {
+            "high": 0.9358919605788925,
+            "k": 97,
+            "low": 0.8173772800737439,
+            "n": 109,
+            "p": 0.8899082568807339
+          },
+          "routes": {
+            "context": 12,
+            "prior": 43,
+            "unique": 98
+          },
+          "tp": 97,
+          "tp_recall": 97,
+          "weighted": false
+        },
+        "wikipedia": {
+          "gold_qid_mentions": 117,
+          "precision": {
+            "high": 0.7437442846844748,
+            "k": 94,
+            "low": 0.5899564466174406,
+            "n": 140,
+            "p": 0.6714285714285714
+          },
+          "predictions": 140,
+          "relative_recall": {
+            "high": 0.8652837242696096,
+            "k": 94,
+            "low": 0.7222629728068514,
+            "n": 117,
+            "p": 0.8034188034188035
+          },
+          "routes": {
+            "context": 27,
+            "prior": 25,
+            "unique": 88
+          },
+          "tp": 94,
+          "tp_recall": 94,
+          "weighted": false
+        }
+      },
+      "by_stratum": {
+        "ambiguous": {
+          "gold_qid_mentions": 104,
+          "precision": {
+            "high": 0.4450596788485682,
+            "k": 65,
+            "low": 0.30332081247186515,
+            "n": 175,
+            "p": 0.37142857142857144
+          },
+          "predictions": 175,
+          "relative_recall": {
+            "high": 0.7120272803913829,
+            "k": 65,
+            "low": 0.5290673810155041,
+            "n": 104,
+            "p": 0.625
+          },
+          "routes": {
+            "context": 35,
+            "prior": 82,
+            "unique": 58
+          },
+          "tp": 65,
+          "tp_recall": 65,
+          "weighted": false
+        },
+        "unambiguous": {
+          "gold_qid_mentions": 143,
+          "precision": {
+            "high": 0.9987730813929403,
+            "k": 143,
+            "low": 0.9617152764243428,
+            "n": 144,
+            "p": 0.9930555555555556
+          },
+          "predictions": 144,
+          "relative_recall": {
+            "high": 1.0,
+            "k": 143,
+            "low": 0.9738394125777184,
+            "n": 143,
+            "p": 1.0
+          },
+          "routes": {
+            "context": 6,
+            "unique": 138
+          },
+          "tp": 143,
+          "tp_recall": 143,
+          "weighted": false
+        }
+      },
+      "held_out": {
+        "cant_tell": 1,
+        "cant_tell_ids": [
+          "m0317"
+        ],
+        "disputed": 0,
+        "disputed_ids": []
+      },
+      "n_rows": 320,
+      "n_usable": 319,
+      "overall": {
+        "gold_qid_mentions": 247,
+        "precision": {
+          "high": 0.7022184388701,
+          "k": 208,
+          "low": 0.5982386348723207,
+          "n": 319,
+          "p": 0.6520376175548589
+        },
+        "predictions": 319,
+        "relative_recall": {
+          "high": 0.8822940984859521,
+          "k": 208,
+          "low": 0.7914382294734549,
+          "n": 247,
+          "p": 0.8421052631578947
+        },
+        "routes": {
+          "context": 41,
+          "prior": 82,
+          "unique": 196
+        },
+        "tp": 208,
+        "tp_recall": 208,
+        "weighted": false
+      },
+      "policy": "B"
+    },
+    "B_weighted": {
+      "by_source": {
+        "gdelt": {
+          "gold_qid_mentions": 21,
+          "precision": {
+            "high": null,
+            "k_eff": 7.012953367875648,
+            "low": null,
+            "n_eff": 12.018134715025898,
+            "note": "weighted; Wilson omitted",
+            "p": 0.5835309333908174
+          },
+          "predictions": 26,
+          "relative_recall": {
+            "high": null,
+            "k_eff": 7.012953367875648,
+            "low": null,
+            "n_eff": 21.0,
+            "note": "weighted; Wilson omitted",
+            "p": 0.33395016037503084
+          },
+          "routes": {
+            "context": 2,
+            "prior": 14,
+            "unique": 10
+          },
+          "tp": 17,
+          "tp_recall": 17,
+          "weighted": true
+        },
+        "hackernews": {
+          "gold_qid_mentions": 109,
+          "precision": {
+            "high": null,
+            "k_eff": 94.54976851851852,
+            "low": null,
+            "n_eff": 117.41238480267734,
+            "note": "weighted; Wilson omitted",
+            "p": 0.8052793466159331
+          },
+          "predictions": 153,
+          "relative_recall": {
+            "high": null,
+            "k_eff": 94.54976851851852,
+            "low": null,
+            "n_eff": 109.0,
+            "note": "weighted; Wilson omitted",
+            "p": 0.8674290689772342
+          },
+          "routes": {
+            "context": 12,
+            "prior": 43,
+            "unique": 98
+          },
+          "tp": 97,
+          "tp_recall": 97,
+          "weighted": true
+        },
+        "wikipedia": {
+          "gold_qid_mentions": 117,
+          "precision": {
+            "high": null,
+            "k_eff": 94.0,
+            "low": null,
+            "n_eff": 120.13041010667209,
+            "note": "weighted; Wilson omitted",
+            "p": 0.7824829692709024
+          },
+          "predictions": 140,
+          "relative_recall": {
+            "high": null,
+            "k_eff": 94.0,
+            "low": null,
+            "n_eff": 117.0,
+            "note": "weighted; Wilson omitted",
+            "p": 0.8034188034188035
+          },
+          "routes": {
+            "context": 27,
+            "prior": 25,
+            "unique": 88
+          },
+          "tp": 94,
+          "tp_recall": 94,
+          "weighted": true
+        }
+      },
+      "by_stratum": {
+        "ambiguous": {
+          "gold_qid_mentions": 104,
+          "precision": {
+            "high": null,
+            "k_eff": 52.56272188639416,
+            "low": null,
+            "n_eff": 105.5609296243753,
+            "note": "weighted; Wilson omitted",
+            "p": 0.49793727729977083
+          },
+          "predictions": 175,
+          "relative_recall": {
+            "high": null,
+            "k_eff": 52.56272188639416,
+            "low": null,
+            "n_eff": 104.0,
+            "note": "weighted; Wilson omitted",
+            "p": 0.5054107873691746
+          },
+          "routes": {
+            "context": 35,
+            "prior": 82,
+            "unique": 58
+          },
+          "tp": 65,
+          "tp_recall": 65,
+          "weighted": true
+        },
+        "unambiguous": {
+          "gold_qid_mentions": 143,
+          "precision": {
+            "high": null,
+            "k_eff": 143.0,
+            "low": null,
+            "n_eff": 144.0,
+            "note": "weighted; Wilson omitted",
+            "p": 0.9930555555555556
+          },
+          "predictions": 144,
+          "relative_recall": {
+            "high": null,
+            "k_eff": 143.0,
+            "low": null,
+            "n_eff": 143.0,
+            "note": "weighted; Wilson omitted",
+            "p": 1.0
+          },
+          "routes": {
+            "context": 6,
+            "unique": 138
+          },
+          "tp": 143,
+          "tp_recall": 143,
+          "weighted": true
+        }
+      },
+      "held_out": {
+        "cant_tell": 1,
+        "cant_tell_ids": [
+          "m0317"
+        ],
+        "disputed": 0,
+        "disputed_ids": []
+      },
+      "n_rows": 320,
+      "n_usable": 319,
+      "overall": {
+        "gold_qid_mentions": 247,
+        "precision": {
+          "high": null,
+          "k_eff": 195.56272188639417,
+          "low": null,
+          "n_eff": 249.56092962437518,
+          "note": "weighted; Wilson omitted",
+          "p": 0.7836271574270218
+        },
+        "predictions": 319,
+        "relative_recall": {
+          "high": null,
+          "k_eff": 195.56272188639417,
+          "low": null,
+          "n_eff": 247.0,
+          "note": "weighted; Wilson omitted",
+          "p": 0.7917519104712315
+        },
+        "routes": {
+          "context": 41,
+          "prior": 82,
+          "unique": 196
+        },
+        "tp": 208,
+        "tp_recall": 208,
+        "weighted": true
+      },
+      "policy": "B"
+    },
+    "P": {
+      "by_source": {
+        "gdelt": {
+          "gold_qid_mentions": 21,
+          "precision": {
+            "high": 0.8067396863412435,
+            "k": 7,
+            "low": 0.3195113125495498,
+            "n": 12,
+            "p": 0.5833333333333334
+          },
+          "predictions": 12,
+          "relative_recall": {
+            "high": 0.5462654802574476,
+            "k": 7,
+            "low": 0.17194752605083477,
+            "n": 21,
+            "p": 0.3333333333333333
+          },
+          "routes": {
+            "context": 2,
+            "none": 14,
+            "unique": 10
+          },
+          "tp": 7,
+          "tp_recall": 7,
+          "weighted": false
+        },
+        "hackernews": {
+          "gold_qid_mentions": 109,
+          "precision": {
+            "high": 0.9084407802447229,
+            "k": 94,
+            "low": 0.776722611089306,
+            "n": 110,
+            "p": 0.8545454545454545
+          },
+          "predictions": 110,
+          "relative_recall": {
+            "high": 0.9147966772370152,
+            "k": 94,
+            "low": 0.7853006170166117,
+            "n": 109,
+            "p": 0.8623853211009175
+          },
+          "routes": {
+            "context": 12,
+            "none": 43,
+            "unique": 98
+          },
+          "tp": 94,
+          "tp_recall": 94,
+          "weighted": false
+        },
+        "wikipedia": {
+          "gold_qid_mentions": 117,
+          "precision": {
+            "high": 0.8773462596593399,
+            "k": 94,
+            "low": 0.7369174890728354,
+            "n": 115,
+            "p": 0.8173913043478261
+          },
+          "predictions": 115,
+          "relative_recall": {
+            "high": 0.8652837242696096,
+            "k": 94,
+            "low": 0.7222629728068514,
+            "n": 117,
+            "p": 0.8034188034188035
+          },
+          "routes": {
+            "context": 27,
+            "none": 25,
+            "unique": 88
+          },
+          "tp": 94,
+          "tp_recall": 94,
+          "weighted": false
+        }
+      },
+      "by_stratum": {
+        "ambiguous": {
+          "gold_qid_mentions": 104,
+          "precision": {
+            "high": 0.6557061487062148,
+            "k": 52,
+            "low": 0.45788156603863367,
+            "n": 93,
+            "p": 0.5591397849462365
+          },
+          "predictions": 93,
+          "relative_recall": {
+            "high": 0.5943681015656931,
+            "k": 52,
+            "low": 0.40563189843430686,
+            "n": 104,
+            "p": 0.5
+          },
+          "routes": {
+            "context": 35,
+            "none": 82,
+            "unique": 58
+          },
+          "tp": 52,
+          "tp_recall": 52,
+          "weighted": false
+        },
+        "unambiguous": {
+          "gold_qid_mentions": 143,
+          "precision": {
+            "high": 0.9987730813929403,
+            "k": 143,
+            "low": 0.9617152764243428,
+            "n": 144,
+            "p": 0.9930555555555556
+          },
+          "predictions": 144,
+          "relative_recall": {
+            "high": 1.0,
+            "k": 143,
+            "low": 0.9738394125777184,
+            "n": 143,
+            "p": 1.0
+          },
+          "routes": {
+            "context": 6,
+            "unique": 138
+          },
+          "tp": 143,
+          "tp_recall": 143,
+          "weighted": false
+        }
+      },
+      "held_out": {
+        "cant_tell": 1,
+        "cant_tell_ids": [
+          "m0317"
+        ],
+        "disputed": 0,
+        "disputed_ids": []
+      },
+      "n_rows": 320,
+      "n_usable": 319,
+      "overall": {
+        "gold_qid_mentions": 247,
+        "precision": {
+          "high": 0.866135810336497,
+          "k": 195,
+          "low": 0.769136873815064,
+          "n": 237,
+          "p": 0.8227848101265823
+        },
+        "predictions": 237,
+        "relative_recall": {
+          "high": 0.8356860697292864,
+          "k": 195,
+          "low": 0.7343951308517503,
+          "n": 247,
+          "p": 0.7894736842105263
+        },
+        "routes": {
+          "context": 41,
+          "none": 82,
+          "unique": 196
+        },
+        "tp": 195,
+        "tp_recall": 195,
+        "weighted": false
+      },
+      "policy": "P"
+    },
+    "R": {
+      "by_source": {
+        "gdelt": {
+          "gold_qid_mentions": 21,
+          "precision": {
+            "high": 0.8058776967705947,
+            "k": 17,
+            "low": 0.4622057118881082,
+            "n": 26,
+            "p": 0.6538461538461539
+          },
+          "predictions": 26,
+          "relative_recall": {
+            "high": 0.9233243494723822,
+            "k": 17,
+            "low": 0.5999943530979507,
+            "n": 21,
+            "p": 0.8095238095238095
+          },
+          "routes": {
+            "recall": 26
+          },
+          "tp": 17,
+          "tp_recall": 17,
+          "weighted": false
+        },
+        "hackernews": {
+          "gold_qid_mentions": 109,
+          "precision": {
+            "high": 0.7186273490951536,
+            "k": 97,
+            "low": 0.5673813792235438,
+            "n": 150,
+            "p": 0.6466666666666666
+          },
+          "predictions": 150,
+          "relative_recall": {
+            "high": 0.9358919605788925,
+            "k": 97,
+            "low": 0.8173772800737439,
+            "n": 109,
+            "p": 0.8899082568807339
+          },
+          "routes": {
+            "none": 3,
+            "recall": 150
+          },
+          "tp": 97,
+          "tp_recall": 97,
+          "weighted": false
+        },
+        "wikipedia": {
+          "gold_qid_mentions": 117,
+          "precision": {
+            "high": 0.7578634712691418,
+            "k": 94,
+            "low": 0.6042458140722459,
+            "n": 137,
+            "p": 0.6861313868613139
+          },
+          "predictions": 137,
+          "relative_recall": {
+            "high": 0.8652837242696096,
+            "k": 94,
+            "low": 0.7222629728068514,
+            "n": 117,
+            "p": 0.8034188034188035
+          },
+          "routes": {
+            "none": 3,
+            "recall": 137
+          },
+          "tp": 94,
+          "tp_recall": 94,
+          "weighted": false
+        }
+      },
+      "by_stratum": {
+        "ambiguous": {
+          "gold_qid_mentions": 104,
+          "precision": {
+            "high": 0.4597540156043767,
+            "k": 65,
+            "low": 0.3146056764157039,
+            "n": 169,
+            "p": 0.38461538461538464
+          },
+          "predictions": 169,
+          "relative_recall": {
+            "high": 0.7120272803913829,
+            "k": 65,
+            "low": 0.5290673810155041,
+            "n": 104,
+            "p": 0.625
+          },
+          "routes": {
+            "none": 6,
+            "recall": 169
+          },
+          "tp": 65,
+          "tp_recall": 65,
+          "weighted": false
+        },
+        "unambiguous": {
+          "gold_qid_mentions": 143,
+          "precision": {
+            "high": 0.9987730813929403,
+            "k": 143,
+            "low": 0.9617152764243428,
+            "n": 144,
+            "p": 0.9930555555555556
+          },
+          "predictions": 144,
+          "relative_recall": {
+            "high": 1.0,
+            "k": 143,
+            "low": 0.9738394125777184,
+            "n": 143,
+            "p": 1.0
+          },
+          "routes": {
+            "recall": 144
+          },
+          "tp": 143,
+          "tp_recall": 143,
+          "weighted": false
+        }
+      },
+      "held_out": {
+        "cant_tell": 1,
+        "cant_tell_ids": [
+          "m0317"
+        ],
+        "disputed": 0,
+        "disputed_ids": []
+      },
+      "n_rows": 320,
+      "n_usable": 319,
+      "overall": {
+        "gold_qid_mentions": 247,
+        "precision": {
+          "high": 0.7145688322479425,
+          "k": 208,
+          "low": 0.6105148874880197,
+          "n": 313,
+          "p": 0.6645367412140575
+        },
+        "predictions": 313,
+        "relative_recall": {
+          "high": 0.8822940984859521,
+          "k": 208,
+          "low": 0.7914382294734549,
+          "n": 247,
+          "p": 0.8421052631578947
+        },
+        "routes": {
+          "none": 6,
+          "recall": 313
+        },
+        "tp": 208,
+        "tp_recall": 208,
+        "weighted": false
+      },
+      "policy": "R"
+    }
+  },
+  "scoring_untouched": true
+}
