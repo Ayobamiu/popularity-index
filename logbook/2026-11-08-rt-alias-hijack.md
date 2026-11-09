@@ -51,3 +51,6 @@ and fixtures only. Write-up in redteam/REPORT.md (Round 2, R2-8), tests in tests
 GDELT whole-entry matching; no lexicographic tie-break in R/B; an alias-table admission diff
 for folds that change owner; an incumbent-keeps-credit rule (interacts with W1's open
 universe); handle mentions in the labelled sample.
+
+## Attempt 2 (2026-11-08): verification only
+Re-ran on the committed attempt-1 work, with no code changes: `tests/redteam/test_r2_alias_hijack.py` 39 passed (each case under 1.3 s, so none go into SLOW), `tests/redteam` 180 passed, fast suite 480 passed with 69 deselected, and the frozen contract-v1 diff is clean. The only line removed from REPORT.md is the "Alias hijacking" item under "Not yet attacked"; it now points to R2-8.
