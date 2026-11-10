@@ -92,3 +92,10 @@ Attempts 2-3 built W4 and made it live. Attempt 4 switched it off while the owne
 unconfirmed. Attempts 5-9 failed on a Cursor network outage. This attempt restores attempt 4's code,
 makes W4 live again under the owner's recorded "1 a", and keeps attempt 3's red-team re-pins with
 their design bounds.
+
+## Confirmation run (2026-11-09, final attempt)
+
+Kept attempt 4's code without changes and re-ran the acceptance checks:
+`git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py` came back clean; the full suite
+(with only the YouGov test deselected) gave 571 passed, 1 deselected in 4 min 12 s; offline validate passed
+its assertions with yougov_spearman 0.5981 (owner accepted below 0.6 with "1 a", decisions/w4-yougov.md).
