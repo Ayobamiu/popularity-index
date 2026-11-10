@@ -34,3 +34,9 @@
 ## Checks
 - `uv run pytest tests/redteam -q`: 298 passed.
 - Frozen contract untouched (`git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py`).
+
+## Attempt 3 (2026-11-09): re-verification after merging main
+- Merged main (b-docs-v11: docs and doc-command tests only; no scoring change). Re-ran everything with no edits:
+  `tests/redteam` 298 passed (110 s); fast set 571 passed, 71 deselected; `test_r2_retest.py` 65 passed,
+  slowest test 1.64 s, so SLOW is unchanged. Frozen contract matches `contract-v1`. The branch diff against
+  main touches only logbook/, redteam/, scripts/ (measurement scripts) and tests/redteam/; nothing under `popindex/` changed.
