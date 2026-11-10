@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-08
 **Task:** `b-w4-weights` (attempt 2)
-**Status:** Delegated decision (owner standing rule 2026-11-09). Built in popindex/w4weights.py; not live while W4 is switched off (decisions/w4-yougov.md).
+**Status:** Delegated decision (owner standing rule 2026-11-09). Built in popindex/w4weights.py; live since W4 was switched on (`popindex.index.WEIGHTING = "w4"`, owner answer "1 a" in decisions/w4-yougov.md). (Status line corrected 2026-11-09 by rv-final-gaps-v7; it previously said "not live while W4 is switched off", which was true only before b-w4-weights finished.)
 **Builds on:** [decisions/w4-weights.md](w4-weights.md) (Q3 B equal share per populated kind, Q4 a split per operator)
 
 ## Problem (measured)

@@ -126,8 +126,9 @@ after that, daily update needs no human input.
   `missing` marker or a silent seed-era day (v1 GDELT style). Gaps are never
   scored as 0 and are retried for 30 days.
 
-Which value the index uses after a revision (currently: the latest) is an
-owner decision; see `research/v2/W5-late-data-options.md`.
+Which value the index uses after a revision is the latest one, recorded as a
+delegated decision in `decisions/w5-update.md` (options in
+`research/v2/W5-late-data-options.md`).
 
 ## Normal operation
 
