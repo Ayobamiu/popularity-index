@@ -447,6 +447,15 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   `period_score(D−29…D) − period_score(D−59…D−30)` (option B)
   ([research/v2/redteam-fixes/rt-month-end.md](../research/v2/redteam-fixes/rt-month-end.md)).
   **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/month-change.md`.
+* **Under W4 weights (b-w4-weights, 2026-11-09).** Targets still come from the live ranking at
+  the original fixed indices 80/105/130 (under W4: Q11459, Q1354960, Q2388576). Every cap passes
+  unchanged except the v1-era measurement 0.06 in `test_all_platform_last_three_days_period_bound`:
+  the live index-130 person gains +0.0608 (month_change and period score) from a three-day
+  all-platform pump. Per decisions/w4-redteam-repins.md (delegated) the test now asserts the
+  defence's design bound (each pumped day <= 1/30 of the month, so <= 3/30) and pins the W4
+  measurement at <= 0.061, and adds the exact mechanism bound gain <= sum(1 - s_d)/30 over the
+  pumped days (s_d = the target's own score that day); rank >= 20 and the A3 floor are unchanged. The gain is set by the period
+  score's 30-day mean, not by the weights (the same person gains +0.0616 under v1 weights).
 
 ### R2-4: Late-data and backfill games against the daily update
 

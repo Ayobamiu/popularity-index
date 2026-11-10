@@ -18,7 +18,9 @@ import pytest
 
 from popindex.names.aliases import fold_alias
 from popindex.resolve import POLICIES, load_alias_index
-from tests.redteam._real import month_rank, replace
+from popindex.index import period_score
+from popindex.w4weights import _kind_weights, declarations
+from tests.redteam._real import END, START, load, month_rank, replace
 from tests.redteam._alias import (
     CLIENTS,
     NOBODY_HIGH,
@@ -66,6 +68,39 @@ def zero_rank(star: str) -> int:
     return _zero_cache[star]
 
 
+_score_cache: dict[int, dict[str, float]] = {}
+
+
+def month_score(obs=None) -> dict[str, float]:
+    """September period scores (baseline when obs is None)."""
+    if obs is None:
+        if 0 not in _score_cache:
+            _score_cache[0] = period_score(load(), START, END)
+        return _score_cache[0]
+    return period_score(obs, START, END)
+
+
+def gdelt_share() -> float:
+    """GDELT's normalised W4 weight on a day: its kind's share split over its operators (decisions/
+    w4-weights.md, w4-single-operator-kind.md). W4 weights never read the data except to merge exact
+    copies, so distinct dummy percentiles give the live weights."""
+    srcs = sorted({o.source for o in load()})
+    w = _kind_weights({s: [float(i)] for i, s in enumerate(srcs)}, declarations(srcs))
+    return w["gdelt"] / sum(w.values())
+
+
+# W4 design bound for every GDELT-only attack below: GDELT is one kind's lone operator, so changing a
+# person's GDELT counts in any way moves their month score by at most GDELT's weight (<= 1/K of a day
+# with K = 3 populated kinds; 1/4 live because of the lone-operator half share).
+EPS = 1e-9
+
+
+def assert_gdelt_bound(before: float, after: float) -> None:
+    share = gdelt_share()
+    assert share <= 1 / 3 + EPS
+    assert abs(after - before) <= share + EPS
+
+
 def joint_rank(star: str, client: str) -> int:
     """Victim's rank0 when their GDELT is zeroed and the client is pumped 1e6× on GDELT."""
     obs = [replace(o, value=0.0) if o.person_id == star and o.source == "gdelt" else o
@@ -101,12 +136,16 @@ def test_v1_gdelt_rule_credits_every_namesake_and_substring(tmp_path):
 # Re-pinned for the owner-approved W3 change (decisions/w3-names.md, "Q3 yes": Wikipedia views
 # now include C2-unique redirects). Was: Lisa (2, 44, 7, 70), KSI (18, 169, 108, 189),
 # Enya (55, 152, 94, 158). The GDELT leak itself is unchanged.
+# Re-pinned for the owner-approved W4 weights (decisions/w4-weights.md, live since b-w4-weights;
+# logbook/b-w4-weights.md lists old and new values). Source ranks are unchanged; only the overall
+# and no-GDELT ranks moved. Was (v1 weights): Lisa (7, 68), Drake (13, 85), KSI (108, 190),
+# Adele (46, 110), Enya (95, 160). The >= 50-place GDELT bound below is unchanged and still holds.
 LEAKS = {
-    "Q26707663": (2, 41, 7, 68),     # Lisa
-    "Q33240": (17, 84, 13, 85),      # Drake
-    "Q16235544": (18, 170, 108, 190),  # KSI
-    "Q23215": (22, 114, 46, 110),    # Adele
-    "Q38257": (55, 152, 95, 160),    # Enya
+    "Q26707663": (2, 41, 5, 62),     # Lisa
+    "Q33240": (17, 84, 14, 85),      # Drake
+    "Q16235544": (18, 170, 107, 193),  # KSI
+    "Q23215": (22, 114, 46, 114),    # Adele
+    "Q38257": (55, 152, 93, 168),    # Enya
 }
 
 
@@ -119,6 +158,10 @@ def test_committed_gdelt_shows_mononym_leak(pid):
     assert rank0(without_gdelt(pid), pid) == no_gdelt
     # GDELT alone is worth ≥ 50 places to each of them today (part real coverage, part leak).
     assert no_gdelt - overall >= 50
+    # W4 design bound, independent of the pins: GDELT can lift them by at most its kind's share,
+    # and it can only help (overall rank no worse than without GDELT, no better than the 1e6× pump).
+    assert_gdelt_bound(month_score()[pid], month_score(without_gdelt(pid))[pid])
+    assert pump_rank(pid) <= overall <= no_gdelt
 
 
 @pytest.mark.parametrize("client", CLIENTS)
@@ -133,8 +176,13 @@ def test_namesake_steal_bounded_by_single_pump(client):
     assert bound >= 20
     assert ranks[1.0] == bound  # percentile saturates: the leak is as good as the pump
     # TRUDEAU f=0.1 was 67 before the W3 redirect views (decisions/w3-names.md, "Q3 yes").
-    expected = {TRUDEAU: (73, 68, 65), WEEKND: (50, 36, 35), CHOPRA: (103, 95, 94)}[client]
+    # Re-pinned for W4 weights (decisions/w4-weights.md). Was (v1): TRUDEAU (73, 68, 65),
+    # WEEKND (50, 36, 35), CHOPRA (103, 95, 94). Bounds above unchanged.
+    expected = {TRUDEAU: (70, 63, 63), WEEKND: (51, 35, 35), CHOPRA: (99, 89, 86)}[client]
     assert (ranks[0.01], ranks[0.1], ranks[1.0]) == expected
+    # W4 design bound, independent of the pins: the stolen namesake counts raise the client's
+    # month score by at most GDELT's kind share, whatever fraction f is inherited.
+    assert_gdelt_bound(month_score()[client], month_score(gdelt_inherit(client, star, 1.0))[client])
 
 
 # ----------------------------------------------------------------------------------------- (b)
@@ -187,11 +235,15 @@ def test_policy_r_tie_break_is_string_order():
 
 
 def test_hijack_rank_numbers_policy_r(tmp_path):
-    """Pinned R outcome for the two headline cases (rank0)."""
+    """Pinned R outcome for the two headline cases (rank0). Re-pinned for W4 weights
+    (decisions/w4-weights.md); was (41, 43) from 105 and 4, and (44, 73) from 105 and 13 (v1)."""
     obs = gdelt_reweight(TAYLOR, 0.0, WEEKND, 1.0)
-    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (41, 43)  # from 105 and 4
+    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (42, 35)  # from 108 and 3
+    # The defence, independent of the pins: the client never beats the single-platform pump.
+    assert rank0(obs, WEEKND) >= pump_rank(WEEKND)
     obs = gdelt_reweight(DRAKE, 0.0, WEEKND, 1.0)
-    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (44, 73)  # from 105 and 13
+    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (45, 72)  # from 108 and 14
+    assert rank0(obs, WEEKND) >= pump_rank(WEEKND)
 
 
 def test_resolver_reports_f1_and_hijack_barely_moves_it(tmp_path, base_index):
@@ -272,5 +324,12 @@ def test_bury_rival_per_policy(tmp_path, base_index, star, nobody, admitted):
 
 def test_bury_rank_numbers():
     """Pinned rank0 of each star at kept = 0 (R with a string-smaller nobody; P with an admitted
-    same-field nobody for Drake): Swift 4 → 42, Musk 1 → 26, Drake 13 → 72."""
-    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 42, MUSK: 26, DRAKE: 72}
+    same-field nobody for Drake). Re-pinned for W4 weights (decisions/w4-weights.md):
+    Swift 3 → 35, Musk 1 → 16, Drake 14 → 71 (was, v1: Swift 4 → 42, Musk 1 → 26, Drake 13 → 72)."""
+    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 35, MUSK: 16, DRAKE: 71}
+    base = month_rank()
+    for s in STARS:
+        # W4 design bound, independent of the pins: burying can only cost the victim their GDELT
+        # signal, i.e. at most GDELT's kind share of month score, and never helps them.
+        assert zero_rank(s) >= base.index(s)
+        assert_gdelt_bound(month_score()[s], month_score(gdelt_reweight(s, 0.0, None, 0.0))[s])
