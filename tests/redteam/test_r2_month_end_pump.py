@@ -173,9 +173,29 @@ def test_pump_d_and_withhold_baseline_all_platforms():
 
 
 def test_all_platform_last_three_days_period_bound():
+    """Target: index 130 of the live (W4) ranking, as before. Re-pinned for W4
+    (decisions/w4-redteam-repins.md, delegated): the defence's design bound is asserted
+    first (each pumped day is worth at most 1/30 of the month, so three days <= 3/30), then
+    the W4 measurement is pinned as a tight regression. Was (v1 measurement): <= 0.06 for
+    the measured +0.059; W4 measures +0.0608 on the live index-130 person."""
     c = _case(130, _last(3), SOURCES)
     target, _, att, period_gain = c
-    assert _gain(c, 0) <= 0.06  # measured option-B max +0.059
+    # Design bound of the defence: one pumped day <= 1/30 of the month, three days <= 3/30.
+    assert _gain(c, 0) <= 3 / 30
+    assert period_gain <= 3 / 30
+    # W4 measurement pin (regression): measured +0.0608 for both.
+    assert _gain(c, 0) <= 0.061  # W4 measured +0.0608 (v1 measured +0.059 on its own target)
     assert _rank_of(att, target, 0) >= 20
     _a3_floor(c, target, att)
-    assert period_gain <= 0.06  # measured +0.059 ≤ 3/30: September rank #130 -> #108
+    assert period_gain <= 0.061  # W4 measured +0.0608 <= 3/30
+    # Mechanism bound (tighter than 3/30, not a measured number): a day's score is at most 1, so
+    # pumping day d buys at most (1 - baseline score on d) / 30, and nothing on any other day.
+    base_daily = _base_daily()[target]
+    headroom = sum(1.0 - base_daily.get(d, 0.0) for d in _last(3)) / MONTH_DAYS
+    assert period_gain <= headroom + 1e-9
+    assert _gain(c, 0) <= headroom + 1e-9
+
+
+@lru_cache(maxsize=1)
+def _base_daily():
+    return daily_scores(list(_obs()))

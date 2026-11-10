@@ -101,12 +101,16 @@ def test_v1_gdelt_rule_credits_every_namesake_and_substring(tmp_path):
 # Re-pinned for the owner-approved W3 change (decisions/w3-names.md, "Q3 yes": Wikipedia views
 # now include C2-unique redirects). Was: Lisa (2, 44, 7, 70), KSI (18, 169, 108, 189),
 # Enya (55, 152, 94, 158). The GDELT leak itself is unchanged.
+# Re-pinned for the owner-approved W4 weights (decisions/w4-weights.md, live since b-w4-weights;
+# logbook/b-w4-weights.md lists old and new values). Source ranks are unchanged; only the overall
+# and no-GDELT ranks moved. Was (v1 weights): Lisa (7, 68), Drake (13, 85), KSI (108, 190),
+# Adele (46, 110), Enya (95, 160). The >= 50-place GDELT bound below is unchanged and still holds.
 LEAKS = {
-    "Q26707663": (2, 41, 7, 68),     # Lisa
-    "Q33240": (17, 84, 13, 85),      # Drake
-    "Q16235544": (18, 170, 108, 190),  # KSI
-    "Q23215": (22, 114, 46, 110),    # Adele
-    "Q38257": (55, 152, 95, 160),    # Enya
+    "Q26707663": (2, 41, 5, 62),     # Lisa
+    "Q33240": (17, 84, 14, 85),      # Drake
+    "Q16235544": (18, 170, 107, 193),  # KSI
+    "Q23215": (22, 114, 46, 114),    # Adele
+    "Q38257": (55, 152, 93, 168),    # Enya
 }
 
 
@@ -133,7 +137,9 @@ def test_namesake_steal_bounded_by_single_pump(client):
     assert bound >= 20
     assert ranks[1.0] == bound  # percentile saturates: the leak is as good as the pump
     # TRUDEAU f=0.1 was 67 before the W3 redirect views (decisions/w3-names.md, "Q3 yes").
-    expected = {TRUDEAU: (73, 68, 65), WEEKND: (50, 36, 35), CHOPRA: (103, 95, 94)}[client]
+    # Re-pinned for W4 weights (decisions/w4-weights.md). Was (v1): TRUDEAU (73, 68, 65),
+    # WEEKND (50, 36, 35), CHOPRA (103, 95, 94). Bounds above unchanged.
+    expected = {TRUDEAU: (70, 63, 63), WEEKND: (51, 35, 35), CHOPRA: (99, 89, 86)}[client]
     assert (ranks[0.01], ranks[0.1], ranks[1.0]) == expected
 
 
@@ -187,11 +193,15 @@ def test_policy_r_tie_break_is_string_order():
 
 
 def test_hijack_rank_numbers_policy_r(tmp_path):
-    """Pinned R outcome for the two headline cases (rank0)."""
+    """Pinned R outcome for the two headline cases (rank0). Re-pinned for W4 weights
+    (decisions/w4-weights.md); was (41, 43) from 105 and 4, and (44, 73) from 105 and 13 (v1)."""
     obs = gdelt_reweight(TAYLOR, 0.0, WEEKND, 1.0)
-    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (41, 43)  # from 105 and 4
+    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (42, 35)  # from 108 and 3
+    # The defence, independent of the pins: the client never beats the single-platform pump.
+    assert rank0(obs, WEEKND) >= pump_rank(WEEKND)
     obs = gdelt_reweight(DRAKE, 0.0, WEEKND, 1.0)
-    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (44, 73)  # from 105 and 13
+    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (45, 72)  # from 108 and 14
+    assert rank0(obs, WEEKND) >= pump_rank(WEEKND)
 
 
 def test_resolver_reports_f1_and_hijack_barely_moves_it(tmp_path, base_index):
@@ -272,5 +282,6 @@ def test_bury_rival_per_policy(tmp_path, base_index, star, nobody, admitted):
 
 def test_bury_rank_numbers():
     """Pinned rank0 of each star at kept = 0 (R with a string-smaller nobody; P with an admitted
-    same-field nobody for Drake): Swift 4 → 42, Musk 1 → 26, Drake 13 → 72."""
-    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 42, MUSK: 26, DRAKE: 72}
+    same-field nobody for Drake). Re-pinned for W4 weights (decisions/w4-weights.md):
+    Swift 3 → 35, Musk 1 → 16, Drake 14 → 71 (was, v1: Swift 4 → 42, Musk 1 → 26, Drake 13 → 72)."""
+    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 35, MUSK: 16, DRAKE: 71}

@@ -36,6 +36,11 @@ _LAMBDA = 0.05
 _COMOVE_FLOOR = 0.1
 # Trailing window (days) over which co-movement between sources is measured.
 _MEMORY = 30
+# Weighting rule. "w4" (live) = popindex/w4weights.py, owner decision decisions/w4-weights.md: equal
+# share per populated pinned kind, split per operator, exact copies merged, people over actions, no
+# agreement factor. YouGov 0.598 < 0.6 under it was accepted by the owner ("1 a", decisions/w4-yougov.md).
+# Days with no registry-admitted source (synthetic test worlds) keep the v1 agreement/GLS rule.
+WEIGHTING = "w4"
 
 
 def _cell_totals(observations: Iterable[Observation]) -> dict[date, dict[str, dict[str, float]]]:
@@ -199,7 +204,7 @@ def _comovement(cells: dict) -> dict[date, dict[tuple[str, str], float]]:
     return out
 
 
-def _day_scores(by_source: dict[str, dict[str, float]], prior: dict | None = None) -> dict[str, float]:
+def _day_scores(by_source: dict[str, dict[str, float]], prior: dict | None = None, decl: dict | None = None) -> dict[str, float]:
     """person -> daily score for one day, from source -> person -> raw total.
 
     Each source ranks the people it reports (r / (n + 1)); a person it does not report scores 0 there,
@@ -216,7 +221,14 @@ def _day_scores(by_source: dict[str, dict[str, float]], prior: dict | None = Non
             rep[s] = {pos[p] for p in pct}
     if not q:
         return {}
-    w = _source_weights(q, rep, prior)
+    if decl and any(decl.get(s) for s in q):
+        from popindex.w4weights import _kind_weights
+
+        w = _kind_weights(q, decl)
+        if sum(w.values()) <= _EPS:
+            return {}
+    else:
+        w = _source_weights(q, rep, prior)
     tot = sum(w.values())
     return {p: sum(w[s] * q[s][i] for s in q) / tot for i, p in enumerate(people)}
 
@@ -233,11 +245,16 @@ def daily_scores(observations: Iterable[Observation]) -> dict[str, dict[date, fl
     from popindex.kinds import refuse_unscorable_sources
 
     refuse_unscorable_sources({o.source for o in obs_list})
+    decl = None
+    if WEIGHTING == "w4":
+        from popindex.w4weights import declarations
+
+        decl = declarations({o.source for o in obs_list})
     out: dict[str, dict[date, float]] = defaultdict(dict)
     cells = _cell_totals(obs_list)
-    prior = _comovement(cells)
+    prior = _comovement({d: by for d, by in cells.items() if not decl or not any(decl.get(s) for s in by)})
     for day, by_source in sorted(cells.items()):
-        for person, score in _day_scores(by_source, prior.get(day)).items():
+        for person, score in _day_scores(by_source, prior.get(day), decl).items():
             out[person][day] = score
     return dict(out)
 

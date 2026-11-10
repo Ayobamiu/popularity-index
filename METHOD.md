@@ -2,7 +2,7 @@
 
 ## Definition
 
-Each day, each platform ranks the people it sees from least to most attention. Only the order matters, so extra fake views cannot push the top person any higher. If a person beats 90 of 100 people on a platform, they score about 0.9 there. A person a platform does not show scores 0 there. Platforms that mostly agree with the rest count more; platforms that just copy each other count as one. A person's score for the day blends their platform scores, giving each platform its share of the vote. A month scores as the average of its days (absent days count zero). A country's ranking uses the same recipe on attention counted from that place.
+Each day, each platform ranks the people it sees from least to most attention. Only the order matters, so extra fake views cannot push the top person any higher. If a person beats 90 of 100 people on a platform, they score about 0.9 there. A person a platform does not show scores 0 there. Each platform's numbers belong to one kind of attention, such as views or written mentions. Each kind counts equally; platforms of one kind split its share, so adding platforms never adds weight. A person's day score blends these shares. A month scores as the average of its days (absent days count zero). A country's ranking uses the same recipe on attention counted from that place.
 
 ## Details
 
@@ -30,7 +30,10 @@ Inside cell `(s, d)` with `n` people, sort by value; person with (average, for t
   can't push anyone to the very top or bottom. (It is still one vote among the person's platforms;
   see "Known limits".)
 
-### Step 3: source weights (agreement / redundancy)
+### Step 3: source weights (agreement / redundancy) (LIVE)
+
+*Still the live rule. The owner-approved W4 replacement ("Step 3 under W4" below) is built but
+switched off, because under it a frozen acceptance test fails (see "W4 status" below).*
 
 On day `d`, every source `s` gets a weight `w_s = A_s · V_s` (agreement times share of a vote), refined for 4 rounds because each
 source is compared with a consensus built from the current weights (start: all 1). Let `q_s` be the
@@ -66,6 +69,40 @@ strongly they correlate with each other.
   Agreement is settled before residuals are compared (the first round treats only exact copies as
   redundant), so an outlier's pattern is discounted before it can make honest sources look alike.
 
+### Step 3 under W4: equal share per kind, split per operator (LIVE)
+
+**W4 status: live.** Owner decision [decisions/w4-weights.md](decisions/w4-weights.md) (Q3 B, Q4 a, Q5 a,
+Q6) is implemented in `popindex/w4weights.py` and selected by `popindex.index.WEIGHTING = "w4"`. It is
+wired through `daily_scores`, so `period_score`, month changes, the daily update, queries and checks all
+use it. The v1 agreement/GLS rule above survives only for days with no registry-admitted source
+(synthetic test worlds). Under W4 the offline YouGov Spearman is 0.598, just under the frozen 0.6 bar;
+the owner accepted this on 2026-11-08 ("1 a", [decisions/w4-yougov.md](decisions/w4-yougov.md)). On each day under W4:
+
+* Each source's kind and operator come from the human-reviewed registry `data/v2/sources.toml`
+  (a name `<registered>_<suffix>` is a route of that platform and inherits its operator). A source
+  never admitted to the registry gets no weight; a day with no admitted source at all (synthetic
+  test worlds) keeps the v1 weights.
+* Inside a kind, the sources of one operator form one unit; sources with identical percentiles
+  (exact copies) are merged into one unit first, whatever operator they declare. Inside a unit,
+  counts of people are used over counts of actions when both exist.
+* Each populated kind gets one equal share, split equally per unit, then equally per source of the
+  unit. A kind reported by a single operator gets half a share until a second operator is admitted
+  ([decisions/w4-single-operator-kind.md](decisions/w4-single-operator-kind.md)): otherwise one
+  platform holds 1/3 of today's index and a one-platform pump lifts a rank-80 person to rank 10.
+* No agreement factor, co-movement floor or GLS solve: weights never depend on the data except for
+  exact-copy detection, so adding sources under one operator, or copies under a new operator, never
+  raises a kind's weight, and no kind exceeds its equal share.
+
+**Definition.** The Definition above uses the owner-approved draft (a) (Q7 a,
+research/v2/w4-weights.md), quoted verbatim, in place of v1's sentences on agreement and shares of
+the vote.
+
+* **Arbitrage bounds under W4.** With `K` populated kinds, a kind holds at most `1/K` of a day's
+  weight and one operator at most its kind's share (`1/(2K)` if it is the kind's lone operator);
+  a 1e6x pump on one platform therefore moves `D` by at most that share. `k` Sybil sources under one
+  operator split that operator's slot (gain 0 for any `k`, `tests/test_w4weights.py`), and exact
+  copies under a fresh operator are merged into the copied unit.
+
 ### Step 4: daily score
 
     D(p, d) = Σ_s w_s · q(s, d, p) / Σ_s w_s      over every source s of day d (q = 0 if p is absent)
@@ -75,11 +112,12 @@ strongly they correlate with each other.
   under the old "average only where present" rule, #25 rose to #17 by keeping only their best
   platform). A person missing from a platform is still scored, just lower.
 * **Pump can't reach the top**: one platform holds about `1/m` of the weight, so it moves `D` by at
-  most about `1/m`. A median person pumped to the top of one of four platforms stays mid-table.
+  most about `1/m` (under W4: at most its kind's share). A median person pumped to the top of one of four platforms stays mid-table.
 * **Responsiveness**: the mean moves whenever any one platform's rank moves, so a real 50x gain on
   one platform that lifts someone's rank there always raises their score.
 * **New platforms**: nothing in this computation knows any platform's name or scale. A source
-  invented in 2031 is just another cell family, weighted by the same agreement/redundancy rule.
+  invented in 2031 is just another cell family, given weight only once admitted to the registry, where it
+  shares its kind's equal slot (W4).
 
 ### Step 5: period score (monthly, or any window)
 
@@ -106,9 +144,16 @@ a platform, not just multiplication.
 
 ### Known limits (see redteam/REPORT.md)
 
+* **YouGov agreement under W4**: the live W4 weights give an offline YouGov Spearman of **0.598**
+  (169 people; v1 weights gave 0.601), just under the frozen v1 contract's 0.6 bar. The owner
+  accepted this on 2026-11-08 ("1 a", [decisions/w4-yougov.md](decisions/w4-yougov.md)); the
+  frozen test is not edited. A three-day all-platform month-end pump gains +0.0608 for the live
+  index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md)).
+
 * **Sybil majority**: an attacker who controls many sources that share a fake population, order it
   differently from one another, and all put their client first can still outvote the real
-  platforms partly (10 such sources: median person #25 to #9). No source-agnostic statistic can
+  platforms partly (10 such sources: median person #25 to #9, v1 weights. Under W4 such
+  sources get no weight unless admitted, and admitted ones under one operator share one slot). No source-agnostic statistic can
   tell "many independent platforms" from "many fabricated independent-looking platforms"; source
   admission (public, verifiable feeds) is the real defense.
 * **Noisy splits**: pieces of a split carrying large *independent* daily noise share fewer moves
