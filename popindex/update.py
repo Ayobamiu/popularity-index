@@ -54,9 +54,10 @@ no networking code; the only network seam is each source's own hook.
 Directory overrides (also used by the tests): ``POPINDEX_V2_DIR``,
 ``POPINDEX_DERIVED_DIR``, ``POPINDEX_SCORES_DIR``, ``POPINDEX_CACHE``.
 
-Revision policy note: which value the index uses after a revision is owner
-question Q1 (research/v2/W5-daily-storage.md), still unanswered, so folding
-defaults to ``"latest"`` (see ``popindex/storage.py``) and stays a parameter.
+Revision policy note: which value the index uses after a revision is W5
+question Q1 (research/v2/W5-daily-storage.md), decided as ``"latest"`` in
+decisions/w5-update.md (delegated decision); folding defaults to it (see
+``popindex/storage.py``) and ``"first"`` stays available as a parameter.
 """
 
 from __future__ import annotations
