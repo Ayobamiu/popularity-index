@@ -3,7 +3,8 @@
 A "Forbes list for popularity": ranking people by attention across every platform, with daily and monthly trends. It is designed to be simple, scalable to any platform, and arbitrage-free.
 
 - **[SPEC.md](SPEC.md)**: goal, criteria, contract, validation, roles. Start here.
-- **[docs/v2-tools.md](docs/v2-tools.md)**: finished v2 tools on this branch — daily update (incl. W1 open universe), rank/history queries, W7 checks (how to run, thresholds, current pass/fail).
+- **[docs/v2-tools.md](docs/v2-tools.md)**: every finished v2 tool and check on this branch — daily update (incl. W1 open universe), rank/history/country queries, name resolution (W3), W7 checks incl. the expanded event check, the shared-bias audit (W8), new sources, and the owner-approved method changes with links to `decisions/`.
+- **[docs/daily-update.md](docs/daily-update.md)**: operating the daily update — idempotent, resumable, offline mode, late data / vintages / gaps, scheduling (cron / launchd).
 - **`tests/acceptance/`** plus **`popindex/types.py`**: the frozen contract (git tag `contract-v1`). Done means these pass. Only the owner changes them, by re-tagging.
 - **`cortex.goal.json`**: the goal for the [cortex](../cortex) orchestrator, which builds this unattended.
 
@@ -15,7 +16,7 @@ node ../cortex/bin/cortex.mjs status     # check in
 
 ## Running the index
 
-Everything runs offline from the committed snapshots in `data/snapshots/` (Wikipedia, GDELT, Bluesky, Hacker News):
+Everything runs offline from the committed snapshots in `data/snapshots/` (Wikipedia, GDELT, Bluesky, Hacker News for 2025-01..2026-10; Mastodon and CC-News for a few November 2026 days). Scores use the owner-approved W4 weights (METHOD.md):
 
 ```sh
 uv run python -m popindex rank             # top 20 by the latest day's score, with day_change / month_change

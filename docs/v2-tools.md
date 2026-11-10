@@ -1,15 +1,27 @@
 # v2 tools (built on this branch)
 
-Reference for the finished v2 tooling that does not wait on owner method
-decisions: the daily updater (W5), research rank/history queries (W6), the
-W7 outside checks, and the W1 open-universe pipeline (entry / pool /
-shortlist / miss audit). Scoring itself is unchanged (`METHOD.md`,
-`popindex/index.py`) until provisional pool N/K are owner-locked for a
-Step 2 switch.
+Reference for every finished v2 tool and check on this branch, and for the
+owner-approved method changes behind them:
 
-Run everything from the repo root with `uv run`. Rank/history and the W7
-checks are offline on committed snapshots. The updater's `--offline`,
-`--as-of`, and `--gaps` paths never hit the network.
+* [Daily update](#daily-update-python--m-popindex-update) (W5) and the
+  [W1 open universe](#w1-open-universe-popindexuniverse) step it runs;
+* [rank / history queries](#rank-queries-popindexqueriespy) by date, range,
+  month, person and country/region, with CSV/JSON export (W6);
+* [name resolution](#name-resolution-w3) and its measured precision/recall (W3);
+* the [W7 checks](#w7-checks): leave-one-platform-out, the expanded
+  pre-registered event check, YouGov UK, Pantheon HPI and stability;
+* the [shared-bias audit](#shared-bias-audit-w8) (W8);
+* the [new sources](#new-sources-w2) (`mastodon`, `ccnews`, key-gated `naver` / `yandex`);
+* the [approved method changes](#owner-approved-method-changes), each linked
+  to its `decisions/` file.
+
+The scoring recipe itself is in [`METHOD.md`](../METHOD.md) (code:
+`popindex/index.py`, W4 weights in `popindex/w4weights.py`). Run everything
+from the repo root with `uv run`. Queries, checks and the audit are offline on
+committed snapshots. The updater's `--offline`, `--as-of`, and `--gaps` paths
+never hit the network. Every command in this file is run by
+`tests/test_docs_v2_commands.py` (the bias audit, ~25 s, is on the slow list),
+and every pasted output block is compared with a live run.
 
 ---
 
@@ -169,7 +181,8 @@ FIPS codes live in `data/reference/fips_to_iso3166.csv`; English series-name
 aliases in `data/reference/country_name_to_iso3166.csv`.
 
 Outputs below were captured on this branch from the committed data
-(2026-11-07).
+(2026-11-09, W4 weights live); `tests/test_docs_v2_commands.py` fails if
+any of them drifts from a live run.
 
 ### One day (`--date`)
 
@@ -179,11 +192,11 @@ uv run python -m popindex rank --date 2026-09-15 --top 5
 
 ```
 rank  person           score
-   1  Donald Trump    0.9901
-   2  Elon Musk       0.9727
-   3  Dolly Parton    0.9637
-   4  Sam Altman      0.9608
-   5  Vladimir Putin  0.9576
+   1  Donald Trump    0.9899
+   2  Elon Musk       0.9751
+   3  Sam Altman      0.9650
+   4  Dolly Parton    0.9591
+   5  Vladimir Putin  0.9532
 ```
 
 ### Period (`--from` / `--to`)
@@ -194,11 +207,11 @@ uv run python -m popindex rank --from 2026-09-01 --to 2026-09-30 --top 5
 
 ```
 rank  person         score
-   1  Donald Trump  0.9902
-   2  Elon Musk     0.9656
-   3  Sam Altman    0.9187
-   4  Dolly Parton  0.9169
-   5  Taylor Swift  0.9120
+   1  Donald Trump  0.9889
+   2  Elon Musk     0.9686
+   3  Sam Altman    0.9287
+   4  Taylor Swift  0.8882
+   5  Dolly Parton  0.8659
 ```
 
 ### Calendar month (`--month`)
@@ -209,11 +222,11 @@ uv run python -m popindex rank --month 2026-09 --top 5
 
 ```
 rank  person         score
-   1  Donald Trump  0.9902
-   2  Elon Musk     0.9656
-   3  Sam Altman    0.9187
-   4  Dolly Parton  0.9169
-   5  Taylor Swift  0.9120
+   1  Donald Trump  0.9889
+   2  Elon Musk     0.9686
+   3  Sam Altman    0.9287
+   4  Taylor Swift  0.8882
+   5  Dolly Parton  0.8659
 ```
 
 ### One person (`--person`)
@@ -224,7 +237,7 @@ uv run python -m popindex rank --month 2026-09 --person "Taylor Swift"
 
 ```
 rank  person         score
-   5  Taylor Swift  0.9120
+   4  Taylor Swift  0.8882
 ```
 
 ### Daily history
@@ -235,13 +248,13 @@ uv run python -m popindex history --person Q26876 --from 2026-09-01 --to 2026-09
 
 ```
 date        score
-2026-09-01  0.9378
-2026-09-02  0.8775
-2026-09-03  0.8640
-2026-09-04  0.9019
-2026-09-05  0.9061
-2026-09-06  0.9155
-2026-09-07  0.9100
+2026-09-01  0.9437
+2026-09-02  0.8217
+2026-09-03  0.8045
+2026-09-04  0.9046
+2026-09-05  0.9105
+2026-09-06  0.9171
+2026-09-07  0.9117
 ```
 
 ### CSV / JSON export
@@ -252,9 +265,9 @@ uv run python -m popindex rank --month 2026-09 --top 3 --format csv
 
 ```
 person,person_id,score,rank
-Donald Trump,Q22686,0.9901859937328933,1
-Elon Musk,Q317521,0.9656085230263255,2
-Sam Altman,Q7407093,0.9186958719906183,3
+Donald Trump,Q22686,0.9888625592417062,1
+Elon Musk,Q317521,0.9686413902053713,2
+Sam Altman,Q7407093,0.9287124802527646,3
 ```
 
 ```sh
@@ -267,19 +280,19 @@ uv run python -m popindex history --person "Taylor Swift" --from 2026-09-01 --to
     "person": "Taylor Swift",
     "person_id": "Q26876",
     "date": "2026-09-01",
-    "score": 0.9377779055104177
+    "score": 0.9437203791469194
   },
   {
     "person": "Taylor Swift",
     "person_id": "Q26876",
     "date": "2026-09-02",
-    "score": 0.8774643003380335
+    "score": 0.8216824644549763
   },
   {
     "person": "Taylor Swift",
     "person_id": "Q26876",
     "date": "2026-09-03",
-    "score": 0.8640228666358809
+    "score": 0.8045023696682464
   }
 ]
 ```
@@ -306,10 +319,10 @@ uv run python -m popindex.check_lopo
 - **Pre-registered bar (M1):** mean Spearman ρ over non-skipped (source,
   month) cells ≥ **0.60**, every source's monthly mean ≥ **0.50**, and
   skipped share ≤ **10%**.
-- **Current result** ([`research/v2/results/lopo.md`](../research/v2/results/lopo.md)):
-  **FAIL** — mean ρ 0.611 (clears 0.60) over 88/88 cells, but **hackernews**
-  mean 0.438 &lt; 0.50 floor. Others: bluesky 0.742, gdelt 0.611, wikipedia
-  0.653. (Only sources with observations in the reference window are held
+- **Current result** ([`research/v2/results/lopo.md`](../research/v2/results/lopo.md),
+  re-rendered under W4 weights on 2026-11-09): **FAIL** — mean ρ 0.610
+  (clears 0.60) over 88/88 cells, but **hackernews** mean 0.435 &lt; 0.50
+  floor. Others: bluesky 0.755, gdelt 0.611, wikipedia 0.640. (Only sources with observations in the reference window are held
   out; live-only sources such as mastodon/ccnews are excluded.)
 
 ### YouGov UK and Pantheon HPI (`popindex/check_surveys.py`)
@@ -338,5 +351,162 @@ uv run python -m popindex.check_stability
 - **Current** ([`research/v2/results/stability.md`](../research/v2/results/stability.md)):
   **FAIL** — S1 median jitter **9.0** (&gt; 5); S2 unexplained jump rate
   **0.205** (28 753 / 140 280) (&gt; 0.02). Measured against the committed
-  v1 events file (41 rows); the expanded ≥150-row set is not built yet and
-  would not flip S2 (see the result notes).
+  v1 events file (41 rows). The expanded 200-row file
+  (`data/reference/events_v2.csv`, below) now exists; re-running
+  `check_stability` against it is still to do, and the result notes estimate
+  the S2 rate would stay ≥ ~0.18 even at 200 rows.
+
+The YouGov UK, Pantheon and stability results were each measured once on
+2026-11-07, before the W4 weights and W3 redirect views went live, and have
+not been re-measured since (the pre-registration measures each check once).
+Under W4 the frozen v1 YouGov US Spearman is 0.598, accepted by the owner
+below its 0.60 bar ([`decisions/w4-yougov.md`](../decisions/w4-yougov.md)).
+
+### Expanded pre-registered event check (`popindex/check_events.py`)
+
+```sh
+uv run python -m popindex.check_events
+```
+
+- **What it is (M2 + selection rules E1–E14):** a frozen file of 200 dated
+  events, `data/reference/events_v2.csv` (SHA-256 `d13c32ca…5495b`, checked by
+  the tests), across 40 countries and 9 fields, scored with the unchanged v1
+  spike rule. Bar: recall ≥ **0.80**; 150–200 rows; ≥ 20 countries; ≤ 5 per
+  person; ≥ 10 per field and per quarter (E6).
+- **Current status** ([`research/v2/results/events.md`](../research/v2/results/events.md)):
+  **PASS, by owner decision.** Recall **0.92** (184/200).
+- **Disclosed in [`decisions/w7-events.md`](../decisions/w7-events.md)** (owner
+  answer "A"):
+  - E6 fails for the truncated quarter 2026-Q4 (9 events, bar 10). It is
+    **waived for 2026-Q4 only**; the bar of 10 is unchanged and the report
+    still lists the shortfall.
+  - Recall was **not computed blind**: it was first seen in commit `8277829`
+    (2026-11-07), in the same commit as the first freeze, contrary to the
+    pre-registration. The file is byte-identical across the three freezing
+    commits, and the owner accepted the single measurement of record.
+  - The recorder's reading that "A" means the waiver option is **unverified**
+    (the lettered option text was not available); see the decision file for how
+    to undo it if that reading is wrong.
+- The command **does not re-run recall** (the decision forbids re-measuring);
+  it re-renders `events.md` / `events.json` from the recorded measurement.
+  `validate` still reports only the four v1 keys on the 41-row v1 file.
+
+---
+
+## Name resolution (W3)
+
+Owner decision [`decisions/w3-names.md`](../decisions/w3-names.md) ("Q1 P
+(precision-first), Q2 0.7, Q3 yes, Q4 yes"); labels per
+[`decisions/w3-labelling.md`](../decisions/w3-labelling.md) and
+[`decisions/w3-label-adjudication.md`](../decisions/w3-label-adjudication.md).
+
+* **What changes scores today:** Wikipedia redirect views count for a person
+  only when the redirect title names exactly one person (uniqueness rule C2;
+  `popindex/names/policy.py`). Impact on ranks:
+  [`research/v2/results/w3-impact.md`](../research/v2/results/w3-impact.md).
+* **Not yet applied:** policy P on the name-queried sources (`gdelt`,
+  `bluesky`, `hackernews`, `ccnews`, `mastodon`) needs document text the
+  committed snapshots do not hold; they still use v1's quoted-full-name rule.
+  Details in `METHOD.md`, "W3 name matching".
+* **Measured precision / recall** (research tool, never imported by scoring):
+
+```sh
+uv run python -m popindex resolve-eval
+```
+
+Evaluates policies R (any alias), P (precision-first, the approved one) and B
+(weighted split) on 320 hand-labelled mentions (`data/v2/labels/mentions.csv`;
+1 `CANT_TELL` row held out) and writes
+[`research/v2/results/w3-resolver-eval.md`](../research/v2/results/w3-resolver-eval.md)
+(+ `.json`). Use `--out-md` / `--out-json` to write elsewhere. Committed result:
+
+| Policy | Precision (95% CI) | Relative recall (95% CI) | Recall on shared names (n=104) |
+|---|---|---|---|
+| R | 65.2% [59.8, 70.2] | 84.2% [79.1, 88.2] | 62.5% [52.9, 71.2] |
+| **P** (approved) | 82.3% [76.9, 86.6] | 78.9% [73.4, 83.6] | **50.0% [40.6, 59.4]** |
+| B, weighted | 78.4% [73.3, 83.1] | 79.2% [74.0, 84.0] | 50.5% [40.6, 60.1] |
+
+Intervals are Wilson (R, P) or a seeded bootstrap (B). P's recall on shared
+names is below the owner's 0.7 floor (Q2); the floor is meant for a sealed test
+split, which does not exist yet, so the escalation it triggers (researching an
+entity-linking model) is open and nothing in scoring uses it. The resolver's
+parameters were written after the labels existed, so "fixed before seeing the
+labels" is **not verified**; they are pinned by `parameters_sha256` in
+`tests/v2/test_resolver.py`.
+
+---
+
+## Shared-bias audit (W8)
+
+```sh
+uv run python -m popindex audit-bias --out-dir /tmp/bias-audit
+```
+
+Read-only: never changes scores. Writes `bias-audit.md` + `.json` (default
+directory `reports/`) comparing who the index ranks with UN population shares
+and Pantheon gender/occupation shares (M1), how that moves when each platform
+is removed (M2), whether platforms share the same tilt (M3), and monthly
+series (M4). Method: `METHOD.md`, "Shared-bias audit". Committed report
+([`reports/bias-audit.md`](../reports/bias-audit.md), measured 2026-11-07,
+before W4): top-100 total-variation distance by UN region ≈ 0.66 (US 36%,
+Anglo 67%, Asia under-represented); gender close to Pantheon (TV ≈ 0.01);
+mean pairwise correlation of the platforms' gap vectors ≈ 0.99, so the
+platforms share the same tilt. Gaps are informational only: no pass bar has
+been decided.
+
+---
+
+## New sources (W2)
+
+Each is one plugin in `popindex/sources/`, admitted with a kind and operator in
+[`data/v2/sources.toml`](../data/v2/sources.toml) (review steps:
+[`docs/admission.md`](admission.md)). Routes, terms and coverage: `METHOD.md`,
+"Sources". Decision: [`decisions/W2-platforms.md`](../decisions/W2-platforms.md).
+
+| Source | Kind / operator | What it counts | Data on this branch |
+|---|---|---|---|
+| `mastodon` | social_post_mentions / mastodon | distinct accounts using the name hashtag per day on mastodon.social (keyless) | from 2026-11-01; the API keeps ~7 days, so it grows only via the daily update |
+| `ccnews` | news_mentions / commoncrawl | distinct Common Crawl News article URLs containing the full name per day (keyless) | one complete day, 2026-11-05; each day costs ~13 GB of streamed download |
+| `naver` | consumption / naver | Naver DataLab relative search ratio | none; opt-in, needs `POPINDEX_NAVER_CLIENT_ID` / `POPINDEX_NAVER_CLIENT_SECRET` |
+| `yandex` | consumption / yandex | Yandex Wordstat query counts | none; opt-in, needs `POPINDEX_YANDEX_OAUTH_TOKEN` |
+
+`mastodon` and `ccnews` run in the default `update` and are scored on the
+days they have data (outside the v1 window, so v1 results are unchanged).
+`naver` / `yandex` are `opt_in` and `scored=False`: they run only with
+`update --sources naver,yandex`, skip with a log line when keys are missing,
+and do not enter scores until relative-ratio anchoring is decided. Offline check of the skip path (exits 0, prints
+`naver: skipped (missing API credentials; …)`; needs a rule-D snapshot like
+any update):
+
+```sh
+uv run python -m popindex update --offline --sources naver,yandex --date 2026-11-07
+```
+ Google
+Trends (alpha) is not built: it has no public API schema. B4 platforms
+(Dailymotion, Bilibili) need written permission; drafts for the owner are in
+[`docs/v2/permission-requests.md`](v2/permission-requests.md).
+
+---
+
+## Owner-approved method changes
+
+| Change | What it does | Decision |
+|---|---|---|
+| **W1 entry rule D, comparability C, pool A (quarterly)** | Anyone with a Wikipedia article in any language can enter; a rule-D snapshot is mandatory, else the update fails loudly (no fallback to the seed list). The fixed reference pool and the miss audit are built every run; `index.py` Step 2 does not use the pool yet (N/K provisional). | [`decisions/w1-universe.md`](../decisions/w1-universe.md) |
+| **W4 kinds and weights (live)** | Each source declares a kind and operator at admission; each populated kind gets an equal share, split per operator, then per source; a lone-operator kind gets half a share. Adding sources never adds weight. | [`decisions/w4-weights.md`](../decisions/w4-weights.md), [`decisions/w4-single-operator-kind.md`](../decisions/w4-single-operator-kind.md) |
+| **W4/W11 Definition** | `METHOD.md`'s Definition is the owner-approved draft (a), verbatim. | [`decisions/w4-weights.md`](../decisions/w4-weights.md) |
+| **YouGov 0.598 under W4 accepted** | The frozen v1 YouGov check sits just below 0.60 under W4; the owner accepted it ("1 a"). | [`decisions/w4-yougov.md`](../decisions/w4-yougov.md) |
+| **Red-team re-pins under W4** | v1-era red-team numbers re-pinned with W4 design bounds asserted in the same test; no threshold loosened. | [`decisions/w4-redteam-repins.md`](../decisions/w4-redteam-repins.md) |
+| **Month-end fix (option B)** | `month_change` = last 30 days' period score minus the 30 before, everywhere it is produced (CLI, `latest.json`, queries), so trends no longer depend on where a calendar month ends; a month-end pump moves `month_change` by at most the measured caps in `tests/redteam/test_r2_month_end_pump.py`. | [`decisions/redteam-fixes.md`](../decisions/redteam-fixes.md) |
+| **Late-data fix (option b)** | Duplicate rows: last value wins (counted as `n_duplicates`). People present yesterday but absent today get `missing` rows, retried for 30 days, never scored as 0. | [`decisions/redteam-fixes.md`](../decisions/redteam-fixes.md) |
+| **W3 name matching (policy P, redirects via C2)** | See [Name resolution](#name-resolution-w3). | [`decisions/w3-names.md`](../decisions/w3-names.md) |
+| **W6 location lens** | Per-country attention with the same recipe (sum-then-rank). | [`decisions/W6-location.md`](../decisions/W6-location.md) |
+| **Geo fixes (Q1 a, Q2 a, Q3 c)** | Press-only countries refused; unpublished countries dropped from regions; each country rank shows `n_people` and a DP-noise rank range. Press-geo hardening deferred. | [`decisions/W6-geo-fixes.md`](../decisions/W6-geo-fixes.md) |
+| **W2 platforms (B2, B4)** | Key-gated `naver` / `yandex` built, inactive until keys; B4 permission letters drafted. | [`decisions/W2-platforms.md`](../decisions/W2-platforms.md) |
+| **W7 events (E6 waiver)** | See [the event check](#expanded-pre-registered-event-check-popindexcheck_eventspy). | [`decisions/w7-events.md`](../decisions/w7-events.md) |
+
+Known open holes the approved fixes do not close (each has a test that records
+the attack still working; see [`redteam/REPORT.md`](../redteam/REPORT.md)):
+a mixed region with a press-only published country (G8r, e.g. `LU,FR`) and
+press-geo outlet spam (G7).
+
