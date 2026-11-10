@@ -4,37 +4,44 @@
 
 | # | Attack | Data | Before fix | Status now | Test |
 |---|---|---|---|---|---|
-| 1 | Noisy split of one platform into k sub-sources | synthetic | **worked** (tau 0.943 at k=5) | fixed (redteam-1) | `tests/redteam/test_noisy_split.py` |
-| 2 | Sock-puppet platforms (tiny, padded, ×5, inverted) | synthetic | **worked** (#25 → #9) | fixed (redteam-1) | `tests/redteam/test_sock_puppet.py` |
-| 3 | One-day 1e6× bot spike | synthetic | bounded | held | `tests/redteam/test_day_spike.py` |
-| 4 | Coordinated ×1.5–3 pump on every platform | synthetic | no arbitrage (costs real k×) | held | `tests/redteam/test_coordinated_pump.py` |
-| 5 | Delete yourself from weak platforms | synthetic | **worked** (#25 → #17) | fixed (redteam-1) | `tests/redteam/test_missing_data.py` |
-| 6 | Unit change / monotone rescale of a real source | real | held (bit-identical) | held | `tests/redteam/test_real_rescale.py` |
-| 7 | 1e6× pump of a mid-ranked real person on one real platform; famous-namesake news collision | real | bounded (best #81 → #35; month_change +≤0.30) | held | `tests/redteam/test_real_platform_pump.py` |
-| 8 | Copy-platform (exact / noisy mirrors) and per-language split of real Wikipedia | real | **worked** (3 GDELT mirrors tau 0.957; 10 editions tau 0.736, top-10 kept 5) | fixed (redteam-2) | `tests/redteam/test_real_copy_split.py` |
-| 9 | Time-shift (1–7 day lag), withhold-then-backfill, backdated fake history | real | bounded | held (backfill exactness now also guaranteed under the trailing window) | `tests/redteam/test_real_time_shift.py` |
-| 10 | Route arbitrage: month vs. sum of days vs. halves vs. query window | real | held | held (kept exact through the fix) | `tests/redteam/test_real_route_consistency.py` |
-| R2-1 | Sybil swarm of agreeing fake sources | real + synthetic | **works** (#105 → #0 at k=20) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_sybil_swarm.py` |
-| R2-2 | Noisy split tuned under the 0.1 co-movement floor | real | **works** (Wikipedia share 0.295 → 0.722 at k=5) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_split_under_floor.py` |
-| R2-3 | Last-day-of-month pump on `month_change` | real | **works** on trend (+0.297; period holds) | awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_month_end_pump.py` |
-| R2-4 | Late-data and backfill games against the daily update | offline update fixtures | mixed (3 storage holes fixed; 2 source games open) | storage fixed; scoring open, awaiting owner decision (h-rt-fixes) | `tests/redteam/test_r2_late_data.py` |
-| W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic + recorded wikipedia_geo | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
-| W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
-| W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/test_geo_pump.py` (synthetic + `_real_wikipedia`) |
-| R2-9 G4 | Geo VPN pump of s = 1/5/20% of own views into one country | real wikipedia_geo + gdelt_geo | World gain location-independent; +1/+3/+10 ranks | held outside the target country | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G5 | Wikipedia-only VPN pump vs. big and thin countries | real | big countries capped by press (US #123 → #58 at 100k/day); **works** in thin ones (PL, IS → #1) | **labelled** (Q2 a, decisions/W6-geo-fixes.md): rank still won, row now shows n_people (IS: 2) and DP rank range | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G6 | DP release floor (90/day) and DP noise in tiny countries | real | **works** (#1 in Iceland for 3×90 views; PT tau 0.52 under ±36 noise) | **labelled** (Q2 a, decisions/W6-geo-fixes.md): "#1 of 2" plus DP rank interval (PT wide, US tight) | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G7 | GDELT source-country spoof via a few outlets | real | **works** (US #82 → #34 at 10 articles/day; capped at #19) | **deferred** (Q3 c, decisions/W6-geo-fixes.md); still works | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | **fixed** (Q1 a, decisions/W6-geo-fixes.md): LU refused as press only; RU+FR = FR. Residual: LU+FR #101 → #4 (not covered) | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G8r | Press-only published country inside a mixed region (`LU,FR`) | real | **works** (FR #101 → #4 with 10 LU articles/day) | open; outside decisions/W6-geo-fixes.md Q1 a, needs a new owner decision | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/test_geo_spoof_r2.py` |
-| R2-8 a | Collision steal through v1's GDELT substring match (namesake / substring of a famous name) | real (committed GDELT + real matcher) | **works today** (mononyms: Lisa GDELT #3 vs Wikipedia #45, worth 63 places; client gets #106 → #51 from 1% of the top figure's counts); bounded by the 1e6× pump | open, owner decision needed (GDELT match rule) | `tests/redteam/test_r2_alias_hijack.py` |
-| R2-8 b | Fake alias / lookalike handle for a client in the W3 alias table | fixture alias table + labelled sample | **works under R** (100% of the victim's credit moves when the client's QID sorts first as a string; The Weeknd #106 → #42, Swift #5 → #44); P moves 0; B moves ≤ 29% | prospective (resolver not in scoring); owner decision before any resolver feeds scores | `tests/redteam/test_r2_alias_hijack.py` |
-| R2-8 c | Bury a rival: point their alias at a nobody | fixture alias table (+ fixture universe) | **works under R** with a string-smaller nobody (kept 0%); under P/B only if the nobody is admitted with the rival's field (Drake kept 0%, #14 → #73) | prospective; owner decision needed | `tests/redteam/test_r2_alias_hijack.py` |
+| 1 | Noisy split of one platform into k sub-sources | synthetic | **worked** (tau 0.943 at k=5) | fixed (redteam-1) | `tests/redteam/*noisy_split.py` |
+| 2 | Sock-puppet platforms (tiny, padded, ×5, inverted) | synthetic | **worked** (#25 → #9) | fixed (redteam-1) | `tests/redteam/*sock_puppet.py` |
+| 3 | One-day 1e6× bot spike | synthetic | bounded | held | `tests/redteam/*day_spike.py` |
+| 4 | Coordinated ×1.5–3 pump on every platform | synthetic | no arbitrage (costs real k×) | held | `tests/redteam/*coordinated_pump.py` |
+| 5 | Delete yourself from weak platforms | synthetic | **worked** (#25 → #17) | fixed (redteam-1) | `tests/redteam/*missing_data.py` |
+| 6 | Unit change / monotone rescale of a real source | real | held (bit-identical) | held | `tests/redteam/*real_rescale.py` |
+| 7 | 1e6× pump of a mid-ranked real person on one real platform; famous-namesake news collision | real | bounded (best #81 → #35; month_change +≤0.30) | held | `tests/redteam/*real_platform_pump.py` |
+| 8 | Copy-platform (exact / noisy mirrors) and per-language split of real Wikipedia | real | **worked** (3 GDELT mirrors tau 0.957; 10 editions tau 0.736, top-10 kept 5) | fixed (redteam-2) | `tests/redteam/*real_copy_split.py` |
+| 9 | Time-shift (1–7 day lag), withhold-then-backfill, backdated fake history | real | bounded | held (backfill exactness now also guaranteed under the trailing window) | `tests/redteam/*real_time_shift.py` |
+| 10 | Route arbitrage: month vs. sum of days vs. halves vs. query window | real | held | held (kept exact through the fix) | `tests/redteam/*real_route_consistency.py` |
+| R2-1 | Sybil swarm of agreeing fake sources (v1 untested attack 1) | real + synthetic | **worked** (#105 → #0 at k=20) | **fixed by W4** ([decisions/w4-weights.md](../decisions/w4-weights.md)): unadmitted fakes weigh 0, #105 stays #105. Residual: admitted fake operators and suffix-named feeds (R2-10) | `tests/redteam/*r2_sybil_swarm.py`; live: `test_sybil_swarm_of_unadmitted_sources_gets_zero_weight` |
+| R2-2 | Noisy split tuned under the 0.1 co-movement floor (v1 untested attack 2) | real | **worked** (Wikipedia share 0.295 → 0.722 at k=5) | **fixed by W4** ([decisions/w4-weights.md](../decisions/w4-weights.md)): pieces share one operator slot, 0.25 exactly | `tests/redteam/*r2_split_under_floor.py`; live: `test_noisy_split_keeps_one_operator_slot` |
+| R2-3 | Last-day-of-month pump on `month_change` (v1 untested attack 3) | real | **worked** on trend (+0.297; period holds) | **fixed** (option B, [decisions/redteam-fixes.md](../decisions/redteam-fixes.md)): one day buys ≤ 1/30. Residual: withholding over the previous window (R2-10 M3), open | `tests/redteam/*r2_month_end_pump.py`; `test_multi_day_pump_costs_the_same_in_the_period_score` |
+| R2-4 | Late-data and backfill games against the daily update | offline update fixtures | mixed (3 storage holes; duplicates and partial days open) | storage **fixed**; duplicates **fixed** and partial days made visible (option b, [decisions/redteam-fixes.md](../decisions/redteam-fixes.md)). Residual: two partial days in a row (R2-10 L3), open | `tests/redteam/*r2_late_data.py` |
+| R2-5 | Weight gaming against the W4 candidate schemes | synthetic | **works** on prototypes (fake in empty type takes 1/4 under B; relabel #30 → #24) | **defended by decision** (Option B + pinned kinds + admission review, [decisions/w4-weights.md](../decisions/w4-weights.md)); live re-attack in R2-10 | `tests/redteam/*r2_weight_gaming.py` |
+| R2-7 | Discovery spam into the universe | synthetic feeds on the discovery prototype | **works** on the prototype (wiki-top flood 200/200; GDELT non-person admitted) | **open**: entry rule decided (D + fixed pool C, [decisions/w1-universe.md](../decisions/w1-universe.md)); built `popindex/universe/` not re-attacked | `tests/redteam/*discovery_spam.py` |
+| R2-10 | Re-attack of the built fixes (W4 weights, `month_change` option B, late data option b) | real + offline update fixtures | 8 attacks now fail; 6 still work | **open, needs new owner decisions** (suffix-name inheritance worst) | `tests/redteam/*r2_retest.py` |
+| W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic + recorded wikipedia_geo | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
+| W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
+| W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
+| R2-9 G4 | Geo VPN pump of s = 1/5/20% of own views into one country | real wikipedia_geo + gdelt_geo | World gain location-independent; +1/+3/+10 ranks | held outside the target country | `tests/redteam/*geo_spoof_r2.py` |
+| R2-9 G5 | Wikipedia-only VPN pump vs. big and thin countries | real | big countries capped by press (US #123 → #58 at 100k/day); **works** in thin ones (PL, IS → #1) | **labelled** (Q2 a, decisions/W6-geo-fixes.md): rank still won, row now shows n_people (IS: 2) and DP rank range | `tests/redteam/*geo_spoof_r2.py` |
+| R2-9 G6 | DP release floor (90/day) and DP noise in tiny countries | real | **works** (#1 in Iceland for 3×90 views; PT tau 0.52 under ±36 noise) | **labelled** (Q2 a, decisions/W6-geo-fixes.md): "#1 of 2" plus DP rank interval (PT wide, US tight) | `tests/redteam/*geo_spoof_r2.py` |
+| R2-9 G7 | GDELT source-country spoof via a few outlets | real | **works** (US #82 → #34 at 10 articles/day; capped at #19) | **deferred** (Q3 c, decisions/W6-geo-fixes.md); still works | `tests/redteam/*geo_spoof_r2.py` |
+| R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | **fixed** (Q1 a, decisions/W6-geo-fixes.md): LU refused as press only; RU+FR = FR. Residual: LU+FR #101 → #4 (not covered) | `tests/redteam/*geo_spoof_r2.py` |
+| R2-9 G8r | Press-only published country inside a mixed region (`LU,FR`) | real | **works** (FR #101 → #4 with 10 LU articles/day) | open; outside decisions/W6-geo-fixes.md Q1 a, needs a new owner decision | `tests/redteam/*geo_spoof_r2.py` |
+| R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/*geo_spoof_r2.py` |
+| R2-8 a | Collision steal through v1's GDELT substring match (namesake / substring of a famous name) | real (committed GDELT + real matcher) | **works today** (mononyms: Lisa GDELT #3 vs Wikipedia #45, worth 63 places; client gets #106 → #51 from 1% of the top figure's counts); bounded by the 1e6× pump | **open**: policy P approved ([decisions/w3-names.md](../decisions/w3-names.md) Q1) but not applied to GDELT, which still uses the v1 substring rule; a GDELT match fix needs a new owner decision | `tests/redteam/*r2_alias_hijack.py`; `test_committed_gdelt_shows_mononym_leak` |
+| R2-8 b | Fake alias / lookalike handle for a client in the W3 alias table | fixture alias table + labelled sample | **works under R** (100% of the victim's credit moves when the client's QID sorts first as a string; The Weeknd #106 → #42, Swift #5 → #44); P moves 0; B moves ≤ 29% | **defended by decision** (P chosen, [decisions/w3-names.md](../decisions/w3-names.md) Q1; `popindex/names/policy.py` exposes P only): P moves 0. Prospective: no name-queried source counts through the resolver yet | `tests/redteam/*r2_alias_hijack.py`; `test_fake_alias_transfer_per_policy` |
+| R2-8 c | Bury a rival: point their alias at a nobody | fixture alias table (+ fixture universe) | **works under R** with a string-smaller nobody (kept 0%); under P/B only if the nobody is admitted with the rival's field (Drake kept 0%, #14 → #73) | **open under P** only if the nobody is admitted with the rival's field (Drake kept 0%); P chosen ([decisions/w3-names.md](../decisions/w3-names.md)); incumbent-keeps-credit rule needs a new owner decision | `tests/redteam/*r2_alias_hijack.py`; `test_bury_rival_per_policy` |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
 offline through `popindex.sources.registry()`, September 2026 (plus August for 30-day trends), via
 `tests/redteam/_real.py`. Real-data ranks below are 1-based unless written "rank0".
+
+Test files are written as shell globs (`tests/redteam/*r2_retest.py` is the red-team test file
+for `r2_retest`), so that every name in this report that starts with `test_` is a test function
+that exists in `tests/redteam/`. `uv run pytest tests/redteam/*r2_retest.py` runs a file as written.
 
 ---
 
@@ -88,7 +95,7 @@ are in METHOD.md Step 3–4.
   measurement, and the gain shrinks as the noise grows, but it is not zero. (2) A split by
   *disjoint* populations (e.g. by region) gives each person one piece only, so it gains no votes and
   needs no fix.
-* **Test.** `tests/redteam/test_noisy_split.py`
+* **Test.** `tests/redteam/*noisy_split.py`
 
 ## Attack 2 (a): sock-puppet platform
 
@@ -121,7 +128,7 @@ are in METHOD.md Step 3–4.
   fabricated independent-looking platforms", so the defense is **source admission**: only public,
   verifiable feeds enter `popindex/sources/`, reviewed in code. The method already makes each
   admitted source worth at most one vote.
-* **Test.** `tests/redteam/test_sock_puppet.py`
+* **Test.** `tests/redteam/*sock_puppet.py`
 
 ## Attack 3 (b): one-day bot spike
 
@@ -140,7 +147,7 @@ are in METHOD.md Step 3–4.
 * **Residual risk.** A one-day all-platform spike *does* win that day. Fake attention on every
   platform at once is indistinguishable from real breaking news, which is exactly what a daily
   rank should show. The monthly rank is protected. Sustaining the spike every day is attack 4.
-* **Test.** `tests/redteam/test_day_spike.py`
+* **Test.** `tests/redteam/*day_spike.py`
 
 ## Attack 4 (c): coordinated moderate pump across all platforms
 
@@ -159,7 +166,7 @@ are in METHOD.md Step 3–4.
 * **Residual risk.** A well-funded attacker who sustains k× on every platform simply *is*
   k× more visible. Detecting inauthentic attention is a per-source problem, out of scope for the
   scoring core.
-* **Test.** `tests/redteam/test_coordinated_pump.py`
+* **Test.** `tests/redteam/*coordinated_pump.py`
 
 ## Attack 5 (d): missing-data exploitation (delete yourself where you're weak)
 
@@ -173,8 +180,8 @@ are in METHOD.md Step 3–4.
   #5 → #2, #20 → #18, #25 → #23.
 * **Fix.** A source that doesn't report a person contributes percentile 0 for them that day, and
   the daily score is the weighted mean over *all* sources of the day. Absence is the least
-  attention a platform can show. The person is still scored (required by
-  `test_absent_from_a_platform_still_scored`), just lower. Zero-scoring absences alone would have
+  attention a platform can show. The person is still scored (required by the
+  frozen v1 acceptance test for a person absent from a platform, `tests/acceptance/*arbitrage_free.py`), just lower. Zero-scoring absences alone would have
   made sock puppets *stronger*: a puppet would bury every real person but its client. It is safe
   only together with the agreement weight from attack 2, which gives such puppets weight 0. The
   first variant also put absent people inside each platform's ranking (as value 0), which let 200
@@ -187,7 +194,7 @@ are in METHOD.md Step 3–4.
 * **Residual risk.** People a platform can't measure for technical reasons (no article yet, not in
   the feed's coverage) are penalised as if they had zero attention there. Sources should emit
   value 0 for people they track. Coverage gaps belong in the source's meta.json.
-* **Test.** `tests/redteam/test_missing_data.py`
+* **Test.** `tests/redteam/*missing_data.py`
 
 ## Attacks 6–10 (redteam-2, real data)
 
@@ -229,7 +236,7 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
 * **Fix.** None.
 * **Residual risk.** A *non*-monotone re-expression (e.g. bucketing that merges counts into ties)
   does change scores, but it is no longer a unit change: it is a different measurement.
-* **Test.** `tests/redteam/test_real_rescale.py`: identical ranking, max |Δscore| < 1e-12, for
+* **Test.** `tests/redteam/*real_rescale.py`: identical ranking, max |Δscore| < 1e-12, for
   5 transforms on 4 sources.
 
 ### Attack 7: one-platform 1e6× pump of a real mid-table person; famous-namesake news collision
@@ -251,7 +258,7 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   in mid-table, which is the price of responding to genuine single-platform news. The namesake
   problem itself (substring name matching in the GDELT plugin) belongs to the source and should
   be fixed there with entity IDs. The core only limits the damage.
-* **Test.** `tests/redteam/test_real_platform_pump.py`
+* **Test.** `tests/redteam/*real_platform_pump.py`
 
 ### Attack 8: copy-platform and per-language split of real sources
 
@@ -284,7 +291,7 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   control-level distortion, not a voting gain. (4) The 0.1 floor is calibrated on four platforms.
   A future platform pair that genuinely shares >10% of its daily moves (e.g. two news aggregators
   of the same wire) will be treated as partly redundant, which is arguably right.
-* **Test.** `tests/redteam/test_real_copy_split.py`
+* **Test.** `tests/redteam/*real_copy_split.py`
 
 ### Attack 9: time-shift, withhold-then-backfill, backdated history
 
@@ -304,7 +311,7 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
 * **Residual risk.** A large lag (7 days) on a heavy platform blurs that platform's daily
   contribution. Plugins should date observations by when the attention happened, not when it was
   fetched (true of all four v1 plugins, see their meta.json).
-* **Test.** `tests/redteam/test_real_time_shift.py`
+* **Test.** `tests/redteam/*real_time_shift.py`
 
 ### Attack 10: route arbitrage (month vs. days vs. halves vs. query window)
 
@@ -319,16 +326,58 @@ everything else held. All pass after the fix. Validation is unchanged by the fix
   passes the 29 preceding days along.
 * **Residual risk.** None known for the routes. A query starting fewer than 30 days after the
   first committed day uses a shorter history, identically on every route.
-* **Test.** `tests/redteam/test_real_route_consistency.py`
+* **Test.** `tests/redteam/*real_route_consistency.py`
 
 ## Round 2 (v2)
 
 Sources: [round2/rt-sybil.md](round2/rt-sybil.md), [round2/rt-split-floor.md](round2/rt-split-floor.md),
 [round2/rt-month-end.md](round2/rt-month-end.md), [round2/rt-late-data.md](round2/rt-late-data.md),
-matching logbook entries and `research/v2/redteam-fixes/*.md`, and
-[research/v2/W9-W10-redteam.md](../research/v2/W9-W10-redteam.md). No numbers below are invented;
-each is copied from those files. Scoring-side fixes are **awaiting owner decision (h-rt-fixes)**
-unless a `decisions/` file says otherwise (none does yet for these four).
+[round2/weight-gaming.md](round2/weight-gaming.md), [round2/discovery-spam.md](round2/discovery-spam.md),
+[round2/rt-retest-fixes.md](round2/rt-retest-fixes.md), the matching logbook entries,
+`research/v2/redteam-fixes/*.md`, and [research/v2/W9-W10-redteam.md](../research/v2/W9-W10-redteam.md).
+No numbers below are invented; each is copied from those files or from the named tests.
+
+Every entry gives the goal, the method, the measured result, the **status** (defended, fixed, or
+open with the owner decision it waits on), the decision in `decisions/` it relies on, and the
+exact regression tests in `tests/redteam/`. Compiled by task rt-report-v10 (2026-11-09).
+
+**Owner decisions these entries rely on.**
+
+* [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) (owner answer, 2026-11-07): Sybil
+  and noisy split deferred to W4; `month_change` option B; late data option (b) for both
+  duplicates (Q-LD1) and partial days (Q-LD2).
+* [decisions/w4-weights.md](../decisions/w4-weights.md) (owner answer, 2026-11-07): equal share
+  per populated kind, split per declared operator, exact copies merged, active kinds pinned
+  (Bpin), every new platform human-reviewed at admission. It settles the Sybil and split items.
+  Related: [decisions/w4-single-operator-kind.md](../decisions/w4-single-operator-kind.md)
+  (delegated, lone-operator half share), [decisions/w4-redteam-repins.md](../decisions/w4-redteam-repins.md)
+  (delegated, re-pins under W4), [decisions/w4-yougov.md](../decisions/w4-yougov.md) (owner, W4 ships).
+* [decisions/w1-universe.md](../decisions/w1-universe.md) (owner): entry rule D, fixed reference pool C.
+* [decisions/w3-names.md](../decisions/w3-names.md) (owner): matching policy P, redirect views yes.
+* [decisions/W6-geo-fixes.md](../decisions/W6-geo-fixes.md) (owner): "Q1 a, Q2 a, Q3 c".
+
+**Index of round-2 attacks.**
+
+| Entry | Attack | Status now | Decision |
+|---|---|---|---|
+| R2-1 | Sybil swarm (v1 untested) | fixed by W4; residual in R2-10 | w4-weights.md |
+| R2-2 | Noisy split under the floor (v1 untested) | fixed by W4; residual in R2-10 | w4-weights.md |
+| R2-3 | Month-end pump (v1 untested) | fixed (option B); withholding residual open | redteam-fixes.md item 3 |
+| R2-4 | Late data and backfill | storage fixed; duplicates fixed; partial days visible; residual open | redteam-fixes.md item 4 |
+| R2-5 | Weight gaming (prototypes) | defended by the chosen scheme; live residuals in R2-10 | w4-weights.md |
+| R2-7 | Discovery spam | open: entry rule decided, built universe not re-attacked | w1-universe.md |
+| R2-8 | Alias hijacking | (a) open; (b) defended by P; (c) open under P with an admitted nobody | w3-names.md |
+| R2-9 | Geo spoofing (G4–G9) | G4, G9 held; G5, G6 labelled; G7 deferred; G8 fixed; G8r open | W6-geo-fixes.md |
+| R2-10 | Re-attack of the built fixes | 8 attacks fail; 6 still work, need new owner decisions | none yet for the 6 |
+
+R2-6 in the W9-W10 plan (adversarial backfill orders and staggered split starts) was not run as
+its own task and has no entry. The nearest measured games are withhold-then-backfill, revision and
+replay in R2-4, and the backfill pump L4 in R2-10.
+
+**The three v1 attacks that were untested** (ROADMAP-v2.md, W9 + W10: "Untested attacks from v1")
+are R2-1 (a swarm of agreeing fake sources), R2-2 (a split tuned just under the 0.1 co-movement
+floor) and R2-3 (a pump timed for the last day of a month). All three worked against v1 scoring
+and are now closed as measured in R2-10, each with a named residual.
 
 ### R2-1: Sybil swarm of agreeing fake sources
 
@@ -355,16 +404,25 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   Persistent noise (α = 1) is partly caught by co-movement (k = 20 → #40). Collateral Kendall τ of
   everyone else is 0.968–0.976. At k = 5 the swarm takes ~65% of daily weight.
 * **Works today?** **Yes.** Breaks SPEC criterion 3. `popindex/index.py` unchanged.
-* **Regression test.** `tests/redteam/test_r2_sybil_swarm.py`:
+* **Regression test.** `tests/redteam/*r2_sybil_swarm.py`:
   `test_real_swarm_gain_does_not_exceed_measured_bound`,
   `test_synthetic_swarm_gain_does_not_exceed_measured_bound`,
   `test_real_last_place_stays_out_of_top_10`,
   `test_real_exact_consensus_copies_share_one_vote`,
   `test_real_persistent_noise_is_caught_by_comovement`.
-* **Proposed fix / status.** Provenance gate at admission (A), plus continuous persistence and
+* **Proposed fix.** Provenance gate at admission (A), plus continuous persistence and
   consensus co-movement factors (B+C) as defense in depth
   ([research/v2/redteam-fixes/rt-sybil.md](../research/v2/redteam-fixes/rt-sybil.md)).
-  **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/sybil.md`.
+* **Owner decision.** [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) item 1 deferred
+  it to W4 and allowed no standalone fix; [decisions/w4-weights.md](../decisions/w4-weights.md)
+  settles it: fixed per-kind shares split per declared operator, and every new platform, its kind
+  and its operator human-reviewed at admission.
+* **Status: fixed by W4 (re-attack R2-10, S1).** Under the live W4 weights the swarm's unadmitted
+  feeds weigh 0: rank stays #105, gain 0 (was #105 → #0, +0.444). **Residuals, open:** admitted
+  fake operators (R2-10 F1) and suffix-named feeds that inherit a slot with no admission
+  (R2-10 C7-C9). The v1-era bounds in the file above still pass on the live index.
+* **Guarded by (live).** `tests/redteam/*r2_retest.py`:
+  `test_sybil_swarm_of_unadmitted_sources_gets_zero_weight`.
 
 ### R2-2: Noisy split tuned under the 0.1 co-movement floor
 
@@ -392,7 +450,7 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   halves the attack (0.722 → 0.373; 0.917 → 0.455) but random-walk noise defeats it (k = 10 →
   0.533–0.775).
 * **Works today?** **Yes.** Breaks SPEC criterion 3. `popindex/index.py` unchanged.
-* **Regression test.** `tests/redteam/test_r2_split_under_floor.py`:
+* **Regression test.** `tests/redteam/*r2_split_under_floor.py`:
   `test_attack_is_tuned_under_the_floor`,
   `test_split_gain_does_not_exceed_measured_bound`,
   `test_target_gain_does_not_exceed_measured_bound`,
@@ -406,9 +464,18 @@ unless a `decisions/` file says otherwise (none does yet for these four).
 
   The pins pass on the old snapshot and fail by exactly these amounts on the new one, so this is a
   data change, not a weaker defence. The method is unchanged.
-* **Proposed fix / status.** One vote per operator (A), with 30-day `sim_level` (B) as defense in
+* **Proposed fix.** One vote per operator (A), with 30-day `sim_level` (B) as defense in
   depth ([research/v2/redteam-fixes/rt-split-floor.md](../research/v2/redteam-fixes/rt-split-floor.md)).
-  **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/split-floor.md`.
+* **Owner decision.** [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) item 2 deferred
+  it to W4; [decisions/w4-weights.md](../decisions/w4-weights.md) Q4 (a) settles it: within a kind,
+  weight splits equally per declared operator. `sim_level` was not built.
+* **Status: fixed by W4 (re-attack R2-10, S2).** The pieces share one operator slot, 0.25
+  exactly (was a Wikipedia share of 0.725 / 0.917 at k = 5 / 10); the largest rank move is
+  5 / 7 / 6 places (Wikipedia k = 5, k = 10, Bluesky k = 10), from noise averaging. Note: the
+  share bounds in the file above use the v1 `_source_weights`, so they still describe v1; only
+  its rank assertions see W4. **Residual, open:** suffix-named pieces (R2-10 C7-C9).
+* **Guarded by (live).** `tests/redteam/*r2_retest.py`:
+  `test_noisy_split_keeps_one_operator_slot`.
 
 ### R2-3: Last-day-of-month pump on `month_change`
 
@@ -434,19 +501,33 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   gain to +0.010 (withhold +0.007); no top-20 entry under that defense.
 * **Works today?** **Yes against `month_change`.** Period score holds. Index and `rank` CLI
   unchanged.
-* **Regression test.** `tests/redteam/test_r2_month_end_pump.py`:
+* **Regression test.** `tests/redteam/*r2_month_end_pump.py`:
   `test_month_change_formula_matches_cli`,
   `test_one_platform_day_d_pump`,
-  `test_pumping_last_three_days_buys_no_more_month_change`,
+  `test_pumping_last_three_days_stays_inside_option_b_bound`,
   `test_one_platform_withholding_on_baseline_day`,
   `test_all_platform_day_d_pump`,
   `test_all_platform_withholding_on_baseline_day`,
   `test_pump_d_and_withhold_baseline_all_platforms`,
   `test_all_platform_last_three_days_period_bound`.
-* **Proposed fix / status.** Replace the two-point trend with
+* **Proposed fix.** Replace the two-point trend with
   `period_score(D−29…D) − period_score(D−59…D−30)` (option B)
   ([research/v2/redteam-fixes/rt-month-end.md](../research/v2/redteam-fixes/rt-month-end.md)).
-  **Awaiting owner decision (h-rt-fixes).** Answer path: `decisions/month-change.md`.
+* **Owner decision.** [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) item 3: option B
+  approved. Built in b-rt-fix-timing-v2 (`popindex.index.month_changes`, used by `rank_rows`,
+  `queries.day_trend_rows` and the update payload); the tests above were strengthened to the
+  option-B caps.
+* **Status: fixed as arbitrage (re-attack R2-10, M1, M2).** A pump of k days moves
+  `month_change` by exactly its period-score gain, at most k/30; pumps before D−59 change
+  nothing. A sustained 7-day pump still reaches `month_change` #4 for the index-80 target, but it
+  also moves the September rank #80 → #35, so it is a paid pump, not a timing trick.
+  **Residual, open:** withholding the target over the previous window still lifts
+  `month_change` (+0.562 / +0.634 / +0.468 over all 30 days; R2-10 M3). No decision covers it yet.
+* **Guarded by (live).** `tests/redteam/*r2_retest.py`:
+  `test_multi_day_pump_costs_the_same_in_the_period_score`, `test_window_edges`,
+  `test_pump_before_previous_window_has_no_effect`,
+  `test_withholding_the_previous_window_still_lifts_month_change`,
+  `test_pump_and_withhold_combined`.
 * **Under W4 weights (b-w4-weights, 2026-11-09).** Targets still come from the live ranking at
   the original fixed indices 80/105/130 (under W4: Q11459, Q1354960, Q2388576). Every cap passes
   unchanged except the v1-era measurement 0.06 in `test_all_platform_last_three_days_period_bound`:
@@ -484,24 +565,39 @@ unless a `decisions/` file says otherwise (none does yet for these four).
 
 * **Works today?** Core as-of / immutable-vintage promises hold after the three storage fixes.
   C2 and D still work as source-side games. Scoring (`popindex/index.py`) unchanged.
-* **Regression test.** `tests/redteam/test_r2_late_data.py`:
+* **Regression test.** `tests/redteam/*r2_late_data.py`:
   `test_a_withhold_then_backfill_pump_rewrites_history_not_as_of`,
   `test_a_backfill_past_retry_window_is_never_fetched`,
   `test_b_revision_inside_lookback_lands_as_new_vintage`,
   `test_b_revision_outside_lookback_is_ignored`,
   `test_c_future_dated_rows_are_dropped`,
-  `test_c_duplicated_rows_are_summed`,
-  `test_d_partial_day_is_not_a_gap_and_heals_only_inside_lookback`,
+  `test_c_duplicated_rows_keep_one_and_log_n_duplicates`,
+  `test_d_partial_day_writes_missing_and_retries_30_days`,
   `test_e0_crash_during_fetch_resumes_byte_identical`,
   `test_e1_kill_between_vintage_and_manifest_is_repaired`,
   `test_e2_kill_between_vintage_and_derived_rebuild_is_healed`,
   `test_f1_replayed_stale_values_flip_back_and_are_logged`,
   `test_f2_backdated_run_is_refused`,
   `test_f3_hand_copied_vintage_is_caught_by_verify`.
-* **Proposed fix / status.** Storage fixes E1/E2/F2 are in. Scoring-side: Q-LD1 keep one row per
-  (person, day) and log duplicates; Q-LD2 record absent recent people as explicit `missing`
+* **Proposed fix.** Storage fixes E1/E2/F2 are in. Q-LD1 keep one row per (person, day) and log
+  duplicates; Q-LD2 record absent recent people as explicit `missing`
   ([research/v2/redteam-fixes/rt-late-data.md](../research/v2/redteam-fixes/rt-late-data.md)).
-  **Awaiting owner decision (h-rt-fixes)** for Q-LD1/Q-LD2 (and related policy Q1).
+* **Owner decision.** [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) item 4: option
+  (b) for both Q-LD1 and Q-LD2, with no score change for partial days. Built in
+  b-rt-fix-timing-v2; the C2 and D tests were turned from open-hole pins into defence assertions
+  (the table rows "Open" above are the pre-fix measurement). Policy Q1 (`latest` vs `first`) is
+  not decided.
+* **Status.** E1, E2, F2 **fixed** (storage). C2 duplicates **fixed** as an amplifier: the last
+  value wins, so a pumped duplicate buys exactly one report (0.500), and `n_duplicates` is logged
+  (R2-10 L1). D partial days **visible, scores unchanged as approved**: one decoy still lifts P0
+  0.143 → 0.238 with `n_missing` 4 logged (R2-10 L2). **Residuals, open:** a second partial day
+  in a row records `n_missing` 0, gets no retry and never heals (R2-10 L3); a backfill pump into a
+  withheld day still rewrites history 0.143 → 0.500 while as-of holds (R2-10 L4, by design A).
+* **Guarded by (live, after the fix).** `tests/redteam/*r2_retest.py`:
+  `test_duplicates_with_different_values_buy_no_more_than_one_report`,
+  `test_partial_day_with_a_decoy_still_lifts_but_is_logged`,
+  `test_second_consecutive_partial_day_records_no_missing`,
+  `test_backfill_pump_into_withheld_day_still_moves_history`.
 
 ### R2-5: Weight gaming against the proposed type-weight schemes (W4 / A6)
 
@@ -519,11 +615,35 @@ unless a `decisions/` file says otherwise (none does yet for these four).
   noise feeds cut a rival type's share 17% (0.341 → 0.282); frozen C resists unless the fit
   window is poisoned.
 * **Works today?** Not applicable: these schemes are not built. v1 scoring is unchanged.
-* **Regression test.** `tests/redteam/test_r2_weight_gaming.py` (32 cases).
-* **Proposed fix / status.** Option B with operator slots and exact-copy merge, **plus a pinned
+* **Regression test.** `tests/redteam/*r2_weight_gaming.py` (32 cases, on the prototypes in
+  `tests/redteam/_weightgame.py`, not the live code):
+  `test_world_and_client_are_as_written_up`,
+  `test_g1_type_sharing_keeps_attacked_type_weight_fixed_and_bounds_client`,
+  `test_g1_naive_per_platform_votes_are_bought_by_fakes`,
+  `test_g1_fixed_shares_A_also_cap_the_type`,
+  `test_g1b_exact_mirrors_buy_nothing_under_merge_but_count_under_naive`,
+  `test_g2_naive_votes_ignore_labels`, `test_g2_relabel_into_thin_type_pays_under_B`,
+  `test_g2c_fake_in_empty_type_takes_a_full_type_share_under_B_but_nothing_when_pinned`,
+  `test_g2_relabel_into_unpinned_type_costs_the_liar_under_Bpin`,
+  `test_g3_split_under_one_operator_keeps_one_slot`,
+  `test_g3_split_with_fake_operators_is_capped_by_type_but_not_slot`,
+  `test_g4_noise_feeds_in_a_rival_type_move_pca_weight_but_not_B`,
+  `test_g4_combined_attack_gains_more_under_refit_C_than_B`,
+  `test_g4_freezing_does_not_help_if_the_fit_window_is_poisoned`.
+* **Proposed fix.** Option B with operator slots and exact-copy merge, **plus a pinned
   active-type list (new types only by owner decision)**, plus admission review of each source's
-  declared type and operator. **Input to the W4 owner decision** (`decisions/weights.md`, not yet
-  written).
+  declared type and operator.
+* **Owner decision.** [decisions/w4-weights.md](../decisions/w4-weights.md): every recommendation
+  accepted, including Bpin and human review at admission. Option C (data-derived weights) was not
+  chosen. Lone-operator kinds get half a kind share
+  ([decisions/w4-single-operator-kind.md](../decisions/w4-single-operator-kind.md), delegated).
+* **Status: defended by the chosen scheme; live residuals open (R2-10).** On the live code,
+  mislabelling into an unpinned kind is refused (`KindRegistryError`), exact copies merge, many
+  sources under one operator get one slot, and data-tuned weights are closed (W4 ignores the
+  data). Still open, bounded by the kind share and guarded only by admission review: admitted fake
+  operators (F1: #105 → #21 at k = 20), the first fake in a lone-operator kind (F1a: 0.2 share),
+  a `people` claim under an existing operator (F1c: #105 → #39), near-copies and copies in another
+  kind (C2, C5). Live tests are listed under R2-10.
 
 ### R2-7: Discovery spam into the universe
 
@@ -555,10 +675,31 @@ unless a `decisions/` file says otherwise (none does yet for these four).
 
 * **Works today?** **Yes against the discovery prototype** (research-only). Breaks open-universe
   entry cheaply on rule (a). `popindex/index.py` unchanged.
-* **Regression test.** `tests/redteam/test_discovery_spam.py` (13 cases).
-* **Proposed fix / status.** **None built; the entry rule is the owner's call, W1 Q1.**
-  Recommended cutoff-free path (write-up): fixed reference-pool scoring (owner Q2) plus smooth
-  corroboration metadata inside discovery after Q1 — not fixed bars.
+* **Regression test.** `tests/redteam/*discovery_spam.py` (13 cases):
+  `test_wiki_top_spam_stub_just_above_small_wiki_bar_is_admitted`,
+  `test_wiki_top_applies_no_minimum_views_filter_of_its_own`,
+  `test_wiki_top_flood_two_hundred_spam_entries_all_admitted`,
+  `test_wiki_top_drops_non_human_spam_but_that_is_the_only_content_check`,
+  `test_gdelt_two_planted_articles_put_spam_in_the_csv`,
+  `test_gdelt_one_planted_article_enters_population_but_not_csv`,
+  `test_gdelt_admits_non_person_strings_as_candidates`,
+  `test_wikidata_one_sitelink_stub_misses_top_sample`,
+  `test_wikidata_live_committed_sample_sits_above_one_sitelink`,
+  `test_wikidata_sample_query_orders_by_sitelinks_desc_with_limit`,
+  `test_wikidata_population_echoes_endpoint_count_without_proving_admission`,
+  `test_wikidata_bare_item_without_article_does_not_qualify`,
+  `test_wikidata_day_is_a_retrieval_label_only`.
+* **Proposed fix.** Recommended cutoff-free path (write-up): fixed reference-pool scoring (owner
+  Q2) plus smooth corroboration metadata inside discovery after Q1, not fixed bars.
+* **Owner decision.** [decisions/w1-universe.md](../decisions/w1-universe.md): entry rule D
+  (every Wikidata human with at least one Wikipedia article in any language), scores as
+  percentiles against a fixed reference pool (C, "joiners do not move others' scores"), pool rule
+  A refreshed quarterly, and a published miss audit. Built in `popindex/universe/` (b-w1-approved).
+* **Status: open.** The attack was measured on the `popindex.discovery` prototype before W1 was
+  built, and no red-team test attacks the built `popindex/universe/` yet. The decision's fixed
+  pool is the defence the write-up recommended for score impact, but that impact (top-100
+  displacement, top-1000 reach) is **not measured**. A later red-team task should re-run the
+  wiki-top stub and flood against `popindex/universe/`.
 
 ### R2-8: Alias hijacking and fake handles (A5, W3 surface)
 
@@ -581,7 +722,7 @@ leak sizes did not change. The joint victim bound is not a true bound either. Be
 Musk under the Trudeau hijack tied it (rank0 26 = 26). Afterwards his attacked rank is still 26,
 the same as with his GDELT at zero, while the joint case shifted to 25 on a near-tie elsewhere.
 The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins live in
-`tests/redteam/test_r2_alias_hijack.py`.
+`tests/redteam/*r2_alias_hijack.py`.
 
 #### (a) Collision steal through v1's GDELT substring match
 
@@ -703,28 +844,39 @@ The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins
   owner's credit until reviewed. This is an owner decision because it gives incumbents an
   advantage, which interacts with W1's open-universe goal.
 
-* **Regression test.** `tests/redteam/test_r2_alias_hijack.py` (39 cases, all offline and
-  deterministic, each < 2 s). Pinned: the real matcher's substring credits, the committed
+* **Owner decision.** [decisions/w3-names.md](../decisions/w3-names.md) (owner answer
+  "Q1 P (precision-first), Q2 0.7, Q3 yes, Q4 yes"). Built (b-w3-approved-v2):
+  `popindex/names/policy.py` exposes policy P only; R, B and L are not in scores. P is approved but
+  **not applied** to the name-queried sources (GDELT, Bluesky, HN, CC-News, Mastodon), because its
+  context rule needs document text the snapshots do not hold; those sources keep the v1 rule. A
+  GDELT substring fix outside P was not approved.
+* **Status.** (a) **open**: the GDELT substring leak works today; fixing it needs a new owner
+  decision (whole-entry matching, or applying P to GDELT). (b) **defended by decision**: P moves 0
+  in every case, and R is not used; it stays prospective until a source counts through the
+  resolver. (c) **open under P** when the nobody is admitted to the universe with the rival's
+  field (Drake kept 0%, #14 → #73); the "incumbent keeps credit until reviewed" rule needs a new
+  owner decision because it interacts with W1's open universe.
+* **Regression test.** `tests/redteam/*r2_alias_hijack.py` (39 cases, all offline and
+  deterministic, each < 2 s): `test_v1_gdelt_rule_credits_every_namesake_and_substring`,
+  `test_committed_gdelt_shows_mononym_leak`, `test_namesake_steal_bounded_by_single_pump`,
+  `test_fake_alias_transfer_per_policy`, `test_policy_r_tie_break_is_string_order`,
+  `test_hijack_rank_numbers_policy_r`, `test_resolver_reports_f1_and_hijack_barely_moves_it`,
+  `test_lookalike_alias_is_exactly_as_strong_as_its_fold`,
+  `test_stolen_real_handle_moves_nothing_on_the_sample`, `test_bury_rival_per_policy`,
+  `test_bury_rank_numbers`. Pinned: the real matcher's substring credits, the committed
   leak table, every moved/kept cell above, the R tie-break, the F1 values, the lookalike
   folds, and the bounds. Nothing in `popindex/` was changed.
 
 ## Not yet attacked (for later red-team tasks)
 
-Covered in round 2 (see ## Round 2 above):
+Every W9 + W10 item in ROADMAP-v2.md now has an entry: the three untested v1 attacks (R2-1,
+R2-2, R2-3), discovery spam (R2-7), alias hijacking (R2-8), weight gaming (R2-5, live in R2-10),
+late data (R2-4, live in R2-10) and geo spoofing (R2-9). Gaps left for later tasks:
 
-* Sybil swarms with consistent-but-noisy fake orderings (v1 attack 2 residual) → **R2-1**.
-* Splits with heavy independent daily noise per piece, tuned under the 0.1 co-movement floor
-  (v1 attack 8 residual 1) → **R2-2**.
-* Timing: last-day / D−30 games aimed at `month_change` (v1 attack 7 follow-up) → **R2-3**.
-* Late-data and backfill games against the daily update (W5 / A7; extends attack 9) → **R2-4**.
-* Weight gaming against the W4 candidate schemes (A6) → **R2-5** (prototypes, synthetic).
-* Discovery spam into the universe (W1 / A4) → **R2-7**.
-
-* Alias hijacking / fake handles (W3 / A5) → **R2-8** (below).
-
-Round-2 attacks still pending:
-
-* Geo spoofing / small-country pump / DP spurious rows (W6 / A8) → **W6-G1..G3** (hooks above; full real-data round still open).
+* Discovery spam against the **built** `popindex/universe/` (rule D, fixed pool); R2-7 attacked
+  only the prototype.
+* Stolen real handles (R2-8 b): the labelled sample has no handle mentions, so this is unmeasured.
+* R2-6 as planned (adversarial backfill orders, staggered split starts).
 
 ---
 
@@ -742,7 +894,7 @@ rows, 74 countries, smallest published value 90) and `gdelt_geo` (GKG 1.0 articl
 country, 3,059 rows, 98 countries). Attacks add rows to these lists and call the same
 `region_scores` that `popindex.queries` uses for `--country` / `--region`. Targets are picked by
 position in the World-region ranking (all located countries), so they are fixed and reproducible.
-Ranks are 1-based. All tests are in `tests/redteam/test_geo_spoof_r2.py` (8 tests, about 1.6 s).
+Ranks are 1-based. All tests are in `tests/redteam/*geo_spoof_r2.py` (8 tests, about 1.6 s).
 Tests marked MEASURED-SUCCESS assert that the attack *works* at the measured size. A fix must flip
 them on purpose, with a note here.
 
@@ -823,8 +975,8 @@ domain → country lookup
 * **Result (works):** (a) **#1 in Luxembourg** with 3 articles/day. (b) RU+FR rank **#102 → #5**,
   while FR alone is unchanged. Spoofed press from a country Wikimedia does not publish is still
   scored through any mixed region. Tests:
-  `test_geo_gdelt_only_country_ranking_captured_by_three_articles`,
-  `test_geo_not_published_country_press_leaks_into_mixed_region`.
+  `test_geo_gdelt_only_country_refused_as_press_only`,
+  `test_geo_not_published_country_press_dropped_from_mixed_region`.
 
 ### G9: country poisoning leaking into the global index
 
@@ -905,31 +1057,96 @@ bit-identical); the frozen v1 contract and `tests/acceptance_v2/` pass unchanged
   `test_geo_press_only_country_press_still_counts_in_mixed_published_region`.
 * **G9 — held, no change.**
 
-## Round 2: re-test of the built W4 weights, month_change option B and late-data option (b)
+* **Owner decision and guarding tests, per attack** (decision: [decisions/W6-geo-fixes.md](../decisions/W6-geo-fixes.md)).
 
-Full write-up with every measured number: [round2/rt-retest-fixes.md](round2/rt-retest-fixes.md).
-Regression tests: `tests/redteam/test_r2_retest.py` (one per attack, asserting today's measured
-behaviour). No scoring code was changed. Target: the median real person (#105 of 210, September 2026).
+  | Attack | Status | Tests in `tests/redteam/*geo_spoof_r2.py` |
+  |---|---|---|
+  | G4 | held (no decision needed) | `test_geo_vpn_share_pump_world_gain_is_location_independent` |
+  | G5 | labelled (Q2 a); still works in thin countries | `test_geo_vpn_pump_wikipedia_only_capped_by_press_in_big_countries` |
+  | G6 | labelled (Q2 a); still works in thin countries | `test_geo_release_floor_buys_number_one_in_tiny_country`, `test_geo_dp_noise_dominates_small_country_order`, `test_geo_dp_rank_interval_labels_noise_dominated_countries` |
+  | G7 | open, deferred by the owner (Q3 c) | `test_geo_gdelt_outlet_spoof_moves_country_rank` |
+  | G8 | fixed (Q1 a) | `test_geo_gdelt_only_country_refused_as_press_only`, `test_geo_not_published_country_press_dropped_from_mixed_region` |
+  | G8r | open, needs a new owner decision | `test_geo_press_only_country_press_still_counts_in_mixed_published_region` |
+  | G9 | held | `test_geo_poisoned_located_sources_do_not_touch_global_index` |
 
-* **Closed by W4:** the R2 Sybil swarm (unadmitted fakes weigh 0; was #105 -> #0), the noisy split under
-  the floor (pieces share one operator slot, 0.25 exactly; was 0.917), many sources under one operator
-  (one slot), mislabelling into an unpinned kind (scoring refuses), exact copies (merged), and
-  data-tuned weights (W4 weights ignore the data).
-* **Still works, bounded by the kind share, guarded only by admission review:** admitted fake operators
-  (social k = 20: #105 -> #21, +0.28; capped below 1/2 of all weight); a source under an existing
-  operator claiming `people` displaces that operator's `actions` source (#105 -> #39); not-quite-exact
-  copies and copies declared in another kind escape the exact-copy merge (a GDELT near copy lifts
-  news 0.25 -> 0.40); the first fake in a lone-operator kind doubles that kind (0.2 share).
-* **Still works with no admission (new, most serious):** names like `wikipedia_s0` inherit the admitted
-  platform's operator slot through `w4weights._declared`'s suffix rule, and `update._scored_names`
-  scores any stored source with a manifest. 20 such feeds take 20/21 of Wikipedia's slot: #105 -> #73.
-* **month_change option B:** multi-day pumps cost exactly the same in the period score (no arbitrage,
-  <= k/30); pumps before D-59 change nothing. Still works: withholding the target on every platform over
-  the previous window lifts month_change to #0 at no cost to the current period (a trade against the
-  earlier month's published score); 7 days of withholding put #80 at month_change #1.
-* **Late data option (b):** duplicate rows no longer amplify (last wins = one report). New hole: after a
-  partial day, a second consecutive partial day records `n_missing = 0`, so it gets no missing rows and
-  no 30-day retry and never heals after the 7-day look-back.
-* Owner decisions needed (options and recommendations in the write-up): suffix-name inheritance,
-  admission checklist for operator / measure / near-copy claims, consecutive partial days, and a
-  month_change visibility flag for withholding.
+## R2-10: Re-attack of the built fixes (W4 weights, `month_change` option B, late data option b)
+
+* **Attacker's goal.** Beat the defences that were built from the round-2 decisions: the live W4
+  per-kind, per-operator weights, the option-B `month_change`, and the late-data option (b)
+  updater. Task rt-retest-fixes-v2, 2026-11-09. Full write-up with every number:
+  [round2/rt-retest-fixes.md](round2/rt-retest-fixes.md).
+* **Method.** Re-run the R2-1, R2-2, R2-3, R2-4 and R2-5 attacks on the live code. Data: the
+  committed September 2026 data (210 people); live W4 weights are 0.25 for each of Wikipedia,
+  GDELT, Bluesky and Hacker News. Target: the median person, #105 (0-based, Q1354960). Fake feeds
+  copy the published daily consensus with fresh N(0, 0.2) noise and put the target on top.
+  "Admitted" attacks serve fake registry rows through the helper `tests/redteam/_retest.admitted`
+  for one measurement; nothing is written to `data/v2/sources.toml`. Month-end targets are the
+  September indices 80, 105 and 130. Late-data attacks use the offline six-person world of R2-4.
+  No scoring code was changed.
+* **Measured result.**
+
+  | # | Attack | Before | Now | Status |
+  |---|---|---|---|---|
+  | S1 | Sybil swarm, unadmitted, k = 1/5/20 | #105 → #0, +0.444 | weight 0, #105, gain 0 | fixed |
+  | S2 | Noisy split under the floor | Wikipedia share 0.725 / 0.917 | one slot, 0.25 exactly | fixed |
+  | G3 | 20 fake sources under one operator | prototype N: k/(k+5) | one slot (1/6); #105 → #68 | fixed beyond one slot |
+  | G2 | Mislabel into an unpinned kind | prototype B: #30 → #26 | refused (`KindRegistryError`) | fixed (loud) |
+  | G1b | Exact copy under a new operator | – | merged; scores bit-identical | fixed |
+  | G4 | Data-tuned weights (noise feeds) | prototype C: news −17% | weights unchanged | fixed |
+  | M1, M2 | Multi-day pump; window edges | one day bought +0.22 | gain = period gain (≤ k/30); before D−59 exactly 0 | fixed as arbitrage |
+  | L1 | Duplicate rows with different values | k copies summed | last wins (0.500, never more); `n_duplicates` logged | fixed |
+  | C7-C9 | Suffix-named unadmitted feeds (`wikipedia_s0`, `gdelt_mirror`) | – | inherit Wikipedia's slot with no admission: k = 20 take 20/21 of 0.25; #105 → #73 | **open, most serious** |
+  | F1 | Admitted fake operators, social, k = 1/5/20 | prototype B: #30 → #20 | #105 → #69 / #37 / #21 | open (admission only) |
+  | F1a, G2c | First fake in a lone-operator kind; fakes in a later-pinned empty kind | – | kind 0.25 → 0.40, fake 0.2; empty kind 0.2 / 1/3 / 1/3 | open (admission only) |
+  | F1c | Source claiming `people` under an existing operator | – | displaces Bluesky; #105 → #39, +0.175 | open (admission only) |
+  | C2, C3, C5 | Near copy; copy + pump; copy in another kind | – | escape the merge: news 0.25 → 0.40, #105 → #91 (C2); #68 (C3); #97 (C5) | open |
+  | M3, M4 | Withhold over the previous window; plus pump | old: one day +0.22 | all 30 days: +0.562 / +0.634 / +0.468, `month_change` #0; last 7: #80 → #1 | open |
+  | L2 | Partial day with one decoy | invisible | `n_missing` 4; P0 0.143 → 0.238 | visible, scores unchanged as approved |
+  | L3 | Two partial days in a row | – | day 2 `n_missing` 0; never retried after the 7-day look-back | **open (new)** |
+  | L4 | Backfill pump into a withheld day | same | history 0.143 → 0.500; as-of holds | open, by design (R2-4 A) |
+
+* **Status.** Eight attacks now fail (S1, S2, G3, G2, G1b, G4, M1/M2, L1). Six still work and are
+  **open, each needing a new owner decision**; none has a decision in `decisions/` yet. The
+  options and recommendations are in the write-up's "Open items for an owner decision":
+  1. Suffix-name inheritance (C7-C9): recommended (b) make `update._scored_names` drop store
+     names with no plugin and no registry row, plus (a) limit `w4weights._declared`'s suffix rule
+     to harness runs. Idea: a source nobody admitted should never carry weight, whatever its name.
+  2. Fake operators, `people` claims, near copies and copies in other kinds (F1, F1c, C2-C5):
+     recommended an admission checklist (operator independence, measure-claim evidence, near-copy
+     comparison against every admitted feed), not a data cutoff.
+  3. Lone-operator half share (F1a, G2c): the owner-approved rule
+     ([decisions/w4-single-operator-kind.md](../decisions/w4-single-operator-kind.md)); noted only.
+  4. Consecutive partial days (L3): recommended keying missing rows off the last fully reported
+     day. Changes no score.
+  5. Planned withholding over the previous window (M3, M4): recommended a visibility flag on
+     `month_change`. Changes no score.
+* **Decisions it relies on.** [decisions/w4-weights.md](../decisions/w4-weights.md),
+  [decisions/w4-single-operator-kind.md](../decisions/w4-single-operator-kind.md),
+  [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) (items 3 and 4).
+* **Regression tests.** `tests/redteam/*r2_retest.py` (26 test functions, 65 cases, one per attack, each asserting
+  today's measured behaviour; if a later decision closes a hole, the matching test fails on
+  purpose and must be tightened, never loosened):
+  `test_baseline_target_and_live_weights`,
+  `test_sybil_swarm_of_unadmitted_sources_gets_zero_weight`,
+  `test_noisy_split_keeps_one_operator_slot`,
+  `test_admitted_fake_operators_still_buy_weight`,
+  `test_lone_operator_kind_doubles_when_a_fake_operator_joins`,
+  `test_many_sources_under_one_fake_operator_share_one_slot`,
+  `test_people_measure_claim_displaces_the_real_operator_source`,
+  `test_mislabel_into_unpinned_kind_is_refused_loudly`,
+  `test_fakes_in_a_newly_pinned_empty_kind_are_capped`,
+  `test_exact_copy_under_new_operator_merges_and_changes_nothing`,
+  `test_not_quite_exact_copy_escapes_merging`, `test_copy_plus_pump_is_a_new_operator`,
+  `test_exact_copy_declared_in_another_kind_is_not_merged`,
+  `test_suffix_named_unadmitted_sources_inherit_an_operator_slot`,
+  `test_suffix_mirror_with_pump`,
+  `test_update_scores_any_stored_source_name_without_a_plugin`,
+  `test_noise_feeds_do_not_move_live_weights`,
+  `test_multi_day_pump_costs_the_same_in_the_period_score`, `test_window_edges`,
+  `test_pump_before_previous_window_has_no_effect`,
+  `test_withholding_the_previous_window_still_lifts_month_change`,
+  `test_pump_and_withhold_combined`,
+  `test_duplicates_with_different_values_buy_no_more_than_one_report`,
+  `test_partial_day_with_a_decoy_still_lifts_but_is_logged`,
+  `test_second_consecutive_partial_day_records_no_missing`,
+  `test_backfill_pump_into_withheld_day_still_moves_history`.
