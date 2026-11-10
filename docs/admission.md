@@ -6,8 +6,9 @@ The daily index (`python -m popindex update`) uses only already-admitted
 sources and needs no human input (`decisions/w4-weights.md`, Bpin).
 
 Committed truth for admitted sources: [`data/v2/sources.toml`](../data/v2/sources.toml).
-Code: [`popindex/kinds.py`](../popindex/kinds.py). Scoring weights are unchanged
-in this layer; a later W4 task wires equal-per-kind shares.
+Code: [`popindex/kinds.py`](../popindex/kinds.py). These declarations now drive the
+live W4 weights (equal share per kind, split per operator; `popindex/w4weights.py`,
+`METHOD.md` "Step 3 under W4").
 
 ## Taxonomy (owner choice Q1 b)
 

@@ -32,6 +32,8 @@ def _w1_rule_d_snapshot_env(monkeypatch):
 # Test function names (parameters ignored) that took 3 s or more, measured 2026-11-07.
 SLOW = {
     "test_documented_w7_check_commands_exit_0",
+    "test_documented_audit_bias_command_exits_0",
+    "test_pasted_outputs_match_live_runs",
     "test_committed_data_produces_report",
     "test_run_on_committed_data_writes_report",
     "test_cli_update_end_to_end_with_no_human_input",
