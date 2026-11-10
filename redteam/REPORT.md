@@ -904,3 +904,32 @@ bit-identical); the frozen v1 contract and `tests/acceptance_v2/` pass unchanged
   any member country with no reader rows from a mixed region. Test (MEASURED-SUCCESS):
   `test_geo_press_only_country_press_still_counts_in_mixed_published_region`.
 * **G9 — held, no change.**
+
+## Round 2: re-test of the built W4 weights, month_change option B and late-data option (b)
+
+Full write-up with every measured number: [round2/rt-retest-fixes.md](round2/rt-retest-fixes.md).
+Regression tests: `tests/redteam/test_r2_retest.py` (one per attack, asserting today's measured
+behaviour). No scoring code was changed. Target: the median real person (#105 of 210, September 2026).
+
+* **Closed by W4:** the R2 Sybil swarm (unadmitted fakes weigh 0; was #105 -> #0), the noisy split under
+  the floor (pieces share one operator slot, 0.25 exactly; was 0.917), many sources under one operator
+  (one slot), mislabelling into an unpinned kind (scoring refuses), exact copies (merged), and
+  data-tuned weights (W4 weights ignore the data).
+* **Still works, bounded by the kind share, guarded only by admission review:** admitted fake operators
+  (social k = 20: #105 -> #21, +0.28; capped below 1/2 of all weight); a source under an existing
+  operator claiming `people` displaces that operator's `actions` source (#105 -> #39); not-quite-exact
+  copies and copies declared in another kind escape the exact-copy merge (a GDELT near copy lifts
+  news 0.25 -> 0.40); the first fake in a lone-operator kind doubles that kind (0.2 share).
+* **Still works with no admission (new, most serious):** names like `wikipedia_s0` inherit the admitted
+  platform's operator slot through `w4weights._declared`'s suffix rule, and `update._scored_names`
+  scores any stored source with a manifest. 20 such feeds take 20/21 of Wikipedia's slot: #105 -> #73.
+* **month_change option B:** multi-day pumps cost exactly the same in the period score (no arbitrage,
+  <= k/30); pumps before D-59 change nothing. Still works: withholding the target on every platform over
+  the previous window lifts month_change to #0 at no cost to the current period (a trade against the
+  earlier month's published score); 7 days of withholding put #80 at month_change #1.
+* **Late data option (b):** duplicate rows no longer amplify (last wins = one report). New hole: after a
+  partial day, a second consecutive partial day records `n_missing = 0`, so it gets no missing rows and
+  no 30-day retry and never heals after the 7-day look-back.
+* Owner decisions needed (options and recommendations in the write-up): suffix-name inheritance,
+  admission checklist for operator / measure / near-copy claims, consecutive partial days, and a
+  month_change visibility flag for withholding.
