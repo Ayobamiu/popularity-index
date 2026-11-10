@@ -30,10 +30,11 @@ Inside cell `(s, d)` with `n` people, sort by value; person with (average, for t
   can't push anyone to the very top or bottom. (It is still one vote among the person's platforms;
   see "Known limits".)
 
-### Step 3: source weights (agreement / redundancy) (LIVE)
+### Step 3 (v1): source weights (agreement / redundancy) (synthetic worlds only)
 
-*Still the live rule. The owner-approved W4 replacement ("Step 3 under W4" below) is built but
-switched off, because under it a frozen acceptance test fails (see "W4 status" below).*
+*No longer the live rule. W4 ("Step 3 under W4" below) is the live rule for every day that has at
+least one registry-admitted source. This v1 rule applies only to days with no registry-admitted
+source, i.e. synthetic test worlds whose source names are neither live plugins nor registry rows.*
 
 On day `d`, every source `s` gets a weight `w_s = A_s · V_s` (agreement times share of a vote), refined for 4 rounds because each
 source is compared with a consensus built from the current weights (start: all 1). Let `q_s` be the
@@ -62,10 +63,6 @@ source's percentiles over all people of the day (0 where it doesn't report the p
   `C` the `sim` matrix (1 on the diagonal) after merging exact copies into one entry whose vote they
   share equally. `k` pieces with mutual similarity `ρ` get `k / (1 + (k−1)ρ)` votes in total. Unlike
   `1 + Σ sim`, resembling a group of `k` mirrors costs an honest source no more than resembling one.
-  Agreement is settled before residuals are compared (the first round treats only exact copies as
-  redundant), so an outlier's pattern is discounted before it can make honest sources look alike.
-
-strongly they correlate with each other.
   Agreement is settled before residuals are compared (the first round treats only exact copies as
   redundant), so an outlier's pattern is discounted before it can make honest sources look alike.
 
