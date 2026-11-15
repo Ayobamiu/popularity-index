@@ -20,7 +20,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** = small gap 
 | 4 | No-decision parts built, tested, documented (daily update, queries, name-resolution precision, LOPO, expanded events, bias audit) | PASS (note: several W7 checks report FAIL) |
 | 5 | Red-team round 2: three untested v1 attacks + W9/W10 surfaces, each with REPORT.md write-up and passing `tests/redteam/` test | PASS (note: open holes) |
 | 6 | No test was weakened (vs `contract-v1` and git history) | PASS (note: one documented loosening) |
-| 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **GAP G-10**, 1 frozen test fails by an accepted owner decision |
+| 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **SETTLED G-10** (owner confirmed 2026-11-14: YouGov shortfall accepted for release; frozen test unchanged) |
 | 8 | Logbook: one file per task | PASS (+ this task's file added) |
 | 9 | Full suite `uv run pytest tests -q` | **641 passed, 1 failed** (G-10) |
 
@@ -56,7 +56,8 @@ Every owner-answer file has an `## Owner answer (verbatim)` block with a quoted 
 | `decisions/w3-labelling.md` | "W3 labeller: B." |
 | `decisions/w3-label-adjudication.md` | "not needed" |
 | `decisions/w4-weights.md` | "I share your view. I agree with every recommendation. …" |
-| `decisions/w4-yougov.md` | "1 a" (provenance: recorded from the task spec; stated in the file) |
+| `decisions/w4-yougov.md` | "1 a" (2026-11-08); confirmed "yes 1a confirmed" (2026-11-14) |
+| `decisions/v2-done.md` | "go" (2026-11-14; assistant wording accepted) |
 | `decisions/redteam-fixes.md` | "yes, decide 1 and 2 as part of W4. … option B. on late data, i approve b" |
 | `decisions/W6-location.md` | "i approve of PIndex #6." and "W6: a." |
 | `decisions/W6-geo-fixes.md` | "Q1 a, Q2 a, Q3 c" |
@@ -67,9 +68,9 @@ Delegated decisions (standing rule 2026-11-09) carry the required marker:
 this task (`decisions/w5-update.md`, `decisions/w8-bias.md`).
 
 Notes:
-- **G-2 (follow-up, owner confirmation):** `decisions/w7-events.md` maps the bare answer "A" to
-  "waive E6 for 2026-Q4 and keep the existing recall"; the file itself flags this mapping as the
-  recorder's reading, unverified against the original question text.
+- **G-2 SETTLED (2026-11-14):** `decisions/w7-events.md` now quotes option A from Cortex task
+  `h-w7-events` verbatim (waive E6 for one-month 2026-Q4; accept process slip; publish recall
+  0.92 labelled not-blind). The recorder's-assumption caveat is removed.
 - **FIXED:** `decisions/w4-single-operator-kind.md` status line said the rule was "not live while
   W4 is switched off"; W4 is live (`popindex/index.py:43`, `WEIGHTING = "w4"`). Corrected.
 
@@ -87,7 +88,7 @@ Score-changing behaviour on the branch and the record that allows it:
 | Geo gate / labels (`popindex/geo.py`, `queries.py`) | `W6-geo-fixes.md` | PASS |
 | v2 location contract (`popindex/types_v2.py`, `tests/acceptance_v2/`) | `W6-location.md` | PASS |
 | Red-team re-pins | `w4-redteam-repins.md` | PASS |
-| E6 waiver (`popindex/check_events.py::E6_WAIVED_QUARTERS`) | `w7-events.md` | PASS (G-2) |
+| E6 waiver (`popindex/check_events.py::E6_WAIVED_QUARTERS`) | `w7-events.md` | PASS (G-2 settled 2026-11-14) |
 | Revision policy `latest` (`popindex/storage.py`, `update.py`) | **none** before this task (`update.py` docstring said "still unanswered") | **FIXED** — `decisions/w5-update.md` Q1 (delegated; matches v1 behaviour, so no score moves) |
 | W8 audit choices (R1+R2, informational, committed Wikidata attributes, top-100/1000) | **none** before this task | **FIXED** — `decisions/w8-bias.md` (delegated; no score input) |
 
@@ -136,9 +137,10 @@ Gaps (named for follow-up, not fixed here because they need code):
 
 **G-8 (follow-up):** surveys, stability and the bias audit have not been re-run under the live W4
 weights and W3 redirects; LOPO has. The W7 FAILs are findings under the pre-registration failure
-rule (`research/v2/W7-preregistration.md` §4), not build gaps, but nobody has yet asked whether a
-FAIL should block "v2 done". Follow-up: re-run all W7/W8 checks on the live method and, if FAILs
-remain, record a delegated decision or owner question on what they mean for release.
+rule (`research/v2/W7-preregistration.md` §4), not build gaps. What FAILs mean for "v2 done" is
+settled by `decisions/v2-done.md` (owner "go"): a failing check is a finding, not a blocker;
+disclose every FAIL. Follow-up: re-run all W7/W8 checks on the live method and disclose any
+remaining FAILs in METHOD.md and the summary.
 
 ## 5. Red-team round 2 coverage
 
@@ -187,17 +189,13 @@ W4 at 0.598 via the owner's "1 a", which keeps the frozen test unchanged).
 `git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py` exits 0: the files are
 unchanged. PASS.
 
-**G-10: the frozen v1 contract does not fully pass.**
-`tests/acceptance/test_real_world.py::test_agrees_with_surveys_and_catches_known_events` fails on
-`assert 0.598149302572145 >= 0.6` (YouGov US Spearman under the live W4 weights). This is the
-known, owner-accepted result in `decisions/w4-yougov.md` (owner answer "1 a": accept it below 0.6,
-disclose it, leave the frozen test unchanged), and it is disclosed in METHOD.md "Known limits".
-It still conflicts with the goal's wording that the v1 contract "must keep passing", and since
-b-w4-weights it has made `uv run pytest tests -q` exit 1. Earlier tasks reported "full suite
-passed" only with this one test deselected (`logbook/b-w4-weights.md` l.92). I did not edit,
-skip or deselect the test. Follow-up: either the owner confirms that "1 a" overrides "must keep
-passing" for release, or a pre-registered (not benchmark-tuned) change brings it back to ≥ 0.60.
-Do not tune weights to this benchmark.
+**G-10 SETTLED (2026-11-14):** the frozen test
+`tests/acceptance/test_real_world.py::test_agrees_with_surveys_and_catches_known_events` still
+fails on `assert 0.598149302572145 >= 0.6` (YouGov US Spearman under live W4). The owner confirmed
+on 2026-11-14 ("yes 1a confirmed", `decisions/w4-yougov.md`): accept yougov_spearman below 0.6
+under W4, disclose it, keep the frozen test unchanged. The shortfall is accepted for release.
+Do not tune weights to this benchmark. Disclosed in METHOD.md "Known limits".
+Also see `decisions/v2-done.md`: a failing pre-registered check is a finding, not a blocker.
 
 ## 8. Logbook
 
@@ -226,8 +224,8 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 4. **G-8** re-run surveys/stability/bias audit under W4+W3; decide what W7 FAILs mean for release.
 5. **G-3** policy-P context matching for non-Wikipedia sources; recall-floor escalation.
 6. **G-5** untrack `data/raw/`.
-7. **G-10** settle whether the owner-accepted frozen YouGov failure blocks release (owner-level: the goal says v1 must keep passing).
-8. **G-7** tag `contract-v2`; **G-2** confirm the reading of the W7 answer "A".
+7. **G-10 SETTLED** (2026-11-14): YouGov shortfall accepted for release; frozen test unchanged.
+8. **G-7** tag `contract-v2`. **G-2 SETTLED** (2026-11-14): W7 option A confirmed from `h-w7-events`.
 
 ## Test run
 

@@ -1,21 +1,11 @@
 # Decision: YouGov correlation below 0.6 under W4 weights
 
-**Date recorded:** 2026-11-09 (owner answer given 2026-11-08)
-**Task:** `b-w4-weights`
-**Status:** Owner answer, recorded verbatim below. **Provenance, stated plainly:** this repository
-held no earlier record of the answer. This file records it from the run's own task specification for
-`b-w4-weights` (2026-11-09), which carries it in two places:
+**Date recorded:** 2026-11-09 (owner answer given 2026-11-08; confirmed 2026-11-14)
+**Task:** `b-w4-weights` (answer); `d-owner-1114` (confirmation)
+**Status:** Owner answer, recorded verbatim below. Confirmed by the owner on 2026-11-14
+(escalation `human-mwa2to11`).
 
-- the acceptance criterion: "The only acceptance-test exception is yougov_spearman below 0.6, which
-  the owner accepted on 2026-11-08 ('1 a'); it must be recorded in decisions/ with that answer quoted
-  and the measured value."
-- the acceptance check command, which prints: "below 0.6 accepted by the owner 2026-11-08 (W4 decision 1a)".
-
-A builder cannot see the owner's channel, so this build cannot check the answer independently. It
-records the answer as the run relayed it. If the owner did not give it, W4 must not stay live: set
-`popindex.index.WEIGHTING = "v1"`, which brings back 0.601 and passes the frozen test.
-
-## Question (2026-11-08; reconstructed by this build, as the original wording is not in the repo)
+## Question (2026-11-08)
 
 Under the owner-approved W4 weights (decisions/w4-weights.md), the frozen acceptance check
 `tests/acceptance/test_real_world.py::test_agrees_with_surveys_and_catches_known_events` asserts
@@ -23,11 +13,22 @@ Under the owner-approved W4 weights (decisions/w4-weights.md), the frozen accept
 under W4, disclose it, and keep the frozen test unchanged; (b) do not ship W4 until the correlation
 reaches 0.6 again (which would mean tuning weights on the benchmark, which W4 was chosen to avoid).
 
-## Owner answer (verbatim)
+## Owner answer (verbatim, 2026-11-08)
 
 > 1 a
 
 Meaning, as asked: accept yougov_spearman below 0.6 under W4, disclose it, keep the frozen test unchanged.
+
+## Owner confirmation 2026-11-14
+
+Escalation `human-mwa2to11`. Owner's words, verbatim:
+
+> yes 1a confirmed
+
+Meaning: accept yougov_spearman below 0.6 under the W4 weights, disclose it, and keep the frozen
+test unchanged. This settles `research/v2/final-gaps.md` **G-10**: the one frozen v1 test that
+fails (`tests/acceptance/test_real_world.py::test_agrees_with_surveys_and_catches_known_events`,
+0.598 < 0.6) is accepted for release. The frozen test is not edited.
 
 ## Measured values (offline validate, `popindex.validate.run(offline=True)`, committed data)
 

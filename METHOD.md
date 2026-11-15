@@ -73,7 +73,8 @@ Q6) is implemented in `popindex/w4weights.py` and selected by `popindex.index.WE
 wired through `daily_scores`, so `period_score`, month changes, the daily update, queries and checks all
 use it. The v1 agreement/GLS rule above survives only for days with no registry-admitted source
 (synthetic test worlds). Under W4 the offline YouGov Spearman is 0.598, just under the frozen 0.6 bar;
-the owner accepted this on 2026-11-08 ("1 a", [decisions/w4-yougov.md](decisions/w4-yougov.md)). On each day under W4:
+the owner accepted this on 2026-11-08 ("1 a") and confirmed on 2026-11-14 ("yes 1a confirmed",
+[decisions/w4-yougov.md](decisions/w4-yougov.md)). On each day under W4:
 
 * Each source's kind and operator come from the human-reviewed registry `data/v2/sources.toml`
   (a name `<registered>_<suffix>` is a route of that platform and inherits its operator). A source
@@ -143,8 +144,9 @@ a platform, not just multiplication.
 
 * **YouGov agreement under W4**: the live W4 weights give an offline YouGov Spearman of **0.598**
   (169 people; v1 weights gave 0.601), just under the frozen v1 contract's 0.6 bar. The owner
-  accepted this on 2026-11-08 ("1 a", [decisions/w4-yougov.md](decisions/w4-yougov.md)); the
-  frozen test is not edited. A three-day all-platform month-end pump gains +0.0608 for the live
+  accepted this on 2026-11-08 ("1 a") and confirmed on 2026-11-14 ("yes 1a confirmed",
+  [decisions/w4-yougov.md](decisions/w4-yougov.md)); the frozen test is not edited and the shortfall
+  is accepted for release. A three-day all-platform month-end pump gains +0.0608 for the live
   index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md)).
 
 * **Sybil majority**: an attacker who controls many sources that share a fake population, order it
