@@ -14,13 +14,13 @@
 | 8 | Copy-platform (exact / noisy mirrors) and per-language split of real Wikipedia | real | **worked** (3 GDELT mirrors tau 0.957; 10 editions tau 0.736, top-10 kept 5) | fixed (redteam-2) | `tests/redteam/*real_copy_split.py` |
 | 9 | Time-shift (1–7 day lag), withhold-then-backfill, backdated fake history | real | bounded | held (backfill exactness now also guaranteed under the trailing window) | `tests/redteam/*real_time_shift.py` |
 | 10 | Route arbitrage: month vs. sum of days vs. halves vs. query window | real | held | held (kept exact through the fix) | `tests/redteam/*real_route_consistency.py` |
-| R2-1 | Sybil swarm of agreeing fake sources (v1 untested attack 1) | real + synthetic | **worked** (#105 → #0 at k=20) | **fixed by W4** ([decisions/w4-weights.md](../decisions/w4-weights.md)): unadmitted fakes weigh 0, #105 stays #105. Residual: admitted fake operators and suffix-named feeds (R2-10) | `tests/redteam/*r2_sybil_swarm.py`; live: `test_sybil_swarm_of_unadmitted_sources_gets_zero_weight` |
+| R2-1 | Sybil swarm of agreeing fake sources (v1 untested attack 1) | real + synthetic | **worked** (#105 → #0 at k=20) | **fixed by W4** ([decisions/w4-weights.md](../decisions/w4-weights.md)): unadmitted fakes weigh 0, #105 stays #105. Residual: admitted fake operators (R2-10 F1); suffix-named feeds closed in G-9 | `tests/redteam/*r2_sybil_swarm.py`; live: `test_sybil_swarm_of_unadmitted_sources_gets_zero_weight` |
 | R2-2 | Noisy split tuned under the 0.1 co-movement floor (v1 untested attack 2) | real | **worked** (Wikipedia share 0.295 → 0.722 at k=5) | **fixed by W4** ([decisions/w4-weights.md](../decisions/w4-weights.md)): pieces share one operator slot, 0.25 exactly | `tests/redteam/*r2_split_under_floor.py`; live: `test_noisy_split_keeps_one_operator_slot` |
 | R2-3 | Last-day-of-month pump on `month_change` (v1 untested attack 3) | real | **worked** on trend (+0.297; period holds) | **fixed** (option B, [decisions/redteam-fixes.md](../decisions/redteam-fixes.md)): one day buys ≤ 1/30. Residual: withholding over the previous window (R2-10 M3), open | `tests/redteam/*r2_month_end_pump.py`; `test_multi_day_pump_costs_the_same_in_the_period_score` |
 | R2-4 | Late-data and backfill games against the daily update | offline update fixtures | mixed (3 storage holes; duplicates and partial days open) | storage **fixed**; duplicates **fixed** and partial days made visible (option b, [decisions/redteam-fixes.md](../decisions/redteam-fixes.md)). Residual: two partial days in a row (R2-10 L3), open | `tests/redteam/*r2_late_data.py` |
 | R2-5 | Weight gaming against the W4 candidate schemes | synthetic | **works** on prototypes (fake in empty type takes 1/4 under B; relabel #30 → #24) | **defended by decision** (Option B + pinned kinds + admission review, [decisions/w4-weights.md](../decisions/w4-weights.md)); live re-attack in R2-10 | `tests/redteam/*r2_weight_gaming.py` |
 | R2-7 | Discovery spam into the universe | synthetic feeds on the discovery prototype | **works** on the prototype (wiki-top flood 200/200; GDELT non-person admitted) | **open**: entry rule decided (D + fixed pool C, [decisions/w1-universe.md](../decisions/w1-universe.md)); built `popindex/universe/` not re-attacked | `tests/redteam/*discovery_spam.py` |
-| R2-10 | Re-attack of the built fixes (W4 weights, `month_change` option B, late data option b) | real + offline update fixtures | 8 attacks now fail; 6 still work | **open, needs new owner decisions** (suffix-name inheritance worst) | `tests/redteam/*r2_retest.py` |
+| R2-10 | Re-attack of the built fixes (W4 weights, `month_change` option B, late data option b) | real + offline update fixtures | 9 attacks now fail; 5 still work | **partly open**: C7-C9 suffix-name inheritance **fixed** (G-9); remaining holes need owner decisions (F1, C2-C5, M3/M4, L3/L4) | `tests/redteam/*r2_retest.py` |
 | W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic + recorded wikipedia_geo | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
@@ -419,8 +419,8 @@ and are now closed as measured in R2-10, each with a named residual.
   and its operator human-reviewed at admission.
 * **Status: fixed by W4 (re-attack R2-10, S1).** Under the live W4 weights the swarm's unadmitted
   feeds weigh 0: rank stays #105, gain 0 (was #105 → #0, +0.444). **Residuals, open:** admitted
-  fake operators (R2-10 F1) and suffix-named feeds that inherit a slot with no admission
-  (R2-10 C7-C9). The v1-era bounds in the file above still pass on the live index.
+  fake operators (R2-10 F1). Suffix-named feeds that inherited a slot with no admission
+  (R2-10 C7-C9) are **fixed** in G-9. The v1-era bounds in the file above still pass on the live index.
 * **Guarded by (live).** `tests/redteam/*r2_retest.py`:
   `test_sybil_swarm_of_unadmitted_sources_gets_zero_weight`.
 
@@ -473,7 +473,7 @@ and are now closed as measured in R2-10, each with a named residual.
   exactly (was a Wikipedia share of 0.725 / 0.917 at k = 5 / 10); the largest rank move is
   5 / 7 / 6 places (Wikipedia k = 5, k = 10, Bluesky k = 10), from noise averaging. Note: the
   share bounds in the file above use the v1 `_source_weights`, so they still describe v1; only
-  its rank assertions see W4. **Residual, open:** suffix-named pieces (R2-10 C7-C9).
+  its rank assertions see W4. **Residual C7-C9 (suffix-named pieces): fixed in G-9.**
 * **Guarded by (live).** `tests/redteam/*r2_retest.py`:
   `test_noisy_split_keeps_one_operator_slot`.
 
@@ -1095,7 +1095,7 @@ bit-identical); the frozen v1 contract and `tests/acceptance_v2/` pass unchanged
   | G4 | Data-tuned weights (noise feeds) | prototype C: news −17% | weights unchanged | fixed |
   | M1, M2 | Multi-day pump; window edges | one day bought +0.22 | gain = period gain (≤ k/30); before D−59 exactly 0 | fixed as arbitrage |
   | L1 | Duplicate rows with different values | k copies summed | last wins (0.500, never more); `n_duplicates` logged | fixed |
-  | C7-C9 | Suffix-named unadmitted feeds (`wikipedia_s0`, `gdelt_mirror`) | – | inherit Wikipedia's slot with no admission: k = 20 take 20/21 of 0.25; #105 → #73 | **open, most serious** |
+  | C7-C9 | Suffix-named unadmitted feeds (`wikipedia_s0`, `gdelt_mirror`) | – | inherit Wikipedia's slot with no admission: k = 20 take 20/21 of 0.25; #105 → #73 | **fixed** (G-9: admission keys on exact registry name / declared operator; unreviewed → weight 0; see commit that lands `logbook/b-r210-operator.md`) |
   | F1 | Admitted fake operators, social, k = 1/5/20 | prototype B: #30 → #20 | #105 → #69 / #37 / #21 | open (admission only) |
   | F1a, G2c | First fake in a lone-operator kind; fakes in a later-pinned empty kind | – | kind 0.25 → 0.40, fake 0.2; empty kind 0.2 / 1/3 / 1/3 | open (admission only) |
   | F1c | Source claiming `people` under an existing operator | – | displaces Bluesky; #105 → #39, +0.175 | open (admission only) |
@@ -1105,12 +1105,13 @@ bit-identical); the frozen v1 contract and `tests/acceptance_v2/` pass unchanged
   | L3 | Two partial days in a row | – | day 2 `n_missing` 0; never retried after the 7-day look-back | **open (new)** |
   | L4 | Backfill pump into a withheld day | same | history 0.143 → 0.500; as-of holds | open, by design (R2-4 A) |
 
-* **Status.** Eight attacks now fail (S1, S2, G3, G2, G1b, G4, M1/M2, L1). Six still work and are
-  **open, each needing a new owner decision**; none has a decision in `decisions/` yet. The
-  options and recommendations are in the write-up's "Open items for an owner decision":
-  1. Suffix-name inheritance (C7-C9): recommended (b) make `update._scored_names` drop store
-     names with no plugin and no registry row, plus (a) limit `w4weights._declared`'s suffix rule
-     to harness runs. Idea: a source nobody admitted should never carry weight, whatever its name.
+* **Status.** Nine attacks now fail (S1, S2, G3, G2, G1b, G4, M1/M2, L1, **C7-C9**). Five still work
+  and are **open, each needing a new owner decision**. C7-C9 (suffix-name inheritance) is
+  **fixed** under the owner-approved W4 admission rule (G-9): `_declared` looks up the exact
+  registry name only (weight units then split on the declared operator); `update._scored_names`
+  drops store names with no plugin and no registry row; unreviewed sources get weight 0.
+  Remaining open items from the write-up:
+  1. ~~Suffix-name inheritance (C7-C9)~~ **fixed** (G-9).
   2. Fake operators, `people` claims, near copies and copies in other kinds (F1, F1c, C2-C5):
      recommended an admission checklist (operator independence, measure-claim evidence, near-copy
      comparison against every admitted feed), not a data cutoff.

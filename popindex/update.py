@@ -577,9 +577,18 @@ def _scored_names(sources: dict, v2: Path) -> list[str]:
 
     Includes every source with v2 state except those marked ``scored=False``
     (B2 search-intent panels awaiting a W4 anchoring / weight decision).
+    Store names with no live plugin and no kind-registry row are dropped: an
+    unreviewed source (e.g. a suffix-named manifest) must never enter scores
+    (R2-10 C7-C9; decisions/w4-weights.md admission review).
     """
+    from popindex.kinds import load_registry, plugin_source_names
+
+    reg = load_registry()
+    plugins = plugin_source_names()
     names: list[str] = []
     for name in sorted(set(sources) | _present_sources(v2)):
+        if name not in sources and name not in plugins and name not in reg.sources:
+            continue
         src = _lookup_source(name, sources)
         if src is not None and not is_scored(src):
             continue

@@ -26,12 +26,11 @@ _LONE_OPERATOR_SHARE = 0.5
 def _declared(source: str, reg) -> tuple[str, str, str] | None:
     """(kind, operator, measure) of a source from the kind registry, or None if it was never admitted.
 
-    A name "<registered>_<suffix>" (a route, edition or mirror of an admitted platform, as test
-    harnesses build them) belongs to that platform's kind and operator: it claims nothing new."""
+    Admission is per exact source name (human-reviewed kind, operator, measure). A suffixed name
+    such as ``wikipedia_s0`` does not inherit an admitted platform's slot: an unreviewed source
+    gets no weight. Weight units then split on the declared operator (W4 Q4 a), not the plugin name.
+    """
     rec = reg.get(source)
-    if rec is None:
-        base = max((r for r in reg.sources if source.startswith(r + "_")), key=len, default=None)
-        rec = reg.get(base) if base else None
     return (rec.kind, rec.operator, rec.measure) if rec is not None else None
 
 

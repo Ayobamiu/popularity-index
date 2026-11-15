@@ -9,8 +9,8 @@ window-edge month-end variants, and the late-data games.
 Every test asserts the CURRENT measured behaviour of the live index (WEIGHTING = "w4"), whether the
 attack now fails ("CLOSED") or still works ("OPEN": documented for an owner decision, not fixed here).
 Measured numbers come from scripts/redteam_retest_measure.py and scripts/redteam_retest_month_end.py.
-No scoring code is changed by this task. Admitted fakes use tests/redteam/_retest.admitted, which models
-an attacker who got a fake platform past the human admission review.
+Admitted fakes use tests/redteam/_retest.admitted, which models an attacker who got a fake platform
+past the human admission review. Suffix-named unadmitted feeds (C7-C9) are CLOSED by G-9.
 """
 
 from __future__ import annotations
@@ -73,13 +73,21 @@ def test_sybil_swarm_of_unadmitted_sources_gets_zero_weight(k):
 @pytest.mark.parametrize("source,k,sigma,max_gain", [
     ("wikipedia", 5, 0.25, 5), ("wikipedia", 10, 0.25, 7), ("bluesky", 10, 0.75, 6)])
 def test_noisy_split_keeps_one_operator_slot(source, k, sigma, max_gain):
-    """Was (v1): Wikipedia split 10 ways took 0.917 of the daily weight. W4: pieces share wikimedia's slot
-    (0.25 exactly); only the averaging of the pieces' own noise moves anyone, by <= 7 places."""
+    """Was (v1): Wikipedia split 10 ways took 0.917 of the daily weight. W4: pieces admitted under the
+    same declared operator share that operator's slot (0.25 exactly); only the averaging of the
+    pieces' own noise moves anyone, by <= 7 places. Unreviewed suffix names get zero (see C7-C9)."""
+    from popindex.kinds import load_registry
+
     obs = list(_obs())
     sp = split_noisy(obs, source, k, sigma)
-    assert sum(v for s, v in R.shares(sp).items() if s.startswith(source)) == pytest.approx(0.25)
-    base, after = _real.month_rank(), _real.month_rank(sp)
-    assert max(base.index(p) - after.index(p) for p in base) == max_gain
+    base_rec = load_registry().sources[source]
+    rows = {
+        f"{source}_{j}": (base_rec.kind, base_rec.operator, base_rec.measure) for j in range(k)
+    }
+    with R.admitted(rows):
+        assert sum(v for s, v in R.shares(sp).items() if s.startswith(source)) == pytest.approx(0.25)
+        base, after = _real.month_rank(), _real.month_rank(sp)
+        assert max(base.index(p) - after.index(p) for p in base) == max_gain
 
 
 # ----------------------------------------------------------------------------- (1c) G1 / new: fake OPERATORS: OPEN
@@ -180,32 +188,31 @@ def test_exact_copy_declared_in_another_kind_is_not_merged():
     assert r == 97 and gain <= 0.0278 + TOL
 
 
-# ----------------------------------------------------------------------------- (1f) suffix-named sources: OPEN, no admission
-@pytest.mark.parametrize("k,rank_m,gain_m,share_m", [(5, 75, 0.0755, 5 / 24), (20, 73, 0.0861, 20 / 84)])
-def test_suffix_named_unadmitted_sources_inherit_an_operator_slot(k, rank_m, gain_m, share_m):
-    """OPEN (new, no admission needed): w4weights._declared maps any name '<admitted>_<x>' to that
-    platform's kind and operator. Unadmitted fakes named wikipedia_s0.. split Wikipedia's 0.25 slot
-    with it (k/(k+1) of it) and lift the target; the same fakes named sybil0.. get 0."""
+# ----------------------------------------------------------------------------- (1f) suffix-named sources: CLOSED (G-9)
+@pytest.mark.parametrize("k", [5, 20])
+def test_suffix_named_unadmitted_sources_inherit_an_operator_slot(k):
+    """CLOSED (G-9): unreviewed suffix names no longer inherit an admitted platform's operator.
+    Fakes named wikipedia_s0.. get weight 0 (same as sybil0..); target stays #105 with gain 0."""
     r, gain, fake, sh = _run(_fakes([f"wikipedia_s{j}" for j in range(k)]))
-    assert fake == pytest.approx(share_m)
-    assert sh["wikipedia"] + fake == pytest.approx(0.25)  # bounded by the operator's slot
-    assert r == rank_m and gain <= gain_m + TOL
+    assert fake == 0.0
+    assert sh["wikipedia"] == pytest.approx(0.25)
+    assert r == 105 and abs(gain) < 1e-12
 
 
 def test_suffix_mirror_with_pump():
+    """CLOSED (G-9): a pumped gdelt_mirror with no registry row gets weight 0; target unmoved."""
     t = R.target()
     r, gain, fake, _ = _run(R.copy_of(list(_obs()), "gdelt", "gdelt_mirror", boost_target=t))
-    assert fake == pytest.approx(0.125)
-    assert r == 87 and gain <= 0.0506 + TOL
+    assert fake == 0.0
+    assert r == 105 and abs(gain) < 1e-12
 
 
 def test_update_scores_any_stored_source_name_without_a_plugin(tmp_path):
-    """The production path that would carry a suffix-named source: update._scored_names scores every
-    source with a manifest in the store, plugin or not, and the kind gate ignores non-plugin,
-    non-registry names. So writing data/v2/manifest/wikipedia_x.json (repo write access) is enough."""
+    """CLOSED (G-9): update._scored_names drops store names with no plugin and no registry row, so
+    writing data/v2/manifest/wikipedia_x.json alone no longer puts that name into scores."""
     (tmp_path / "manifest").mkdir()
     (tmp_path / "manifest" / "wikipedia_x.json").write_text("{}")
-    assert "wikipedia_x" in update._scored_names({}, tmp_path)
+    assert "wikipedia_x" not in update._scored_names({}, tmp_path)
 
 
 # ----------------------------------------------------------------------------- (1g) G4 data-tuned weights: CLOSED
