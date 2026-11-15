@@ -1,7 +1,8 @@
-"""Tests for the Common Crawl News source. Offline: tiny in-memory WARCs + the committed real pull.
+"""Tests for the Common Crawl News source. Offline: tiny in-memory WARCs + fixture real pull.
 
-The committed per-file summaries in data/raw/ccnews/ come from streaming the real CC-NEWS WARC
-files (scripts/refresh_ccnews.py); the snapshot must be exactly what those summaries imply.
+The recorded per-file summaries in tests/fixtures/raw/ccnews/ come from streaming the real
+CC-NEWS WARC files (scripts/refresh_ccnews.py); the snapshot must be exactly what those
+summaries imply. (data/raw/ is gitignored; see decisions/w5-update.md Q2 / G-5.)
 The live path is exercised with an injected opener, so no socket is ever opened.
 """
 
@@ -19,7 +20,7 @@ from popindex.sources import ccnews, registry
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "data" / "snapshots"
-RAW = ROOT / "data" / "raw" / "ccnews"
+RAW = ROOT / "tests" / "fixtures" / "raw" / "ccnews"
 
 
 @pytest.fixture(autouse=True)

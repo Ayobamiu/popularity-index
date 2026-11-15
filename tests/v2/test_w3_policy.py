@@ -24,7 +24,9 @@ from popindex.resolve import AliasIndex, FoldInfo
 ROOT = Path(__file__).resolve().parents[2]
 SNAP = ROOT / "data" / "snapshots"
 REDIRECTS = SNAP / "wikipedia_redirects.csv.gz"
-RAW = ROOT / "data" / "raw" / "wikipedia" / "redirects"
+# data/raw/ is gitignored (G-5); equality checks use the recorded fixture copy.
+RAW = ROOT / "tests" / "fixtures" / "raw" / "wikipedia" / "redirects"
+WIKI_RAW_FIX = ROOT / "tests" / "fixtures" / "raw" / "wikipedia"
 
 
 def _index() -> AliasIndex:
@@ -101,10 +103,15 @@ def test_committed_redirect_views_are_exactly_the_c2_redirects():
 
 
 @pytest.mark.parametrize("qid", ["Q26876", "Q33240", "Q76"])
-def test_scored_wikipedia_snapshot_is_main_plus_redirects(qid):
+def test_scored_wikipedia_snapshot_is_main_plus_redirects(qid, monkeypatch):
     """wikipedia.csv.gz = main-article views (raw cache, v1 recipe) + C2 redirect views."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import refresh_wikipedia as rw
+
+    # Point the refresh script at the committed fixture subset (data/raw/ is gitignored).
+    monkeypatch.setattr(rw, "RAW_DIR", WIKI_RAW_FIX)
+    monkeypatch.setattr(rw, "SITELINK_DIR", WIKI_RAW_FIX / "sitelinks")
+    monkeypatch.setattr(rw, "PAGEVIEW_DIR", WIKI_RAW_FIX / "pageviews")
 
     person = next(p for p in rw.load_people() if p["person_id"] == qid)
     sitelinks = rw.fetch_sitelinks([qid])

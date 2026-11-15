@@ -508,7 +508,7 @@ Trends (alpha) is not built: it has no public API schema. B4 platforms
 | **Geo fixes (Q1 a, Q2 a, Q3 c)** | Press-only countries refused; unpublished countries dropped from regions; each country rank shows `n_people` and a DP-noise rank range. Press-geo hardening deferred. | [`decisions/W6-geo-fixes.md`](../decisions/W6-geo-fixes.md) |
 | **W2 platforms (B2, B4)** | Key-gated `naver` / `yandex` built, inactive until keys; B4 permission letters drafted. | [`decisions/W2-platforms.md`](../decisions/W2-platforms.md) |
 | **W7 events (E6 waiver)** | See [the event check](#expanded-pre-registered-event-check-popindexcheck_eventspy). | [`decisions/w7-events.md`](../decisions/w7-events.md) |
-| **W5 update policies (delegated)** | Revisions: latest value wins (built). Wikipedia stays on REST until a route check passes (built). Headline publishes only days every active source has delivered (built; G-6). Untracking `data/raw/` is decided but **not yet built** (G-5). | [`decisions/w5-update.md`](../decisions/w5-update.md) |
+| **W5 update policies (delegated)** | Revisions: latest value wins (built). Wikipedia stays on REST until a route check passes (built). Headline publishes only days every active source has delivered (built; G-6). `data/raw/` untracked going forward (built; G-5); sha256 index in `data/v2/raw-cache-manifest.jsonl.gz`. | [`decisions/w5-update.md`](../decisions/w5-update.md) |
 | **W8 bias audit (delegated)** | Audit compares top-100/1000 with UN population and Pantheon; informational only, never a score input. | [`decisions/w8-bias.md`](../decisions/w8-bias.md) |
 
 Known open holes the approved fixes do not close (each has a test that records

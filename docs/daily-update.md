@@ -53,12 +53,14 @@ rule-D snapshot.
 |---|---|---|
 | `data/v2/vintages/<source>/<YYYY-MM>/…csv.gz` | Append-only vintages; never edited after writing | yes |
 | `data/v2/manifest/<source>.json` | Per-vintage sha256, row counts, raw-response index | yes |
+| `data/v2/raw-cache-manifest.jsonl.gz` | sha256 (+ URL when known) for every historical `data/raw/` file | yes |
 | `data/v2/runs/<D>.json` | Run log: plan, per-source status, gaps, largest revision | yes |
 | `data/v2/runs/<D>.progress.json` | Resume marker; exists only while a run is incomplete | no (transient) |
 | `data/v2-derived/obs/…` | Month partitions rebuilt from vintages | no (gitignored) |
 | `data/scores/latest.json`, `history.csv.gz` | Latest index and full daily history | yes |
 | `data/v2/universe/members.csv.gz` | Rule-D membership (`sparql-snapshot` + optional seed / wiki-top) | yes when small |
 | `data/v2/universe/snapshots/latest.csv.gz` | Optional drop-in rule-D dump (~4.85M; keep out of git) | no (local / cache) |
+| `data/raw/…` | Historical + refresh raw responses (re-downloadable) | no (gitignored; G-5) |
 | `.popindex-cache/<source>/<day>.json` | Raw per-day fetch cache | no (gitignored) |
 | `.popindex-cache/universe/rule-d-latest.csv.gz` | Cached SPARQL materialization of rule D | no (gitignored) |
 

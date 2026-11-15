@@ -7,3 +7,7 @@ __pycache__/
 data/v2-derived/
 # W5: local raw-response cache for the daily update (re-fetchable via manifest URLs).
 .popindex-cache/
+# W5 Q2 / G-5: historical + daily raw pulls stay local; sha256 index is
+# data/v2/raw-cache-manifest.jsonl.gz (and per-vintage raw entries in
+# data/v2/manifest/<source>.json). Re-download and verify; do not commit bodies.
+data/raw/
