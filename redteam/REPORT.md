@@ -945,29 +945,31 @@ HN/Bluesky/CC-News may still hold v1 counts (METHOD.md); the live/refresh path d
   advantage, which interacts with W1's open-universe goal.
 
 * **Owner decision.** [decisions/w3-names.md](../decisions/w3-names.md) (owner answer
-  "Q1 P (precision-first), Q2 0.7, Q3 yes, Q4 yes"). Built (b-w3-approved-v2):
-  `popindex/names/policy.py` exposes policy P only; R, B and L are not in scores. P is approved but
-  **not applied** to the name-queried sources (GDELT, Bluesky, HN, CC-News, Mastodon), because its
-  context rule needs document text the snapshots do not hold; those sources keep the v1 rule. A
-  GDELT substring fix outside P was not approved.
-* **Status.** (a) **open**: the GDELT substring leak works today; fixing it needs a new owner
-  decision (whole-entry matching, or applying P to GDELT). (b) **defended by decision**: P moves 0
-  in every case, and R is not used; it stays prospective until a source counts through the
-  resolver. (b2) **stolen real handles** measured in G-9: live Bluesky name-search moves 0;
-  handle-keyed takeover is a prospective hole (#109 → #93). (c) **open under P** when the nobody
-  is admitted to the universe with the rival's field (Drake kept 0%, #14 → #73); the "incumbent
-  keeps credit until reviewed" rule needs a new owner decision because it interacts with W1's
-  open universe.
-* **Regression test.** `tests/redteam/*r2_alias_hijack.py` (39 cases, all offline and
-  deterministic, each < 2 s): `test_v1_gdelt_rule_credits_every_namesake_and_substring`,
-  `test_committed_gdelt_shows_mononym_leak`, `test_namesake_steal_bounded_by_single_pump`,
+  "Q1 P (precision-first), Q2 0.7, Q3 yes, Q4 yes"). Built (b-w3-approved-v2 + G-3):
+  `popindex/names/policy.py` exposes policy P only; R, B and L are not in scores. **P is live**
+  on GDELT ([decisions/w3-context-gdelt.md](../decisions/w3-context-gdelt.md), merge `c4f3d69`)
+  and on CC-News / Mastodon / HN / Bluesky
+  ([decisions/w3-context-sources.md](../decisions/w3-context-sources.md), merge `c37aedf`).
+  Some committed historical ambiguous days remain v1 where caches hold no text (METHOD.md);
+  `gdelt_geo` still uses the v1 substring rule.
+* **Status.** (a) **closed** by P on GDELT: whole-entry PERSONS + row context; regression
+  `test_committed_gdelt_mononym_leak_closed`,
+  `test_p_gdelt_rule_closes_namesake_and_substring` (and text-source namesake
+  `tests/redteam/test_r2_text_sources_namesake.py`). (b) **defended by decision**: P moves 0
+  in every case, and R is not used. (b2) **stolen real handles** measured in G-9: live Bluesky
+  name-search moves 0; handle-keyed takeover is a prospective hole (#109 → #93). (c) **open
+  under P** when the nobody is admitted to the universe with the rival's field (Drake kept 0%,
+  #14 → #73); the "incumbent keeps credit until reviewed" rule needs a new owner decision
+  because it interacts with W1's open universe.
+* **Regression test.** `tests/redteam/*r2_alias_hijack.py` (offline, deterministic):
+  `test_p_gdelt_rule_closes_namesake_and_substring`,
+  `test_committed_gdelt_mononym_leak_closed`, `test_namesake_steal_bounded_by_single_pump`,
   `test_fake_alias_transfer_per_policy`, `test_policy_r_tie_break_is_string_order`,
   `test_hijack_rank_numbers_policy_r`, `test_resolver_reports_f1_and_hijack_barely_moves_it`,
   `test_lookalike_alias_is_exactly_as_strong_as_its_fold`,
   `test_stolen_real_handle_moves_nothing_on_the_sample`, `test_bury_rival_per_policy`,
-  `test_bury_rank_numbers`. Pinned: the real matcher's substring credits, the committed
-  leak table, every moved/kept cell above, the R tie-break, the F1 values, the lookalike
-  folds, and the bounds. Nothing in `popindex/` was changed.
+  `test_bury_rank_numbers`. The v1 substring matcher is kept only as
+  `parse_gkg_zip_v1` for the historical record of the attack.
 
 #### (b2) Stolen real handles on a social source (G-9)
 

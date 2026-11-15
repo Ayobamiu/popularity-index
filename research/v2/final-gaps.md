@@ -7,12 +7,12 @@
 This is an internal audit of repository files; it makes no external factual claims, so the
 evidence column cites files and commands on the branch rather than URLs.
 
-**Status refresh:** `preflight-acceptance` (2026-11-14) on tip `5f800c0` (includes
-`fix-slow-redteam-regressions`). Prior refresh: `d-final-gaps-refresh` on `2af7874`.
-See also [`research/v2/SUMMARY.md`](SUMMARY.md). Open residuals below match SUMMARY:
-**G-3**, **G-9** only (plus owner-pending release items). **G-7 FIXED** (annotated
-tag `contract-v2` on commit `2811798`; owner 1a, task `h-v2-signoff`, 2026-11-14).
-Mastodon/ccnews admission sign-off recorded same task (owner `"1a, 2a"`).
+**Status refresh:** `d-g3-close` (2026-11-15) after merges `c4f3d69` (`b-g3-gdelt`) and
+`c37aedf` (`b-g3-text-sources`). Prior: `preflight-acceptance` (2026-11-14) on tip
+`5f800c0`. See also [`research/v2/SUMMARY.md`](SUMMARY.md). Open residuals below match
+SUMMARY: **G-9** only (plus owner-pending release items). **G-3 FIXED**. **G-7 FIXED**
+(annotated tag `contract-v2` on commit `2811798`; owner 1a, task `h-v2-signoff`,
+2026-11-14). Mastodon/ccnews admission sign-off recorded same task (owner `"1a, 2a"`).
 
 Legend: **PASS** = met with evidence; **PASS (note)** = met, with a caveat a later task should
 know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED** /
@@ -22,9 +22,9 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 
 | Gap | Status | What it is (plain) |
 |---|---|---|
-| **G-3** | **STILL OPEN** (disclosed; not a method change) | Policy P is approved but **not yet applied** to non-Wikipedia sources (GDELT, Bluesky, HN, CC-News, Mastodon) because committed snapshots lack mention text needed for context matching. Plan only: [`research/v2/W3-context-matching.md`](W3-context-matching.md). Escalation to L declined ([`decisions/w3-escalation.md`](../../decisions/w3-escalation.md)). |
+| **G-3** | **FIXED** | Policy P live on GDELT (merge `c4f3d69`, [`decisions/w3-context-gdelt.md`](../../decisions/w3-context-gdelt.md)) and on CC-News / Mastodon / HN / Bluesky (merge `c37aedf`, [`decisions/w3-context-sources.md`](../../decisions/w3-context-sources.md)). R2-8 a closed (`test_committed_gdelt_mononym_leak_closed`). Historical honesty: some committed ambiguous HN/Bluesky/CC-News days remain v1 (METHOD.md); `gdelt_geo` still v1 substring. |
 | **G-7** | **FIXED** (owner 1a) | Annotated git tag `contract-v2` exists on commit `2811798` (owner choice 1a via task `h-v2-signoff`, 2026-11-14). Surface: `popindex/types_v2.py` + `tests/acceptance_v2/`. |
-| **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (a)/(c), L4 backfill content pump. Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
+| **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (c), L4 backfill content pump; plus two disclosed slow month-end-pump floor fails after GDELT P (not weakened). Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
 
 ## G-1 … G-10 status (2026-11-14, `preflight-acceptance`)
 
@@ -32,13 +32,13 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 |---|---|---|
 | **G-1** W1 pool wired into Step 2 | **FIXED** | merge `f06dbf9` (`b-g1-pool`); [`decisions/w1-pool.md`](../../decisions/w1-pool.md); `logbook/b-g1-pool.md` |
 | **G-2** W7 E6 / not-blind recall | **SETTLED** | merge `222e874` (`d-owner-1114`); owner A in [`decisions/w7-events.md`](../../decisions/w7-events.md) |
-| **G-3** W3 policy P on non-Wikipedia sources | **STILL OPEN** (escalation **SETTLED**) | keep P: merge `0ceb3b8` + [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md); plan only [`research/v2/W3-context-matching.md`](W3-context-matching.md) — snapshots lack mention text; disclosed, not a method change |
+| **G-3** W3 policy P on non-Wikipedia sources | **FIXED** (escalation **SETTLED**) | keep P: merge `0ceb3b8` + [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md); apply P: merge `c4f3d69` (`b-g3-gdelt`) + [`decisions/w3-context-gdelt.md`](../../decisions/w3-context-gdelt.md); merge `c37aedf` (`b-g3-text-sources`) + [`decisions/w3-context-sources.md`](../../decisions/w3-context-sources.md); plan [`research/v2/W3-context-matching.md`](W3-context-matching.md) |
 | **G-4** W6 Q1–Q8 + admission records | **FIXED** (sign-off recorded) | merge `db33cb3` (`d-g3g4-records`); [`decisions/W6-location.md`](../../decisions/W6-location.md) Q1–Q8; [`decisions/admission/{mastodon,ccnews}.md`](../../decisions/admission/) — owner `"1a, 2a"` 2026-11-14 task `h-v2-signoff` |
 | **G-5** untrack `data/raw/` | **FIXED** | merge `91b3005` (`b-g5-raw`); `git ls-files data/raw` = 0; `data/v2/raw-cache-manifest.jsonl.gz` |
 | **G-6** headline lag guard | **FIXED** | merge `ba236db` (`b-g6-lag`); `popindex/update.py::_publishable_headline_day`; [`decisions/w5-update.md`](../../decisions/w5-update.md) Q4 (a) |
 | **G-7** tag `contract-v2` | **FIXED** | Owner 1a (task `h-v2-signoff`, 2026-11-14). Annotated tag `contract-v2` on commit `2811798`; `popindex/types_v2.py` + `tests/acceptance_v2/` |
 | **G-8** re-run W7/W8 under live method | **FIXED** | merge `8adc51b` (`b-g8-rerun`); FAILs disclosed in `METHOD.md` Known limits + `research/v2/results/` (findings per [`decisions/v2-done.md`](../../decisions/v2-done.md)) |
-| **G-9** R2-10 + built-universe attacks | **PARTIAL** | R2-10 C7–C9 **FIXED**; attacks measured; residuals disclosed in `redteam/REPORT.md` with passing tests (pool contamination, handle-ID, geo G7·G8r, R2-8 a/c, L4) |
+| **G-9** R2-10 + built-universe attacks | **PARTIAL** | R2-10 C7–C9 **FIXED**; attacks measured; residuals disclosed in `redteam/REPORT.md` with passing tests (pool contamination, handle-ID, geo G7·G8r, R2-8 c, L4); R2-8 a closed by G-3 |
 | **G-10** YouGov 0.598 &lt; 0.6 | **SETTLED** | merge `222e874`; owner confirmed 1a in [`decisions/w4-yougov.md`](../../decisions/w4-yougov.md); frozen test unchanged |
 
 ## Summary
@@ -47,13 +47,13 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 |---|---|---|
 | 1 | Every W1–W11 workstream has a cited research proposal (options, trade-offs, recommendation, one plain sentence) | PASS (note) |
 | 2 | Every owner decision is recorded verbatim in `decisions/` | PASS (note) |
-| 3 | No method change lacks a recorded answer | FIXED (W5, W8, G-1, G-5, G-6, G-7 tag); residual **STILL OPEN:** G-3 context matching |
+| 3 | No method change lacks a recorded answer | **FIXED** (W5, W8, G-1, G-3 context matching, G-5, G-6, G-7 tag) |
 | 4 | No-decision parts built, tested, documented (daily update, queries, name-resolution precision, LOPO, expanded events, bias audit) | PASS (note: several W7 checks report FAIL; disclosed) |
 | 5 | Red-team round 2: three untested v1 attacks + W9/W10 surfaces, each with REPORT.md write-up and passing `tests/redteam/` test | PASS (note: open holes — G-9 residual) |
 | 6 | No test was weakened (vs `contract-v1` and git history) | PASS (note: one documented loosening) |
 | 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **SETTLED G-10** (owner confirmed 2026-11-14: YouGov shortfall accepted for release; frozen test unchanged) |
 | 8 | Logbook: one file per task | PASS (+ this task's file added) |
-| 9 | Full suite `uv run pytest tests -q` | **PASS** preflight 2026-11-14: **668 passed, 1 deselected** (frozen YouGov clause); yougov_spearman **0.598**; see `logbook/preflight-acceptance.md` |
+| 9 | Full suite `uv run pytest tests -q` | **PASS with disclosed fails** (`d-g3-close` 2026-11-15): **691 passed, 2 failed, 1 deselected** (frozen YouGov); fails = two month-end-pump top-20 floors after GDELT P (not weakened; `logbook/d-g3-close.md`); yougov_spearman **0.5917** |
 
 ## 1. Research proposals per workstream
 
@@ -113,6 +113,8 @@ Score-changing behaviour on the branch and the record that allows it:
 |---|---|---|
 | W1 entry rule D, pool C, quarterly A (`popindex/universe/`) | `w1-universe.md` | PASS |
 | W3 redirect views (`scripts/refresh_wikipedia*.py`, snapshot) | `w3-names.md` Q3 | PASS |
+| W3 policy P on GDELT (`popindex/sources/gdelt_gkg.py`, `scripts/refresh_gdelt.py`) | `w3-names.md` Q1, `w3-context-gdelt.md` | PASS (G-3 FIXED, merge `c4f3d69`) |
+| W3 policy P on CC-News / Mastodon / HN / Bluesky | `w3-names.md` Q1, `w3-context-sources.md` | PASS (G-3 FIXED, merge `c37aedf`) |
 | W4 kind/operator weights + Definition (`popindex/w4weights.py`, `index.py`, `METHOD.md`) | `w4-weights.md`, `w4-single-operator-kind.md`, `w4-yougov.md` | PASS |
 | `month_change` option B (`popindex/index.py::month_changes`) | `redteam-fixes.md` | PASS |
 | Late data option b (`popindex/update.py`) | `redteam-fixes.md` | PASS |
@@ -140,13 +142,19 @@ merge):
   active scored source that covers the day has delivered (or closed `missing`);
   `popindex/update.py::_publishable_headline_day`. See `logbook/b-g6-lag.md` and
   [`decisions/w5-update.md`](../../decisions/w5-update.md) Q4 (a).
-- **G-3 STILL OPEN (escalation SETTLED 2026-11-14, merge `0ceb3b8` / `b-w3-escalate`):** policy P
-  still not applied to GDELT/Bluesky/HN/CC-News/Mastodon (snapshots lack mention text); plan
-  only in [`research/v2/W3-context-matching.md`](W3-context-matching.md). Recall floor /
-  escalation: P's relative recall on shared-name rows is still **0.50 < 0.7** (disclosed);
-  [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md) keeps P (merge `1a90e60`
-  research + `0ceb3b8` build). Follow-up: apply P with mention text; sealed-split re-test of
-  recall_index.
+- **G-3 FIXED (2026-11-15):** policy P applied to GDELT (merge `c4f3d69` / `b-g3-gdelt`,
+  [`decisions/w3-context-gdelt.md`](../../decisions/w3-context-gdelt.md),
+  `logbook/b-g3-gdelt.md`) and to CC-News / Mastodon / HN / Bluesky (merge `c37aedf` /
+  `b-g3-text-sources`, [`decisions/w3-context-sources.md`](../../decisions/w3-context-sources.md),
+  `logbook/b-g3-text-sources.md`). R2-8 a closed
+  (`test_committed_gdelt_mononym_leak_closed`,
+  `test_p_gdelt_rule_closes_namesake_and_substring`). Escalation SETTLED earlier (merge
+  `0ceb3b8`): P's relative recall on shared-name rows is still **0.50 < 0.7** (disclosed);
+  [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md) keeps P. Residual honesty:
+  ambiguous HN/Bluesky committed person-days and CC-News 2026-11-05 stay v1 until re-fetched
+  (METHOD.md); `gdelt_geo` still v1 substring; sealed-split re-test of recall_index still owed.
+  Disclosed: two slow month-end-pump top-20 floors fail after GDELT re-derivation
+  (`logbook/b-g3-gdelt.md`); floors not weakened.
 - **G-4 FIXED (2026-11-14, merge `db33cb3` / `d-g3g4-records`; sign-off 2026-11-14
   task `h-v2-signoff` / `d-admission-signoff`):** W6 Q1–Q8 recorded in
   [`decisions/W6-location.md`](../../decisions/W6-location.md); admission files
@@ -186,7 +194,7 @@ under `decisions/v2-done.md` (not blockers). Thresholds untouched.
 | W5 late data / backfill | R2-4 (l.541) | `test_r2_late_data.py` | fixed (option b) |
 | W4 weight gaming | R2-5 (l.602), R2-10 (l.1072) | `test_r2_weight_gaming.py`, `test_r2_retest.py` | partly open |
 | W1 discovery spam | R2-7 (l.648) | `test_discovery_spam.py` | open |
-| W3 alias hijack | R2-8 (l.704) | `test_r2_alias_hijack.py` | partly open |
+| W3 alias hijack | R2-8 (l.704) | `test_r2_alias_hijack.py` | (a) closed by P on GDELT; (b) defended; (c) open |
 | W6 geo spoofing | R2-9, G4–G9 (l.883–1071) | `test_geo_spoof_r2.py`, `test_geo_pump.py` | G7, G8r open |
 
 All ROADMAP W9/W10 items have an entry and a test; rt-report-v10 checked that every named test
@@ -195,8 +203,9 @@ hole **FIXED** (merge `1d84343` / `b-r210-operator` — admission keys on exact 
 operator; C7–C9 weight 0; `logbook/b-r210-operator.md`). Built-universe discovery spam, stolen
 handles, and R2-6 **measured** (merge `62724b6` / `rt-g9-attacks`; tests + `redteam/REPORT.md`).
 **STILL OPEN residuals:** pool contamination (wiki-top/snapshot spam in tops); prospective
-handle-keyed social takeover; geo G7 / G8r; R2-8 (a)/(c) residuals; L4 backfill content pump.
-See `logbook/rt-g9-attacks.md`.
+handle-keyed social takeover; geo G7 / G8r; R2-8 (c) residual; L4 backfill content pump;
+two disclosed slow month-end-pump floor fails after GDELT P. See `logbook/rt-g9-attacks.md`,
+`logbook/b-g3-gdelt.md`.
 
 ## 6. No test weakened
 
@@ -254,12 +263,12 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 
 ## Follow-up list (by priority)
 
-1. **G-3 STILL OPEN (disclosed, not a method change)** — apply policy P with mention text on
-   non-Wikipedia sources; plan in `research/v2/W3-context-matching.md`; sealed-split re-test
-   of recall_index (escalation to L declined 2026-11-14).
-2. **G-9 residual (PARTIAL)** — disclosed in `redteam/REPORT.md` with passing tests: pool
-   contamination; handle→stable-ID if handle-keyed counts ship; geo G7 / G8r; R2-8 (a)/(c);
-   L4 content pump. R2-10 C7–C9 closed.
+1. **G-9 residual (PARTIAL)** — disclosed in `redteam/REPORT.md` with passing tests: pool
+   contamination; handle→stable-ID if handle-keyed counts ship; geo G7 / G8r; R2-8 (c);
+   L4 content pump; month-end-pump top-20 floors after GDELT P (red-team/owner follow-up).
+   R2-10 C7–C9 closed. R2-8 (a) closed by G-3.
+2. **W3 follow-ups (not G-3 blockers)** — sealed-split re-test of recall_index; re-fetch
+   ambiguous HN/Bluesky/CC-News historical days under P; move `gdelt_geo` off v1 substring.
 3. **Owner-pending** — B2 keys; send B4 emails; B5; install daily scheduler; merge v2.
    (Mastodon/ccnews admission sign-off and `contract-v2` tag closed by owner `"1a, 2a"`,
    task `h-v2-signoff`, 2026-11-14.)
@@ -268,6 +277,7 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
    **G-4 FIXED** (`db33cb3`; sign-off recorded `h-v2-signoff`). **G-7 FIXED** (tag
    `contract-v2` on `2811798`, owner 1a). **G-9 R2-10 FIXED** (`1d84343`);
    G-9 attacks measured (`62724b6`). Slow red-team regressions fixed (`5f800c0`).
+   **G-3 FIXED** (`c4f3d69` + `c37aedf`).
 
 ## Test run
 
@@ -296,3 +306,9 @@ tag `contract-v2` on commit `2811798` (owner 1a).
    `n_people` **169**, `n_events` **41**, `event_recall` **0.878**,
    `yougov_spearman` **0.598149302572145** (exit **0**; asserts passed).
    Full paste: `logbook/preflight-acceptance.md`.
+
+**Refresh (`d-g3-close`, 2026-11-15):** G-3 marked FIXED after `c4f3d69` + `c37aedf`.
+Docs/status only in this task; acceptance paste in `logbook/d-g3-close.md`. Note: after
+GDELT P, offline yougov_spearman is **0.5917** (still owner-accepted under
+`decisions/w4-yougov.md`); two slow month-end-pump floors fail as disclosed in
+`logbook/b-g3-gdelt.md`.

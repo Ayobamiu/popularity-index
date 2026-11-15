@@ -403,24 +403,29 @@ Owner decision [`decisions/w3-names.md`](../decisions/w3-names.md) ("Q1 P
 Escalation to a model-based matcher (L) was declined in
 [`decisions/w3-escalation.md`](../decisions/w3-escalation.md) (delegated; P stays;
 evidence `research/v2/results/w3-escalation-eval.md`, re-run with
-`uv run python research/v2/w3_escalation/eval_escalation.py`); the plan for context
-matching on GDELT, Bluesky, HN, CC-News and Mastodon is
-`research/v2/W3-context-matching.md`.
+`uv run python research/v2/w3_escalation/eval_escalation.py`). Context matching
+plan (now built): `research/v2/W3-context-matching.md`.
 
-* **What changes scores today:** Wikipedia redirect views count for a person
+* **What changes scores today:** **Policy P is live on all name-queried
+  sources** (not redirects alone). Wikipedia redirect views count for a person
   only when the redirect title names exactly one person (uniqueness rule C2;
   `popindex/names/policy.py`). Impact on ranks:
   [`research/v2/results/w3-impact.md`](../research/v2/results/w3-impact.md).
-* **GDELT (since b-g3-gdelt):** names match only as whole entries of a GKG
-  row's PERSONS list, through `popindex/names/policy.py::attribute_document`;
-  an ambiguous alias needs exactly one candidate's P context term in the same
-  row's PERSONS + ORGANIZATIONS (delegated details:
+* **GDELT (since b-g3-gdelt, merge `c4f3d69`):** names match only as whole
+  entries of a GKG row's PERSONS list, through
+  `popindex/names/policy.py::attribute_document`; an ambiguous alias needs
+  exactly one candidate's P context term in the same row's PERSONS +
+  ORGANIZATIONS (delegated details:
   [`decisions/w3-context-gdelt.md`](../decisions/w3-context-gdelt.md)). This
-  closes red-team R2-8 a.
-* **CC-News, Mastodon, Hacker News, Bluesky (since b-g3-text-sources):** same
-  `popindex/names/policy.py` entry point; sample size N=100, Bluesky
-  `sort=latest`, CC-News `<article>`/`<main>` else ±500 chars, Mastodon route
-  (a), scaled estimates marked
+  closes red-team R2-8 a
+  (`test_committed_gdelt_mononym_leak_closed`,
+  `test_p_gdelt_rule_closes_namesake_and_substring`).
+* **CC-News, Mastodon, Hacker News, Bluesky (since b-g3-text-sources, merge
+  `c37aedf`):** same `popindex/names/policy.py` entry point; sample size N=100,
+  Bluesky `sort=latest`, CC-News `<article>`/`<main>` else ±500 chars, Mastodon
+  route (a), sample-and-scale
+  `round(hitsTotal * passing / sampled)` marked `estimate` when sampled <
+  hitsTotal
   ([`decisions/w3-context-sources.md`](../decisions/w3-context-sources.md)).
   Some historical days remain under v1 where committed caches hold no document
   text (METHOD.md, "W3 name matching"); live/refresh paths use P.

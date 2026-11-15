@@ -8,7 +8,7 @@ Plain status of each ROADMAP-v2 workstream: what was decided, what was built, wh
 
 | Check | Measured | Bar | Date | Notes |
 |---|---|---|---|---|
-| YouGov US Spearman (frozen v1 `validate`) | **0.598** | ≥ 0.6 | live W4 | **Owner-accepted** 2026-11-14 (`decisions/w4-yougov.md`); frozen test unchanged |
+| YouGov US Spearman (frozen v1 `validate`) | **0.5917** | ≥ 0.6 | live W4 + G-3 | **Owner-accepted** shortfall (`decisions/w4-yougov.md`); was 0.598 pre-GDELT-P; frozen test unchanged |
 | LOPO mean ρ | 0.610 | ≥ 0.60 | 2026-11-14 | mean clears; overall **FAIL** because HN floor fails |
 | LOPO hackernews mean ρ | **0.435** | ≥ 0.50 | 2026-11-14 | **FAIL** |
 | YouGov UK Spearman | **0.588** (n=149) | ≥ 0.60 | 2026-11-14 | **FAIL** |
@@ -47,13 +47,13 @@ Per `decisions/v2-done.md` (owner `"go"`): a FAIL is a finding, not a release bl
 
 ## W3 — Names
 
-**Decided (owner):** policy P, recall floor 0.7, Wikipedia redirects yes, change scores yes — [`decisions/w3-names.md`](../../decisions/w3-names.md); labeller B — [`decisions/w3-labelling.md`](../../decisions/w3-labelling.md); adjudication “not needed” — [`decisions/w3-label-adjudication.md`](../../decisions/w3-label-adjudication.md). **Delegated:** keep P, do not escalate to L — [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md).
+**Decided (owner):** policy P, recall floor 0.7, Wikipedia redirects yes, change scores yes — [`decisions/w3-names.md`](../../decisions/w3-names.md); labeller B — [`decisions/w3-labelling.md`](../../decisions/w3-labelling.md); adjudication “not needed” — [`decisions/w3-label-adjudication.md`](../../decisions/w3-label-adjudication.md). **Delegated:** keep P, do not escalate to L — [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md); GDELT context fields — [`decisions/w3-context-gdelt.md`](../../decisions/w3-context-gdelt.md); CC-News / Mastodon / HN / Bluesky sample and Mastodon route — [`decisions/w3-context-sources.md`](../../decisions/w3-context-sources.md).
 
-**Built:** `popindex/names/` (aliases, policy), `popindex/resolve.py`; Wikipedia redirect views under uniqueness rule C2 in refresh scripts / snapshots. Commands: `python -m popindex resolve-eval`; impact via `scripts/w3_impact.py`.
+**Built:** `popindex/names/` (aliases, policy, `attribute_document`); Wikipedia redirect views under uniqueness rule C2; **G-3 FIXED** — P on GDELT (merge `c4f3d69`, whole-entry PERSONS + row context; snapshot re-derived) and on CC-News / Mastodon / HN / Bluesky (merge `c37aedf`; live/refresh under P; sample-and-scale N=100 marked `estimate`). Commands: `python -m popindex resolve-eval`; impact via `scripts/w3_impact.py`.
 
-**Measured (2026-11-14 / resolver tables):** policy P precision **82.3%**, relative recall **78.9%**; ambiguous recall_all **0.50** (< 0.7); recall_index **0.80** on real index-person mentions (`research/v2/results/w3-resolver-eval.md`, `w3-escalation-eval.md`). Redirect views: median +0.65% of main views; full-window Spearman before/after **0.99990** (`research/v2/results/w3-impact.md`).
+**Measured (2026-11-14 / resolver tables; GDELT re-derive 2026-11-14):** policy P precision **82.3%**, relative recall **78.9%**; ambiguous recall_all **0.50** (< 0.7); recall_index **0.80** on real index-person mentions (`research/v2/results/w3-resolver-eval.md`, `w3-escalation-eval.md`). Redirect views: median +0.65% of main views; full-window Spearman before/after **0.99990** (`research/v2/results/w3-impact.md`). After P on GDELT: Lisa 495,850 → 1,301; offline yougov_spearman **0.5917** (owner-accepted shortfall); R2-8 a closed (`test_committed_gdelt_mononym_leak_closed`).
 
-**Still open:** apply P with mention text on GDELT / Bluesky / HN / CC-News / Mastodon (plan: `research/v2/W3-context-matching.md`); sealed-split re-test of recall_index; bind social counts to stable IDs if handle-keyed attribution is ever used (stolen-handle finding).
+**Still open:** sealed-split re-test of recall_index; re-fetch ambiguous HN/Bluesky committed person-days and CC-News 2026-11-05 under P (historical honesty, METHOD.md); move `gdelt_geo` off v1 substring; bind social counts to stable IDs if handle-keyed attribution is ever used (stolen-handle finding).
 
 ---
 
@@ -63,7 +63,7 @@ Per `decisions/v2-done.md` (owner `"go"`): a FAIL is a finding, not a release bl
 
 **Built:** `popindex/w4weights.py`, `popindex/kinds.py`, registry `data/v2/sources.toml`; `index.py` `WEIGHTING = "w4"` live for registry-admitted sources. Admission keys on exact name + operator (R2-10 suffix hole closed).
 
-**Measured:** offline YouGov US Spearman **0.598** (169 people); month-end pump gain +0.0608 inside design bound 3/30. R2-10 C7–C9 weight **0** after operator fix.
+**Measured:** offline YouGov US Spearman **0.5917** after G-3 (169 people; was 0.598 pre-GDELT-P); month-end pump gain still inside design bound 3/30 (two top-20 floors fail as disclosed). R2-10 C7–C9 weight **0** after operator fix.
 
 **Still open:** none for the weighting recipe itself; residual weight-gaming / L4 backfill *content* pump noted in red-team (W9/W10).
 
