@@ -93,7 +93,12 @@ Score-changing behaviour on the branch and the record that allows it:
 | W8 audit choices (R1+R2, informational, committed Wikidata attributes, top-100/1000) | **none** before this task | **FIXED** — `decisions/w8-bias.md` (delegated; no score input) |
 
 Gaps (named for follow-up, not fixed here because they need code):
-- **G-1 W1 comparability C not wired into scores.** `decisions/w1-universe.md` approves a fixed
+- **G-1 FIXED (2026-11-14, `b-g1-pool`):** N = 500, sample 500 (region × field, equal
+  allocation), K = 100 locked in [`decisions/w1-pool.md`](../../decisions/w1-pool.md) (delegated
+  decision); committed pool versions in `data/v2/universe/pool/`; `popindex/index.py` Step 2
+  ranks admitted sources against the pool in force. Effect on committed scores: none (all 210
+  people are pool members); see `logbook/b-g1-pool.md`. Original gap text:
+  **G-1 W1 comparability C not wired into scores.** `decisions/w1-universe.md` approves a fixed
   reference pool, and `popindex/universe/` builds it every run, but `popindex/index.py` Step 2
   does not use it yet; N/K/stratification are provisional (`docs/v2-tools.md` "W1 open universe"
   row; `logbook/b-w1-approved.md`). Follow-up: builder task to lock N/K by delegated decision and
@@ -219,7 +224,7 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 ## Follow-up list (by priority)
 
 1. **G-9** close the R2-10 suffix-feed hole (admission must key on operator, not plugin name).
-2. **G-1** wire the W1 fixed reference pool into `index.py` Step 2 (lock N/K first).
+2. **G-1 FIXED** (2026-11-14, `b-g1-pool`): pool locked in `decisions/w1-pool.md` and used by `index.py` Step 2.
 3. **G-6** headline publication lag guard (`update._latest_payload`).
 4. **G-8** re-run surveys/stability/bias audit under W4+W3; decide what W7 FAILs mean for release.
 5. **G-3** policy-P context matching for non-Wikipedia sources; recall-floor escalation.

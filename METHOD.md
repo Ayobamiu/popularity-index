@@ -30,6 +30,35 @@ Inside cell `(s, d)` with `n` people, sort by value; person with (average, for t
   can't push anyone to the very top or bottom. (It is still one vote among the person's platforms;
   see "Known limits".)
 
+#### Step 2 under W1: percentile against the fixed reference pool (LIVE)
+
+Owner decision [decisions/w1-universe.md](decisions/w1-universe.md) (comparability C, pool rule
+A, quarterly); N, K and stratification locked in [decisions/w1-pool.md](decisions/w1-pool.md)
+(delegated decision, owner standing rule 2026-11-09). On sources admitted by the kind registry, a
+cell `(s, d)` that holds at least one member of the reference pool in force on day `d` ranks
+everyone against the pool members only:
+
+    q(s, d, p) = (L + E/2 + 1/2) / (n + 1)
+
+where `n` = pool members `s` reports on `d`, `L` = how many of them are below `p`'s value and `E` =
+how many equal it. For a pool member this is exactly `r / (n + 1)` inside the pool, so every
+property above (unit-free, saturating, ties averaged, strictly inside (0, 1)) is kept. A person
+outside the pool lands between the pool members around them and **moves nobody else's `q`**, so
+newcomers and spam entrants in the open universe cannot shift anyone.
+
+* **Pool:** top 500 people per source over the previous calendar quarter ∪ a 500-person sample
+  stratified by region × field (equal allocation, order inside a stratum = sha256(version | QID)).
+  Versioned files `data/v2/universe/pool/<YYYY-Qn>.csv`; a day uses its quarter's version (or the
+  latest earlier one). `python -m popindex update` refreshes it on the first run of a quarter and
+  rescores, with no human step. The committed 2025-Q1 version is bootstrapped from 2025-Q1 itself.
+* **Fallback:** a cell with no pool member (no reference yet), and any unregistered (synthetic)
+  source, keeps `r / (n + 1)` inside the cell.
+* **Effect on committed data:** none. All 210 committed people are members of every quarter's
+  pool, so scores, the top-20 and `validate` (yougov_spearman 0.598, event_recall 0.878) are
+  bit-identical; the pool only changes how joiners are scored ([logbook/b-g1-pool.md](logbook/b-g1-pool.md)).
+* **Disclosed gap:** the committed historical versions hold only the top-500 half (no rule-D
+  snapshot was available to draw the sample); the live update draws it at the next refresh.
+
 ### Step 3 (v1): source weights (agreement / redundancy) (synthetic worlds only)
 
 *No longer the live rule. W4 ("Step 3 under W4" below) is the live rule for every day that has at

@@ -3,7 +3,7 @@
 Owner-approved (`decisions/w1-universe.md`). Wired into
 ``python -m popindex update`` so membership, shortlist, reference pool and the
 miss audit advance with no human input. Does **not** change
-``popindex/index.py`` scoring (provisional N/K still need a later lock-in).
+``popindex/index.py`` scoring (Step 2 ranks against the pool; decisions/w1-pool.md).
 
 Entry rule D membership requires a dated SPARQL/dump snapshot of every
 Wikidata human with ≥1 Wikipedia article (``admitted_via=sparql-snapshot``).
