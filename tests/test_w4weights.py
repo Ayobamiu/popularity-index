@@ -79,6 +79,28 @@ def test_unreviewed_suffix_names_get_no_declaration():
     assert _declared("wikipedia", reg)[1] == "wikimedia"
 
 
+def test_operator_median_collapses_multi_source_percentiles():
+    """Same-operator sources collapse to one rank signal (decisions/rt-split-floor-gain.md):
+    trimmed mean dropping n // 3 per end (n=3: median; n=2: mean of the pair; n=6: mean of the
+    middle two); a lone source is unchanged."""
+    from popindex.w4weights import collapse_operator_percentiles
+
+    q = {"a0": [0.1, 0.9, 0.5], "a1": [0.3, 0.1, 0.7], "a2": [0.5, 0.5, 0.1], "b": [0.2, 0.2, 0.2],
+         "c0": [0.1, 0.8], "c1": [0.4, 0.2]}
+    decl = {"a0": ("k", "A", "actions"), "a1": ("k", "A", "actions"), "a2": ("k", "A", "actions"),
+            "b": ("k", "B", "actions"),
+            "c0": ("k", "C", "actions"), "c1": ("k", "C", "actions")}
+    out = collapse_operator_percentiles(q, decl)
+    assert out["a0"] == out["a1"] == out["a2"] == [0.3, 0.5, 0.5]  # n=3: trimmed mean = median
+    assert out["c0"] == out["c1"] == [0.25, 0.5]  # mean of pair, not min
+    assert out["b"] == q["b"]
+    six = {f"d{j}": [j / 10, 1 - j / 10] for j in range(6)}
+    out6 = collapse_operator_percentiles(six, {s: ("k", "D", "actions") for s in six})
+    assert out6["d0"] == pytest.approx([0.25, 0.75])  # n=6: drop 2 per end, mean of 0.2 and 0.3
+    alone = collapse_operator_percentiles({"b": q["b"]}, {"b": decl["b"]})
+    assert alone["b"] == q["b"]
+
+
 @pytest.mark.parametrize("k", [1, 2, 5, 20])
 def test_sybil_swarm_under_one_operator_gains_nothing(k):
     """k fake sources declared under gdelt's operator all put the target first: the target's daily

@@ -510,6 +510,22 @@ and are now closed as measured in R2-10, each with a named residual.
   | `test_sparse_platform_cannot_be_split_this_way` share | ≤ **0.129** (v1 HN baseline ~0.124; after-split stayed 0.126–0.129) | ≤ **0.25** | Live W4 baseline share for `hackernews` is **exactly 0.250000** (Q4 a + lone-operator half share → every operator 1/4 today). The pin is that baseline, not a looser cap; the attack still cannot raise share above it. Also strengthened: move R² ≥ 0.98, Kendall τ ≥ 0.994, max rank gain ≤ 1. |
   | `test_control_one_noisy_piece_gains_no_votes` | share ≤ Wikipedia v1 baseline (~0.295) + slack; k=1 piece needed no admission | share ≤ live W4 baseline **0.25** + slack; k=1 piece admitted under the same operator | Baseline moved with W4 weights; admission required by exact-name-admission.md. |
 
+* **Gain caps restored (2026-11-15, `rt-restore-alias-split`, final rule from
+  `rt-restore-alias-split-v2`; [decisions/rt-split-floor-gain.md](../decisions/rt-split-floor-gain.md),
+  delegated).** `b-g3-gdelt` had raised the absolute max-gain pins wikipedia-3-0.5 11 → 14 and
+  bluesky-10-0.75 5 → 7. Root cause under mean-of-percentiles: **noise only, not an extra-weight
+  exploit** (k = 1 same-σ control moved someone 17 / 13 places). Rejected along the way: relative-only
+  caps; upper median and plain median (retest wikipedia-10 pin 6 → 7); plain lower median (broke
+  language-split k=2 τ); lower median with mean-of-pair (k=10 split target reached #71, so
+  `TARGET_BEST[10]` would have dropped 72 → 71, and many-sources rank 95 → 94); 10 % / 20 % / 25 %
+  trimmed and winsorized means (wikipedia-3-0.5 gain stays 14). Full measured table in the decision.
+  **Method change:** same-operator sources contribute one rank signal before the day blend — the
+  trimmed mean that drops `n // 3` from each end (n=2: mean; n=3: median); live one-source operators
+  unchanged. Absolute assert restored: `max(_gains(base, after).values()) <= gain_max` with caps
+  **11** and **5** (others 6, 8, 4, 5). Measured on `full_load` seed=1: 4, 4, **10**, **4**, 2, 3.
+  `TARGET_BEST = {5: 72, 10: 72}` (measured 72 / 72, unchanged from 41d712c). Retest exact pins all
+  equal or tighter: wikipedia-5 9 → 8, wikipedia-10 6 → 5, bluesky-10-0.75 8 → 5, many-sources
+  `r == 95` and gain `<= 0.0574 + TOL` unchanged. Language-split floors unchanged (10 passed).
 * **Guarded by (live).** `tests/redteam/*r2_split_under_floor.py` (admitted same-operator model)
   and `tests/redteam/*r2_retest.py`: `test_noisy_split_keeps_one_operator_slot`.
 
@@ -836,7 +852,13 @@ now include C2-unique redirects. This moved some pinned ranks by 1 to 3 places: 
 leak sizes did not change. The joint victim bound is not a true bound either. Before the change,
 Musk under the Trudeau hijack tied it (rank0 26 = 26). Afterwards his attacked rank is still 26,
 the same as with his GDELT at zero, while the joint case shifted to 25 on a near-tie elsewhere.
-The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins live in
+The test then asserted the worse of the two worst cases (`max(joint, zero)`), a loosening.
+**Restored 2026-11-15 (`rt-restore-alias-split`):** the victim bound is joint-only again,
+`rank0(attacked, star) <= joint_rank(star, client)`, and it holds on today's data in all 9 cases
+(attacked / joint: Swift 34/34, 35/36, 3/35; Musk 14/14 three times; Drake 68/68, 68/69, 68/69;
+`max(joint, zero)` is gone). A second like-with-like bound is added: with the client's attacked
+GDELT counts held fixed (same deterministic ordering of everyone else), zeroing the star's own GDELT
+only hurts the star (`rank0(attacked) <= rank0(same client counts, star at 0)`). Pins live in
 `tests/redteam/*r2_alias_hijack.py`.
 
 #### (a) Collision steal through v1's GDELT substring match

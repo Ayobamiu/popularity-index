@@ -111,7 +111,12 @@ the owner accepted this on 2026-11-08 ("1 a") and confirmed on 2026-11-14 ("yes 
   test worlds) keeps the v1 weights. Within a kind, weight splits equally per declared operator.
 * Inside a kind, the sources of one operator form one unit; sources with identical percentiles
   (exact copies) are merged into one unit first, whatever operator they declare. Inside a unit,
-  counts of people are used over counts of actions when both exist.
+  counts of people are used over counts of actions when both exist. Before the day blend, a
+  multi-source operator contributes one rank signal from its sources' percentiles: a trimmed mean
+  that drops the lowest and highest n // 3 and averages the rest (two sources: their mean)
+  ([decisions/rt-split-floor-gain.md](decisions/rt-split-floor-gain.md)), so splitting one platform
+  into noisy pieces cannot steer the score by averaging independent ranks. Today's live registry
+  has one source per operator, so this step does not change committed scores.
 * Each populated kind gets one equal share, split equally per unit, then equally per source of the
   unit. A kind reported by a single operator gets half a share until a second operator is admitted
   ([decisions/w4-single-operator-kind.md](decisions/w4-single-operator-kind.md)): otherwise one

@@ -71,11 +71,14 @@ def test_sybil_swarm_of_unadmitted_sources_gets_zero_weight(k):
 
 # ----------------------------------------------------------------------------- (1b) noisy split under the floor: CLOSED
 @pytest.mark.parametrize("source,k,sigma,max_gain", [
-    ("wikipedia", 5, 0.25, 9), ("wikipedia", 10, 0.25, 6), ("bluesky", 10, 0.75, 8)])
+    ("wikipedia", 5, 0.25, 8), ("wikipedia", 10, 0.25, 5), ("bluesky", 10, 0.75, 5)])
 def test_noisy_split_keeps_one_operator_slot(source, k, sigma, max_gain):
     """Was (v1): Wikipedia split 10 ways took 0.917 of the daily weight. W4: pieces admitted under the
-    same declared operator share that operator's slot (0.25 exactly); only the averaging of the
-    pieces' own noise moves anyone, by <= 9 places. Unreviewed suffix names get zero (see C7-C9)."""
+    same declared operator share that operator's slot (0.25 exactly); operator rank signal
+    ([decisions/rt-split-floor-gain.md](../../decisions/rt-split-floor-gain.md)) bounds the noise
+    move. Exact pins re-measured under the trimmed mean, every one equal or tighter than before:
+    wikipedia-5 9 → 8, wikipedia-10 6 → 5, bluesky 8 → 5. Unreviewed suffix
+    names get zero (see C7-C9)."""
     from popindex.kinds import load_registry
 
     obs = list(_obs())
@@ -123,7 +126,12 @@ def test_lone_operator_kind_doubles_when_a_fake_operator_joins():
 
 
 def test_many_sources_under_one_fake_operator_share_one_slot():
-    """CLOSED part of G1/G3: 20 fake sources declared under ONE operator get exactly one slot (1/6)."""
+    """CLOSED part of G1/G3: 20 fake sources declared under ONE operator get exactly one slot (1/6).
+
+    Rank re-measured under the operator rank signal
+    ([decisions/rt-split-floor-gain.md](../../decisions/rt-split-floor-gain.md)); gain ceiling kept
+    at the original 0.0574 + TOL (measured 0.0577; TOL=0.002); rank pin unchanged at r == 95.
+    """
     names = [f"fake{j}" for j in range(20)]
     r, gain, fake, _ = _run(_fakes(names), {n: ("social_post_mentions", "opX", "actions") for n in names})
     assert fake == pytest.approx(1 / 6)
