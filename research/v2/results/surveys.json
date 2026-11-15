@@ -7,14 +7,18 @@
     "n_reference": 208,
     "no_score": [],
     "passed": false,
-    "rho": 0.36487920927280193,
+    "rho": 0.36691283544830455,
     "threshold": 0.5
   },
   "sources": [
     "bluesky",
+    "ccnews",
     "gdelt",
     "hackernews",
-    "wikipedia"
+    "mastodon",
+    "naver",
+    "wikipedia",
+    "yandex"
   ],
   "window": "2025-01-01..2026-10-31",
   "yougov_uk": {
@@ -23,7 +27,7 @@
     "n_reference": 149,
     "no_score": [],
     "passed": false,
-    "rho": 0.5901107813282114,
+    "rho": 0.588419404695759,
     "threshold": 0.6
   }
 }

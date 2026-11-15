@@ -35,18 +35,18 @@
   matched. The two without a match, Caitlin Clark (Q106298476) and Kai Cenat (Q113818347), are
   excluded from M4 and reported here. Built by `scripts/build_pantheon.py`.
 
-## Reading the results (diagnostic, no thresholds moved)
+## G-8 re-measure (2026-11-14)
 
-* Each check was measured once on the inputs above, with the pre-registered bars unchanged
+* Re-ran `python -m popindex.check_surveys` under the **live method** (W4 weights + W3 Wikipedia
+  redirect views + W1 reference-pool Step 2). Pre-registered bars unchanged
   (`YOUGOV_UK_THRESHOLD = 0.60`, `PANTHEON_THRESHOLD = 0.50`, `MIN_PEOPLE = 100`, pinned by
-  `tests/test_check_surveys.py::test_thresholds_match_preregistration`). Under the failure rule
-  in §4 of the pre-registration, both FAILs stand. A near-miss is not grounds to change a bar
-  or the data.
-* For context only: on the same snapshots the frozen v1 US check (`validate.run()`) gives
-  rho = 0.601 over 169 people, just over its 0.60 bar. The UK panel at 0.590 falls just short of
-  that same bar. Agreement with UK fame is at the same level as with US fame, but it does not
-  clear the bar.
-* Pantheon HPI measures long-run historical fame. Its rho of 0.365 is a moderate positive
-  association, well below the large-effect bar of 0.50. Current attention over 2025–26 and
-  lifetime fame across Wikipedia language editions diverge for this universe, which mixes
-  long-dead figures (e.g. Mother Teresa, Steve Jobs) with recent internet figures.
+  `tests/test_check_surveys.py::test_thresholds_match_preregistration`). Nothing was tuned.
+* **YouGov UK: FAIL** — ρ = **0.588** (n = 149). Was 0.590 on the 2026-11-07 pre-W4/W3 run.
+* **Pantheon HPI: FAIL** — ρ = **0.367** (n = 208). Was 0.365 on the 2026-11-07 run.
+* Under the failure rule in §4 of the pre-registration and `decisions/v2-done.md`, both FAILs are
+  findings, not blockers. Disclosed in `METHOD.md` Known limits.
+* For context only: frozen v1 US YouGov (`validate.run()`) under the same live method is ρ =
+  **0.598** over 169 people (accepted shortfall; `decisions/w4-yougov.md`). UK fame tracks that
+  level and still does not clear 0.60.
+* Pantheon HPI remains a moderate positive association with current attention, well below the
+  0.50 large-effect bar — expected for a mix of long-dead and recent internet figures.

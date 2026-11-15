@@ -178,6 +178,25 @@ a platform, not just multiplication.
   is accepted for release. A three-day all-platform month-end pump gains +0.0608 for the live
   index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md)).
 
+* **W7/W8 checks under the live method (G-8, measured 2026-11-14).** Re-ran the pre-registered
+  W7 checks and the W8 bias audit with W4 weights + W3 Wikipedia redirect views + W1 reference-pool
+  Step 2 live. Thresholds unchanged (`research/v2/W7-preregistration.md`). Per
+  [decisions/v2-done.md](decisions/v2-done.md), each FAIL is a **finding**, not a release blocker;
+  nothing was tuned to pass. Reports: `research/v2/results/{lopo,surveys,stability,events}.md`,
+  `reports/bias-audit.md`. Logbook: `logbook/b-g8-rerun.md`.
+  - **LOPO (M1): FAIL** — mean ρ **0.610** (clears 0.60) over 88/88 cells, but **hackernews** mean
+    **0.435** &lt; 0.50 floor (`research/v2/results/lopo.md`). Unchanged vs the prior W4 render.
+  - **Event recall (M2): PASS (recorded)** — expanded-file recall **0.92** (184/200) stands; not
+    re-measured (`decisions/w7-events.md`). Frozen v1 `validate` event recall under the live method
+    is **0.878** (36/41 on `events.csv`).
+  - **YouGov UK (M3): FAIL** — ρ **0.588** over n = 149 (bar ≥ 0.60). Was 0.590 before W4/W3.
+  - **Pantheon HPI (M4): FAIL** — ρ **0.367** over n = 208 (bar ≥ 0.50). Was 0.365 before W4/W3.
+  - **Stability (M5): FAIL** — S1 median |Δrank| **10.0** (bar ≤ 5; was 9.0); S2 unexplained jump
+    rate **0.236** (33 082/140 280; bar ≤ 0.02; was 0.205). Still uses the 41-row v1 events file.
+  - **Bias audit (W8): informational** — top-100 TV(region) ≈ **0.663** (US 36%, Anglo 67%); mean
+    pairwise platform gap Pearson ≈ **0.990**. No pass bar; gaps are not score inputs
+    ([decisions/w8-bias.md](decisions/w8-bias.md)).
+
 * **Sybil majority**: an attacker who controls many sources that share a fake population, order it
   differently from one another, and all put their client first can still outvote the real
   platforms partly (10 such sources: median person #25 to #9, v1 weights. Under W4 such

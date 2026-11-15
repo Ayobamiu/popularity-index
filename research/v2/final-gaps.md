@@ -136,18 +136,15 @@ Gaps (named for follow-up, not fixed here because they need code):
 | Daily update (idempotent, resumable, offline, lag, gaps, late data) | `popindex/update.py`, `popindex/storage.py` | `tests/test_update.py`, `tests/test_update_backfill.py`, `tests/test_storage.py`, `tests/redteam/test_r2_late_data.py` | `docs/daily-update.md` (incl. cron/launchd scheduling, no scheduler installed) | PASS |
 | Queries (`--date/--from/--to/--month/--person`, history, CSV/JSON, location) | `popindex/queries.py`, `popindex/geo.py` | `tests/test_queries.py`, `tests/test_queries_country.py`, `tests/acceptance_v2/` | `docs/v2-tools.md` "Rank queries" | PASS |
 | Name resolution precision | `popindex/resolve.py`, `popindex/names/` | `tests/v2/test_resolver.py`, `test_w3_policy.py`, `test_labels*.py` | `research/v2/results/w3-resolver-eval.md` (P: precision 82.3%, recall 78.9%) | PASS (G-3) |
-| LOPO | `popindex/check_lopo.py` | `tests/test_check_lopo.py` | `research/v2/results/lopo.md` | PASS (note: result **FAIL**, mean ρ 0.610, Hacker News 0.435 < 0.50 floor) |
-| Expanded events | `popindex/check_events.py`, `data/reference/events_v2.csv` (200 rows, 40 countries, film_tv 27) | `tests/test_check_events.py` | `research/v2/results/events.md` | PASS (recall 0.92; E6 2026-Q4 waived; not blind; measured with the v1 index) |
-| Surveys (YouGov UK) + Pantheon | `popindex/check_surveys.py` | `tests/test_check_surveys.py` | `research/v2/results/surveys.md` | PASS (note: both **FAIL**, ρ 0.590 and 0.365; measured before W4/W3) |
-| Stability | `popindex/check_stability.py` | `tests/test_check_stability.py` | `research/v2/results/stability.md` | PASS (note: **FAIL** S1/S2; uses 41-row v1 events file) |
-| Bias audit (composition, leave-one-out, gap correlation, monthly) | `popindex/audit_bias.py` | `tests/test_audit_bias.py` | `reports/bias-audit.md`, `docs/v2-tools.md` | PASS (measured before W4/W3) |
+| LOPO | `popindex/check_lopo.py` | `tests/test_check_lopo.py` | `research/v2/results/lopo.md` | PASS (note: result **FAIL**, mean ρ 0.610, Hacker News 0.435 < 0.50 floor; G-8 2026-11-14) |
+| Expanded events | `popindex/check_events.py`, `data/reference/events_v2.csv` (200 rows, 40 countries, film_tv 27) | `tests/test_check_events.py` | `research/v2/results/events.md` | PASS (recall 0.92 recorded; E6 2026-Q4 waived; not blind; not re-measured per `decisions/w7-events.md`) |
+| Surveys (YouGov UK) + Pantheon | `popindex/check_surveys.py` | `tests/test_check_surveys.py` | `research/v2/results/surveys.md` | PASS (note: both **FAIL**, ρ 0.588 and 0.367; G-8 live method 2026-11-14) |
+| Stability | `popindex/check_stability.py` | `tests/test_check_stability.py` | `research/v2/results/stability.md` | PASS (note: **FAIL** S1=10.0 / S2=0.236; G-8 2026-11-14; still 41-row v1 events file) |
+| Bias audit (composition, leave-one-out, gap correlation, monthly) | `popindex/audit_bias.py` | `tests/test_audit_bias.py` | `reports/bias-audit.md`, `docs/v2-tools.md` | PASS (G-8 re-run 2026-11-14; TV region ≈0.66, pairwise ≈0.990) |
 
-**G-8 (follow-up):** surveys, stability and the bias audit have not been re-run under the live W4
-weights and W3 redirects; LOPO has. The W7 FAILs are findings under the pre-registration failure
-rule (`research/v2/W7-preregistration.md` §4), not build gaps. What FAILs mean for "v2 done" is
-settled by `decisions/v2-done.md` (owner "go"): a failing check is a finding, not a blocker;
-disclose every FAIL. Follow-up: re-run all W7/W8 checks on the live method and disclose any
-remaining FAILs in METHOD.md and the summary.
+**G-8 FIXED (2026-11-14, `b-g8-rerun`):** all W7/W8 checks re-run under live W4 + W3 + W1 pool;
+results and date updated; every FAIL disclosed in `METHOD.md` Known limits. FAILs remain findings
+under `decisions/v2-done.md` (not blockers). Thresholds untouched.
 
 ## 5. Red-team round 2 coverage
 
@@ -228,7 +225,7 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 1. **G-9** close the R2-10 suffix-feed hole (admission must key on operator, not plugin name).
 2. **G-1 FIXED** (2026-11-14, `b-g1-pool`): pool locked in `decisions/w1-pool.md` and used by `index.py` Step 2.
 3. **G-6** headline publication lag guard (`update._latest_payload`).
-4. **G-8** re-run surveys/stability/bias audit under W4+W3; decide what W7 FAILs mean for release.
+4. **G-8 FIXED** (2026-11-14, `b-g8-rerun`): W7/W8 re-run under live method; FAILs disclosed (findings, not blockers).
 5. **G-3** policy-P context matching for non-Wikipedia sources (escalation to L declined 2026-11-14; sealed-split re-test of recall_index still owed).
 6. **G-5** untrack `data/raw/`.
 7. **G-10 SETTLED** (2026-11-14): YouGov shortfall accepted for release; frozen test unchanged.
