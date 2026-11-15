@@ -432,15 +432,18 @@ Evaluates policies R (any alias), P (precision-first, the approved one) and B
 | Policy | Precision (95% CI) | Relative recall (95% CI) | Recall on shared names (n=104) |
 |---|---|---|---|
 | R | 65.2% [59.8, 70.2] | 84.2% [79.1, 88.2] | 62.5% [52.9, 71.2] |
-| **P** (approved) | 82.3% [76.9, 86.6] | 78.9% [73.4, 83.6] | **50.0% [40.6, 59.4]** |
+| **P** (approved, live) | 82.3% [76.9, 86.6] | 78.9% [73.4, 83.6] | **50.0% [40.6, 59.4]** |
 | B, weighted | 78.4% [73.3, 83.1] | 79.2% [74.0, 84.0] | 50.5% [40.6, 60.1] |
 
-Intervals are Wilson (R, P) or a seeded bootstrap (B). P's recall on shared
-names is below the owner's 0.7 floor (Q2); the floor is meant for a sealed test
-split, which does not exist yet, so the escalation it triggers (researching an
-entity-linking model) is open and nothing in scoring uses it. The resolver's
-parameters were written after the labels existed, so "fixed before seeing the
-labels" is **not verified**; they are pinned by `parameters_sha256` in
+Intervals are Wilson (R, P) or a seeded bootstrap (B). **Disclosed:** P's relative
+recall on shared-name rows (**0.50** [40.6, 59.4], n=104) is below the owner's 0.7
+floor (Q2). Escalation to L was researched and **declined**
+([`decisions/w3-escalation.md`](../decisions/w3-escalation.md)): on the 65 real
+mentions of index people, P's recall is 0.80; an L proxy lowered that figure. The
+floor is meant for a sealed test split (still owed); nothing in scoring uses it.
+METHOD.md "W3 name matching" and `w3-resolver-eval.md` carry the full finding.
+The resolver's parameters were written after the labels existed, so "fixed before
+seeing the labels" is **not verified**; they are pinned by `parameters_sha256` in
 `tests/v2/test_resolver.py`.
 
 ---

@@ -1,7 +1,33 @@
 # W3 resolver evaluation
 
 Research-only matching policies R / P / B on `data/v2/labels/mentions.csv`
-using `data/v2/aliases.csv.gz`. **Not wired into scoring.**
+using `data/v2/aliases.csv.gz`. **Not wired into scoring.** Live matching policy for
+Wikipedia redirects and the approved W3 rule is **P** (`popindex/names/policy.py`;
+`parameters_sha256` below). Policies R and B stay research-only.
+
+## Finding (2026-11-14): keep P; disclose recall_all 0.50 < 0.7
+
+**Live policy: P.** No escalation. Decision:
+[`decisions/w3-escalation.md`](../../../decisions/w3-escalation.md) (delegated, owner standing
+rule 2026-11-09). Pipeline code, P parameters and this file's measured tables are unchanged.
+
+On the ambiguous stratum under P (numbers below, unchanged):
+
+| Metric | Value | Meaning |
+|---|---|---|
+| Ambiguous precision | 55.9% [45.8, 65.6] (52/93) | of P's predictions that match a labelled QID |
+| **recall_all** (relative recall) | **50.0% [40.6, 59.4] (52/104)** | denominator = every usable row whose `label_qid` is a QID |
+| **recall_index** | **80.0% [68.7, 87.9] (52/65)** | denominator = rows whose labelled QID is the index person that alias points to |
+
+**Disclosure:** recall_all **0.50 < 0.7** (owner floor Q2 in `decisions/w3-names.md`). Escalation
+to L was measured and declined: an L-style proxy dropped recall_index to 61.5% and recall_all to
+38.5% (`research/v2/results/w3-escalation-eval.md`). Of the 104 QID-labelled ambiguous rows, 39 are
+other people who share the name (JJ Redick, Margaret Atwood, Josh Hamilton, …); no alias-table
+matcher should credit those to anyone in the index, so recall_all is capped at 65/104 = 0.625 for
+every option. On the 65 real mentions of index people, P is above the floor (0.80). Re-test on a
+sealed split remains owed; if recall_index there is below 0.70, reopen. Both recall figures are
+reported from the escalation eval; this committed resolver table still prints relative recall
+(= recall_all) only, matching `popindex/resolve.py`'s current report columns.
 
 ## Parameters and whether they were fixed before the labels
 

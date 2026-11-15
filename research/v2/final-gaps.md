@@ -112,10 +112,12 @@ Gaps (named for follow-up, not fixed here because they need code):
   uses `max(day …)` with no lag guard or provisional flag. Follow-up builder task.
 - **G-3 W3 policy P not applied to GDELT/Bluesky/HN/CC-News/Mastodon.** Approved, but snapshots
   hold daily counts only, so context terms cannot be checked; disclosed in `METHOD.md` and
-  `docs/v2-tools.md` "Name resolution (W3)". Also: policy P recall on shared names is 0.50, below
-  the owner's 0.7 floor (`research/v2/results/w3-resolver-eval.md`); the floor's escalation rule
-  (to the model-based policy L) is not built. Follow-up: needs mention text per source or an
-  owner question on whether to escalate.
+  `docs/v2-tools.md` "Name resolution (W3)". Plan: `research/v2/W3-context-matching.md`.
+  **Recall floor / escalation (settled 2026-11-14):** P's relative recall on shared-name rows is
+  still **0.50 < 0.7** (disclosed in `METHOD.md` and `w3-resolver-eval.md`); delegated decision
+  [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md) keeps P (L proxy lowered
+  recall on index people). Follow-up: apply P with mention text per source; sealed-split re-test
+  of recall_index.
 - **G-4 W6 Q1–Q8 not individually recorded.** `decisions/W6-location.md` approves the §3 contract
   text "exactly as written", which covers what was built; the Q-by-Q answers in
   `research/v2/W6-location.md` l.349–415 have no separate record. Acceptable because the build is
@@ -227,7 +229,7 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 2. **G-1 FIXED** (2026-11-14, `b-g1-pool`): pool locked in `decisions/w1-pool.md` and used by `index.py` Step 2.
 3. **G-6** headline publication lag guard (`update._latest_payload`).
 4. **G-8** re-run surveys/stability/bias audit under W4+W3; decide what W7 FAILs mean for release.
-5. **G-3** policy-P context matching for non-Wikipedia sources; recall-floor escalation.
+5. **G-3** policy-P context matching for non-Wikipedia sources (escalation to L declined 2026-11-14; sealed-split re-test of recall_index still owed).
 6. **G-5** untrack `data/raw/`.
 7. **G-10 SETTLED** (2026-11-14): YouGov shortfall accepted for release; frozen test unchanged.
 8. **G-7** tag `contract-v2`. **G-2 SETTLED** (2026-11-14): W7 option A confirmed from `h-w7-events`.
