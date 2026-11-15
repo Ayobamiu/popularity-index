@@ -106,9 +106,9 @@ the owner accepted this on 2026-11-08 ("1 a") and confirmed on 2026-11-14 ("yes 
 [decisions/w4-yougov.md](decisions/w4-yougov.md)). On each day under W4:
 
 * Each source's kind and operator come from the human-reviewed registry `data/v2/sources.toml`
-  (a name `<registered>_<suffix>` is a route of that platform and inherits its operator). A source
+  (exact source name only; a suffixed name does not inherit an admitted platform's slot). A source
   never admitted to the registry gets no weight; a day with no admitted source at all (synthetic
-  test worlds) keeps the v1 weights.
+  test worlds) keeps the v1 weights. Within a kind, weight splits equally per declared operator.
 * Inside a kind, the sources of one operator form one unit; sources with identical percentiles
   (exact copies) are merged into one unit first, whatever operator they declare. Inside a unit,
   counts of people are used over counts of actions when both exist.

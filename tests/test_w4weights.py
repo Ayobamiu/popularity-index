@@ -69,20 +69,25 @@ def test_never_admitted_source_gets_no_say_next_to_admitted_ones():
     assert w["sybil0"] == 0 and w["gdelt"] > 0
 
 
-def test_routes_of_an_admitted_platform_inherit_its_operator():
+def test_unreviewed_suffix_names_get_no_declaration():
+    """Admission is per exact source name: a suffix does not inherit an admitted platform's slot."""
     reg = load_registry()
-    assert _declared("gdelt_mirror3", reg) == _declared("gdelt", reg)
-    assert _declared("wikipedia_0", reg)[1] == "wikimedia"
+    assert _declared("gdelt_mirror3", reg) is None
+    assert _declared("wikipedia_0", reg) is None
     assert _declared("sybil0", reg) is None
+    assert _declared("gdelt", reg) == ("news_mentions", "gdelt", "actions")
+    assert _declared("wikipedia", reg)[1] == "wikimedia"
 
 
 @pytest.mark.parametrize("k", [1, 2, 5, 20])
 def test_sybil_swarm_under_one_operator_gains_nothing(k):
     """k fake sources declared under gdelt's operator all put the target first: the target's daily
     score equals what ONE pumped gdelt source gives (the operator's slot is shared, not multiplied)."""
+    reg = load_registry()
     honest = {s: {p: float((i * (j + 3)) % 10 + 1) for i, p in enumerate(PEOPLE)} for j, s in
               enumerate(["wikipedia", "gdelt", "bluesky", "hackernews"])}
-    decl = {s: _declared(s, load_registry()) for s in honest}
+    decl = {s: _declared(s, reg) for s in honest}
+    gdelt_decl = _declared("gdelt", reg)
     target = "p0"
     one = {s: dict(v) for s, v in honest.items()}
     one["gdelt"][target] = 1e9
@@ -93,7 +98,7 @@ def test_sybil_swarm_under_one_operator_gains_nothing(k):
         name = f"gdelt_fake{i}"
         swarm[name] = {p: float(10 - j) for j, p in enumerate(PEOPLE)}
         swarm[name][target] = 1e9
-        decl[name] = _declared(name, load_registry())
+        decl[name] = gdelt_decl  # same declared operator as gdelt (not name-prefix inheritance)
     assert _day_scores(swarm, None, decl)[target] <= alone + 1e-12
 
 

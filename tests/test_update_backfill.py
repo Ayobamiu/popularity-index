@@ -358,6 +358,10 @@ def test_cli_as_of_and_gaps_are_read_only(tmp_path, monkeypatch, capsys):
                      ("scores_dir", "POPINDEX_SCORES_DIR"), ("cache_dir", "POPINDEX_CACHE")):
         monkeypatch.setenv(env, str(d[key]))
     monkeypatch.setattr(sys, "stdin", io.StringIO(""))  # EOF: any input() call fails
+    # Harness source must be in the run's sources map: _scored_names drops store-only
+    # names with no plugin and no registry row (G-9 / R2-10 C7-C9).
+    fake = FakeSource("demo-gap", FixtureTransport(FIXTURES), lag_days=1)
+    monkeypatch.setattr(update, "_select_cli_sources", lambda _arg: {"demo-gap": fake})
     before = _tree(d)
 
     assert update.cli(["--as-of", "2026-11-01"]) == 0
