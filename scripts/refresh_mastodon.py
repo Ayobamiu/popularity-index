@@ -50,11 +50,15 @@ def main(argv: list[str] | None = None) -> int:
         "notes": (
             "Distinct accounts per UTC day using #<hashtag> as seen by mastodon.social, from the "
             "public keyless tag endpoint's ~7-day history. hashtag = people.csv name, NFC, "
-            "case-folded, letters and digits only (uniform rule). Only complete UTC days before "
-            "the retrieval day are kept. No backfill exists: days before first_day are missing, "
-            "not zero. Only counts stored; no post text. Raw responses: data/raw/mastodon/"
+            "case-folded, letters and digits only (uniform rule). Policy P route (a) "
+            f"({mastodon.MATCHER_ID}; decisions/w3-context-sources.md): one-word ambiguous "
+            "hashtags contribute 0; multi-word and unique one-word keep accounts when the folded "
+            "name or folded hashtag passes C2. Only complete UTC days before the retrieval day "
+            "are kept. No backfill exists: days before first_day are missing, not zero. Only "
+            "counts stored; no post text. Raw responses: data/raw/mastodon/"
             f"{retrieved.isoformat()}/. People: {len(raw)}/{len(people)}."
         ),
+        "matcher_id": mastodon.MATCHER_ID,
     }
     (SNAP / "mastodon.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     print(f"{len(raw)} people, {len(obs)} rows, days {days[0]}..{days[-1]}")

@@ -3,7 +3,9 @@
 * Only policy P is reachable from scoring code (B, R, L are not approved for scores).
 * Q3: Wikipedia redirect views count only for redirects passing the uniqueness rule C2,
   and the scored Wikipedia snapshot = main-article views + exactly those redirect views.
-* Name-queried sources are not re-attributed by W3 yet (METHOD.md, "W3 name matching").
+* Name-queried sources (GDELT, CC-News, Mastodon, HN, Bluesky) attribute through
+  ``popindex/names/policy.py`` (METHOD.md, "W3 name matching"; some historical
+  days remain v1 — see decisions/w3-context-sources.md).
 """
 
 from __future__ import annotations

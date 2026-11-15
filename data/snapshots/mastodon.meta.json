@@ -4,5 +4,6 @@
   "window": "2026-11-01..2026-11-06",
   "first_day": "2026-11-01",
   "terms_url": "https://mastodon.social/terms",
-  "notes": "Distinct accounts per UTC day using #<hashtag> as seen by mastodon.social, from the public keyless tag endpoint's ~7-day history. hashtag = people.csv name, NFC, case-folded, letters and digits only (uniform rule). Only complete UTC days before the retrieval day are kept. No backfill exists: days before first_day are missing, not zero. Only counts stored; no post text. Raw responses: data/raw/mastodon/2026-11-07/. People: 210/210."
+  "notes": "Distinct accounts per UTC day using #<hashtag> as seen by mastodon.social, from the public keyless tag endpoint's ~7-day history. hashtag = people.csv name, NFC, case-folded, letters and digits only (uniform rule). Policy P route (a) (P-mastodon-route-a-v1; decisions/w3-context-sources.md): one-word ambiguous hashtags contribute 0; multi-word and unique one-word hashtags keep accounts when the folded name or folded hashtag passes C2. Only complete UTC days before the retrieval day are kept. No backfill exists: days before first_day are missing, not zero. Only counts stored; no post text. Raw responses: data/raw/mastodon/2026-11-07/. People: 210/210.",
+  "matcher_id": "P-mastodon-route-a-v1"
 }

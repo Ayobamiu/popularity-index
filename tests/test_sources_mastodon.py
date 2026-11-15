@@ -68,14 +68,19 @@ def test_snapshot_covers_whole_universe_with_complete_days_only():
 
 
 def test_snapshot_matches_committed_raw_responses():
-    """Every snapshot value is the `accounts` count in the committed raw API response."""
+    """Every snapshot value is the raw `accounts` count after policy P route (a)."""
+    from popindex.names import policy
+
     people = _people()
+    index = policy.load_index()
     by_key = {(r["person_id"], r["date"]): float(r["value"]) for r in _rows()}
     for pid, name in people.items():
         payload = json.loads((RAW / f"{pid}.json").read_text(encoding="utf-8"))
         assert payload["request"] == mastodon.TAG_URL.format(tag=quote(mastodon.hashtag(name)))
         for day, value in mastodon.parse_history(payload["response"], RETRIEVED).items():
-            assert by_key[(pid, day.isoformat())] == value
+            assert by_key[(pid, day.isoformat())] == mastodon.hashtag_counts_under_p(
+                name, value, index
+            )
 
 
 def test_raw_stores_counts_only():

@@ -70,8 +70,9 @@ def test_scan_counts_distinct_html_200_urls_per_day():
         _record("https://a/4", "2026-11-06T01:00:00Z", "Taylor Swift", ctype="application/pdf"),
         _record("https://a/5", "2026-11-06T01:00:00Z", "Taylor Swift", wtype="request"),
     )
+    # Structural WARC/day test uses fake QIDs; skip P (see test_text_sources_policy_p.py).
     s = ccnews.scan(io.BufferedReader(gzip.GzipFile(fileobj=io.BytesIO(warc))),
-                    ccnews.Matcher(PEOPLE))
+                    ccnews.Matcher(PEOPLE), use_policy=False)
     assert s["days"]["2026-11-05"]["html"] == 1
     assert s["days"]["2026-11-06"]["html"] == 1  # 404, pdf and request records ignored
     assert s["days"]["2026-11-06"]["hits"] == {

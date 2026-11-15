@@ -22,6 +22,16 @@ Uniform name rule
     written with HTML entities (``Beyonc&eacute;``), in another encoding than UTF-8, or with
     upper-case non-ASCII letters (``BEYONCÉ``) is not matched.
 
+Policy P (decisions/w3-names.md, decisions/w3-context-sources.md)
+    After a whole-phrase hit, the live scan attributes the article through
+    ``popindex.names.policy.attribute``: unique aliases count directly; ambiguous aliases need
+    exactly one candidate's fixed context term in the same document. When ``<article>`` /
+    ``<main>`` is present, matching and context both use only that element's inner HTML
+    (stripped); otherwise each alias span gets a fixed ±``CONTEXT_WINDOW`` character window
+    built from that span. Only URL hashes are stored, never page text. The committed
+    2026-11-05 snapshot stays on the v1 matcher (no page text in summaries); new days use
+    this path.
+
 Terms
     Common Crawl terms of use (effective 2024-03-07), https://commoncrawl.org/terms-of-use: a
     non-exclusive licence to access and use the service "for the purpose of enabling a new wave of
@@ -72,6 +82,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import BinaryIO, Callable, Iterable, Iterator
 
+from popindex.names import policy
 from popindex.sources._snapshot import SnapshotSource
 from popindex.types import Observation
 
@@ -82,6 +93,14 @@ PATHS_URL = BASE + "crawl-data/CC-NEWS/{year:04d}/{month:02d}/warc.paths.gz"
 USER_AGENT = "popindex/0.2 (Popularity Index research; daily public news mention counts)"
 DEFAULT_CACHE = ROOT / ".popindex-cache" / "ccnews-raw"
 _NAME_RE = re.compile(r"CC-NEWS-(\d{14})-\d+\.warc\.gz$")
+# Delegated (decisions/w3-context-sources.md): ±500 chars when no <article>/<main>.
+CONTEXT_WINDOW = 500
+MATCHER_ID = "P-ccnews-v1"
+_ARTICLE_RE = re.compile(
+    rb"<(article|main)\b[^>]*>(.*?)</\1>",
+    re.IGNORECASE | re.DOTALL,
+)
+_TAG_RE = re.compile(rb"<[^>]+>")
 
 
 # --------------------------------------------------------------------------- names and matching
@@ -128,6 +147,7 @@ class Matcher:
 
     def __init__(self, people: dict[str, str]):
         by_phrase: dict[bytes, list[str]] = defaultdict(list)
+        self.names: dict[str, str] = dict(people)
         for pid, name in people.items():
             p = phrase(name)
             if p:
@@ -151,6 +171,117 @@ class Matcher:
             found.update(self.by_phrase[m.group(0)])
             pos = m.start() + 1  # a name starting inside a match still counts (longest wins at a position)
         return found
+
+    def find_spans(self, text: bytes) -> list[tuple[str, int, int]]:
+        """``(person_id, start, end)`` for each whole-phrase hit in lower-cased ``text``."""
+        if self._re is None:
+            return []
+        text = text.lower()
+        out: list[tuple[str, int, int]] = []
+        pos = 0
+        while True:
+            m = self._re.search(text, pos)
+            if m is None:
+                break
+            for pid in self.by_phrase[m.group(0)]:
+                out.append((pid, m.start(), m.end()))
+            pos = m.start() + 1
+        return out
+
+
+def strip_html(html: bytes) -> str:
+    """HTML to plain text for P's context rule (tags removed, whitespace collapsed)."""
+    text = _TAG_RE.sub(b" ", html)
+    return " ".join(text.decode("utf-8", "replace").split())
+
+
+def _article_inner(html: bytes) -> bytes | None:
+    """Inner bytes of the first ``<article>`` / ``<main>`` element, else None."""
+    m = _ARTICLE_RE.search(html)
+    return None if m is None else m.group(2)
+
+
+def context_window_from_span(html: bytes, alias_start: int, alias_end: int) -> str:
+    """±``CONTEXT_WINDOW`` plain characters around this matched span (no article/main).
+
+    ``alias_start``/``alias_end`` are byte offsets into ``html`` (the same buffer
+    ``Matcher.find_spans`` searched, typically lower-cased). The window is built
+    from *this* span — not from the first ``find(alias)`` on the stripped page —
+    so a later occurrence next to a context term is not ignored.
+    """
+    plain = strip_html(html)
+    # Prefix length maps the byte span into stripped text; refine locally for
+    # whitespace-collapse drift at the cut.
+    at = len(strip_html(html[:alias_start]))
+    alias = html[alias_start:alias_end].decode("utf-8", "replace")
+    plain_lower = plain.lower()
+    alias_lower = alias.lower()
+    lo_s = max(0, at - 20)
+    hi_s = min(len(plain_lower), at + len(alias_lower) + 20)
+    rel = plain_lower.find(alias_lower, lo_s, hi_s)
+    if rel >= 0:
+        at = rel
+    lo = max(0, at - CONTEXT_WINDOW)
+    hi = min(len(plain), at + len(alias_lower) + CONTEXT_WINDOW)
+    return plain[lo:hi]
+
+
+def context_text(html: bytes, alias_start: int, alias_end: int) -> str:
+    """P context document for one alias hit (decisions/w3-context-sources.md).
+
+    When ``<article>`` / ``<main>`` is present, callers should match only inside
+    that element and use its stripped text (see :func:`attribute_page`). This
+    helper returns that block if present, else the ±``CONTEXT_WINDOW`` window
+    around the given span.
+    """
+    inner = _article_inner(html)
+    if inner is not None:
+        return strip_html(inner)
+    return context_window_from_span(html, alias_start, alias_end)
+
+
+def attribute_page(
+    html: bytes,
+    matcher: Matcher,
+    index: policy.AliasIndex | None = None,
+) -> set[str]:
+    """Person IDs this HTML page counts for under policy P (each at most once).
+
+    When ``<article>`` / ``<main>`` exists, whole-phrase matching and context both
+    run only on that element's inner HTML (an alias outside the block cannot
+    borrow a context term from inside it). Otherwise each whole-phrase span gets
+    its own ±``CONTEXT_WINDOW`` window; any span that attributes credits the person.
+    """
+    index = index or policy.load_index()
+    if isinstance(html, str):
+        html = html.encode("utf-8")
+    credited: set[str] = set()
+
+    inner = _article_inner(html)
+    if inner is not None:
+        ctx = strip_html(inner)
+        for pid, _start, _end in matcher.find_spans(inner):
+            if pid in credited:
+                continue
+            name = matcher.names.get(pid, "")
+            if not name:
+                continue
+            if policy.attribute(name, ctx, index) == pid:
+                credited.add(pid)
+        return credited
+
+    # No article/main: try every span; window is centred on that span.
+    lower = html.lower()
+    for pid, start, end in matcher.find_spans(lower):
+        if pid in credited:
+            continue
+        name = matcher.names.get(pid, "")
+        if not name:
+            continue
+        ctx = context_window_from_span(lower, start, end)
+        if policy.attribute(name, ctx, index) == pid:
+            credited.add(pid)
+    return credited
 
 
 def url_hash(url: str) -> str:
@@ -198,8 +329,19 @@ def html_payload(block: bytes) -> bytes | None:
     return None
 
 
-def scan(stream: BinaryIO, matcher: Matcher) -> dict:
-    """Per-file summary: ``{"days": {day: {"html": n, "hits": {pid: [url hashes]}}}}``."""
+def scan(
+    stream: BinaryIO,
+    matcher: Matcher,
+    index: policy.AliasIndex | None = None,
+    use_policy: bool = True,
+) -> dict:
+    """Per-file summary: ``{"days": {day: {"html": n, "hits": {pid: [url hashes]}}}}``.
+
+    When ``use_policy`` is true (live path), each page is attributed through
+    :func:`attribute_page` (policy P). Pass ``use_policy=False`` only for
+    reproducing the v1 committed-day matcher in offline fixtures.
+    """
+    index = (index or policy.load_index()) if use_policy else None
     days: dict[str, dict] = {}
     for headers, block in iter_records(stream):
         if headers.get("warc-type") != "response":
@@ -213,9 +355,11 @@ def scan(stream: BinaryIO, matcher: Matcher) -> dict:
             continue
         slot = days.setdefault(day, {"html": 0, "hits": defaultdict(set)})
         slot["html"] += 1
-        h = None
-        for pid in matcher.find(body):
-            h = h or url_hash(url)
+        hits = attribute_page(body, matcher, index) if use_policy else matcher.find(body)
+        if not hits:
+            continue
+        h = url_hash(url)
+        for pid in hits:
             slot["hits"][pid].add(h)
     return {
         "days": {

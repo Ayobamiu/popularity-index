@@ -819,6 +819,12 @@ two slow tests in `tests/redteam/test_r2_month_end_pump.py` now fail their "no t
 Every gain, period and mechanism bound holds (≤ 2/30, ≤ 0.061 ≤ 3/30). Neither floor was relaxed.
 This needs a red-team or owner follow-up. The original write-up follows as the record.
 
+**Follow-on 2026-11-15 (b-g3-text-sources):** the same namesake pattern is closed on the *matcher*
+for CC-News, Mastodon, Hacker News and Bluesky (`popindex/names/policy.py` via each source module;
+[decisions/w3-context-sources.md](../decisions/w3-context-sources.md)). Offline regression:
+`tests/redteam/test_r2_text_sources_namesake.py`. Committed historical days for ambiguous names on
+HN/Bluesky/CC-News may still hold v1 counts (METHOD.md); the live/refresh path does not.
+
 
 * **Attacker's goal.** Collect a famous namesake's news coverage. The client's name is a
   substring of, or the same as, a heavily covered name (another "Lisa", "Drake", "Trump" in
