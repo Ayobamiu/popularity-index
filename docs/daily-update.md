@@ -68,7 +68,10 @@ Overrides (used the same way by tests): `POPINDEX_V2_DIR`,
 
 Per-source publication lag: Wikipedia 2 days, everything else 1 day, so day D
 is due on day D + lag. A source may also cap how far the updater looks
-(`latest_available`); days past the cap are "not due", never gaps.
+(`latest_available`); days past the cap are "not due", never gaps. The
+headline in `latest.json` waits until every active scored source that covers
+a day has delivered it (or a `missing` marker's 30-day retry has closed);
+`history.csv.gz` is not held back (`decisions/w5-update.md` Q4 (a)).
 
 ## Key-gated search-intent sources (W2 B2, opt-in)
 
