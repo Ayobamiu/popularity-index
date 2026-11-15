@@ -178,8 +178,8 @@ def _mid_table():
     median person by baseline option-B month_change. Before GDELT policy P, index 130 of the
     September period-score ranking sat at month_change #181; after P a near-tie swapped it to
     #42, so "index 130" no longer meant mid-table. Used only where the bottom-half sweep still
-    supports rank >= 20 (pump-D + withhold); the three-day test also asserts its floors on this
-    person, next to the design-bound rule _beyond_three_day_reach()."""
+    supports rank >= 20 (pump-D + withhold). Not used for the three-day top-20 floor: neighbours
+    of the median reach #11 under that attack (fix-month-end-floor attempt 2 rejected)."""
     r = _mc_rank()
     return r[len(r) // 2]
 
@@ -187,6 +187,16 @@ def _mid_table():
 def _bottom_half():
     r = _mc_rank()
     return r[len(r) // 2 :]
+
+
+def _bottom_quartile():
+    """Population rule for the three-day top-20 floor (decisions/month-end-floor.md, delegated):
+    everyone in the bottom quartile by baseline option-B month_change. The three-day all-platform
+    sweep supports rank >= 20 for this whole band (best #27; measured), and the rule does not
+    depend on the 3/30 design bound, so the floor is not a tautology of the gain cap. Used as
+    the three-day target and as the sweep's top-20 population."""
+    r = _mc_rank()
+    return r[(len(r) * 3) // 4 :]
 
 
 PUMP_D_HOLD_B = ((D,), SOURCES, (B,), SOURCES)
@@ -237,34 +247,23 @@ def _three_day_bounds(c):
     assert _gain(c, 0) <= headroom + 1e-9
 
 
-def _beyond_three_day_reach():
-    """Population rule for the three-day top-20 floor (decisions/month-end-floor.md, delegated):
-    everyone whose baseline option-B month_change is more than the defence's design bound (3/30,
-    asserted in _three_day_bounds) below the #20 person's. Option B caps a three-day pump at
-    3/30, so none of them can pass #20 whatever the data; the measured best of the band is #46."""
-    r = _mc_rank()
-    mc = {p: v[0] for p, v in _base().items()}
-    cut = mc[r[19]] - 3 / MONTH_DAYS
-    return [p for p in r[20:] if mc[p] < cut]
-
-
 def test_all_platform_last_three_days_period_bound():
     """Re-pinned for W4 (decisions/w4-redteam-repins.md). Top-20 and A3 floors restored
-    (rt-restore-month-end, decisions/month-end-floor.md) on targets chosen by stated rules on the
-    metric under attack, never by a fixed period-score index:
-    (1) the median person by baseline option-B month_change (_mid_table(); measured #22), and
-    (2) the hardest person of the design-bound band: the highest-ranked person whose baseline
-        month_change is more than 3/30 below #20 (_beyond_three_day_reach()[0]; measured #87).
-    Both carry rank >= 20 and the A3 floor plus every _three_day_bounds. The index-130 person
-    (September period-score rank, month_change #42 after P) keeps every _three_day_bounds."""
-    band = _beyond_three_day_reach()
-    assert band, "no one lies beyond the 3/30 design bound below #20"
-    for who in (_mid_table(), band[0]):
-        c = _case_p(who, _last(3), SOURCES)
-        _, _, att, _ = c
-        _three_day_bounds(c)
-        assert _rank_of(att, who, 0) >= 20, who  # no top-20 entry
-        _a3_floor(c, who, att)  # A3: gain < 0.15 and not top 10
+    (rt-restore-month-end, decisions/month-end-floor.md) on a target chosen by a population rule
+    on the metric under attack that the three-day sweep supports for every member — the hardest
+    person of the bottom quartile by baseline option-B month_change (_bottom_quartile()[0];
+    measured #59). That person carries rank >= 20, the A3 floor, and every _three_day_bounds.
+    The index-130 person (September period-score rank, month_change #42 after P) keeps every
+    _three_day_bounds. Mid-table is not used here (neighbours reach #11); the design-bound
+    'reachable places' check is not used (fix-month-end-floor attempt 1 rejected)."""
+    band = _bottom_quartile()
+    assert band, "bottom quartile of month_change ranking is empty"
+    who = band[0]  # hardest: highest-ranked person the population rule covers
+    c = _case_p(who, _last(3), SOURCES)
+    _, _, att, _ = c
+    _three_day_bounds(c)
+    assert _rank_of(att, who, 0) >= 20, who  # no top-20 entry
+    _a3_floor(c, who, att)  # A3: gain < 0.15 and not top 10
     _three_day_bounds(_case(130, _last(3), SOURCES))
 
 
@@ -279,16 +278,16 @@ def test_all_platform_last_three_days_index130_rank_regression():
 
 def test_all_platform_last_three_days_bottom_half_sweep():
     """Every person in the bottom half by month_change is attacked in turn: none reaches the top 10
-    (the A3 bar), and every one beyond the 3/30 design bound below #20 stays out of the top 20.
-    Disclosed: 11 of 105 bottom-half people inside that bound reach #11-#19 under option B
+    (the A3 bar), and every person in the bottom quartile stays out of the top 20. Disclosed:
+    11 of 105 bottom-half people above the quartile cut reach #11-#19 under option B
     (redteam/REPORT.md R2-3; decisions/month-end-floor.md)."""
-    beyond = set(_beyond_three_day_reach())
+    deep = set(_bottom_quartile())
     for who in _bottom_half():
         c = _case_p(who, _last(3), SOURCES)
         _, _, att, period_gain = c
         assert _gain(c, 0) <= 3 / 30 and period_gain <= 3 / 30, who
         _a3_floor(c, who, att)
-        if who in beyond:
+        if who in deep:
             assert _rank_of(att, who, 0) >= 20, who
 
 

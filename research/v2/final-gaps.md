@@ -154,7 +154,7 @@ merge):
   ambiguous HN/Bluesky committed person-days and CC-News 2026-11-05 stay v1 until re-fetched
   (METHOD.md); `gdelt_geo` still v1 substring; sealed-split re-test of recall_index still owed.
   The two slow month-end-pump top-20 floor fails after GDELT re-derivation
-  (`logbook/b-g3-gdelt.md`) are resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the median by month_change (#22) and on the hardest person beyond the 3/30 design bound below #20 (#87), with the sweep asserting top-20 for that whole band (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).
+  (`logbook/b-g3-gdelt.md`) are resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the hardest person of the bottom quartile by month_change (#59), with the sweep asserting top-20 for that whole quartile (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).
 - **G-4 FIXED (2026-11-14, merge `db33cb3` / `d-g3g4-records`; sign-off 2026-11-14
   task `h-v2-signoff` / `d-admission-signoff`):** W6 Q1–Q8 recorded in
   [`decisions/W6-location.md`](../../decisions/W6-location.md); admission files
@@ -204,7 +204,7 @@ operator; C7–C9 weight 0; `logbook/b-r210-operator.md`). Built-universe discov
 handles, and R2-6 **measured** (merge `62724b6` / `rt-g9-attacks`; tests + `redteam/REPORT.md`).
 **STILL OPEN residuals:** pool contamination (wiki-top/snapshot spam in tops); prospective
 handle-keyed social takeover; geo G7 / G8r; R2-8 (c) residual; L4 backfill content pump;
-(month-end-pump floor fails after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the median by month_change (#22) and on the hardest person beyond the 3/30 design bound below #20 (#87), with the sweep asserting top-20 for that whole band (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed)). See `logbook/rt-g9-attacks.md`,
+(month-end-pump floor fails after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the hardest person of the bottom quartile by month_change (#59), with the sweep asserting top-20 for that whole quartile (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed)). See `logbook/rt-g9-attacks.md`,
 `logbook/b-g3-gdelt.md`.
 
 ## 6. No test weakened
@@ -226,7 +226,7 @@ Commands:
 | `48c31ba` | `test_gdelt_geo.py`, `acceptance_v2/test_location_invariants.py` | press-only US query now asserts refusal; invariants also run on real data | stronger |
 | `ad8d966` | `redteam/test_r2_alias_hijack.py` | ranks re-pinned under W3/W4 with W4 design bound added in-test | per `w4-redteam-repins.md`; **one bound loosened**: a tie-based comparison now uses the worse of two worst cases (disclosed in `redteam/REPORT.md` R2-8 and `logbook/2026-11-08-b-w3-approved-v2.md`) |
 | `9182f37` | `redteam/test_r2_month_end_pump.py` | three-day top-20 and A3 not-top-10 floors replaced by `rank0 >= 8` on index 130 | **weakened**; rejected at final acceptance and **reverted to stronger** by `rt-restore-month-end` (next row) |
-| `rt-restore-month-end` | `redteam/test_r2_month_end_pump.py` | three-day test asserts rank ≥ 20 + `_a3_floor` + all three-day bounds on the median by month_change and on the hardest person beyond the 3/30 design bound; sweep adds rank ≥ 20 for that band; index-130 keeps all bounds; `>= 8` kept only as a separate regression pin ([decisions/month-end-floor.md](../../decisions/month-end-floor.md)) | stronger |
+| `rt-restore-month-end` | `redteam/test_r2_month_end_pump.py` | three-day test asserts rank ≥ 20 + `_a3_floor` + all three-day bounds on the hardest person of the bottom quartile by month_change; sweep adds rank ≥ 20 for that whole quartile and keeps A3 for the bottom half; index-130 keeps all bounds; `>= 8` kept only as a separate regression pin ([decisions/month-end-floor.md](../../decisions/month-end-floor.md)) | stronger |
 
 No `xfail`, `skip` or deselect was added to hide a failure (the YouGov frozen test passes under
 W4 at 0.598 via the owner's "1 a", which keeps the frozen test unchanged).
@@ -267,7 +267,7 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 
 1. **G-9 residual (PARTIAL)** — disclosed in `redteam/REPORT.md` with passing tests: pool
    contamination; handle→stable-ID if handle-keyed counts ship; geo G7 / G8r; R2-8 (c);
-   L4 content pump. (Month-end-pump top-20 floors after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the median by month_change (#22) and on the hardest person beyond the 3/30 design bound below #20 (#87), with the sweep asserting top-20 for that whole band (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).)
+   L4 content pump. (Month-end-pump top-20 floors after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the hardest person of the bottom quartile by month_change (#59), with the sweep asserting top-20 for that whole quartile (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).)
    R2-10 C7–C9 closed. R2-8 (a) closed by G-3.
 2. **W3 follow-ups (not G-3 blockers)** — sealed-split re-test of recall_index; re-fetch
    ambiguous HN/Bluesky/CC-News historical days under P; move `gdelt_geo` off v1 substring.
@@ -313,4 +313,4 @@ tag `contract-v2` on commit `2811798` (owner 1a).
 Docs/status only in this task; acceptance paste in `logbook/d-g3-close.md`. Note: after
 GDELT P, offline yougov_spearman is **0.5917** (still owner-accepted under
 `decisions/w4-yougov.md`); two slow month-end-pump floors failed as disclosed in
-`logbook/b-g3-gdelt.md`; resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the median by month_change (#22) and on the hardest person beyond the 3/30 design bound below #20 (#87), with the sweep asserting top-20 for that whole band (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).
+`logbook/b-g3-gdelt.md`; resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the hardest person of the bottom quartile by month_change (#59), with the sweep asserting top-20 for that whole quartile (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).

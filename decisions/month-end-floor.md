@@ -2,8 +2,9 @@
 
 > **Superseded in part (rt-restore-month-end, 2026-11-15):** the three-day choice below (a
 > `rank0 >= 8` pin as the only rank assertion) was rejected at final acceptance as a weakening.
-> The three-day top-20 and A3 not-top-10 floors are restored; see "Revision: three-day floors
-> restored" at the end. The pump-D + withhold part stands unchanged.
+> The three-day top-20 and A3 not-top-10 floors are restored on the bottom-quartile population
+> rule; see "Revision: three-day floors restored" at the end. The pump-D + withhold part stands
+> unchanged.
 
 **Delegated decision (owner standing rule 2026-11-09)**: task `fix-month-end-floor`, 2026-11-15
 (attempt 3; attempts 1–2 rejected). Logbook: `logbook/fix-month-end-floor.md`.
@@ -84,20 +85,28 @@ pins the live target's measured rank instead of parking the hard floor on a luck
 
 ## Revision: three-day floors restored (rt-restore-month-end, 2026-11-15)
 
-**Delegated decision (owner standing rule 2026-11-09)**: task `rt-restore-month-end`. Logbook:
-`logbook/rt-restore-month-end.md`. Measurement: `scripts/measure_month_end_floor.py` (last lines).
+> **Superseded in part (rt-restore-month-end attempt 2, 2026-11-15):** attempt 1 of this restore
+> parked the three-day top-20 floor on `_mid_table()` (lucky: neighbours reach #11; same failure
+> mode as fix-month-end-floor attempt 2) and on `_beyond_three_day_reach()` (design-bound band;
+> same family as the tautological "reachable places" check rejected in fix-month-end-floor
+> attempt 1). Attempt 2 replaces both with the bottom-quartile population rule below.
+
+**Delegated decision (owner standing rule 2026-11-09)**: task `rt-restore-month-end` (attempt 2).
+Logbook: `logbook/rt-restore-month-end.md`. Measurement: `scripts/measure_month_end_floor.py`.
 
 **Question.** Which people must `test_all_platform_last_three_days_period_bound` hold to the
 original floors (`rank0 >= 20` and A3: gain < 0.15, not top 10), chosen by a rule that does not
-depend on which person happens to sit at a fixed index, without changing option B?
+depend on which person happens to sit at a fixed index, without changing option B, and without
+repeating the two rejected patterns (lucky median; design-bound tautology)?
 
 **Measured (after P, HEAD; every person from month_change index 20 down attacked in turn with the
-three-day all-platform pump).** Largest gain anywhere +0.0836 (< 3/30). Whether a person enters the
-top 20 depends on whether their gain is larger than their gap to #20. Median (`_mid_table()`, Q317343,
-index 105, gap 0.0575): gain +0.0525, rank0 **#22**. Every person whose gap is larger than 3/30
-(index ≥ 181, 29 people): best rank0 **#46**, none in the top 20. The hardest person of that band (Q55400,
-index 181, gap 0.1002): gain +0.0505, rank0 **#87**. Bottom half: nobody in the top 10 (best #11);
-11 of 105 reach #11–#19, all of them within 3/30 of #20. Index 130 (Q43252, month_change #42): +0.0602, #8.
+three-day all-platform pump).** Largest gain anywhere +0.0836 (< 3/30). Bottom half (index ≥ 105):
+nobody in the top 10 (best #11); **11 of 105 reach #11–#19**. Median (`_mid_table()`, index 105):
++0.0525 → **#22**, but neighbours at 95/108/115 reach **#11**. Design-bound band (gap > 3/30,
+index ≥ 181, 29 people): best **#46** — holds by the gain cap, so asserting top-20 there is the
+reachable-places pattern. Bottom quartile (index ≥ 157, 53 people): best **#27**, **0 in top 20**,
+0 in top 10; hardest member (Q142794, index 157): +0.0463 → **#59**. Shallowest start index with
+0 in top 20 is 145. Index 130 (Q43252, month_change #42): +0.0602, #8.
 
 **Can the defence be tightened inside option B?** No. Option B is fully specified
 (`period_score(D−29…D) − period_score(D−59…D−30)`, decisions/redteam-fixes.md item 3); its only
@@ -106,25 +115,27 @@ median of days or a shorter memory would change the method, so they are not open
 decision (and are not needed to restore the floors).
 
 **Options.**
-1. *Median by month_change only.* Simple and the natural reading of "mid-table"; trade-off: the floor
-   holds by measurement (#22), not by the mechanism, and neighbours at index 95/108/115 reach #11.
-2. *Design-bound band only* (everyone whose baseline month_change is more than 3/30 below #20).
-   Holds by option B's own guarantee whatever the data; trade-off: covers only the lower part of the
-   table (29 of 210 today).
-3. *Both, plus the band in the bottom-half sweep (chosen).* The median carries the mid-table floor
-   as measured; the hardest person of the design-bound band carries it by mechanism; the sweep
-   asserts the top-20 floor for every bottom-half person in the band and A3 for all 105.
+1. *Median by month_change only.* Simple; trade-off: neighbours reach #11, so a single-median
+   top-20 is luck (rejected as fix-month-end-floor attempt 2 and as restore attempt 1).
+2. *Design-bound band only* (gap > 3/30 below #20). Holds by the gain cap; trade-off: asserting
+   top-20 on people the gain cap already keeps out of the top 20 is the reachable-places pattern
+   (rejected as fix-month-end-floor attempt 1 and as restore attempt 1).
+3. *Bottom quartile by month_change (chosen).* A fixed fraction of the table on the attacked
+   metric; the three-day sweep supports rank ≥ 20 for every member (best #27), so the floor is a
+   population rule, not a lucky person and not a restatement of the 3/30 cap. A3 holds for the
+   whole bottom half.
 4. *Pin index 130's measured rank (#8) as the only rank check.* Rejected: that is the weakening
    final acceptance refused.
 
-**Choice: option 3.** `test_all_platform_last_three_days_period_bound` asserts, on `_mid_table()`
-and on `_beyond_three_day_reach()[0]`, every `_three_day_bounds` (3/30, W4 pin 0.061, mechanism
-headroom, A3 gain) plus `rank0 >= 20` and `_a3_floor`; and every `_three_day_bounds` on index 130.
-`test_all_platform_last_three_days_bottom_half_sweep` keeps 3/30 + A3 for all 105 and adds
-`rank0 >= 20` for each person in the band. Index 130's `rank0 >= 8` is kept only as a separate
-regression pin (`test_all_platform_last_three_days_index130_rank_regression`), not as a floor.
-Nothing was loosened; option B and `popindex/` are unchanged.
+**Choice: option 3.** `test_all_platform_last_three_days_period_bound` asserts, on
+`_bottom_quartile()[0]` (hardest person the rule covers), every `_three_day_bounds` (3/30, W4 pin
+0.061, mechanism headroom, A3 gain) plus `rank0 >= 20` and `_a3_floor`; and every
+`_three_day_bounds` on index 130. `test_all_platform_last_three_days_bottom_half_sweep` keeps
+3/30 + A3 for all 105 and adds `rank0 >= 20` for each person in the bottom quartile. Index 130's
+`rank0 >= 8` stays only as a separate regression pin
+(`test_all_platform_last_three_days_index130_rank_regression`), not as a floor. Nothing was
+loosened; option B and `popindex/` are unchanged.
 
-**In one plain sentence:** option B lets three pumped days add at most 3/30, so anyone further than
-that below #20 can never be pumped into the top 20, and the test now checks that floor (and A3) on
-the median person and on the closest person of that group, instead of on whoever sits at index 130.
+**In one plain sentence:** the three-day top-20 floor sits on the bottom quartile by month_change
+— a band the attack cannot push into the top 20 for anyone in it — instead of on a lucky median
+or on people the 3/30 gain cap already forbids from reaching #20.

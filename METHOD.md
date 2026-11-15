@@ -181,12 +181,12 @@ a platform, not just multiplication.
   After GDELT P, index 130 is a different person (month_change #42 rather than #181; the gain and
   the month_change spread are unchanged). Pump-D + withhold now targets the median person by
   baseline month_change and keeps rank ≥ 20 (measured #45), with a bottom-half sweep that supports
-  that floor. The three-day path asserts rank ≥ 20 and A3 (not top 10) on the median person by
-  month_change (measured #22) and on the hardest person more than 3/30 below #20 (measured #87):
-  option B caps three days at 3/30, so nobody that far below #20 can be pumped into the top 20.
-  The index-130 person keeps every gain bound (measured #8). Measured over every
-  bottom-half person: a pump on D plus withholding on the baseline day never reaches the top 20, and
-  a three-day all-platform pump never reaches the top 10.
+  that floor. The three-day path asserts rank ≥ 20 and A3 (not top 10) on the hardest person of the
+  bottom quartile by month_change (measured #59), a band the attack leaves entirely out of the top 20
+  (best #27); mid-table alone is not used there (neighbours reach #11). The index-130 person keeps
+  every gain bound (measured #8). Measured over every bottom-half person: a pump on D plus
+  withholding on the baseline day never reaches the top 20, and a three-day all-platform pump never
+  reaches the top 10.
   **Disclosed limit:** the three-day pump can lift 11 of the 105 bottom-half people to #11–#19,
   because option B lets a day be worth up to (1 − that day's score)/30, so people with low daily
   scores have the most headroom. Fixing that would change option B, so it is not done

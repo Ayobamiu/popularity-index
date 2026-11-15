@@ -7,46 +7,51 @@ top-20 floor (`rank0 >= 20`) and the A3 not-top-10 floor (`_a3_floor`) from
 `rank >= 8` on the index-130 person as the only rank check. Restore the floors on a person chosen by a
 population rule, without changing option B.
 
+## Attempt history
+- Restore attempt 1: floors on `_mid_table()` (measured #22) and on `_beyond_three_day_reach()[0]`
+  (design-bound band, measured #87). Repeats two rejected patterns from `fix-month-end-floor`:
+  lucky median (attempt 2: neighbours reach #11) and design-bound / reachable-places (attempt 1).
+- Restore attempt 2 (this): replace both with the bottom-quartile population rule the three-day
+  sweep supports for every member.
+
 ## Measured (HEAD, after GDELT P)
-Every person from baseline month_change index 20 down (190 people) was attacked in turn with the
-three-day all-platform pump (`/tmp` sweep; same numbers come from the tail of `scripts/measure_month_end_floor.py`):
-- Largest gain is +0.0836 (< 3/30 = 0.1). A person enters the top 20 only when gain > their gap to #20.
-- Median `_mid_table()` (Q317343, idx 105, gap 0.0575): +0.0525, rank0 **#22**.
-- Band beyond the design bound (gap > 3/30, idx 181–209, 29 people): best rank0 **#46**. Hardest member
-  Q55400 (idx 181, gap 0.1002): +0.0505, rank0 **#87**.
-- Bottom half: no one in the top 10 (best #11). 11 of 105 reach #11–#19, all within 3/30 of #20.
-  Neighbours of the median at idx 95, 108 and 115 reach #11.
-- Index 130 (Q43252, idx 42): +0.0602, rank0 #8, unchanged.
+Every person from baseline month_change index 20 down was attacked with the three-day all-platform
+pump (`scripts/measure_month_end_floor.py` / in-worktree sweep):
+- Largest gain +0.0836 (< 3/30 = 0.1).
+- Median `_mid_table()` (idx 105): +0.0525 → **#22**; neighbours at 95/108/115 → **#11**.
+- Design-bound band (gap > 3/30, idx ≥ 181, 29 people): best **#46** (holds only by the gain cap).
+- Bottom quartile (idx ≥ 157, 53 people): best **#27**, **0 in top 20**, 0 in top 10. Hardest member
+  Q142794 (idx 157): +0.0463 → **#59**. Shallowest start with 0 in top 20 is idx 145.
+- Bottom half: no one in the top 10 (best #11). 11 of 105 reach #11–#19 (all above the quartile cut).
+- Index 130 (Q43252, idx 42): +0.0602 → #8.
 
 ## Can option B be tightened? (route i)
-No. Option B is a fixed formula (decisions/redteam-fixes.md item 3), and its guarantee for k pumped
-days is gain ≤ Σ(1 − s_d)/30 ≤ k/30, which is already asserted. Any tighter cap (per-day cap, median of
-days) would change the method, which a delegated decision cannot do. It is also not needed: the floors
-hold on rule-chosen targets.
+No. Option B is a fixed formula (decisions/redteam-fixes.md item 3); its guarantee for k pumped days
+is gain ≤ Σ(1 − s_d)/30 ≤ k/30, already asserted. Any tighter cap would change the method. Not needed:
+the floors hold on the bottom-quartile population.
 
-## Change
-- `test_all_platform_last_three_days_period_bound`: on `_mid_table()` AND `_beyond_three_day_reach()[0]`
-  asserts every `_three_day_bounds` + `rank0 >= 20` + `_a3_floor`; on index 130, every `_three_day_bounds`.
+## Change (attempt 2)
+- `test_all_platform_last_three_days_period_bound`: on `_bottom_quartile()[0]` asserts every
+  `_three_day_bounds` + `rank0 >= 20` + `_a3_floor`; on index 130, every `_three_day_bounds`.
   No `>= 8` remains in it.
-- New helper `_beyond_three_day_reach()`: people whose baseline month_change is more than 3/30 below
-  #20's (option B's design bound, so they cannot reach the top 20 whatever the data).
+- New helper `_bottom_quartile()`: bottom quartile by baseline option-B month_change. Removed
+  `_beyond_three_day_reach()` (design-bound / reachable-places). Mid-table stays for pump-D only.
 - `test_all_platform_last_three_days_bottom_half_sweep`: keeps 3/30 + A3 for all 105 and **adds**
-  `rank0 >= 20` for each bottom-half person in the band (strengthened).
-- Index 130's `rank0 >= 8` moved to a separate regression pin
-  `test_all_platform_last_three_days_index130_rank_regression` (added to SLOW in tests/conftest.py).
+  `rank0 >= 20` for each bottom-quartile person (strengthened; population-supported).
+- Index 130's `rank0 >= 8` stays only as `test_all_platform_last_three_days_index130_rank_regression`.
 - No other assertion changed. popindex/, tests/acceptance and popindex/types.py are untouched.
 
 ## Decision
 decisions/month-end-floor.md, section "Revision: three-day floors restored" (delegated, owner standing
-rule 2026-11-09). Its attempt-3 three-day choice is marked superseded.
+rule 2026-11-09; attempt 2). Choice: bottom quartile over lucky median or design-bound band.
 
 ## Docs
-redteam/REPORT.md R2-3, research/v2/final-gaps.md (§4 notes + §6 rows for 9182f37 and this task),
-METHOD.md, research/v2/SUMMARY.md, docs/v2-tools.md, scripts/measure_month_end_floor.py.
+redteam/REPORT.md R2-3, research/v2/final-gaps.md (§4 notes + §6 rows), METHOD.md,
+research/v2/SUMMARY.md, docs/v2-tools.md, scripts/measure_month_end_floor.py.
 
 ## Tests
-- `uv run pytest tests/redteam/test_r2_month_end_pump.py -q`: **40 passed** (100 s).
-- `uv run pytest -m 'not slow' -q`: **623 passed**, 74 deselected (125 s).
-- `uv run python scripts/measure_month_end_floor.py`: band of 29 from idx 181, best #46; targets #22 and #87.
+- `uv run pytest tests/redteam/test_r2_month_end_pump.py -q`: **40 passed** (94 s).
+- `uv run pytest -m 'not slow' -q`: **623 passed**, 74 deselected (119 s).
+- Assertion check: period-bound body has `>= 20` and `_a3_floor`, no `>= 8`.
 - Frozen contract: `git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py` exits 0.
 - Full suite not run (it runs at acceptance).
