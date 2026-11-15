@@ -180,7 +180,7 @@ names a platform). Every plugin uses one uniform rule for everyone and stores co
 | `hackernews` | Algolia HN search API (`scripts/refresh_hackernews.py`) | https://hn.algolia.com/api | 2025-01-01..2026-10-31 |
 | `bluesky` | `app.bsky.feed.searchPosts` (`scripts/refresh_bluesky.py`) | https://bsky.social/about/support/tos | 2025-01-01..2026-10-31 |
 | `mastodon` | `GET https://mastodon.social/api/v1/tags/{hashtag}`, keyless; value = distinct `accounts` per UTC day; hashtag = name, NFC, case-folded, letters and digits only (`popindex/sources/mastodon.py`, `scripts/refresh_mastodon.py`) | https://mastodon.social/terms (text at https://mastodon.social/api/v1/instance/terms_of_service) | fediverse users seen by mastodon.social. No backfill: the API keeps ~7 days, so the series starts 2026-11-01 and grows only through the daily update. Nothing inside the v1 window |
-| `ccnews` | Common Crawl News WARC files listed in `https://data.commoncrawl.org/crawl-data/CC-NEWS/{YYYY}/{MM}/warc.paths.gz`, keyless, streamed (never stored); value = distinct article URLs per UTC day (by `WARC-Date`) among HTTP-200 HTML responses whose page contains the full name as a whole phrase (name NFC, lower-cased; same "quoted full name" rule as `gdelt`) (`popindex/sources/ccnews.py`, `scripts/refresh_ccnews.py`) | https://commoncrawl.org/terms-of-use (effective 2024-03-07) | news sites crawled by Common Crawl, all languages. Backfill possible to 2016, but each day costs ~13 GB of download, so the committed snapshot holds one complete day, 2026-11-05 (13 WARC files, 13 per-file summaries in `data/raw/ccnews/`); later days come from the daily update. Nothing inside the v1 window |
+| `ccnews` | Common Crawl News WARC files listed in `https://data.commoncrawl.org/crawl-data/CC-NEWS/{YYYY}/{MM}/warc.paths.gz`, keyless, streamed (never stored); value = distinct article URLs per UTC day (by `WARC-Date`) among HTTP-200 HTML responses whose page contains the full name as a whole phrase (name NFC, lower-cased; same "quoted full name" rule as `gdelt`) (`popindex/sources/ccnews.py`, `scripts/refresh_ccnews.py`) | https://commoncrawl.org/terms-of-use (effective 2024-03-07) | news sites crawled by Common Crawl, all languages. Backfill possible to 2016, but each day costs ~13 GB of download, so the committed snapshot holds one complete day, 2026-11-05 (13 WARC files; per-file summaries live in the local `data/raw/ccnews/` cache, with a recorded copy under `tests/fixtures/raw/ccnews/` and sha256 index in `data/v2/raw-cache-manifest.jsonl.gz`); later days come from the daily update. Nothing inside the v1 window |
 
 Key-gated search-intent panels (W2 B2; `opt_in=True`, `scored=False` until W4). Not in the default `update` set or the scored set. Credentials from env only; see `docs/daily-update.md`.
 
@@ -213,7 +213,8 @@ whose pinned parameters `parameters_sha256` are unchanged).
   namespace, no section fragment, the same top-10 language editions as v1). Views come from the same
   pageviews endpoint and window as v1, one request per redirect. The `wikipedia` value is
   main-article views + these redirect views per person and day; the redirect part is kept separately
-  in `data/snapshots/wikipedia_redirects.csv.gz` (raw cache `data/raw/wikipedia/redirects/`), so
+  in `data/snapshots/wikipedia_redirects.csv.gz` (local raw cache `data/raw/wikipedia/redirects/`,
+  gitignored; offline tests use `tests/fixtures/raw/wikipedia/redirects/`), so
   v1's main-article views = `wikipedia.csv.gz` minus that file. Score impact (Spearman, top-50 rank
   changes): `research/v2/results/w3-impact.md`. Tests: `tests/v2/test_w3_policy.py`.
   Known limit: C2 is a title rule, so a unique redirect that names a product, song or relative
@@ -224,7 +225,7 @@ whose pinned parameters `parameters_sha256` are unchanged).
   unique (C2) or a fixed context term in the same document proves the person (C3), counts verified
   handles by stable ID, and counts each document once. Applying C3 needs each matched document's text;
   the committed `gdelt`, `bluesky`, `hackernews`, `ccnews` and `mastodon` snapshots hold only daily
-  counts per person (`data/raw/*` caches hold counts and URLs, not texts), so P cannot be applied to
+  counts per person (local `data/raw/*` caches hold counts and URLs, not texts), so P cannot be applied to
   them offline without inventing a rule P does not contain (for example, dropping every count of the
   13 people whose full name fails C2, such as "Ed Sheeran" or "Drake", which would also drop their real
   mentions that P's context rule would keep). Those sources therefore still use v1's quoted-full-name

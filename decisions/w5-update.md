@@ -29,8 +29,9 @@ settles duplicates (last value wins) and missing rows; it does not settle Q1 bel
 - **Trade-offs:** untracking stops repo growth (12,842 raw files tracked on 2026-11-09) while
   manifests keep hashes for reproducibility; rewriting history breaks every clone; keeping it
   grows git by every daily fetch.
-- **Choice: untrack going forward; do not rewrite history.** **Not yet built** — follow-up
-  builder task (see `research/v2/final-gaps.md`, gap G-5).
+- **Choice: untrack going forward; do not rewrite history.** **Built** (G-5): `git rm -r --cached
+  data/raw` (no history rewrite), `data/raw/` in `.gitignore`, committed sha256 (+ URL) index at
+  `data/v2/raw-cache-manifest.jsonl.gz`, offline tests moved to `tests/fixtures/raw/`.
 - **Idea in one sentence:** raw downloads become a local, re-downloadable cache instead of living
   in git.
 

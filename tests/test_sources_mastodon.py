@@ -1,7 +1,8 @@
-"""Tests for the Mastodon hashtag-history source. Offline: committed snapshot + committed raw pull.
+"""Tests for the Mastodon hashtag-history source. Offline: committed snapshot + fixture raw pull.
 
-The live path (``fetch_latest``) is exercised with an injected ``get`` that serves the committed
-raw responses from data/raw/mastodon/2026-11-07/, so no socket is ever opened.
+The live path (``fetch_latest``) is exercised with an injected ``get`` that serves the recorded
+raw responses from tests/fixtures/raw/mastodon/2026-11-07/, so no socket is ever opened.
+(data/raw/ is gitignored; see decisions/w5-update.md Q2 / G-5.)
 """
 
 import csv
@@ -18,7 +19,7 @@ from popindex.sources import mastodon, registry
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "data" / "snapshots"
-RAW = ROOT / "data" / "raw" / "mastodon" / "2026-11-07"
+RAW = ROOT / "tests" / "fixtures" / "raw" / "mastodon" / "2026-11-07"
 RETRIEVED = date(2026, 11, 7)
 
 
