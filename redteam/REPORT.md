@@ -811,11 +811,13 @@ the row's PERSONS + ORGANIZATIONS. The fixture rows below now credit nobody
 GDELT is now worth at most 27 places to any of them (was ≥ 50). Cost, by P's design: real coverage of
 mononyms is mostly lost too, because GDELT's PERSONS extractor rarely lists a bare mononym. Side
 effects measured on the re-derived data: the namesake-steal pins, R2-8 b/c rank pins, stolen-handle pins,
-and the R2 retest / split / month-end pins moved (old and new values in the logbook). **New finding:**
-`tests/redteam/test_r2_month_end_pump.py::test_all_platform_last_three_days_period_bound` now fails its
-A3 rank floor (rank0 ≥ 10). A three-day pump on every platform, paid in full in the period score
-(gain ≤ 0.061, within 3/30), lifts the index-130 person's month_change to rank0 8. The gain bounds hold.
-The floor was not relaxed; this needs a red-team or owner follow-up. The original write-up follows as the record.
+and the R2 retest / split / month-end pins moved (old and new values in the logbook). **New finding (open):**
+two slow tests in `tests/redteam/test_r2_month_end_pump.py` now fail their "no top-20 entry" floor
+(rank0 ≥ 20). The September index-130 person now starts at month_change #42 (it was deep in the table).
+`test_pump_d_and_withhold_baseline_all_platforms` reaches rank0 **15** (was #179).
+`test_all_platform_last_three_days_period_bound` reaches rank0 **8**, which also crosses the A3 floor (≥ 10).
+Every gain, period and mechanism bound holds (≤ 2/30, ≤ 0.061 ≤ 3/30). Neither floor was relaxed.
+This needs a red-team or owner follow-up. The original write-up follows as the record.
 
 
 * **Attacker's goal.** Collect a famous namesake's news coverage. The client's name is a

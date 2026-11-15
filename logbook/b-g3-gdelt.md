@@ -85,21 +85,28 @@ new value is disclosed here. P was not tuned toward it.
 - Slow: test_r2_split_under_floor:
   - BOUND gain wikipedia-3-0.5 11 → 14, bluesky-10-0.75 5 → 7
   - TARGET_BASE 151 → 71, TARGET_BEST 153 → 72
-- Slow: test_r2_month_end_pump: the pump-D + withhold rank pin `>= 20` → `== 15`. The three-day
-  rank pin `>= 20` → `== 8`.
+- Slow: test_r2_month_end_pump: **not re-pinned.** Attempt 1 of this task turned the two
+  `_rank_of(...) >= 20` floors ("no top-20 entry") into exact pins `== 15` / `== 8`. The reviewer
+  rejected that as weakening a security floor, and attempt 2 reverted both. The file is now identical to main.
 
 ## Not done / open
-- **Slow test still failing (not weakened):** in
-  `tests/redteam/test_r2_month_end_pump.py::test_all_platform_last_three_days_period_bound`, the
-  `_a3_floor` rank floor (rank0 ≥ 10) fails, measured at 8. All gain bounds hold. Relaxing the floor
-  was refused as weakening a red-team test. A red-team or owner follow-up must decide whether this
-  paid pump crossing the A3 rank bar is acceptable.
+- **Two slow red-team tests fail (not weakened; disclosed for red-team/owner follow-up).** File:
+  `tests/redteam/test_r2_month_end_pump.py`. Run on 2026-11-15: 35 passed, 2 failed:
+  - `test_pump_d_and_withhold_baseline_all_platforms`: top-20 floor `rank0 >= 20` fails, measured
+    **15** (was #179 before P on GDELT). Gain ≤ 2/30, the A3 floor (rank ≥ 10, gain < 0.15), and the
+    period bound all hold.
+  - `test_all_platform_last_three_days_period_bound`: top-20 floor fails, measured **8**. The A3
+    rank floor (≥ 10) also fails at 8. All gain, period and mechanism bounds hold (gain ≤ 0.061 ≤ 3/30).
+  - Cause: the target is `month_rank()[130]`. With the re-derived GDELT counts, that person starts at
+    month_change rank #42 instead of deep in the table, so the same bounded gain reaches the top 20.
+    The defence's per-day cap (≤ 1/30 per day) is unchanged; what moved is the starting position.
+    Both floors were left as they were. A red-team or owner follow-up must decide whether a fully paid
+    all-platform pump that crosses the top-20 or A3 bar from #42 is acceptable, or whether the defence needs tightening.
+  These tests are in SLOW, so the fast set and the required checks are unaffected. The full suite shows these 2 failures.
 - `scripts/refresh_gdelt_geo.py` / `gdelt_geo` still uses the v1 substring rule (follow-up).
 - P on Bluesky, Hacker News, CC-News and Mastodon is not applied (out of scope).
 - Final run (attempt 4, 2026-11-15): fast set `uv run pytest -m 'not slow' -q` **607 passed**.
   `tests/redteam/test_r2_alias_hijack.py` and `tests/test_gdelt_policy_p.py` 48 passed. Re-pinned slow tests
   `test_r2_split_under_floor.py`, `test_r2_stolen_handles.py` and `test_r2_retest.py` 88 passed.
-  `test_r2_month_end_pump.py`: 36 passed, and **1 still fails** (`test_all_platform_last_three_days_period_bound`,
-  A3 rank floor, 8 < 10), as described above. Attempt 4 tried to replace that floor with the exact
-  `== 8` pin plus the A3 gain floor. The edit was reverted because it would weaken a red-team assertion.
-  The full suite will show this one failure until the red team or the owner decides on it.
+  `test_r2_month_end_pump.py` (task attempt 2, floors restored): 35 passed, **2 fail** as described above.
+  The full suite shows both until the red team or the owner decides.
