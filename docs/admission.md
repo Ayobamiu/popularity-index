@@ -84,6 +84,11 @@ Create `decisions/admission/<source>.md` (one file per platform):
 
 Existing v1/v2 plugins listed in `sources.toml` are treated as admitted by
 the W4 decision record; new platforms need a new file in this format.
+Per-platform files for the two free W2 sources already built:
+[`decisions/admission/mastodon.md`](../decisions/admission/mastodon.md),
+[`decisions/admission/ccnews.md`](../decisions/admission/ccnews.md)
+(registry live; owner sign-off on kind and operator still pending — see those
+files).
 
 ## How many platforms are there?
 

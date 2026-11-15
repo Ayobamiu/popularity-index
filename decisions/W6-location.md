@@ -59,5 +59,95 @@ Option (a): approve the v2 contract exactly as written in `research/v2/W6-locati
 - **Not** editing or relaxing the frozen v1 contract.
 - **Not** changing the approved §3 contract text without a new owner decision.
 - **Not** a blank cheque to invent a different type shape (e.g. subclassing v1 `Observation` with optional `location`) or a different acceptance layout than the approved text.
-- Scoring / source method questions in `research/v2/W6-location.md` Q1–Q4 and Q6–Q8 (sum-then-rank vs alternatives, global vs World-from-countries, launch sources, GDELT press treatment, per-region weights, not-published countries, language lens) are **not** settled by this contract-text approval alone unless a separate owner decision records them.
-- Q5 (separate `LocatedObservation` + `geo_registry()`) is settled only insofar as it is already part of the approved §3 contract text.
+
+### Q1–Q8 vs the approved §3 contract (task `d-g3g4-records`, 2026-11-14)
+
+Owner answer **"W6: a."** approved `research/v2/W6-location.md` §3 exactly as written.
+Each research question below is recorded as: covered by that §3 text, or not.
+Where §3 does not cover the question, a **Delegated decision (owner standing rule
+2026-11-09)** follows, confined to the approved §3 contract (no change to what the
+index measures, no break of SPEC's three criteria, no edit of frozen v1).
+
+| Q | Topic | §3 covers it? | Settled as |
+|---|---|---|---|
+| Q1 | Country/region score rule | **Yes** — §3 `region_scores` = v1 `period_score` on region-summed counts; split/relabel/aggregate/pump acceptance tests | **(a)** sum-then-rank |
+| Q2 | Headline global = Σ countries? | **Yes** — §3 separate `geo_registry()`, v1-untouched acceptance test | **(a)** global stays v1; location is a separate lens |
+| Q3 | Launch location sources | **Yes** — §3 names located-only sources `wikipedia_geo` and `gdelt_geo` (same pair as owner #6 direction); Trends not in §3 | **(b)** Wikimedia DP + GDELT source country |
+| Q4 | GDELT press as attention in B? | **No** — §3 admits `gdelt_geo` as a located source but does not say whether it shares the country score or a separate press view | see delegated decision below → **(a)** |
+| Q5 | v2 type shape | **Yes** — §3 separate `LocatedObservation` + `geo_registry()` | **(a)** |
+| Q6 | Weights per region | **Yes** — §3 uses unchanged v1 pipeline on region counts; `index.py` untouched (recompute, no reuse hook) | **(a)** recompute |
+| Q7 | Not-published countries | **Yes** — §3 acceptance *no imputation* (empty, not GDELT-only); further gate detail in [W6-geo-fixes.md](W6-geo-fixes.md) | **(a)** no located reader data / no impute |
+| Q8 | Language lens (`--language`) | **No** — §3 CLI is `--country` / `--region` only | see delegated decision below → **(b)** |
+
+#### Q1 (covered)
+
+§3 item 2 defines `region_scores(observations, region, start, end) =
+v1 period_score on region-summed counts`, which is research option **(a)**
+sum-then-rank. Options (b) average-of-country-scores and (c) country-as-platform
+are incompatible with the §3 acceptance tests (split/relabel/consistent
+aggregate) and are not available under this approval.
+
+#### Q2 (covered)
+
+§3 keeps located sources out of v1 `registry()` and requires the *v1 untouched*
+acceptance test. That is research option **(a)** (A1: global stays v1; location
+is a separate lens). Option (b) rebuilding the headline from located data would
+edit the v1 method and is not allowed by this approval.
+
+#### Q3 (covered)
+
+§3's type/discovery text names `wikipedia_geo` and `gdelt_geo` as the
+located-only sources kept out of v1. That matches research option **(b)** and
+the earlier #6 direction (Wikimedia DP + GDELT source country). Option (c)
+Google Trends regions is not in §3 and still needs a separate owner decision
+plus an approved alpha application ([W2-platforms.md](W2-platforms.md)).
+
+#### Q4 — Delegated decision (owner standing rule 2026-11-09)
+
+**Not covered by §3 alone.** Research options: (a) count GDELT press-in-B as one
+platform inside the country score; (b) separate "press" view only; (c) exclude.
+
+- **Options / trade-offs:** (a) uses both §3 sources in one `region_scores` call
+  (m = 2, clearer pump bound) but mixes reader location with outlet location;
+  (b) is purer but each view then has m = 1 and needs a second query surface §3
+  does not define; (c) would leave `gdelt_geo` unused contrary to §3 naming it.
+- **Choice: (a)** — `gdelt_geo` rows participate in the same country/region score
+  as `wikipedia_geo`, labelled press-in-B; press-only countries are still refused
+  under [W6-geo-fixes.md](W6-geo-fixes.md) Q1 a. Confined to §3: both sources
+  already feed `geo_registry()` → `region_scores`.
+- **Idea in one sentence:** press written in a country counts in that country's
+  ranking alongside readers there, so two platforms check each other, while a
+  country with only press and no readers is not ranked as if readers were seen.
+
+#### Q5 (covered)
+
+§3 item 1 is research option **(a)** (separate `LocatedObservation` with
+`.to_v1()` and separate `geo_registry()`). Option (b) subclassing v1
+`Observation` is explicitly the shape §3 rejects.
+
+#### Q6 (covered)
+
+§3 requires zero changes to `popindex/index.py` and runs the ordinary v1
+pipeline on region-summed counts, which recomputes weights inside the region.
+That is research option **(a)**. Option (b) reusing global weights needs a core
+hook §3 forbids.
+
+#### Q7 (covered)
+
+§3 acceptance *no imputation* is research option **(a)**. Option (b)
+GDELT-only fallback for the 16 not-published countries is forbidden by that
+test. [W6-geo-fixes.md](W6-geo-fixes.md) (owner "Q1 a, Q2 a, Q3 c") adds the
+reader-signal gate and DP interval without changing this (a).
+
+#### Q8 — Delegated decision (owner standing rule 2026-11-09)
+
+**Not covered by §3 alone.** Research options: (a) add a language lens
+(`--language`); (b) no language lens for now.
+
+- **Options / trade-offs:** (a) is free on existing edition data but language is
+  not place, and §3's CLI/contract surface has only `--country` / `--region`;
+  (b) keeps the product inside the approved contract and can be revisited later.
+- **Choice: (b)** — no `--language` / language lens under this approval.
+  Confined to §3: do not extend the contract surface beyond what §3 lists.
+- **Idea in one sentence:** we score places by country codes first, and do not
+  pretend a Wikipedia language edition is a country.
