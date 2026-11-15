@@ -73,6 +73,27 @@ def test_ccnews_prefers_article_block_over_boilerplate():
     assert ccnews.attribute_page(html, m, index()) == set()
 
 
+def test_ccnews_alias_outside_article_cannot_borrow_inner_context():
+    # Reviewer false-positive: alias outside <article>/<main>, context term only inside.
+    html = (
+        b"<html><body><div>Lisa</div>"
+        b"<article><p>new album music release tonight</p></article></body></html>"
+    )
+    m = ccnews.Matcher({LISA: "Lisa"})
+    assert ccnews.attribute_page(html, m, index()) == set()
+
+
+def test_ccnews_later_span_window_not_first_alias_only():
+    # Reviewer false-negative: first 'Lisa' far from context; second next to context terms.
+    # Window must be built from the matched span, and any attributing span must credit.
+    padding = b"x" * 600
+    html = (
+        b"<html><body><p>Lisa " + padding + b" Lisa album music</p></body></html>"
+    )
+    m = ccnews.Matcher({LISA: "Lisa"})
+    assert ccnews.attribute_page(html, m, index()) == {LISA}
+
+
 # ---- Mastodon ----------------------------------------------------------------
 def test_mastodon_one_word_ambiguous_hashtag_is_zero():
     ix = index()

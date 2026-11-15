@@ -10,7 +10,7 @@ standing rule 2026-11-09). Builds on G-3 part 1 (`b-g3-gdelt`, shared
 |---|---|
 | Sample size N | 100 (Bluesky one request; large HN days) |
 | Bluesky sort | `latest` |
-| CC-News window | `<article>`/`<main>` if present, else ±500 chars |
+| CC-News window | match+context inside `<article>`/`<main>` if present, else ±500 chars per span |
 | Mastodon | route (a): one-word ambiguous → 0; else C2 on folded name or hashtag |
 | Scaling | `round(hitsTotal * passing / sampled)`, mark `estimate` |
 
@@ -18,9 +18,11 @@ P's `parameters_sha256` is unchanged (`tests/test_text_sources_policy_p.py::test
 
 ## What was built
 
-- `popindex/sources/ccnews.py`: live `scan` attributes pages through `policy.attribute` after HTML
-  strip / article-or-window context. Committed 2026-11-05 snapshot left on v1 (no page text in
-  summaries; ~13 GB/day to re-fetch).
+- `popindex/sources/ccnews.py`: live `scan` attributes pages through `policy.attribute`. When
+  `<article>`/`<main>` exists, match and context both use only that block (alias outside cannot
+  borrow inner context); otherwise each span gets its own ±500 window. Committed 2026-11-05
+  snapshot left on v1 (no page text in summaries; ~13 GB/day to re-fetch). Attempt 2 fixed the
+  two reviewer false-positive / false-negative bugs; offline tests cover both.
 - `popindex/sources/mastodon.py`: `hashtag_counts_under_p` + `counts()` apply route (a). Snapshot
   re-derived from the same raw tag payloads: 21 person-days zeroed (Drake×6, Leo XIV×6, Lisa×5,
   Avicii×3, IShowSpeed×1). Outside the v1 window, so v1 scores unchanged.
@@ -54,5 +56,8 @@ Lisa, Emma Watson, Prince Harry, Steve Jobs, Leo XIV, J. K. Rowling, IShowSpeed.
 
 ## Validation
 
-Run: `uv run pytest -m 'not slow' -q` (recorded in the task summary when finished).
-Frozen v1 contract (`tests/acceptance/`, `popindex/types.py`) not touched.
+- Attempt 2: `uv run pytest -m 'not slow' -q` → 623 passed, 71 deselected (~2 min).
+- New offline cases in `tests/test_text_sources_policy_p.py`: alias outside `<article>`
+  cannot borrow inner context; later span ±500 window attributes when the first does not.
+- Frozen v1 contract (`tests/acceptance/`, `popindex/types.py`) not touched.
+- Month-end pump slow floors from G-3 part 1 remain disclosed failures (not this task).

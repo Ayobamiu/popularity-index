@@ -23,7 +23,8 @@ sample size and one Mastodon rule so the daily run never needs a human.
   needs no human input.
 * Unique aliases count directly; ambiguous aliases need exactly one candidate's context term; each
   document counts once per person.
-* CC-News strips HTML and prefers an `<article>` / `<main>` block when present.
+* CC-News strips HTML; when `<article>` / `<main>` is present, match+context use only that
+  block; otherwise ±500 around each alias span.
 * Mastodon uses plan route (a) for now (exclude one-word ambiguous hashtags).
 * Hacker News pages hits for ambiguous aliases and applies P to title + story_text + comment_text.
 * Bluesky keeps `hitsTotal` for unique aliases; ambiguous aliases use a first-page sample and scale.
@@ -58,8 +59,11 @@ stays within HN's rate budget.
 | B. ±200 | Tighter, more precision, more misses when the context word is farther. |
 | C. Whole page text | Max recall; navigation and "related stories" can plant a context word. |
 
-**Choice: A (±500).** When `<article>` or `<main>` exists, that element's stripped text is the whole
-context document instead (plan).
+**Choice: A (±500).** When `<article>` or `<main>` exists, whole-phrase matching and context both
+run only on that element's inner HTML (stripped): an alias outside the block cannot borrow a
+context term from inside it. When neither tag is present, each matched span gets its own ±500
+window built from that span (not from the first `find(alias)` on the page), and any attributing
+span credits the person.
 
 ### 4. Mastodon route
 

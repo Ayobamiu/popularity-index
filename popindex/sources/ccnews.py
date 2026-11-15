@@ -25,10 +25,12 @@ Uniform name rule
 Policy P (decisions/w3-names.md, decisions/w3-context-sources.md)
     After a whole-phrase hit, the live scan attributes the article through
     ``popindex.names.policy.attribute``: unique aliases count directly; ambiguous aliases need
-    exactly one candidate's fixed context term in the article body (HTML stripped; ``<article>``
-    or ``<main>`` when present, else a fixed ±``CONTEXT_WINDOW`` character window around the
-    alias). Only URL hashes are stored, never page text. The committed 2026-11-05 snapshot stays
-    on the v1 matcher (no page text in summaries); new days use this path.
+    exactly one candidate's fixed context term in the same document. When ``<article>`` /
+    ``<main>`` is present, matching and context both use only that element's inner HTML
+    (stripped); otherwise each alias span gets a fixed ±``CONTEXT_WINDOW`` character window
+    built from that span. Only URL hashes are stored, never page text. The committed
+    2026-11-05 snapshot stays on the v1 matcher (no page text in summaries); new days use
+    this path.
 
 Terms
     Common Crawl terms of use (effective 2024-03-07), https://commoncrawl.org/terms-of-use: a
@@ -193,27 +195,49 @@ def strip_html(html: bytes) -> str:
     return " ".join(text.decode("utf-8", "replace").split())
 
 
+def _article_inner(html: bytes) -> bytes | None:
+    """Inner bytes of the first ``<article>`` / ``<main>`` element, else None."""
+    m = _ARTICLE_RE.search(html)
+    return None if m is None else m.group(2)
+
+
+def context_window_from_span(html: bytes, alias_start: int, alias_end: int) -> str:
+    """±``CONTEXT_WINDOW`` plain characters around this matched span (no article/main).
+
+    ``alias_start``/``alias_end`` are byte offsets into ``html`` (the same buffer
+    ``Matcher.find_spans`` searched, typically lower-cased). The window is built
+    from *this* span — not from the first ``find(alias)`` on the stripped page —
+    so a later occurrence next to a context term is not ignored.
+    """
+    plain = strip_html(html)
+    # Prefix length maps the byte span into stripped text; refine locally for
+    # whitespace-collapse drift at the cut.
+    at = len(strip_html(html[:alias_start]))
+    alias = html[alias_start:alias_end].decode("utf-8", "replace")
+    plain_lower = plain.lower()
+    alias_lower = alias.lower()
+    lo_s = max(0, at - 20)
+    hi_s = min(len(plain_lower), at + len(alias_lower) + 20)
+    rel = plain_lower.find(alias_lower, lo_s, hi_s)
+    if rel >= 0:
+        at = rel
+    lo = max(0, at - CONTEXT_WINDOW)
+    hi = min(len(plain), at + len(alias_lower) + CONTEXT_WINDOW)
+    return plain[lo:hi]
+
+
 def context_text(html: bytes, alias_start: int, alias_end: int) -> str:
     """P context document for one alias hit (decisions/w3-context-sources.md).
 
-    Prefer the stripped ``<article>`` / ``<main>`` block when present; otherwise a
-    fixed ±``CONTEXT_WINDOW`` character window around the alias in the stripped page.
+    When ``<article>`` / ``<main>`` is present, callers should match only inside
+    that element and use its stripped text (see :func:`attribute_page`). This
+    helper returns that block if present, else the ±``CONTEXT_WINDOW`` window
+    around the given span.
     """
-    m = _ARTICLE_RE.search(html)
-    if m is not None:
-        return strip_html(m.group(2))
-    plain = strip_html(html)
-    # Map byte offsets roughly via the lower-cased raw page → plain is lossy; use
-    # a window on the stripped full page centred on a lower-cased alias search.
-    lower = html.lower()
-    alias = lower[alias_start:alias_end].decode("utf-8", "replace")
-    plain_lower = plain.lower()
-    at = plain_lower.find(alias)
-    if at < 0:
-        return plain
-    lo = max(0, at - CONTEXT_WINDOW)
-    hi = min(len(plain), at + len(alias) + CONTEXT_WINDOW)
-    return plain[lo:hi]
+    inner = _article_inner(html)
+    if inner is not None:
+        return strip_html(inner)
+    return context_window_from_span(html, alias_start, alias_end)
 
 
 def attribute_page(
@@ -221,19 +245,41 @@ def attribute_page(
     matcher: Matcher,
     index: policy.AliasIndex | None = None,
 ) -> set[str]:
-    """Person IDs this HTML page counts for under policy P (each at most once)."""
+    """Person IDs this HTML page counts for under policy P (each at most once).
+
+    When ``<article>`` / ``<main>`` exists, whole-phrase matching and context both
+    run only on that element's inner HTML (an alias outside the block cannot
+    borrow a context term from inside it). Otherwise each whole-phrase span gets
+    its own ±``CONTEXT_WINDOW`` window; any span that attributes credits the person.
+    """
     index = index or policy.load_index()
-    lower = html.lower() if isinstance(html, (bytes, bytearray)) else html.encode("utf-8").lower()
+    if isinstance(html, str):
+        html = html.encode("utf-8")
     credited: set[str] = set()
-    seen_alias: set[tuple[str, str]] = set()
+
+    inner = _article_inner(html)
+    if inner is not None:
+        ctx = strip_html(inner)
+        for pid, _start, _end in matcher.find_spans(inner):
+            if pid in credited:
+                continue
+            name = matcher.names.get(pid, "")
+            if not name:
+                continue
+            if policy.attribute(name, ctx, index) == pid:
+                credited.add(pid)
+        return credited
+
+    # No article/main: try every span; window is centred on that span.
+    lower = html.lower()
     for pid, start, end in matcher.find_spans(lower):
-        name = matcher.names.get(pid, "")
-        if not name or (pid, name) in seen_alias:
+        if pid in credited:
             continue
-        seen_alias.add((pid, name))
-        ctx = context_text(html, start, end)
-        qid = policy.attribute(name, ctx, index)
-        if qid == pid:
+        name = matcher.names.get(pid, "")
+        if not name:
+            continue
+        ctx = context_window_from_span(lower, start, end)
+        if policy.attribute(name, ctx, index) == pid:
             credited.add(pid)
     return credited
 

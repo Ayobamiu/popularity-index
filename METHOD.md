@@ -282,8 +282,9 @@ whose pinned parameters `parameters_sha256` are unchanged).
 * **P on CC-News, Mastodon, Hacker News, Bluesky (Q1, b-g3-text-sources).** Same
   `popindex/names/policy.py` entry point; field/sample choices in
   `decisions/w3-context-sources.md` (delegated). Fixed N = 100, Bluesky `sort=latest`, CC-News
-  context = `<article>`/`<main>` else ±500 characters, Mastodon route (a), scale by passing share
-  and mark estimates. **Which days are under P vs v1 (honest):**
+  match+context = `<article>`/`<main>` inner HTML only when present, else ±500 characters around
+  each alias span, Mastodon route (a), scale by passing share and mark estimates. **Which days
+  are under P vs v1 (honest):**
   * **Mastodon** — all committed days (2026-11-01..2026-11-06, outside the v1 window) are under P
     route (a): one-word ambiguous hashtags are 0; multi-word / unique one-word keep `accounts` when
     the folded name or folded hashtag passes C2. Re-derived from the same raw tag payloads (no text).
