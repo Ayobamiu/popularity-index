@@ -585,18 +585,28 @@ and are now closed as measured in R2-10, each with a named residual.
   +0.034 → +0.031 (pump-D + withhold-B) and +0.0608 → +0.0602 (three days). The spread did not
   compress: std 0.0455 → 0.0465; within 1/30 / 2/30 / 3/30 below #20, 44/123/167 → 38/111/161 of
   210 people. There is no P bug: zero-valued rows score differently from missing rows, but that is
-  the documented "report 0" rule and is the same before P (max effect 0.037 both times). So the floor
-  was never implied by option B. Anyone within k/30 of #20 can enter the top 20 with k fully paid days.
-  On the same data a three-day pump takes month_change index 80 to #8 and index 150 to #20.
-  *What was done* ([decisions/month-end-floor.md](../decisions/month-end-floor.md), delegated). Option B
-  is unchanged and no gain bound was loosened. For the index-130 person, the tests keep every gain
-  bound and add a design bound in places: rank ≥ the number of people still above baseline + bound
-  (8 and 3). They also add measured regression pins as lower bounds (rank ≥ 15, ≥ 8), and keep A3
-  where it holds (#15). The "no top-20 entry" floor and the full A3 floor are now asserted on
-  rule-picked targets. The rule is `_reach_target(bound)`: the best-placed person whose baseline
-  month_change is more than the bound below #20's. Measured: 2/30 reach person #58; 3/30 reach
-  person (month_change #181) #87. For pump-D + withhold-B the floor is also asserted on the median
-  person by month_change (#45). `tests/redteam/test_r2_month_end_pump.py`: 37 passed.
+  the documented "report 0" rule and is the same before P (max effect 0.037 both times). So this is a
+  **target-selection artifact**: "index 130 of the September period ranking" was meant as a
+  mid-table person, and it was one by month_change only by accident (#181 before P; #42 after).
+  *Sweep (every person ranked #20 or lower by baseline month_change, attacked in turn; `scripts/measure_month_end_floor.py`):*
+  pump-D + withhold-B: nobody starting at month_change index ≥ 60 reaches the top 20 (best #20);
+  from the bottom half (index ≥ 105) the best is #31; **nobody from anywhere reaches the top 10**
+  (best #10, from index 20). Three-day pump: from the bottom half nobody reaches the top 10 (best #11),
+  but **11 of 105 bottom-half people reach #11–#19**; from index ≥ 160 nobody reaches the top 20 (best #27).
+  This is option B as approved: a day is worth up to (1 − that day's score)/30, so a person with low
+  daily scores has the most headroom (disclosed in METHOD.md; not a P effect).
+  *What was done* ([decisions/month-end-floor.md](../decisions/month-end-floor.md), delegated).
+  Option B and popindex/ are unchanged; no gain bound was loosened; no rank pin on the index-130 person.
+  (1) The two tests now pick their target by a rule stated in the test, `_mid_table()`: the median
+  person by baseline month_change (Q317343, #105 of 210). On that person the original assertions run
+  unchanged: gain ≤ 2/30 and period ≤ 1/30, or the three-day design bound, W4 pins and mechanism bound,
+  **rank0 ≥ 20 and the A3 floor (gain < 0.15, rank0 ≥ 10)**. Measured: #45 (pump-D + withhold-B) and
+  #22 (three days). (2) The index-130 person keeps every gain, period and mechanism bound (and the A3
+  floor for pump-D + withhold-B, #15). (3) Two new sweeps attack every bottom-half person in turn:
+  `test_pump_d_and_withhold_baseline_bottom_half_sweep` asserts no top-20 entry and A3 for all 105;
+  `test_all_platform_last_three_days_bottom_half_sweep` asserts the 3/30 bounds and A3 (no top-10)
+  for all 105. A top-20 floor is not asserted for the three-day sweep because it is false for 11 people
+  under option B (disclosed above). `tests/redteam/test_r2_month_end_pump.py`: 39 passed.
 
 ### R2-4: Late-data and backfill games against the daily update
 

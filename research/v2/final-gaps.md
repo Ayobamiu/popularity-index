@@ -24,7 +24,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 |---|---|---|
 | **G-3** | **FIXED** | Policy P live on GDELT (merge `c4f3d69`, [`decisions/w3-context-gdelt.md`](../../decisions/w3-context-gdelt.md)) and on CC-News / Mastodon / HN / Bluesky (merge `c37aedf`, [`decisions/w3-context-sources.md`](../../decisions/w3-context-sources.md)). R2-8 a closed (`test_committed_gdelt_mononym_leak_closed`). Historical honesty: some committed ambiguous HN/Bluesky/CC-News days remain v1 (METHOD.md); `gdelt_geo` still v1 substring. |
 | **G-7** | **FIXED** (owner 1a) | Annotated git tag `contract-v2` exists on commit `2811798` (owner choice 1a via task `h-v2-signoff`, 2026-11-14). Surface: `popindex/types_v2.py` + `tests/acceptance_v2/`. |
-| **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (c), L4 backfill content pump; the two month-end-pump floor fails after GDELT P are resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; floor re-targeted by rule, no bound loosened; `test_r2_month_end_pump.py` 37 passed). Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
+| **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (c), L4 backfill content pump; the two month-end-pump floor fails after GDELT P are resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; target re-selected by rule (median person by month_change) with rank ≥ 20 and A3 unchanged, plus bottom-half sweeps; no bound loosened; `test_r2_month_end_pump.py` 39 passed). Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
 
 ## G-1 … G-10 status (2026-11-14, `preflight-acceptance`)
 
@@ -53,7 +53,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 | 6 | No test was weakened (vs `contract-v1` and git history) | PASS (note: one documented loosening) |
 | 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **SETTLED G-10** (owner confirmed 2026-11-14: YouGov shortfall accepted for release; frozen test unchanged) |
 | 8 | Logbook: one file per task | PASS (+ this task's file added) |
-| 9 | Full suite `uv run pytest tests -q` | **PASS with disclosed fails** (`d-g3-close` 2026-11-15): **691 passed, 2 failed, 1 deselected** (frozen YouGov); fails = two month-end-pump top-20 floors after GDELT P (not weakened; `logbook/d-g3-close.md`), since resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; floor re-targeted by rule, no bound loosened; `test_r2_month_end_pump.py` 37 passed); full suite not re-run in that task; yougov_spearman **0.5917** |
+| 9 | Full suite `uv run pytest tests -q` | **PASS with disclosed fails** (`d-g3-close` 2026-11-15): **691 passed, 2 failed, 1 deselected** (frozen YouGov); fails = two month-end-pump top-20 floors after GDELT P (not weakened; `logbook/d-g3-close.md`), since resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; target re-selected by rule (median person by month_change) with rank ≥ 20 and A3 unchanged, plus bottom-half sweeps; no bound loosened; `test_r2_month_end_pump.py` 39 passed); full suite not re-run in that task; yougov_spearman **0.5917** |
 
 ## 1. Research proposals per workstream
 
@@ -154,7 +154,7 @@ merge):
   ambiguous HN/Bluesky committed person-days and CC-News 2026-11-05 stay v1 until re-fetched
   (METHOD.md); `gdelt_geo` still v1 substring; sealed-split re-test of recall_index still owed.
   The two slow month-end-pump top-20 floor fails after GDELT re-derivation
-  (`logbook/b-g3-gdelt.md`) are resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; floor re-targeted by rule, no bound loosened; `test_r2_month_end_pump.py` 37 passed).
+  (`logbook/b-g3-gdelt.md`) are resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; target re-selected by rule (median person by month_change) with rank ≥ 20 and A3 unchanged, plus bottom-half sweeps; no bound loosened; `test_r2_month_end_pump.py` 39 passed).
 - **G-4 FIXED (2026-11-14, merge `db33cb3` / `d-g3g4-records`; sign-off 2026-11-14
   task `h-v2-signoff` / `d-admission-signoff`):** W6 Q1–Q8 recorded in
   [`decisions/W6-location.md`](../../decisions/W6-location.md); admission files
@@ -204,7 +204,7 @@ operator; C7–C9 weight 0; `logbook/b-r210-operator.md`). Built-universe discov
 handles, and R2-6 **measured** (merge `62724b6` / `rt-g9-attacks`; tests + `redteam/REPORT.md`).
 **STILL OPEN residuals:** pool contamination (wiki-top/snapshot spam in tops); prospective
 handle-keyed social takeover; geo G7 / G8r; R2-8 (c) residual; L4 backfill content pump;
-(month-end-pump floor fails after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; floor re-targeted by rule, no bound loosened; `test_r2_month_end_pump.py` 37 passed)). See `logbook/rt-g9-attacks.md`,
+(month-end-pump floor fails after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; target re-selected by rule (median person by month_change) with rank ≥ 20 and A3 unchanged, plus bottom-half sweeps; no bound loosened; `test_r2_month_end_pump.py` 39 passed)). See `logbook/rt-g9-attacks.md`,
 `logbook/b-g3-gdelt.md`.
 
 ## 6. No test weakened
@@ -265,7 +265,7 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 
 1. **G-9 residual (PARTIAL)** — disclosed in `redteam/REPORT.md` with passing tests: pool
    contamination; handle→stable-ID if handle-keyed counts ship; geo G7 / G8r; R2-8 (c);
-   L4 content pump. (Month-end-pump top-20 floors after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; floor re-targeted by rule, no bound loosened; `test_r2_month_end_pump.py` 37 passed).)
+   L4 content pump. (Month-end-pump top-20 floors after GDELT P: resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; target re-selected by rule (median person by month_change) with rank ≥ 20 and A3 unchanged, plus bottom-half sweeps; no bound loosened; `test_r2_month_end_pump.py` 39 passed).)
    R2-10 C7–C9 closed. R2-8 (a) closed by G-3.
 2. **W3 follow-ups (not G-3 blockers)** — sealed-split re-test of recall_index; re-fetch
    ambiguous HN/Bluesky/CC-News historical days under P; move `gdelt_geo` off v1 substring.
@@ -311,4 +311,4 @@ tag `contract-v2` on commit `2811798` (owner 1a).
 Docs/status only in this task; acceptance paste in `logbook/d-g3-close.md`. Note: after
 GDELT P, offline yougov_spearman is **0.5917** (still owner-accepted under
 `decisions/w4-yougov.md`); two slow month-end-pump floors failed as disclosed in
-`logbook/b-g3-gdelt.md`; resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; floor re-targeted by rule, no bound loosened; `test_r2_month_end_pump.py` 37 passed).
+`logbook/b-g3-gdelt.md`; resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; target re-selected by rule (median person by month_change) with rank ≥ 20 and A3 unchanged, plus bottom-half sweeps; no bound loosened; `test_r2_month_end_pump.py` 39 passed).

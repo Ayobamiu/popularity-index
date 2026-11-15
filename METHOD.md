@@ -179,10 +179,13 @@ a platform, not just multiplication.
   (`logbook/b-g3-gdelt.md`). A three-day all-platform month-end pump gains +0.0608 for the live
   index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md)).
   After GDELT P, index 130 is a different person (month_change #42 rather than #181; the gain and
-  the month_change spread are unchanged). Option B lets anyone within k/30 of #20 enter the top 20
-  with k paid days, and 161 of 210 people sit within 3/30. The top-20 floor is therefore asserted
-  on the hardest person outside that reach, chosen by rule, plus the design bound in places and
-  measured rank pins (#15, #8) for the index-130 person
+  the month_change spread are unchanged), so the month-end tests now pick their target by a stated
+  rule: the median person by baseline month_change. That person stays out of the top 20 under both
+  attacks (#45, #22). Measured over every bottom-half person: a pump on D plus withholding on the
+  baseline day never reaches the top 20, and a three-day all-platform pump never reaches the top 10.
+  **Disclosed limit:** the three-day pump can lift 11 of the 105 bottom-half people to #11–#19,
+  because option B lets a day be worth up to (1 − that day's score)/30, so people with low daily
+  scores have the most headroom. Fixing that would change option B, so it is not done
   ([decisions/month-end-floor.md](decisions/month-end-floor.md), delegated; all tests pass).
 
 * **W7/W8 checks under the live method (G-8, measured 2026-11-14).** Re-ran the pre-registered

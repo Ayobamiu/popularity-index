@@ -19,3 +19,14 @@ for idx in t.TARGETS:
 for name, args in [("pumpD+holdB", (130,(t.D,),t.SOURCES,(t.B,),t.SOURCES)), ("last3", (130,t._last(3),t.SOURCES))]:
     c = t._case(*args); tg, _, att, pg = c
     print(name, tg, "gain", round(t._gain(c,0),4), "rank0", t._rank_of(att,tg,0), "period_gain", round(pg,4))
+# Sweep: attack every person ranked #20+ by baseline month_change; report best rank reached by start band.
+obs = list(t._obs()); res = {}
+for k in range(20, len(r)):
+    p = r[k]
+    for name, a in (("pumpD+holdB", ((t.D,), t.SOURCES, (t.B,), t.SOURCES)), ("last3", (t._last(3), t.SOURCES, (), ()))):
+        m = t._metrics(t._attack(obs, p, set(a[0]), set(a[1]), set(a[2]), set(a[3])))
+        res[(k, name)] = t._rank_of(m, p, 0)
+for name in ("pumpD+holdB", "last3"):
+    for lo in (20, 40, 60, 80, 105, 130, 160):
+        rs = [res[(k, name)] for k in range(lo, len(r))]
+        print(name, "start idx >=", lo, "best rank0", min(rs), "n<20", sum(x < 20 for x in rs), "n<10", sum(x < 10 for x in rs))
