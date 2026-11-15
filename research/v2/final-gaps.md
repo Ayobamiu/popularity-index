@@ -7,26 +7,31 @@
 This is an internal audit of repository files; it makes no external factual claims, so the
 evidence column cites files and commands on the branch rather than URLs.
 
-**Status refresh:** `b-summary` (2026-11-14) — G-1…G-10 table below; see also
-[`research/v2/SUMMARY.md`](SUMMARY.md).
+**Status refresh:** `d-final-gaps-refresh` (2026-11-14) — re-checked every G-item against
+merged G-fixes on `cortex/popularity-index-v2/main` tip `2af7874` (includes `b-summary`).
+Prior table from `b-summary` same day. See also [`research/v2/SUMMARY.md`](SUMMARY.md).
+**Assumption:** claimed merge of `b-g7-tag` did not land (branches `t/b-g7-tag-1/2` have no
+commits beyond `8adc51b`); this worker cannot write shared `refs/tags` (sandbox
+Operation not permitted), so G-7 stays open until a tag-capable task creates `contract-v2`.
 
 Legend: **PASS** = met with evidence; **PASS (note)** = met, with a caveat a later task should
-know; **GAP** = not met, with the file and the follow-up; **FIXED** = small gap fixed in this task.
+know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED** /
+**STILL OPEN** / **PARTIAL** = G-item status after post-merge refresh.
 
-## G-1 … G-10 status (2026-11-14)
+## G-1 … G-10 status (2026-11-14, `d-final-gaps-refresh`)
 
-| Gap | Status | Evidence (commit / decision) |
+| Gap | Status | Evidence (commit / decision / file) |
 |---|---|---|
-| **G-1** W1 pool wired into Step 2 | **FIXED** | merge `f06dbf9` (`b-g1-pool`); [`decisions/w1-pool.md`](../../decisions/w1-pool.md) |
+| **G-1** W1 pool wired into Step 2 | **FIXED** | merge `f06dbf9` (`b-g1-pool`); [`decisions/w1-pool.md`](../../decisions/w1-pool.md); `logbook/b-g1-pool.md` |
 | **G-2** W7 E6 / not-blind recall | **SETTLED** | merge `222e874` (`d-owner-1114`); owner A in [`decisions/w7-events.md`](../../decisions/w7-events.md) |
-| **G-3** W3 policy P on non-Wikipedia sources | **OPEN** (escalation settled) | keep P: merge `0ceb3b8` + [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md); context matching still owed |
-| **G-4** W6 Q1–Q8 + admission records | **FIXED** (sign-off pending) | merge `db33cb3` (`d-g3g4-records`); mastodon/ccnews kind+operator await owner |
-| **G-5** untrack `data/raw/` | **FIXED** | merge `91b3005` (`b-g5-raw`); `git ls-files data/raw` = 0 |
-| **G-6** headline lag guard | **FIXED** | merge `ba236db` (`b-g6-lag`); `update._publishable_headline_day` |
-| **G-7** tag `contract-v2` | **OPEN** | `types_v2.py` + `tests/acceptance_v2/` present; `git tag` has no `contract-v2` on this branch |
-| **G-8** re-run W7/W8 under live method | **FIXED** | merge `8adc51b` (`b-g8-rerun`); FAILs disclosed in `METHOD.md` |
-| **G-9** R2-10 + built-universe attacks | **PARTIAL** | R2-10 closed `1d84343`; attacks measured `62724b6`; pool-contamination / handle-ID / geo G7·G8r still open |
-| **G-10** YouGov 0.598 &lt; 0.6 | **SETTLED** | merge `222e874`; owner confirmed 1a in [`decisions/w4-yougov.md`](../../decisions/w4-yougov.md) |
+| **G-3** W3 policy P on non-Wikipedia sources | **STILL OPEN** (escalation **SETTLED**) | keep P: merge `0ceb3b8` + [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md); plan only [`research/v2/W3-context-matching.md`](W3-context-matching.md) — no pipeline apply yet |
+| **G-4** W6 Q1–Q8 + admission records | **FIXED** (owner sign-off still pending) | merge `db33cb3` (`d-g3g4-records`); [`decisions/W6-location.md`](../../decisions/W6-location.md) Q1–Q8; [`decisions/admission/{mastodon,ccnews}.md`](../../decisions/admission/) |
+| **G-5** untrack `data/raw/` | **FIXED** | merge `91b3005` (`b-g5-raw`); `git ls-files data/raw` = 0; `data/v2/raw-cache-manifest.jsonl.gz` |
+| **G-6** headline lag guard | **FIXED** | merge `ba236db` (`b-g6-lag`); `popindex/update.py::_publishable_headline_day`; [`decisions/w5-update.md`](../../decisions/w5-update.md) Q4 (a) |
+| **G-7** tag `contract-v2` | **STILL OPEN** | `popindex/types_v2.py` + `tests/acceptance_v2/` present (15 passed); `git tag` = `contract-v1`, `v1` only — no `contract-v2`; `b-g7-tag` never merged |
+| **G-8** re-run W7/W8 under live method | **FIXED** | merge `8adc51b` (`b-g8-rerun`); FAILs disclosed in `METHOD.md` Known limits + `research/v2/results/` (findings per [`decisions/v2-done.md`](../../decisions/v2-done.md)) |
+| **G-9** R2-10 + built-universe attacks | **PARTIAL** | R2-10 C7–C9 **FIXED** merge `1d84343` (`b-r210-operator`); attacks **measured** merge `62724b6` (`rt-g9-attacks`); **STILL OPEN:** pool contamination, prospective handle-ID, geo G7·G8r (`redteam/REPORT.md`) |
+| **G-10** YouGov 0.598 &lt; 0.6 | **SETTLED** | merge `222e874`; owner confirmed 1a in [`decisions/w4-yougov.md`](../../decisions/w4-yougov.md); frozen test unchanged |
 
 ## Summary
 
@@ -34,13 +39,13 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** = small gap 
 |---|---|---|
 | 1 | Every W1–W11 workstream has a cited research proposal (options, trade-offs, recommendation, one plain sentence) | PASS (note) |
 | 2 | Every owner decision is recorded verbatim in `decisions/` | PASS (note) |
-| 3 | No method change lacks a recorded answer | FIXED (W5, W8, G-1, G-5, G-6); residual OPEN: G-3 context matching, G-7 tag |
+| 3 | No method change lacks a recorded answer | FIXED (W5, W8, G-1, G-5, G-6); residual **STILL OPEN:** G-3 context matching, G-7 tag |
 | 4 | No-decision parts built, tested, documented (daily update, queries, name-resolution precision, LOPO, expanded events, bias audit) | PASS (note: several W7 checks report FAIL; disclosed) |
 | 5 | Red-team round 2: three untested v1 attacks + W9/W10 surfaces, each with REPORT.md write-up and passing `tests/redteam/` test | PASS (note: open holes — G-9 residual) |
 | 6 | No test was weakened (vs `contract-v1` and git history) | PASS (note: one documented loosening) |
 | 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **SETTLED G-10** (owner confirmed 2026-11-14: YouGov shortfall accepted for release; frozen test unchanged) |
 | 8 | Logbook: one file per task | PASS (+ this task's file added) |
-| 9 | Full suite `uv run pytest tests -q` | see `logbook/b-summary.md` (acceptance deselects frozen YouGov clause) |
+| 9 | Full suite `uv run pytest tests -q` | see `logbook/b-summary.md` (acceptance deselects frozen YouGov clause); this refresh ran fast set only |
 
 ## 1. Research proposals per workstream
 
@@ -110,7 +115,10 @@ Score-changing behaviour on the branch and the record that allows it:
 | Revision policy `latest` (`popindex/storage.py`, `update.py`) | **none** before this task (`update.py` docstring said "still unanswered") | **FIXED** — `decisions/w5-update.md` Q1 (delegated; matches v1 behaviour, so no score moves) |
 | W8 audit choices (R1+R2, informational, committed Wikidata attributes, top-100/1000) | **none** before this task | **FIXED** — `decisions/w8-bias.md` (delegated; no score input) |
 
-Gaps (named for follow-up; status refreshed 2026-11-14 by `b-summary`):
+Gaps (named for follow-up; status refreshed 2026-11-14 by `d-final-gaps-refresh`, after
+`b-g6-lag` / `b-g5-raw` / `d-g3g4-records` / `b-r210-operator` / `r-w3-escalate` /
+`b-w3-escalate` / `b-g8-rerun` / `rt-g9-attacks` / `b-summary` merges; `b-g7-tag` did **not**
+merge):
 - **G-1 FIXED (2026-11-14, merge `f06dbf9` / `b-g1-pool`):** N = 500, sample 500 (region × field,
   equal allocation), K = 100 locked in [`decisions/w1-pool.md`](../../decisions/w1-pool.md)
   (delegated); committed pool versions in `data/v2/universe/pool/`; `popindex/index.py` Step 2
@@ -124,18 +132,23 @@ Gaps (named for follow-up; status refreshed 2026-11-14 by `b-summary`):
   active scored source that covers the day has delivered (or closed `missing`);
   `popindex/update.py::_publishable_headline_day`. See `logbook/b-g6-lag.md` and
   [`decisions/w5-update.md`](../../decisions/w5-update.md) Q4 (a).
-- **G-3 OPEN (escalation settled 2026-11-14, merge `0ceb3b8`):** policy P still not applied to
-  GDELT/Bluesky/HN/CC-News/Mastodon (snapshots lack mention text); plan
-  `research/v2/W3-context-matching.md`. Recall floor / escalation: P's relative recall on
-  shared-name rows is still **0.50 < 0.7** (disclosed); [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md)
-  keeps P. Follow-up: apply P with mention text; sealed-split re-test of recall_index.
+- **G-3 STILL OPEN (escalation SETTLED 2026-11-14, merge `0ceb3b8` / `b-w3-escalate`):** policy P
+  still not applied to GDELT/Bluesky/HN/CC-News/Mastodon (snapshots lack mention text); plan
+  only in [`research/v2/W3-context-matching.md`](W3-context-matching.md). Recall floor /
+  escalation: P's relative recall on shared-name rows is still **0.50 < 0.7** (disclosed);
+  [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md) keeps P (merge `1a90e60`
+  research + `0ceb3b8` build). Follow-up: apply P with mention text; sealed-split re-test of
+  recall_index.
 - **G-4 FIXED (2026-11-14, merge `db33cb3` / `d-g3g4-records`):** W6 Q1–Q8 recorded in
   [`decisions/W6-location.md`](../../decisions/W6-location.md); admission files
   `decisions/admission/{mastodon,ccnews}.md` exist. **Still open for owner:** kind+operator
   sign-off on those two platforms (records do not invent it).
-- **G-7 OPEN:** `popindex/types_v2.py` and `tests/acceptance_v2/` exist and match owner-approved
-  W6 §3; `git tag` on this branch still lists only `contract-v1`, `v1`. Follow-up: create
-  annotated tag `contract-v2` once write access to the shared git dir allows it.
+- **G-7 STILL OPEN:** `popindex/types_v2.py` and `tests/acceptance_v2/` exist and match
+  owner-approved W6 §3 (`uv run pytest tests/acceptance_v2` → 15 passed); `git tag` on this
+  branch still lists only `contract-v1`, `v1`. Task `b-g7-tag` was claimed merged but branches
+  `cortex/popularity-index-v2/t/b-g7-tag-{1,2}` have no unique commits past `8adc51b`, and this
+  worker cannot write shared `refs/tags` (Operation not permitted). Follow-up: create annotated
+  tag `contract-v2` from a tag-capable environment over the frozen surface.
 - **Admission records for `mastodon` and `ccnews`:** created under G-4; owner sign-off still
   pending (listed in SUMMARY owner-pending).
 
@@ -170,10 +183,11 @@ under `decisions/v2-done.md` (not blockers). Thresholds untouched.
 | W6 geo spoofing | R2-9, G4–G9 (l.883–1071) | `test_geo_spoof_r2.py`, `test_geo_pump.py` | G7, G8r open |
 
 All ROADMAP W9/W10 items have an entry and a test; rt-report-v10 checked that every named test
-exists. **G-9 PARTIAL (2026-11-14):** R2-10 suffix-feed hole **FIXED** (merge `1d84343` /
-`b-r210-operator` — admission keys on operator, not plugin name; C7–C9 weight 0). Built-universe
-discovery spam, stolen handles, and R2-6 **measured** (merge `62724b6` / `rt-g9-attacks`; tests +
-REPORT). **Still open:** pool contamination (wiki-top/snapshot spam in tops); prospective
+exists. **G-9 PARTIAL (re-confirmed 2026-11-14 by `d-final-gaps-refresh`):** R2-10 suffix-feed
+hole **FIXED** (merge `1d84343` / `b-r210-operator` — admission keys on exact registry name +
+operator; C7–C9 weight 0; `logbook/b-r210-operator.md`). Built-universe discovery spam, stolen
+handles, and R2-6 **measured** (merge `62724b6` / `rt-g9-attacks`; tests + `redteam/REPORT.md`).
+**STILL OPEN residuals:** pool contamination (wiki-top/snapshot spam in tops); prospective
 handle-keyed social takeover; geo G7 / G8r; R2-8 (a)/(c) residuals; L4 backfill content pump.
 See `logbook/rt-g9-attacks.md`.
 
@@ -233,16 +247,19 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 
 ## Follow-up list (by priority)
 
-1. **G-7 OPEN** — tag `contract-v2` over `popindex/types_v2.py` + `tests/acceptance_v2/`.
-2. **G-3 OPEN** — policy-P context matching for non-Wikipedia sources; sealed-split re-test of
-   recall_index (escalation to L declined 2026-11-14).
-3. **G-9 residual** — pool contamination defence; handle→stable-ID if handle-keyed counts ship;
-   geo G7 / G8r.
+1. **G-7 STILL OPEN** — create annotated tag `contract-v2` over `popindex/types_v2.py` +
+   `tests/acceptance_v2/` (surface ready; `b-g7-tag` never landed; needs tag-capable git write).
+2. **G-3 STILL OPEN** — policy-P context matching for non-Wikipedia sources; sealed-split
+   re-test of recall_index (escalation to L declined 2026-11-14; plan in
+   `research/v2/W3-context-matching.md`).
+3. **G-9 residual (PARTIAL)** — pool contamination defence; handle→stable-ID if handle-keyed
+   counts ship; geo G7 / G8r; R2-8 (a)/(c); L4 content pump. R2-10 C7–C9 closed.
 4. **Owner-pending** — B2 keys; send B4 emails; B5; install daily scheduler; mastodon/ccnews
    admission sign-off; merge v2.
-5. **G-1 FIXED** (`f06dbf9`). **G-5 FIXED** (`91b3005`). **G-6 FIXED** (`ba236db`).
-   **G-8 FIXED** (`8adc51b`). **G-2 / G-10 SETTLED** (`222e874`). **G-4 FIXED** (`db33cb3`;
-   sign-off still owner-pending).
+5. **Closed this cycle (evidence only):** **G-1 FIXED** (`f06dbf9`). **G-5 FIXED** (`91b3005`).
+   **G-6 FIXED** (`ba236db`). **G-8 FIXED** (`8adc51b`). **G-2 / G-10 SETTLED** (`222e874`).
+   **G-4 FIXED** (`db33cb3`; sign-off still owner-pending). **G-9 R2-10 FIXED** (`1d84343`);
+   G-9 attacks measured (`62724b6`).
 
 ## Test run
 
@@ -256,3 +273,7 @@ Original audit (2026-11-09): `uv run pytest tests -q -p no:cacheprovider` →
 kendall_tau 0.823 below pre-pool BOUND). Deselected clause is G-10. Offline
 `python -m popindex validate`: yougov_spearman **0.598**, event_recall **0.878**,
 n_people 169, n_events 41. Full paste: `logbook/b-summary.md`.
+
+**Refresh (`d-final-gaps-refresh`, 2026-11-14):** docs-only; no `.py` / lock changes. Fast set
+`uv run pytest -m 'not slow' -q` result in `logbook/d-final-gaps-refresh.md`.
+`git tag` still lacks `contract-v2` (G-7 STILL OPEN).
