@@ -261,11 +261,20 @@ whose pinned parameters `parameters_sha256` are unchanged).
   rule and their scores are unchanged by W3. Applying P there needs new pulls that keep document text
   (or context-term queries) for those 13 names, and for GDELT a re-read of the GKG files with whole-name
   matching inside `PERSONS` (the decision allows the GDELT fix only as part of P). That is later work.
-* **Recall floor 0.7 (Q2).** P's relative recall on people with shared names must be at least 0.7 on a
-  sealed test split; below it, an entity-linking model (L) may be researched and evaluated, not used for
-  scores without a new owner approval. On the current unsealed sample it is 0.50 [0.41, 0.59] (n=104,
-  `research/v2/results/w3-resolver-eval.md`), so this escalation is open. The floor is not used by
-  any scoring code.
+* **Recall floor 0.7 (Q2); escalation declined.** P's relative recall on people with shared names must
+  be at least 0.7 on a sealed test split; below it, an entity-linking model (L) may be researched and
+  evaluated, not used for scores without a new owner approval. **Disclosed finding:** on the current
+  unsealed sample, relative recall (every QID-labelled mention, including other people who share the
+  name) is **0.50** [0.41, 0.59] (52/104), below the 0.7 floor
+  (`research/v2/results/w3-resolver-eval.md`). Delegated decision
+  [`decisions/w3-escalation.md`](decisions/w3-escalation.md) (owner standing rule 2026-11-09): **do not
+  escalate to L; policy P stays.** Reasons recorded there: of the 104 QID-labelled ambiguous mentions,
+  39 are other people who share the name (no index matcher should credit them), so that denominator
+  caps any option at 65/104 = 0.625; on the 65 real mentions of index people, P's recall is **0.80**
+  [0.687, 0.879] (`recall_index`); an L-style proxy lowered that figure to 0.615, so L does not fix
+  the floor. Re-test on a sealed split still owed; if `recall_index` there is below 0.70, the question
+  reopens. The floor is not used by any scoring code. Evidence:
+  `research/v2/results/w3-escalation-eval.md`.
 * **Labelling (Q4).** Unchanged: protocol B (`decisions/w3-labelling.md`).
 
 ## Validation
