@@ -30,3 +30,12 @@ for name in ("pumpD+holdB", "last3"):
     for lo in (20, 40, 60, 80, 105, 130, 160):
         rs = [res[(k, name)] for k in range(lo, len(r))]
         print(name, "start idx >=", lo, "best rank0", min(rs), "n<20", sum(x < 20 for x in rs), "n<10", sum(x < 10 for x in rs))
+# rt-restore-month-end: the three-day top-20 floor's population rule (decisions/month-end-floor.md).
+band = t._bottom_quartile()
+rs = [res[(r.index(p), "last3")] for p in band]
+print("three-day bottom-quartile band:", len(band), "people from mc idx", r.index(band[0]),
+      "best rank0", min(rs), "n<20", sum(x < 20 for x in rs))
+who = band[0]
+c = t._case_p(who, t._last(3), t.SOURCES)
+print("three-day floor target (hardest of bottom quartile)", who, "mc idx", r.index(who),
+      "gain", round(t._gain(c, 0), 4), "rank0", t._rank_of(c[2], who, 0))
