@@ -352,7 +352,9 @@ exact regression tests in `tests/redteam/`. Compiled by task rt-report-v10 (2026
   per populated kind, split per declared operator, exact copies merged, active kinds pinned
   (Bpin), every new platform human-reviewed at admission. It settles the Sybil and split items.
   Related: [decisions/w4-single-operator-kind.md](../decisions/w4-single-operator-kind.md)
-  (delegated, lone-operator half share), [decisions/w4-redteam-repins.md](../decisions/w4-redteam-repins.md)
+  (delegated, lone-operator half share), [decisions/w4-redteam-repins.md](../decisions/w4-redteam-repins.md),
+  [decisions/exact-name-admission.md](../decisions/exact-name-admission.md) (delegated, G-9:
+  admission keys on the exact registry name; unreviewed suffixes get weight 0)
   (delegated, re-pins under W4), [decisions/w4-yougov.md](../decisions/w4-yougov.md) (owner, W4 ships).
 * [decisions/w1-universe.md](../decisions/w1-universe.md) (owner): entry rule D, fixed reference pool C.
 * [decisions/w3-names.md](../decisions/w3-names.md) (owner): matching policy P, redirect views yes.
@@ -363,7 +365,7 @@ exact regression tests in `tests/redteam/`. Compiled by task rt-report-v10 (2026
 | Entry | Attack | Status now | Decision |
 |---|---|---|---|
 | R2-1 | Sybil swarm (v1 untested) | fixed by W4; residual in R2-10 | w4-weights.md |
-| R2-2 | Noisy split under the floor (v1 untested) | fixed by W4; residual in R2-10 | w4-weights.md |
+| R2-2 | Noisy split under the floor (v1 untested) | fixed by W4; C7-C9 residual closed by exact-name admission | w4-weights.md; exact-name-admission.md |
 | R2-3 | Month-end pump (v1 untested) | fixed (option B); withholding residual open | redteam-fixes.md item 3 |
 | R2-4 | Late data and backfill | storage fixed; duplicates fixed; partial days visible; residual open | redteam-fixes.md item 4 |
 | R2-5 | Weight gaming (prototypes) | defended by the chosen scheme; live residuals in R2-10 | w4-weights.md |
@@ -476,12 +478,18 @@ and are now closed as measured in R2-10, each with a named residual.
 * **Status: fixed by W4 (re-attack R2-10, S2); harness corrected after G-9.** The pieces share one
   operator slot, 0.25 exactly (was a Wikipedia share of 0.725 / 0.917 at k = 5 / 10). **Residual
   C7-C9 (suffix-named pieces): fixed in G-9** (`e53bcd5` / `b-r210-operator`): admission keys on
-  the exact registry name, so unreviewed `wikipedia_0..k-1` get weight 0 (the old harness without
-  `R.admitted` acted like deleting Wikipedia: τ ≈ 0.823, max gain 59). The live attack model
-  admits pieces under the same declared operator.
+  the exact registry name
+  ([decisions/exact-name-admission.md](../decisions/exact-name-admission.md)), so unreviewed
+  `wikipedia_0..k-1` get weight 0 (the old harness without `R.admitted` acted like deleting
+  Wikipedia: τ ≈ 0.823, max gain 59). The live attack model admits pieces under the same declared
+  operator ([decisions/w4-weights.md](../decisions/w4-weights.md) Q4 a).
 * **Re-measured after G-9 (2026-11-14, `fix-slow-redteam-regressions`).** Same seeds, `full_load`
-  window, pieces admitted under the parent operator ([decisions/w4-weights.md](../decisions/w4-weights.md)
-  Q4 a). Old → new pins in `tests/redteam/test_r2_split_under_floor.py`:
+  window, pieces admitted under the parent operator. Method change that justifies the new attack
+  model: [decisions/exact-name-admission.md](../decisions/exact-name-admission.md) (exact-name
+  admission; suffix names no longer inherit). Per-operator share 0.25 on today's data:
+  [decisions/w4-weights.md](../decisions/w4-weights.md) Q4 a +
+  [decisions/w4-single-operator-kind.md](../decisions/w4-single-operator-kind.md). Old → new pins
+  in `tests/redteam/test_r2_split_under_floor.py`:
 
   | cell | old (v1 share / τ / max gain) | new (W4 share / τ / max gain) |
   |---|---|---|
@@ -493,7 +501,15 @@ and are now closed as measured in R2-10, each with a named residual.
   | wikipedia-10-0.15 | 0.416 / 0.934 / 28 | **0.25 / 0.995 / 5** |
   | target Q152316 best | #81 / #51 (k=5 / 10) | **#153 / #153** |
 
-  Bounds tightened (defence stronger), never loosened. Unadmitted suffix pieces assert share 0.
+  Parametrized BOUND cells tightened (defence stronger). Unadmitted suffix pieces assert share 0.
+
+  **Negative / control cells (old → new), same decisions:**
+
+  | cell | old | new | why the number moved |
+  |---|---|---|---|
+  | `test_sparse_platform_cannot_be_split_this_way` share | ≤ **0.129** (v1 HN baseline ~0.124; after-split stayed 0.126–0.129) | ≤ **0.25** | Live W4 baseline share for `hackernews` is **exactly 0.250000** (Q4 a + lone-operator half share → every operator 1/4 today). The pin is that baseline, not a looser cap; the attack still cannot raise share above it. Also strengthened: move R² ≥ 0.98, Kendall τ ≥ 0.994, max rank gain ≤ 1. |
+  | `test_control_one_noisy_piece_gains_no_votes` | share ≤ Wikipedia v1 baseline (~0.295) + slack; k=1 piece needed no admission | share ≤ live W4 baseline **0.25** + slack; k=1 piece admitted under the same operator | Baseline moved with W4 weights; admission required by exact-name-admission.md. |
+
 * **Guarded by (live).** `tests/redteam/*r2_split_under_floor.py` (admitted same-operator model)
   and `tests/redteam/*r2_retest.py`: `test_noisy_split_keeps_one_operator_slot`.
 
