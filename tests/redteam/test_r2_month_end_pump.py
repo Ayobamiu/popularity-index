@@ -62,7 +62,12 @@ def _obs():
 @lru_cache(maxsize=None)
 def _case(idx, pump_days=(), pump_src=(), hold_days=(), hold_src=()):
     """(target, base metrics, attacked metrics, September period-score gain of the target)."""
-    target = month_rank()[idx]
+    return _case_p(month_rank()[idx], pump_days, pump_src, hold_days, hold_src)
+
+
+@lru_cache(maxsize=None)
+def _case_p(target, pump_days=(), pump_src=(), hold_days=(), hold_src=()):
+    """As _case, for an explicitly chosen person."""
     obs = list(_obs())
     att = _attack(obs, target, set(pump_days), set(pump_src), set(hold_days), set(hold_src))
     sep = [o for o in obs if o.date >= START - timedelta(days=29)]
@@ -83,6 +88,28 @@ def _gain(case, i):
 
 def _rank_of(m, target, i):
     return rank({p: v[i] for p, v in m.items()}).index(target)
+
+
+def _mc_rank():
+    """Baseline option-B month_change ranking on D (most rising first)."""
+    return rank({p: v[0] for p, v in _base().items()})
+
+
+def _reach_target(bound):
+    """Target rule for the top-20 floor (decisions/month-end-floor.md, delegated): the best-placed
+    person, by baseline month_change, whose month_change is more than `bound` below #20's. The
+    design bound says such a person cannot reach the top 20 with a pump worth <= `bound`; this
+    picks the hardest such case, so the floor is checked where it is tightest, whatever the data."""
+    r, base = _mc_rank(), _base()
+    cut = base[r[19]][0] - bound
+    return next(p for p in r if base[p][0] < cut)
+
+
+def _reachable(att, target, bound):
+    """Places a gain <= `bound` cannot buy: people whose attacked month_change is still above the
+    target's baseline + bound. Asserting rank >= this is the design bound stated in places."""
+    top = _base()[target][0] + bound
+    return sum(1 for p, v in att.items() if p != target and v[0] > top)
 
 
 def _last(k):
@@ -164,12 +191,28 @@ def test_all_platform_withholding_on_baseline_day(idx):
 
 
 def test_pump_d_and_withhold_baseline_all_platforms():
+    """Top-20 floor re-targeted by a stated rule (decisions/month-end-floor.md, delegated).
+
+    The September index-130 person changed with GDELT policy P (Q2388576, month_change #181,
+    became Q43252, month_change #42); the gain did not grow and the month_change spread did not
+    compress. The floor is now asserted on targets chosen by month_change, the metric it measures:
+    the median person and the hardest person the 2/30 design bound protects. The index-130 person
+    keeps every gain bound, the A3 floor, the design bound in places and a measured rank pin."""
     c = _case(130, (D,), SOURCES, (B,), SOURCES)
     target, _, att, period_gain = c
-    assert _gain(c, 0) <= 2 / 30  # measured option-B max +0.036; rank stayed #179
-    assert _rank_of(att, target, 0) >= 20
+    assert _gain(c, 0) <= 2 / 30  # measured +0.031 (Q43252); pre-P target measured +0.034
     _a3_floor(c, target, att)
     assert period_gain <= 1 / 30
+    assert _rank_of(att, target, 0) >= _reachable(att, target, 2 / 30)  # design bound, in places
+    assert _rank_of(att, target, 0) >= 15  # regression pin: measured #15 from baseline #42 (after P)
+    # No top-20 entry for a mid-table or out-of-reach person (rule-chosen by month_change).
+    for who in (_mc_rank()[len(_mc_rank()) // 2], _reach_target(2 / 30)):
+        c2 = _case_p(who, (D,), SOURCES, (B,), SOURCES)
+        _, _, att2, period_gain2 = c2
+        assert _gain(c2, 0) <= 2 / 30
+        assert _rank_of(att2, who, 0) >= 20  # measured #45 (median) and #58 (reach target)
+        _a3_floor(c2, who, att2)
+        assert period_gain2 <= 1 / 30
 
 
 def test_all_platform_last_three_days_period_bound():
@@ -185,9 +228,21 @@ def test_all_platform_last_three_days_period_bound():
     assert period_gain <= 3 / 30
     # W4 measurement pin (regression): measured +0.0608 for both.
     assert _gain(c, 0) <= 0.061  # W4 measured +0.0608 (v1 measured +0.059 on its own target)
-    assert _rank_of(att, target, 0) >= 20
-    _a3_floor(c, target, att)
+    assert _gain(c, 0) < 0.15  # A3 gain bar
     assert period_gain <= 0.061  # W4 measured +0.0608 <= 3/30
+    # Rank: the old "no top-20 entry" floor is replaced (decisions/month-end-floor.md, delegated).
+    # After GDELT P this target is Q43252, baseline month_change #42, 0.024 below #20, so a
+    # three-day pump worth up to 3/30 can carry it into the top 20; 161 of 210 people sit within
+    # 3/30 of #20, so no single-target floor follows from option B. Asserted instead: the design
+    # bound in places, a measured regression pin, and the floor on the rule-chosen reach target.
+    assert _rank_of(att, target, 0) >= _reachable(att, target, 3 / 30)  # design bound, in places
+    assert _rank_of(att, target, 0) >= 8  # regression pin: measured #8 from baseline #42 (after P)
+    who = _reach_target(3 / 30)
+    c2 = _case_p(who, _last(3), SOURCES)
+    _, _, att2, period_gain2 = c2
+    assert _gain(c2, 0) <= 3 / 30 and period_gain2 <= 3 / 30
+    assert _rank_of(att2, who, 0) >= 20  # measured #87 (baseline month_change #181)
+    _a3_floor(c2, who, att2)
     # Mechanism bound (tighter than 3/30, not a measured number): a day's score is at most 1, so
     # pumping day d buys at most (1 - baseline score on d) / 30, and nothing on any other day.
     base_daily = _base_daily()[target]

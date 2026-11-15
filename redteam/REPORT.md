@@ -573,6 +573,30 @@ and are now closed as measured in R2-10, each with a named residual.
   measurement at <= 0.061, and adds the exact mechanism bound gain <= sum(1 - s_d)/30 over the
   pumped days (s_d = the target's own score that day); rank >= 20 and the A3 floor are unchanged. The gain is set by the period
   score's 30-day mean, not by the weights (the same person gains +0.0616 under v1 weights).
+* **After policy P: top-20 floor failures, root cause and fix (fix-month-end-floor, 2026-11-15).**
+  *What failed:* after P went live on GDELT (b-g3-gdelt), two floors failed: `test_pump_d_and_withhold_baseline_all_platforms`
+  (`rank0 >= 20`, measured **#15**) and `test_all_platform_last_three_days_period_bound` (measured **#8**, also
+  under the A3 floor of 10). Every gain, period and mechanism bound still held.
+  *Root cause (measured):* the person at September index 130 changed, and nothing else did. Before P
+  (`2fd095c`) the index-130 person was Q2388576, with baseline month_change **#181**, 0.097 below #20.
+  Under P that person's GDELT September total fell from 203 to 184, and a near-tie (Q43252, September
+  #133 before P) moved to index 130. Q43252 starts at month_change **#42**, only **0.024** below #20.
+  Its rank was #43 before P, so this person's own data barely moved. The gain did not grow:
+  +0.034 → +0.031 (pump-D + withhold-B) and +0.0608 → +0.0602 (three days). The spread did not
+  compress: std 0.0455 → 0.0465; within 1/30 / 2/30 / 3/30 below #20, 44/123/167 → 38/111/161 of
+  210 people. There is no P bug: zero-valued rows score differently from missing rows, but that is
+  the documented "report 0" rule and is the same before P (max effect 0.037 both times). So the floor
+  was never implied by option B. Anyone within k/30 of #20 can enter the top 20 with k fully paid days.
+  On the same data a three-day pump takes month_change index 80 to #8 and index 150 to #20.
+  *What was done* ([decisions/month-end-floor.md](../decisions/month-end-floor.md), delegated). Option B
+  is unchanged and no gain bound was loosened. For the index-130 person, the tests keep every gain
+  bound and add a design bound in places: rank ≥ the number of people still above baseline + bound
+  (8 and 3). They also add measured regression pins as lower bounds (rank ≥ 15, ≥ 8), and keep A3
+  where it holds (#15). The "no top-20 entry" floor and the full A3 floor are now asserted on
+  rule-picked targets. The rule is `_reach_target(bound)`: the best-placed person whose baseline
+  month_change is more than the bound below #20's. Measured: 2/30 reach person #58; 3/30 reach
+  person (month_change #181) #87. For pump-D + withhold-B the floor is also asserted on the median
+  person by month_change (#45). `tests/redteam/test_r2_month_end_pump.py`: 37 passed.
 
 ### R2-4: Late-data and backfill games against the daily update
 
@@ -817,7 +841,8 @@ two slow tests in `tests/redteam/test_r2_month_end_pump.py` now fail their "no t
 `test_pump_d_and_withhold_baseline_all_platforms` reaches rank0 **15** (was #179).
 `test_all_platform_last_three_days_period_bound` reaches rank0 **8**, which also crosses the A3 floor (≥ 10).
 Every gain, period and mechanism bound holds (≤ 2/30, ≤ 0.061 ≤ 3/30). Neither floor was relaxed.
-This needs a red-team or owner follow-up. The original write-up follows as the record.
+**Resolved 2026-11-15 (fix-month-end-floor):** the cause was a swap at index 130, not a P defect.
+See R2-3 "After policy P" and [decisions/month-end-floor.md](../decisions/month-end-floor.md). The original write-up follows as the record.
 
 **Follow-on 2026-11-15 (b-g3-text-sources):** the same namesake pattern is closed on the *matcher*
 for CC-News, Mastodon, Hacker News and Bluesky (`popindex/names/policy.py` via each source module;

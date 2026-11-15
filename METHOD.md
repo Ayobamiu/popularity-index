@@ -177,9 +177,13 @@ a platform, not just multiplication.
   on 2026-11-14 ("yes 1a confirmed", [decisions/w4-yougov.md](decisions/w4-yougov.md)); the frozen
   test is not edited and the shortfall is accepted for release. P was not tuned toward it
   (`logbook/b-g3-gdelt.md`). A three-day all-platform month-end pump gains +0.0608 for the live
-  index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md));
-  after GDELT P that person starts higher on month_change, so two slow top-20 floors fail as
-  disclosed (not weakened).
+  index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md)).
+  After GDELT P, index 130 is a different person (month_change #42 rather than #181; the gain and
+  the month_change spread are unchanged). Option B lets anyone within k/30 of #20 enter the top 20
+  with k paid days, and 161 of 210 people sit within 3/30. The top-20 floor is therefore asserted
+  on the hardest person outside that reach, chosen by rule, plus the design bound in places and
+  measured rank pins (#15, #8) for the index-130 person
+  ([decisions/month-end-floor.md](decisions/month-end-floor.md), delegated; all tests pass).
 
 * **W7/W8 checks under the live method (G-8, measured 2026-11-14).** Re-ran the pre-registered
   W7 checks and the W8 bias audit with W4 weights + W3 Wikipedia redirect views + W1 reference-pool
