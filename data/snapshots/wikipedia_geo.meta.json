@@ -1,0 +1,7 @@
+{
+  "source_url_template": "https://analytics.wikimedia.org/published/datasets/country_project_page/{YYYY-MM-DD}.tsv",
+  "readme": "https://analytics.wikimedia.org/published/datasets/country_project_page/00_README.html",
+  "retrieved": "2026-11-07",
+  "window": "2026-09-15..2026-09-17",
+  "notes": "Differentially-private per-country pageviews. Each snapshot row is person_id (Wikidata QID = item_id), date, location (ISO 3166-1 alpha-2 = country_code), value = sum of gbc across projects for that QID×country×day. Streamed from the public TSV release; only universe QIDs from data/reference/people.csv kept. Licence: Wikimedia Analytics dumps are CC0 (dumps.wikimedia.org). 16 not-published countries absent by upstream policy."
+}

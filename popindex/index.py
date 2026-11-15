@@ -5,6 +5,8 @@ Pipeline (each step is explained, with the attack it defeats, in METHOD.md "## D
 1. Cell totals: sum raw values per (source, day, person). Non-finite or negative values are dropped.
 2. Cell percentiles: inside each (source, day) cell, rank people by value (ties share the
    average rank) and map rank r of n to r / (n + 1). Only the order inside a cell is used.
+   W1 (decisions/w1-pool.md): an admitted source's cell holding reference-pool members ranks
+   everyone against the pool only, so a person outside the pool moves nobody else.
 3. Source weights (per day): w = agreement * vote share. Agreement = Spearman correlation (floored
    at 0) of the source with the other sources (its own copies excluded) over the people it shares
    with them, so sock puppets full of fake or inverted people get ~0. Vote share = GLS weights
@@ -36,6 +38,14 @@ _LAMBDA = 0.05
 _COMOVE_FLOOR = 0.1
 # Trailing window (days) over which co-movement between sources is measured.
 _MEMORY = 30
+# Weighting rule. "w4" (live) = popindex/w4weights.py, owner decision decisions/w4-weights.md: equal
+# share per populated pinned kind, split per operator, exact copies merged, people over actions, no
+# agreement factor. YouGov 0.598 < 0.6 under it was accepted by the owner ("1 a", decisions/w4-yougov.md).
+# Days with no registry-admitted source (synthetic test worlds) keep the v1 agreement/GLS rule.
+WEIGHTING = "w4"
+# W1 comparability C: admitted sources rank against the fixed reference pool in force on the day
+# (decisions/w1-universe.md, decisions/w1-pool.md; helpers in popindex/universe/pool.py).
+REFERENCE_POOL = True
 
 
 def _cell_totals(observations: Iterable[Observation]) -> dict[date, dict[str, dict[str, float]]]:
@@ -199,35 +209,77 @@ def _comovement(cells: dict) -> dict[date, dict[tuple[str, str], float]]:
     return out
 
 
-def _day_scores(by_source: dict[str, dict[str, float]], prior: dict | None = None) -> dict[str, float]:
+def _day_scores(
+    by_source: dict[str, dict[str, float]],
+    prior: dict | None = None,
+    decl: dict | None = None,
+    ref: frozenset[str] | None = None,
+) -> dict[str, float]:
     """person -> daily score for one day, from source -> person -> raw total.
 
     Each source ranks the people it reports (r / (n + 1)); a person it does not report scores 0 there,
-    so deleting yourself from a weak platform can never raise your score. Daily score = weighted mean
-    over every source of the day, with the weights of _source_weights."""
+    so deleting yourself from a weak platform can never raise your score. With a reference pool
+    ``ref``, an admitted source's cell holding a pool member ranks against the pool. Daily score =
+    weighted mean over every source of the day, with the weights of _source_weights."""
     people = sorted({p for vals in by_source.values() for p in vals})
     pos = {p: i for i, p in enumerate(people)}
     q: dict[str, list[float]] = {}
     rep: dict[str, set[int]] = {}
     for s in sorted(by_source):
         if by_source[s]:
-            pct = _cell_percentiles(by_source[s])
+            vals = by_source[s]
+            if ref and decl and decl.get(s) and any(p in ref for p in vals):
+                from popindex.universe.pool import pool_percentiles
+
+                pct = pool_percentiles(vals, ref)
+            else:
+                pct = _cell_percentiles(vals)
             q[s] = [pct.get(p, 0.0) for p in people]
             rep[s] = {pos[p] for p in pct}
     if not q:
         return {}
-    w = _source_weights(q, rep, prior)
+    if decl and any(decl.get(s) for s in q):
+        from popindex.w4weights import _kind_weights, collapse_operator_percentiles
+
+        # One rank signal per operator (trimmed mean, n // 3 cut per end); live one-source operators unchanged.
+        q = collapse_operator_percentiles(q, decl)
+        w = _kind_weights(q, decl)
+        if sum(w.values()) <= _EPS:
+            return {}
+    else:
+        w = _source_weights(q, rep, prior)
     tot = sum(w.values())
     return {p: sum(w[s] * q[s][i] for s in q) / tot for i, p in enumerate(people)}
 
 
 def daily_scores(observations: Iterable[Observation]) -> dict[str, dict[date, float]]:
-    """person_id -> {date: daily score in (0, 1)} for every day the person appears on at least one source."""
+    """person_id -> {date: daily score in (0, 1)} for every day the person appears on at least one source.
+
+    Before scoring, production sources (live plugins or kind-registry rows) must
+    pass the W4 kind gate: registered and pinned-active. Synthetic harness
+    source names are unchanged. Weight formulas below are untouched.
+    """
+    # Materialize once so the kind gate and scoring see the same observations.
+    obs_list = list(observations)
+    from popindex.kinds import refuse_unscorable_sources
+
+    refuse_unscorable_sources({o.source for o in obs_list})
+    decl = None
+    if WEIGHTING == "w4":
+        from popindex.w4weights import declarations
+
+        decl = declarations({o.source for o in obs_list})
     out: dict[str, dict[date, float]] = defaultdict(dict)
-    cells = _cell_totals(observations)
-    prior = _comovement(cells)
+    cells = _cell_totals(obs_list)
+    prior = _comovement({d: by for d, by in cells.items() if not decl or not any(decl.get(s) for s in by)})
+    pools: dict = {}
+    if REFERENCE_POOL and decl and any(decl.values()):
+        from popindex.universe.pool import scoring_versions, version_for_day
+
+        pools = scoring_versions()
     for day, by_source in sorted(cells.items()):
-        for person, score in _day_scores(by_source, prior.get(day)).items():
+        ref = version_for_day(pools, day) if pools else None
+        for person, score in _day_scores(by_source, prior.get(day), decl, ref).items():
             out[person][day] = score
     return dict(out)
 
@@ -245,6 +297,35 @@ def period_score(observations: Iterable[Observation], start: date, end: date) ->
     daily = daily_scores(window)
     inside = {p: [v for d, v in days.items() if start <= d <= end] for p, days in daily.items()}
     return {p: sum(v) / n_days for p, v in inside.items() if v}
+
+
+# Length of each window in option-B month_change (decisions/redteam-fixes.md).
+MONTH_DAYS = 30
+
+
+def month_change_windows(end: date) -> tuple[date, date, date, date]:
+    """(recent_start, recent_end, prev_start, prev_end) for option-B ``month_change``.
+
+    recent = [end − 29 … end], previous = [end − 59 … end − 30].
+    """
+    recent_end = end
+    recent_start = end - timedelta(days=MONTH_DAYS - 1)
+    prev_end = end - timedelta(days=MONTH_DAYS)
+    prev_start = prev_end - timedelta(days=MONTH_DAYS - 1)
+    return recent_start, recent_end, prev_start, prev_end
+
+
+def month_changes(observations: Iterable[Observation], end: date) -> dict[str, float]:
+    """person_id -> ``period_score(D−29…D) − period_score(D−59…D−30)`` (option B).
+
+    Shared by the CLI rank path, the daily updater's ``latest.json``, and research
+    queries. Absent people in either window count as 0 on that side.
+    """
+    recent_start, recent_end, prev_start, prev_end = month_change_windows(end)
+    obs = list(observations)
+    recent = period_score(obs, recent_start, recent_end)
+    previous = period_score(obs, prev_start, prev_end)
+    return {p: recent.get(p, 0.0) - previous.get(p, 0.0) for p in set(recent) | set(previous)}
 
 
 def rank(scores: dict[str, float]) -> list[str]:

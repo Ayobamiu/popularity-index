@@ -1,6 +1,16 @@
 {
   "source_url_template": "https://data.gdeltproject.org/gkg/{YYYYMMDD}.gkg.csv.zip",
-  "retrieved": "2026-11-06",
+  "retrieved": "2026-11-15",
   "window": "2025-01-01..2026-10-31",
-  "notes": "Daily article counts from GDELT 1.0 GKG daily files (one row per article). Day value = sum of NUMARTS over rows whose PERSONS field contains the folded full name from data/reference/people.csv (lowercase, diacritics stripped, substring match), uniform rule for all people with no per-person tuning. Zero rows are explicit; days GDELT lacks (HTTP 404) have no rows. Route rationale: the GDELT DOC 2.0 API (mode=timelinevolraw, quoted-name queries) is the preferred recipe but 429-throttled to ~1 success/hour from our network as of 2026-11-06, so the snapshot uses GDELT's bulk files measuring the same corpus family and quantity; see --route doc and logbook/2026-11-05-build-source-gdelt.md."
+  "notes": "Daily article counts from GDELT 1.0 GKG daily files (one row per article). Day value = sum of NUMARTS over rows counted for the person under owner-approved W3 policy P (decisions/w3-names.md, decisions/w3-context-gdelt.md): an alias from data/v2/aliases.csv.gz equals a whole entry of the folded PERSONS list (no substring match); unique aliases count directly, ambiguous aliases only when exactly one candidate's fixed context term is in the row's PERSONS + ORGANIZATIONS; each row counts once per person. Uniform rule for all people with no per-person tuning. Zero rows are explicit; days GDELT lacks (HTTP 404) have no rows. Route rationale: the GDELT DOC 2.0 API (mode=timelinevolraw, quoted-name queries) is the preferred recipe but 429-throttled to ~1 success/hour from our network as of 2026-11-06, so the snapshot uses GDELT's bulk files measuring the same corpus family and quantity; see --route doc and logbook/2026-11-05-build-source-gdelt.md.",
+  "matcher": {
+    "matcher": "P-whole-entry-v1",
+    "policy": "P",
+    "parameters_sha256": "08f55cd3a0a03ad2fc90eb2cdf3697a7423215e6dcf4bf64ac67c011cf495f37",
+    "aliases_sha256": "ef8736cd1929a0bc2e571af2f7efcb5b6a8fcf1d531937e1d08cc1349f0489ca",
+    "context_fields": [
+      "PERSONS",
+      "ORGANIZATIONS"
+    ]
+  }
 }

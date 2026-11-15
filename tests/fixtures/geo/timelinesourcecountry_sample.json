@@ -1,0 +1,31 @@
+{
+  "_provenance": {
+    "kind": "synthetic_parser_shape",
+    "note": "NOT a recorded GDELT DOC response. The DOC timelinesourcecountry API returned HTTP 429 from this network on 2026-11-07/08 (same throttle that forced v1 gdelt onto the GKG bulk route). Real GDELT source-country values used in tests live in data/snapshots/gdelt_geo.csv.gz and tests/fixtures/geo/gkg_sourcecountry_2026-09-15_sample.csv (GKG 1.0 + domain→FIPS geographic lookup). This file only exercises parse_timelinesourcecountry_json against the documented timeline[{series,data[{date,value}]}] shape from https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/ .",
+    "attempted_url_example": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22Taylor+Swift%22&mode=timelinesourcecountry&timespan=2d&format=json",
+    "attempted_retrieved": "2026-11-08"
+  },
+  "timeline": [
+    {
+      "series": "Spain",
+      "data": [
+        {"date": "20260915T000000Z", "value": 0.11},
+        {"date": "20260916T000000Z", "value": 0.12}
+      ]
+    },
+    {
+      "series": "France",
+      "data": [
+        {"date": "20260915T000000Z", "value": 0.21},
+        {"date": "20260916T000000Z", "value": 0.19}
+      ]
+    },
+    {
+      "series": "United States",
+      "data": [
+        {"date": "20260915T000000Z", "value": 0.31},
+        {"date": "20260916T000000Z", "value": 0.29}
+      ]
+    }
+  ]
+}

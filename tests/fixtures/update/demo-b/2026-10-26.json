@@ -1,0 +1,10 @@
+{
+  "retrieved": "2026-11-07T12:30:00Z",
+  "status": 200,
+  "url": "https://data.test/demo-b/2026-10-26.json",
+  "values": {
+    "Q1": 72,
+    "Q2": 90,
+    "Q3": 108
+  }
+}

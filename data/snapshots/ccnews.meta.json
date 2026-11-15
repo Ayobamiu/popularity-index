@@ -1,0 +1,22 @@
+{
+  "source_url_template": "https://data.commoncrawl.org/crawl-data/CC-NEWS/{YYYY}/{MM}/warc.paths.gz",
+  "retrieved": "2026-11-07",
+  "window": "2026-11-05..2026-11-05",
+  "terms_url": "https://commoncrawl.org/terms-of-use",
+  "files": [
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261104233717-00103.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105024846-00104.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105055115-00105.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105080158-00106.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105095532-00107.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105112842-00108.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105130308-00109.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105143219-00110.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105160039-00111.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105173728-00112.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105191657-00113.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105211757-00114.warc.gz",
+    "crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105233614-00115.warc.gz"
+  ],
+  "notes": "Distinct article URLs per person per UTC day (by WARC-Date) among HTTP-200 HTML responses in Common Crawl News whose page contains the person's full name as a whole phrase (people.csv name, NFC, lower-cased; uniform rule). Only counts and URL hashes stored, never article text. Per-file summaries: data/raw/ccnews/. People: 210."
+}

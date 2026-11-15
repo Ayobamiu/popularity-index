@@ -1,0 +1,245 @@
+{
+  "delta_histogram": {
+    "0": 6092,
+    "1-5": 39485,
+    "6-20": 61506,
+    ">20": 33197
+  },
+  "events_file": "data/reference/events.csv",
+  "events_rows": 41,
+  "events_sha256": "132a14f892b5535c118f14c99ee1b59a3add4af4dffbb6f20ba096b201ce6afc",
+  "explained_jumps": 115,
+  "jitter_median": 10.0,
+  "jump_rate": 0.23582834331337324,
+  "mean_abs_delta": 14.290960935272313,
+  "n_days": 669,
+  "n_jumps": 33197,
+  "n_observations": 558180,
+  "n_people": 210,
+  "n_person_days": 140280,
+  "n_unexplained_jumps": 33082,
+  "passed": false,
+  "s1_passed": false,
+  "s2_passed": false,
+  "sources": [
+    "bluesky",
+    "ccnews",
+    "gdelt",
+    "hackernews",
+    "mastodon",
+    "naver",
+    "wikipedia",
+    "yandex"
+  ],
+  "thresholds": {
+    "event_radius_days": 7,
+    "jitter": 5,
+    "jump_rate": 0.02,
+    "jump_size": 20
+  },
+  "top_unexplained_people": [
+    [
+      "Q7426870",
+      392
+    ],
+    [
+      "Q34253",
+      360
+    ],
+    [
+      "Q834621",
+      328
+    ],
+    [
+      "Q3503829",
+      326
+    ],
+    [
+      "Q50825725",
+      319
+    ],
+    [
+      "Q305177",
+      311
+    ],
+    [
+      "Q265852",
+      310
+    ],
+    [
+      "Q20150",
+      292
+    ],
+    [
+      "Q483382",
+      288
+    ],
+    [
+      "Q15031",
+      285
+    ],
+    [
+      "Q24451685",
+      285
+    ],
+    [
+      "Q57618112",
+      279
+    ],
+    [
+      "Q80",
+      276
+    ],
+    [
+      "Q209518",
+      274
+    ],
+    [
+      "Q9488",
+      274
+    ]
+  ],
+  "unexplained_sample": [
+    {
+      "date": "2025-11-11",
+      "delta": 176,
+      "person_id": "Q717038",
+      "rank": 16,
+      "rank_prev": 192
+    },
+    {
+      "date": "2026-04-26",
+      "delta": 174,
+      "person_id": "Q9124",
+      "rank": 5,
+      "rank_prev": 179
+    },
+    {
+      "date": "2025-02-04",
+      "delta": 166,
+      "person_id": "Q106275",
+      "rank": 31,
+      "rank_prev": 197
+    },
+    {
+      "date": "2025-09-02",
+      "delta": 166,
+      "person_id": "Q106508",
+      "rank": 21,
+      "rank_prev": 187
+    },
+    {
+      "date": "2025-01-21",
+      "delta": 163,
+      "person_id": "Q717038",
+      "rank": 17,
+      "rank_prev": 180
+    },
+    {
+      "date": "2025-10-22",
+      "delta": 159,
+      "person_id": "Q483382",
+      "rank": 28,
+      "rank_prev": 187
+    },
+    {
+      "date": "2025-04-14",
+      "delta": 158,
+      "person_id": "Q5878",
+      "rank": 7,
+      "rank_prev": 165
+    },
+    {
+      "date": "2025-08-06",
+      "delta": 155,
+      "person_id": "Q80",
+      "rank": 39,
+      "rank_prev": 194
+    },
+    {
+      "date": "2025-11-25",
+      "delta": 152,
+      "person_id": "Q194419",
+      "rank": 11,
+      "rank_prev": 163
+    },
+    {
+      "date": "2026-01-13",
+      "delta": 151,
+      "person_id": "Q122003",
+      "rank": 15,
+      "rank_prev": 166
+    },
+    {
+      "date": "2025-03-25",
+      "delta": 147,
+      "person_id": "Q132345",
+      "rank": 6,
+      "rank_prev": 153
+    },
+    {
+      "date": "2026-07-14",
+      "delta": 145,
+      "person_id": "Q717038",
+      "rank": 33,
+      "rank_prev": 178
+    },
+    {
+      "date": "2026-10-11",
+      "delta": 143,
+      "person_id": "Q9124",
+      "rank": 30,
+      "rank_prev": 173
+    },
+    {
+      "date": "2025-05-16",
+      "delta": 138,
+      "person_id": "Q44306",
+      "rank": 9,
+      "rank_prev": 147
+    },
+    {
+      "date": "2026-05-04",
+      "delta": 135,
+      "person_id": "Q63349606",
+      "rank": 35,
+      "rank_prev": 170
+    },
+    {
+      "date": "2025-12-12",
+      "delta": 134,
+      "person_id": "Q194419",
+      "rank": 20,
+      "rank_prev": 154
+    },
+    {
+      "date": "2025-07-02",
+      "delta": 133,
+      "person_id": "Q7426870",
+      "rank": 53,
+      "rank_prev": 186
+    },
+    {
+      "date": "2026-01-28",
+      "delta": 133,
+      "person_id": "Q80",
+      "rank": 66,
+      "rank_prev": 199
+    },
+    {
+      "date": "2025-08-10",
+      "delta": 130,
+      "person_id": "Q483382",
+      "rank": 50,
+      "rank_prev": 180
+    },
+    {
+      "date": "2026-01-02",
+      "delta": 129,
+      "person_id": "Q7426870",
+      "rank": 56,
+      "rank_prev": 185
+    }
+  ],
+  "window": "2025-01-01..2026-10-31"
+}

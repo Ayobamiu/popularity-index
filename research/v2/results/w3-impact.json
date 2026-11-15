@@ -1,0 +1,294 @@
+{
+  "decision": "decisions/w3-names.md",
+  "changes_measured": [
+    "Q3 Wikipedia redirect pageviews (C2-unique redirects only)"
+  ],
+  "redirect_gain_pct": {
+    "median": 0.6504488422840985,
+    "p90": 2.5276927462379852,
+    "max": 31.218055534284307,
+    "total": 1.638953335589106,
+    "top10": [
+      [
+        "Q6109517",
+        "Leo XIV",
+        31.22
+      ],
+      [
+        "Q83739405",
+        "Addison Rae",
+        17.9
+      ],
+      [
+        "Q22338877",
+        "Jung Kook",
+        15.88
+      ],
+      [
+        "Q104064843",
+        "Bella Poarch",
+        13.39
+      ],
+      [
+        "Q26707663",
+        "Lisa",
+        10.42
+      ],
+      [
+        "Q17293",
+        "Tenzin Gyatso",
+        6.0
+      ],
+      [
+        "Q36153",
+        "Beyoncé",
+        4.97
+      ],
+      [
+        "Q152316",
+        "Prince Harry, Duke of Sussex",
+        4.83
+      ],
+      [
+        "Q16729001",
+        "Markiplier",
+        4.56
+      ],
+      [
+        "Q194419",
+        "Richard Branson",
+        4.31
+      ]
+    ]
+  },
+  "periods": {
+    "full window 2025-01-01..2026-10-31": {
+      "n_people": 210,
+      "spearman_scores": 0.9998976329233251,
+      "top10_before": [
+        "Q22686",
+        "Q317521",
+        "Q26876",
+        "Q7747",
+        "Q6279",
+        "Q76",
+        "Q43723",
+        "Q312556",
+        "Q26707663",
+        "Q6383803"
+      ],
+      "top10_after": [
+        "Q22686",
+        "Q317521",
+        "Q26876",
+        "Q7747",
+        "Q6279",
+        "Q76",
+        "Q26707663",
+        "Q43723",
+        "Q312556",
+        "Q6383803"
+      ],
+      "top10_identical": false,
+      "top50_overlap": 50,
+      "top50_changed": [
+        [
+          7,
+          8,
+          "Q43723",
+          "Benjamin Netanyahu"
+        ],
+        [
+          8,
+          9,
+          "Q312556",
+          "Jeff Bezos"
+        ],
+        [
+          9,
+          7,
+          "Q26707663",
+          "Lisa"
+        ],
+        [
+          26,
+          27,
+          "Q15935",
+          "Kanye West"
+        ],
+        [
+          27,
+          26,
+          "Q19837",
+          "Steve Jobs"
+        ],
+        [
+          43,
+          44,
+          "Q5771800",
+          "Claudia Sheinbaum"
+        ],
+        [
+          44,
+          43,
+          "Q450675",
+          "Pope Francis"
+        ]
+      ],
+      "entered_top50": [],
+      "max_abs_rank_move": 5,
+      "mean_abs_rank_move": 0.34285714285714286,
+      "people_moved": 48
+    },
+    "September 2026 (red-team reference month)": {
+      "n_people": 210,
+      "spearman_scores": 0.9999494643545529,
+      "top10_before": [
+        "Q22686",
+        "Q317521",
+        "Q7407093",
+        "Q180453",
+        "Q26876",
+        "Q7747",
+        "Q6279",
+        "Q26707663",
+        "Q43723",
+        "Q76"
+      ],
+      "top10_after": [
+        "Q22686",
+        "Q317521",
+        "Q7407093",
+        "Q180453",
+        "Q26876",
+        "Q7747",
+        "Q6279",
+        "Q26707663",
+        "Q43723",
+        "Q76"
+      ],
+      "top10_identical": true,
+      "top50_overlap": 50,
+      "top50_changed": [
+        [
+          29,
+          30,
+          "Q3626966",
+          "Harry Styles"
+        ],
+        [
+          30,
+          29,
+          "Q5284",
+          "Bill Gates"
+        ],
+        [
+          33,
+          34,
+          "Q10853588",
+          "Kamala Harris"
+        ],
+        [
+          34,
+          33,
+          "Q15935",
+          "Kanye West"
+        ]
+      ],
+      "entered_top50": [],
+      "max_abs_rank_move": 5,
+      "mean_abs_rank_move": 0.21904761904761905,
+      "people_moved": 37
+    },
+    "October 2026 (latest month)": {
+      "n_people": 210,
+      "spearman_scores": 0.9999727884986054,
+      "top10_before": [
+        "Q22686",
+        "Q317521",
+        "Q7747",
+        "Q76",
+        "Q43723",
+        "Q26876",
+        "Q26707663",
+        "Q7407093",
+        "Q6279",
+        "Q180453"
+      ],
+      "top10_after": [
+        "Q22686",
+        "Q317521",
+        "Q7747",
+        "Q76",
+        "Q43723",
+        "Q26876",
+        "Q26707663",
+        "Q7407093",
+        "Q6279",
+        "Q180453"
+      ],
+      "top10_identical": true,
+      "top50_overlap": 50,
+      "top50_changed": [
+        [
+          36,
+          37,
+          "Q1058",
+          "Narendra Modi"
+        ],
+        [
+          37,
+          36,
+          "Q5105",
+          "Céline Dion"
+        ],
+        [
+          38,
+          40,
+          "Q451791",
+          "Giorgia Meloni"
+        ],
+        [
+          39,
+          38,
+          "Q2263",
+          "Tom Hanks"
+        ],
+        [
+          40,
+          39,
+          "Q28967995",
+          "Erling Haaland"
+        ],
+        [
+          46,
+          47,
+          "Q47447",
+          "Ed Sheeran"
+        ],
+        [
+          47,
+          46,
+          "Q37181",
+          "Luiz Inácio Lula da Silva"
+        ],
+        [
+          48,
+          49,
+          "Q34424",
+          "Shakira"
+        ],
+        [
+          49,
+          48,
+          "Q873",
+          "Meryl Streep"
+        ]
+      ],
+      "entered_top50": [],
+      "max_abs_rank_move": 2,
+      "mean_abs_rank_move": 0.18095238095238095,
+      "people_moved": 36
+    }
+  }
+}

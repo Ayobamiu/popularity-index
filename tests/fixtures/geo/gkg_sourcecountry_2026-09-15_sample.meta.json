@@ -1,0 +1,9 @@
+{
+  "kind": "recorded_derived",
+  "day": "2026-09-15",
+  "source_url": "https://data.gdeltproject.org/gkg/20260915.gkg.csv.zip",
+  "domain_country_lookup": "https://blog.gdeltproject.org/wp-content/uploads/2021-news-outlets-by-countrycode-2015-2021.csv",
+  "domain_country_lookup_blog": "https://blog.gdeltproject.org/mapping-the-media-a-geographic-lookup-of-gdelts-sources-2015-2021/",
+  "retrieved": "2026-11-08",
+  "notes": "Top 200 (person_id, location, value) cells for 2026-09-15 from the committed gdelt_geo derivation: GKG 1.0 PERSONS match (same fold rule as scripts/refresh_gdelt.py) × SOURCES domain → top FIPS from the geographic lookup × FIPS→ISO. Values are real recorded aggregates, not typed for the test."
+}

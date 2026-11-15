@@ -1,0 +1,118 @@
+{
+ "0ae1b6044af70cfe": {
+  "file": "0ae1b6044af70cfe.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ },
+ "10a440096a2b921c": {
+  "file": "10a440096a2b921c.json",
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/ha.wikipedia/all-access/2026/11/04"
+ },
+ "14d6bf1f067cf082": {
+  "file": "14d6bf1f067cf082.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ },
+ "172dbec5b7641b5e": {
+  "file": "172dbec5b7641b5e.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "21dcc46304ec3c92": {
+  "file": "21dcc46304ec3c92.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ },
+ "269132f2bd6d66a4": {
+  "file": "269132f2bd6d66a4.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "355608f99559dfc0": {
+  "file": "355608f99559dfc0.json",
+  "url": "https://qlever.dev/api/wikidata"
+ },
+ "42447a3a12cbfad6": {
+  "file": "42447a3a12cbfad6.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "481ea7d23ba6061e": {
+  "file": "481ea7d23ba6061e.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ },
+ "4ba2e0ed0607c077": {
+  "file": "4ba2e0ed0607c077.zip",
+  "url": "https://data.gdeltproject.org/gdeltv2/20261106000000.gkg.csv.zip"
+ },
+ "59d7c17f33de445e": {
+  "file": "59d7c17f33de445e.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "5ce602a0bca57367": {
+  "status": 404,
+  "url": "https://data.gdeltproject.org/gdeltv2/20261106250000.gkg.csv.zip"
+ },
+ "63c3bbff85fe6d9f": {
+  "file": "63c3bbff85fe6d9f.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "6d34462df67ea1c6": {
+  "file": "6d34462df67ea1c6.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "83e99e7324714eb3": {
+  "file": "83e99e7324714eb3.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "92f6de4b58798083": {
+  "file": "92f6de4b58798083.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "95e7fbd8e0a76b44": {
+  "file": "95e7fbd8e0a76b44.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ },
+ "96eb504381e702fd": {
+  "file": "96eb504381e702fd.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "9babef92f2a8e6c4": {
+  "file": "9babef92f2a8e6c4.zip",
+  "url": "https://data.gdeltproject.org/gdeltv2/20261106020000.gkg.csv.zip"
+ },
+ "abed7bafa1baf8bd": {
+  "file": "abed7bafa1baf8bd.json",
+  "url": "https://qlever.dev/api/wikidata"
+ },
+ "b13bb01cb902e4eb": {
+  "file": "b13bb01cb902e4eb.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "c060f3da3fef3c1e": {
+  "file": "c060f3da3fef3c1e.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "c182bb068961359e": {
+  "file": "c182bb068961359e.json",
+  "url": "https://qlever.dev/api/wikidata"
+ },
+ "c2ae9953bd51b10b": {
+  "status": 404,
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/xx-missing.wikipedia/all-access/2026/11/04"
+ },
+ "c5b334ad381c20d0": {
+  "file": "c5b334ad381c20d0.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "cc1840b9c5c439f2": {
+  "file": "cc1840b9c5c439f2.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ },
+ "d7d4bd0ee207f6c9": {
+  "file": "d7d4bd0ee207f6c9.json",
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/yo.wikipedia/all-access/2026/11/04"
+ },
+ "e117e9415cd12d88": {
+  "file": "e117e9415cd12d88.json",
+  "url": "https://ha.wikipedia.org/w/api.php"
+ },
+ "ed17e729c0dafb19": {
+  "file": "ed17e729c0dafb19.json",
+  "url": "https://yo.wikipedia.org/w/api.php"
+ }
+}
