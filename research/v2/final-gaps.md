@@ -7,10 +7,10 @@
 This is an internal audit of repository files; it makes no external factual claims, so the
 evidence column cites files and commands on the branch rather than URLs.
 
-**Status refresh:** `d-g3-close` (2026-11-15) after merges `c4f3d69` (`b-g3-gdelt`) and
-`c37aedf` (`b-g3-text-sources`). Prior: `preflight-acceptance` (2026-11-14) on tip
-`5f800c0`. See also [`research/v2/SUMMARY.md`](SUMMARY.md). Open residuals below match
-SUMMARY: **G-9** only (plus owner-pending release items). **G-3 FIXED**. **G-7 FIXED**
+**Status refresh:** `preflight-final-4` (2026-11-15) on tip `7a3fe25` after
+`rt-restore-alias-split-v2`. Prior: `d-g3-close` / `preflight-final-2` (2026-11-15).
+See also [`research/v2/SUMMARY.md`](SUMMARY.md). Open residuals below match SUMMARY:
+**G-9** only (plus owner-pending release items). **G-3 FIXED**. **G-7 FIXED**
 (annotated tag `contract-v2` on commit `2811798`; owner 1a, task `h-v2-signoff`,
 2026-11-14). Mastodon/ccnews admission sign-off recorded same task (owner `"1a, 2a"`).
 
@@ -24,7 +24,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 |---|---|---|
 | **G-3** | **FIXED** | Policy P live on GDELT (merge `c4f3d69`, [`decisions/w3-context-gdelt.md`](../../decisions/w3-context-gdelt.md)) and on CC-News / Mastodon / HN / Bluesky (merge `c37aedf`, [`decisions/w3-context-sources.md`](../../decisions/w3-context-sources.md)). R2-8 a closed (`test_committed_gdelt_mononym_leak_closed`). Historical honesty: some committed ambiguous HN/Bluesky/CC-News days remain v1 (METHOD.md); `gdelt_geo` still v1 substring. |
 | **G-7** | **FIXED** (owner 1a) | Annotated git tag `contract-v2` exists on commit `2811798` (owner choice 1a via task `h-v2-signoff`, 2026-11-14). Surface: `popindex/types_v2.py` + `tests/acceptance_v2/`. |
-| **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (c), L4 backfill content pump; month-end-pump floors after GDELT P resolved by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md)); full suite re-run 2026-11-15: **695 passed, 1 deselected**. Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
+| **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (c), L4 backfill content pump; month-end-pump floors after GDELT P resolved by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md)); alias-hijack joint bound + split-under-floor caps restored (`rt-restore-alias-split-v2`); full suite re-run 2026-11-15 (`preflight-final-4`, tip `7a3fe25`): **697 passed, 1 deselected**. Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
 
 ## G-1 … G-10 status (2026-11-14, `preflight-acceptance`)
 
@@ -53,7 +53,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 | 6 | No test was weakened (vs `contract-v1` and git history) | PASS |
 | 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **SETTLED G-10** (owner confirmed 2026-11-14: YouGov shortfall accepted for release; frozen test unchanged) |
 | 8 | Logbook: one file per task | PASS (+ this task's file added) |
-| 9 | Full suite `uv run pytest tests -q` | **PASS** (`preflight-final-2` 2026-11-15): **695 passed, 1 deselected** (frozen YouGov); yougov_spearman **0.5917** |
+| 9 | Full suite `uv run pytest tests -q` | **PASS** (`preflight-final-4` 2026-11-15, tip `7a3fe25`): **697 passed, 1 deselected** (frozen YouGov); yougov_spearman **0.5917** |
 
 ## 1. Research proposals per workstream
 
@@ -315,3 +315,12 @@ Docs/status only in this task; acceptance paste in `logbook/d-g3-close.md`. Note
 GDELT P, offline yougov_spearman is **0.5917** (still owner-accepted under
 `decisions/w4-yougov.md`); two slow month-end-pump floors failed as disclosed in
 `logbook/b-g3-gdelt.md`; resolved 2026-11-15 by `fix-month-end-floor` ([`decisions/month-end-floor.md`](../../decisions/month-end-floor.md), delegated: target swap at index 130, not a P defect; pump-D keeps median-by-month_change rank ≥ 20 + bottom-half sweep; three-day restores rank ≥ 20 + A3 not-top-10 on the hardest person of the bottom quartile by month_change (#59), with the sweep asserting top-20 for that whole quartile (`rt-restore-month-end`); no bound loosened; `test_r2_month_end_pump.py` 40 passed).
+
+**Preflight (`preflight-final-4`, 2026-11-15, tip `7a3fe25` after `rt-restore-alias-split-v2`):**
+1. `git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py` → exit **0**.
+2. `uv run pytest tests -q --deselect tests/acceptance/test_real_world.py::test_agrees_with_surveys_and_catches_known_events` →
+   **697 passed, 1 deselected in 398.47 s** (exit **0**; no failures).
+3. Offline `popindex.validate.run(offline=True)` →
+   `n_people` **169**, `n_events` **41**, `event_recall` **0.878**,
+   `yougov_spearman` **0.591681257341868** (exit **0**; asserts passed).
+   Full paste: `logbook/preflight-final-4.md`.
