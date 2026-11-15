@@ -1,7 +1,9 @@
 # Decision: W7 event check — E6 shortfall and recall computed before the freeze
 
 **Date recorded:** 2026-11-08  
-**Task:** `h-w7-events` (recorded by `d-w7-events`)  
+**Confirmed against task record:** 2026-11-14 (escalation `human-mwa2to11`; checked against
+Cortex task `h-w7-events`, asked 2026-11-08)  
+**Task:** `h-w7-events` (asked); `d-w7-events` (first record); `d-owner-1114` (option text confirmed)  
 **Workstream:** W7 (stronger checks)  
 **Research / evidence:** `research/v2/W7-preregistration.md` (§0 no-looking rule, §1 E6, §2 M2),
 `research/v2/W7-E6-shortfall.md` and `logbook/2026-11-07-b-w7-events.md` on branch
@@ -22,41 +24,32 @@ The builder (`b-w7-events-v3`) merged the pre-registered event set into
    (`2117ed8`) measured M2 once on it: recall **0.92 (184/200)**, against the ≥0.80 bar. This
    matches attempt 1 to the last digit. The overall check was still reported as FAIL because of E6.
 
-Options in `research/v2/W7-E6-shortfall.md` (numbered 1–4 there):
-waive E6 for the truncated 2026-Q4 only; extend discovery to find ≥1 more October-2026 event;
-shorten the window to end 2026-09-30; or lower E6 to ≥9 for every quarter. The researcher
-recommended option 2 if a documented event exists, else option 1.
+## Options as offered in `h-w7-events` (2026-11-08)
+
+- **A.** Waive E6 for the one-month 2026-Q4 only. Accept the disclosed process slip. Publish recall 0.92 labelled 'not blind: computed in the same commit as the first freeze', with both points recorded in decisions/.
+- **B.** Authorize extra discovery (find ≥1 more October-2026 event so E6 holds without a waiver).
+- **C.** Shorten the window to end 2026-09-30.
+- **D.** Treat W7 event recall as FAIL.
 
 ## Owner answer (verbatim)
 
 > A
 
-## Context recorded with the answer (not owner words)
+Checked 2026-11-14 against Cortex task record `h-w7-events`: option A as asked is:
 
-- The answer was received as the single letter "A". The exact wording of the lettered options
-  in the `h-w7-events` human task was **not available** in this worktree (Cortex task state could
-  not be read). The only option list in the repo is the numbered list in
-  `research/v2/W7-E6-shortfall.md`, whose first option is the E6 waiver.
-- **Assumption (recorder's interpretation, unverified):** option A is the first option. It accepts the
-  frozen 200-row file as it stands, waives E6 for the truncated quarter 2026-Q4 only (9 < 10
-  because the window cuts that quarter to one month), and accepts the single attempt-3 M2
-  measurement (0.92) as the measurement of record, even though attempt 1 computed recall before a clean
-  freeze. The file is byte-identical, so nothing could have been tuned. Before building on
-  this, a later task should check this reading against the original `h-w7-events` task text. If
-  "A" meant something else, this file must be corrected and the lists below replaced.
-- Recall figures above are from the unmerged `b-w7-events-v3` attempt 3. This file does not
-  restate them as the owner's words.
+> Waive E6 for the one-month 2026-Q4 only. Accept the disclosed process slip. Publish recall 0.92 labelled 'not blind: computed in the same commit as the first freeze', with both points recorded in decisions/.
 
-## Allows (under the interpretation above)
+This settles `research/v2/final-gaps.md` **G-2**.
+
+## Allows
 
 - Treat E6 as satisfied by waiver for **2026-Q4 only**, with 9 events, because the window ends
   2026-10-31 and the quarter is truncated.
 - Keep `data/reference/events_v2.csv` exactly as frozen (sha256 `d13c32ca…495b`): 200 rows, with no
   rows added, dropped or edited.
 - Use the attempt-3 M2 result (overall recall 0.92, 184/200, from unchanged v1 `is_spike` and
-  `popindex/index.py`) as the one measurement of record. Report the W7 event check as
-  **PASS** on that figure, together with the E6 waiver and the disclosure that attempt 1
-  computed recall in the same commit as its freeze.
+  `popindex/index.py`) as the one measurement of record. Report it labelled **not blind: computed
+  in the same commit as the first freeze**, together with the E6 waiver.
 - Update `popindex/check_events.py` and its results (`research/v2/results/events.{json,md}`) so
   that the recorded 2026-Q4 waiver no longer blocks `passed`.
 
@@ -66,10 +59,11 @@ recommended option 2 if a documented event exists, else option 1.
   (preregistration §0.3: measured once).
 - Inventing, adding, dropping or swapping event rows to reach 10 in 2026-Q4, or re-balancing
   any other quarter.
-- Extending discovery beyond `events_v2/part1.csv` and `part2.csv` for this check (option 2).
-- Shortening the window `data/reference/WINDOW` (option 3).
+- Extending discovery beyond `events_v2/part1.csv` and `part2.csv` for this check (option B).
+- Shortening the window `data/reference/WINDOW` (option C).
+- Treating W7 event recall as FAIL (option D).
 - Lowering E6 to ≥9 for every quarter, or changing any other pre-registered threshold
-  (E3–E7, the 0.80 recall bar, or M1/M3–M5 bars) (option 4).
+  (E3–E7, the 0.80 recall bar, or M1/M3–M5 bars).
 - Waiving E6 for any quarter other than the truncated 2026-Q4.
 - Changing `data/reference/events.csv`, `tests/acceptance/`, or `popindex/types.py` (frozen v1
   contract).

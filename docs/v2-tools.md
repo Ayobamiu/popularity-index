@@ -360,7 +360,8 @@ The YouGov UK, Pantheon and stability results were each measured once on
 2026-11-07, before the W4 weights and W3 redirect views went live, and have
 not been re-measured since (the pre-registration measures each check once).
 Under W4 the frozen v1 YouGov US Spearman is 0.598, accepted by the owner
-below its 0.60 bar ([`decisions/w4-yougov.md`](../decisions/w4-yougov.md)).
+below its 0.60 bar and confirmed 2026-11-14
+([`decisions/w4-yougov.md`](../decisions/w4-yougov.md)).
 
 ### Expanded pre-registered event check (`popindex/check_events.py`)
 
@@ -376,17 +377,15 @@ uv run python -m popindex.check_events
 - **Current status** ([`research/v2/results/events.md`](../research/v2/results/events.md)):
   **PASS, by owner decision.** Recall **0.92** (184/200).
 - **Disclosed in [`decisions/w7-events.md`](../decisions/w7-events.md)** (owner
-  answer "A"):
+  answer "A", confirmed 2026-11-14 against `h-w7-events`):
   - E6 fails for the truncated quarter 2026-Q4 (9 events, bar 10). It is
     **waived for 2026-Q4 only**; the bar of 10 is unchanged and the report
     still lists the shortfall.
   - Recall was **not computed blind**: it was first seen in commit `8277829`
     (2026-11-07), in the same commit as the first freeze, contrary to the
-    pre-registration. The file is byte-identical across the three freezing
-    commits, and the owner accepted the single measurement of record.
-  - The recorder's reading that "A" means the waiver option is **unverified**
-    (the lettered option text was not available); see the decision file for how
-    to undo it if that reading is wrong.
+    pre-registration. Publish labelled "not blind: computed in the same commit
+    as the first freeze". The file is byte-identical across the three freezing
+    commits; the owner accepted the single measurement of record.
 - The command **does not re-run recall** (the decision forbids re-measuring);
   it re-renders `events.md` / `events.json` from the recorded measurement.
   `validate` still reports only the four v1 keys on the 41-row v1 file.
@@ -495,7 +494,8 @@ Trends (alpha) is not built: it has no public API schema. B4 platforms
 | **W1 entry rule D, comparability C, pool A (quarterly)** | Anyone with a Wikipedia article in any language can enter; a rule-D snapshot is mandatory, else the update fails loudly (no fallback to the seed list). The fixed reference pool and the miss audit are built every run; `index.py` Step 2 does not use the pool yet (N/K provisional). | [`decisions/w1-universe.md`](../decisions/w1-universe.md) |
 | **W4 kinds and weights (live)** | Each source declares a kind and operator at admission; each populated kind gets an equal share, split per operator, then per source; a lone-operator kind gets half a share. Adding sources never adds weight. | [`decisions/w4-weights.md`](../decisions/w4-weights.md), [`decisions/w4-single-operator-kind.md`](../decisions/w4-single-operator-kind.md) |
 | **W4/W11 Definition** | `METHOD.md`'s Definition is the owner-approved draft (a), verbatim. | [`decisions/w4-weights.md`](../decisions/w4-weights.md) |
-| **YouGov 0.598 under W4 accepted** | The frozen v1 YouGov check sits just below 0.60 under W4; the owner accepted it ("1 a"). | [`decisions/w4-yougov.md`](../decisions/w4-yougov.md) |
+| **YouGov 0.598 under W4 accepted** | The frozen v1 YouGov check sits just below 0.60 under W4; the owner accepted it ("1 a") and confirmed 2026-11-14 ("yes 1a confirmed"). | [`decisions/w4-yougov.md`](../decisions/w4-yougov.md) |
+| **v2 done definition** | v2 is done when everything is built and measured honestly; every failing pre-registered check is disclosed; a FAIL is a finding, not a blocker; never tune method to a benchmark. Owner accepted with "go". | [`decisions/v2-done.md`](../decisions/v2-done.md) |
 | **Red-team re-pins under W4** | v1-era red-team numbers re-pinned with W4 design bounds asserted in the same test; no threshold loosened. | [`decisions/w4-redteam-repins.md`](../decisions/w4-redteam-repins.md) |
 | **Month-end fix (option B)** | `month_change` = last 30 days' period score minus the 30 before, everywhere it is produced (CLI, `latest.json`, queries), so trends no longer depend on where a calendar month ends; a month-end pump moves `month_change` by at most the measured caps in `tests/redteam/test_r2_month_end_pump.py`. | [`decisions/redteam-fixes.md`](../decisions/redteam-fixes.md) |
 | **Late-data fix (option b)** | Duplicate rows: last value wins (counted as `n_duplicates`). People present yesterday but absent today get `missing` rows, retried for 30 days, never scored as 0. | [`decisions/redteam-fixes.md`](../decisions/redteam-fixes.md) |
