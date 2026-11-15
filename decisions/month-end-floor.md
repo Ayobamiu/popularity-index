@@ -1,5 +1,10 @@
 # Month-end pump: the top-20 floor after policy P
 
+> **Superseded in part (rt-restore-month-end, 2026-11-15):** the three-day choice below (a
+> `rank0 >= 8` pin as the only rank assertion) was rejected at final acceptance as a weakening.
+> The three-day top-20 and A3 not-top-10 floors are restored; see "Revision: three-day floors
+> restored" at the end. The pump-D + withhold part stands unchanged.
+
 **Delegated decision (owner standing rule 2026-11-09)**: task `fix-month-end-floor`, 2026-11-15
 (attempt 3; attempts 1–2 rejected). Logbook: `logbook/fix-month-end-floor.md`.
 Red-team entry: `redteam/REPORT.md` R2-3. Measurement script: `scripts/measure_month_end_floor.py`.
@@ -76,3 +81,50 @@ popindex/ are unchanged. Attempt 1's tautological "reachable places" check is no
 **In one plain sentence:** P swapped a near-top month_change person into index 130, so pump-D keeps
 its mid-table / bottom-half top-20 where the population still supports it, and the three-day path
 pins the live target's measured rank instead of parking the hard floor on a lucky median.
+
+## Revision: three-day floors restored (rt-restore-month-end, 2026-11-15)
+
+**Delegated decision (owner standing rule 2026-11-09)**: task `rt-restore-month-end`. Logbook:
+`logbook/rt-restore-month-end.md`. Measurement: `scripts/measure_month_end_floor.py` (last lines).
+
+**Question.** Which people must `test_all_platform_last_three_days_period_bound` hold to the
+original floors (`rank0 >= 20` and A3: gain < 0.15, not top 10), chosen by a rule that does not
+depend on which person happens to sit at a fixed index, without changing option B?
+
+**Measured (after P, HEAD; every person from month_change index 20 down attacked in turn with the
+three-day all-platform pump).** Largest gain anywhere +0.0836 (< 3/30). Whether a person enters the
+top 20 depends on whether their gain is larger than their gap to #20. Median (`_mid_table()`, Q317343,
+index 105, gap 0.0575): gain +0.0525, rank0 **#22**. Every person whose gap is larger than 3/30
+(index ≥ 181, 29 people): best rank0 **#46**, none in the top 20. The hardest person of that band (Q55400,
+index 181, gap 0.1002): gain +0.0505, rank0 **#87**. Bottom half: nobody in the top 10 (best #11);
+11 of 105 reach #11–#19, all of them within 3/30 of #20. Index 130 (Q43252, month_change #42): +0.0602, #8.
+
+**Can the defence be tightened inside option B?** No. Option B is fully specified
+(`period_score(D−29…D) − period_score(D−59…D−30)`, decisions/redteam-fixes.md item 3); its only
+guarantee for a k-day pump is gain ≤ Σ(1 − s_d)/30 ≤ k/30, already asserted. A per-day cap, a
+median of days or a shorter memory would change the method, so they are not open to a delegated
+decision (and are not needed to restore the floors).
+
+**Options.**
+1. *Median by month_change only.* Simple and the natural reading of "mid-table"; trade-off: the floor
+   holds by measurement (#22), not by the mechanism, and neighbours at index 95/108/115 reach #11.
+2. *Design-bound band only* (everyone whose baseline month_change is more than 3/30 below #20).
+   Holds by option B's own guarantee whatever the data; trade-off: covers only the lower part of the
+   table (29 of 210 today).
+3. *Both, plus the band in the bottom-half sweep (chosen).* The median carries the mid-table floor
+   as measured; the hardest person of the design-bound band carries it by mechanism; the sweep
+   asserts the top-20 floor for every bottom-half person in the band and A3 for all 105.
+4. *Pin index 130's measured rank (#8) as the only rank check.* Rejected: that is the weakening
+   final acceptance refused.
+
+**Choice: option 3.** `test_all_platform_last_three_days_period_bound` asserts, on `_mid_table()`
+and on `_beyond_three_day_reach()[0]`, every `_three_day_bounds` (3/30, W4 pin 0.061, mechanism
+headroom, A3 gain) plus `rank0 >= 20` and `_a3_floor`; and every `_three_day_bounds` on index 130.
+`test_all_platform_last_three_days_bottom_half_sweep` keeps 3/30 + A3 for all 105 and adds
+`rank0 >= 20` for each person in the band. Index 130's `rank0 >= 8` is kept only as a separate
+regression pin (`test_all_platform_last_three_days_index130_rank_regression`), not as a floor.
+Nothing was loosened; option B and `popindex/` are unchanged.
+
+**In one plain sentence:** option B lets three pumped days add at most 3/30, so anyone further than
+that below #20 can never be pumped into the top 20, and the test now checks that floor (and A3) on
+the median person and on the closest person of that group, instead of on whoever sits at index 130.

@@ -545,7 +545,10 @@ and are now closed as measured in R2-10, each with a named residual.
   `test_all_platform_day_d_pump`,
   `test_all_platform_withholding_on_baseline_day`,
   `test_pump_d_and_withhold_baseline_all_platforms`,
-  `test_all_platform_last_three_days_period_bound`.
+  `test_all_platform_last_three_days_period_bound`,
+  `test_all_platform_last_three_days_index130_rank_regression`,
+  `test_pump_d_and_withhold_baseline_bottom_half_sweep`,
+  `test_all_platform_last_three_days_bottom_half_sweep`.
 * **Proposed fix.** Replace the two-point trend with
   `period_score(D−29…D) − period_score(D−59…D−30)` (option B)
   ([research/v2/redteam-fixes/rt-month-end.md](../research/v2/redteam-fixes/rt-month-end.md)).
@@ -603,14 +606,22 @@ and are now closed as measured in R2-10, each with a named residual.
   gain ≤ 2/30, period ≤ 1/30, **rank0 ≥ 20**, A3. Measured #45. The index-130 person keeps every gain
   bound and A3 (measured #15; A3's not-top-10 still holds). Bottom-half sweep asserts no top-20 + A3
   for all 105 (best #31) — a population rule the sweep supports.
-  (2) **Three-day pump:** mid-table is **not** used to carry a top-20 floor. Neighbours under the same
-  attack reach #11 (mc #95/#115), so a single median at measured #22 with rank ≥ 20 would pass by
-  headroom luck while the bottom-half sweep cannot assert top-20. `test_all_platform_last_three_days_period_bound`
-  stays on the live index-130 person and follows the w4-redteam-repins precedent: design bound (≤ 3/30),
-  W4 pin (≤ 0.061), mechanism headroom, A3 gain (< 0.15), then a measured rank regression pin
-  **`rank0 >= 8`** (measured #8 from baseline month_change #42; never exact equality). A3's not-top-10
-  does not hold at #8 and is not asserted. Bottom-half sweep asserts 3/30 + A3 (no top-10) for all 105;
-  disclosed that 11 of 105 reach #11–#19 under option B. `tests/redteam/test_r2_month_end_pump.py`: 39 passed.
+  (2) **Three-day pump (restored by `rt-restore-month-end`, 2026-11-15).** Attempt 3 had replaced the
+  top-20 and A3 not-top-10 floors with a `rank0 >= 8` pin on index 130; final acceptance rejected that
+  as a weakening, and the floors are back. Every person from month_change index 20 down was attacked:
+  the largest gain is +0.0836 (< 3/30), and a person enters the top 20 only when their gain is larger
+  than their gap to #20. Option B cannot be tightened without changing its formula, so the floors are
+  placed by rules on the attacked metric. `test_all_platform_last_three_days_period_bound` asserts
+  every `_three_day_bounds` plus **`rank0 >= 20`** and **`_a3_floor`** on (a) the median by baseline
+  month_change (`_mid_table()`, Q317343: +0.0525 → **#22**) and (b) the hardest person in the
+  design-bound band, i.e. the highest-ranked person whose baseline month_change is more than 3/30
+  below #20 (`_beyond_three_day_reach()[0]`, Q55400, index 181: +0.0505 → **#87**). Option B caps
+  three days at 3/30, so nobody in that band can reach the top 20, whatever the data. It also asserts
+  every `_three_day_bounds` on the index-130 person. The bottom-half sweep keeps 3/30 + A3 for all
+  105 and adds `rank0 >= 20` for the 29 people in the band (best #46). Disclosed: 11 of 105 bottom-half
+  people within 3/30 of #20 (outside the band) reach #11–#19, and the median's neighbours at index 95/108/115 reach #11.
+  Index 130's measured #8 is kept only as a separate regression pin
+  (`test_all_platform_last_three_days_index130_rank_regression`). `tests/redteam/test_r2_month_end_pump.py`: 40 passed.
 
 ### R2-4: Late-data and backfill games against the daily update
 
