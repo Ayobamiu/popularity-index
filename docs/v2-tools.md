@@ -402,6 +402,12 @@ Owner decision [`decisions/w3-names.md`](../decisions/w3-names.md) ("Q1 P
 (precision-first), Q2 0.7, Q3 yes, Q4 yes"); labels per
 [`decisions/w3-labelling.md`](../decisions/w3-labelling.md) and
 [`decisions/w3-label-adjudication.md`](../decisions/w3-label-adjudication.md).
+Escalation to a model-based matcher (L) was declined in
+[`decisions/w3-escalation.md`](../decisions/w3-escalation.md) (delegated; P stays;
+evidence `research/v2/results/w3-escalation-eval.md`, re-run with
+`uv run python research/v2/w3_escalation/eval_escalation.py`); the plan for context
+matching on GDELT, Bluesky, HN, CC-News and Mastodon is
+`research/v2/W3-context-matching.md`.
 
 * **What changes scores today:** Wikipedia redirect views count for a person
   only when the redirect title names exactly one person (uniqueness rule C2;

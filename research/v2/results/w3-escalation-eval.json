@@ -1,0 +1,1861 @@
+{
+ "n_usable": 319,
+ "wikidata_retrieved": "2026-11-14",
+ "p_parameters_sha256": "08f55cd3a0a03ad2fc90eb2cdf3697a7423215e6dcf4bf64ac67c011cf495f37",
+ "results": {
+  "P": {
+   "overall": {
+    "precision": {
+     "p": 0.8227848101265823,
+     "k": 195,
+     "n": 237,
+     "low": 0.769136873815064,
+     "high": 0.866135810336497
+    },
+    "recall_all": {
+     "p": 0.7894736842105263,
+     "k": 195,
+     "n": 247,
+     "low": 0.7343951308517503,
+     "high": 0.8356860697292864
+    },
+    "recall_index": {
+     "p": 0.9375,
+     "k": 195,
+     "n": 208,
+     "low": 0.8960186741145255,
+     "high": 0.963114382338072
+    }
+   },
+   "stratum=ambiguous": {
+    "precision": {
+     "p": 0.5591397849462365,
+     "k": 52,
+     "n": 93,
+     "low": 0.45788156603863367,
+     "high": 0.6557061487062148
+    },
+    "recall_all": {
+     "p": 0.5,
+     "k": 52,
+     "n": 104,
+     "low": 0.40563189843430686,
+     "high": 0.5943681015656931
+    },
+    "recall_index": {
+     "p": 0.8,
+     "k": 52,
+     "n": 65,
+     "low": 0.6872986736183407,
+     "high": 0.8792204075879453
+    }
+   },
+   "stratum=unambiguous": {
+    "precision": {
+     "p": 0.9930555555555556,
+     "k": 143,
+     "n": 144,
+     "low": 0.9617152764243428,
+     "high": 0.9987730813929403
+    },
+    "recall_all": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    }
+   },
+   "ambiguous, source=gdelt": {
+    "precision": {
+     "p": 0.5833333333333334,
+     "k": 7,
+     "n": 12,
+     "low": 0.3195113125495498,
+     "high": 0.8067396863412435
+    },
+    "recall_all": {
+     "p": 0.3333333333333333,
+     "k": 7,
+     "n": 21,
+     "low": 0.17194752605083477,
+     "high": 0.5462654802574476
+    },
+    "recall_index": {
+     "p": 0.4117647058823529,
+     "k": 7,
+     "n": 17,
+     "low": 0.21611056790214814,
+     "high": 0.6399455735700021
+    }
+   },
+   "ambiguous, source=hackernews": {
+    "precision": {
+     "p": 0.5555555555555556,
+     "k": 20,
+     "n": 36,
+     "low": 0.39581061755697294,
+     "high": 0.7045873125991978
+    },
+    "recall_all": {
+     "p": 0.5714285714285714,
+     "k": 20,
+     "n": 35,
+     "low": 0.40857411143974914,
+     "high": 0.7201543182281931
+    },
+    "recall_index": {
+     "p": 0.8695652173913043,
+     "k": 20,
+     "n": 23,
+     "low": 0.6787251772990404,
+     "high": 0.9546234090636876
+    }
+   },
+   "ambiguous, source=wikipedia": {
+    "precision": {
+     "p": 0.5555555555555556,
+     "k": 25,
+     "n": 45,
+     "low": 0.41176134493521055,
+     "high": 0.6906106996500242
+    },
+    "recall_all": {
+     "p": 0.5208333333333334,
+     "k": 25,
+     "n": 48,
+     "low": 0.38329232303342803,
+     "high": 0.6552868382304838
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 25,
+     "n": 25,
+     "low": 0.8668077490609514,
+     "high": 0.9999999999999998
+    }
+   }
+  },
+  "P-C2": {
+   "overall": {
+    "precision": {
+     "p": 0.8883495145631068,
+     "k": 183,
+     "n": 206,
+     "low": 0.8380399189306096,
+     "high": 0.9244404836514045
+    },
+    "recall_all": {
+     "p": 0.7408906882591093,
+     "k": 183,
+     "n": 247,
+     "low": 0.6828553293055076,
+     "high": 0.7915479075416488
+    },
+    "recall_index": {
+     "p": 0.8798076923076923,
+     "k": 183,
+     "n": 208,
+     "low": 0.8285920953040405,
+     "high": 0.9172486899679946
+    }
+   },
+   "stratum=ambiguous": {
+    "precision": {
+     "p": 0.6451612903225806,
+     "k": 40,
+     "n": 62,
+     "low": 0.5208113075778424,
+     "high": 0.752572671489501
+    },
+    "recall_all": {
+     "p": 0.38461538461538464,
+     "k": 40,
+     "n": 104,
+     "low": 0.2968126300610473,
+     "high": 0.48063845171721087
+    },
+    "recall_index": {
+     "p": 0.6153846153846154,
+     "k": 40,
+     "n": 65,
+     "low": 0.49384202806013094,
+     "high": 0.7240499262499791
+    }
+   },
+   "stratum=unambiguous": {
+    "precision": {
+     "p": 0.9930555555555556,
+     "k": 143,
+     "n": 144,
+     "low": 0.9617152764243428,
+     "high": 0.9987730813929403
+    },
+    "recall_all": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    }
+   },
+   "ambiguous, source=gdelt": {
+    "precision": {
+     "p": 0.6,
+     "k": 3,
+     "n": 5,
+     "low": 0.23072428127601285,
+     "high": 0.8823792257673521
+    },
+    "recall_all": {
+     "p": 0.14285714285714285,
+     "k": 3,
+     "n": 21,
+     "low": 0.0498101249972527,
+     "high": 0.34636060280620945
+    },
+    "recall_index": {
+     "p": 0.17647058823529413,
+     "k": 3,
+     "n": 17,
+     "low": 0.06191126637620998,
+     "high": 0.4102945856883412
+    }
+   },
+   "ambiguous, source=hackernews": {
+    "precision": {
+     "p": 0.8235294117647058,
+     "k": 14,
+     "n": 17,
+     "low": 0.5897054143116587,
+     "high": 0.9380887336237901
+    },
+    "recall_all": {
+     "p": 0.4,
+     "k": 14,
+     "n": 35,
+     "low": 0.2555072885938059,
+     "high": 0.5642729098710749
+    },
+    "recall_index": {
+     "p": 0.6086956521739131,
+     "k": 14,
+     "n": 23,
+     "low": 0.4078552239138171,
+     "high": 0.7784237720752206
+    }
+   },
+   "ambiguous, source=wikipedia": {
+    "precision": {
+     "p": 0.575,
+     "k": 23,
+     "n": 40,
+     "low": 0.4219506854199107,
+     "high": 0.7149060744004961
+    },
+    "recall_all": {
+     "p": 0.4791666666666667,
+     "k": 23,
+     "n": 48,
+     "low": 0.34471316176951616,
+     "high": 0.616707676966572
+    },
+    "recall_index": {
+     "p": 0.92,
+     "k": 23,
+     "n": 25,
+     "low": 0.750338910496047,
+     "high": 0.9777795987151525
+    }
+   }
+  },
+  "M1": {
+   "overall": {
+    "precision": {
+     "p": 0.7596899224806202,
+     "k": 196,
+     "n": 258,
+     "low": 0.7039872755601755,
+     "high": 0.8077727818559481
+    },
+    "recall_all": {
+     "p": 0.7935222672064778,
+     "k": 196,
+     "n": 247,
+     "low": 0.7387343327365634,
+     "high": 0.8393200314889634
+    },
+    "recall_index": {
+     "p": 0.9423076923076923,
+     "k": 196,
+     "n": 208,
+     "low": 0.9018810695466409,
+     "high": 0.9666930095043368
+    }
+   },
+   "stratum=ambiguous": {
+    "precision": {
+     "p": 0.4649122807017544,
+     "k": 53,
+     "n": 114,
+     "low": 0.3759960632942286,
+     "high": 0.5561161145414797
+    },
+    "recall_all": {
+     "p": 0.5096153846153846,
+     "k": 53,
+     "n": 104,
+     "low": 0.41492159966774017,
+     "high": 0.6036241435174049
+    },
+    "recall_index": {
+     "p": 0.8153846153846154,
+     "k": 53,
+     "n": 65,
+     "low": 0.7044600616636224,
+     "high": 0.8911112801173449
+    }
+   },
+   "stratum=unambiguous": {
+    "precision": {
+     "p": 0.9930555555555556,
+     "k": 143,
+     "n": 144,
+     "low": 0.9617152764243428,
+     "high": 0.9987730813929403
+    },
+    "recall_all": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    }
+   },
+   "ambiguous, source=gdelt": {
+    "precision": {
+     "p": 0.5833333333333334,
+     "k": 7,
+     "n": 12,
+     "low": 0.3195113125495498,
+     "high": 0.8067396863412435
+    },
+    "recall_all": {
+     "p": 0.3333333333333333,
+     "k": 7,
+     "n": 21,
+     "low": 0.17194752605083477,
+     "high": 0.5462654802574476
+    },
+    "recall_index": {
+     "p": 0.4117647058823529,
+     "k": 7,
+     "n": 17,
+     "low": 0.21611056790214814,
+     "high": 0.6399455735700021
+    }
+   },
+   "ambiguous, source=hackernews": {
+    "precision": {
+     "p": 0.42,
+     "k": 21,
+     "n": 50,
+     "low": 0.2937500335471198,
+     "high": 0.5576655823142177
+    },
+    "recall_all": {
+     "p": 0.6,
+     "k": 21,
+     "n": 35,
+     "low": 0.435727090128925,
+     "high": 0.7444927114061941
+    },
+    "recall_index": {
+     "p": 0.9130434782608695,
+     "k": 21,
+     "n": 23,
+     "low": 0.7320401892425633,
+     "high": 0.9758199955157797
+    }
+   },
+   "ambiguous, source=wikipedia": {
+    "precision": {
+     "p": 0.4807692307692308,
+     "k": 25,
+     "n": 52,
+     "low": 0.35104114445455514,
+     "high": 0.6131431723194395
+    },
+    "recall_all": {
+     "p": 0.5208333333333334,
+     "k": 25,
+     "n": 48,
+     "low": 0.38329232303342803,
+     "high": 0.6552868382304838
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 25,
+     "n": 25,
+     "low": 0.8668077490609514,
+     "high": 0.9999999999999998
+    }
+   }
+  },
+  "M2": {
+   "overall": {
+    "precision": {
+     "p": 0.9047619047619048,
+     "k": 190,
+     "n": 210,
+     "low": 0.8574808356060176,
+     "high": 0.9375006471126579
+    },
+    "recall_all": {
+     "p": 0.7692307692307693,
+     "k": 190,
+     "n": 247,
+     "low": 0.7128055614560049,
+     "high": 0.8174098209025817
+    },
+    "recall_index": {
+     "p": 0.9134615384615384,
+     "k": 190,
+     "n": 208,
+     "low": 0.8673677222544249,
+     "high": 0.9445602212062716
+    }
+   },
+   "stratum=ambiguous": {
+    "precision": {
+     "p": 0.7121212121212122,
+     "k": 47,
+     "n": 66,
+     "low": 0.5936275059135345,
+     "high": 0.8072805002019329
+    },
+    "recall_all": {
+     "p": 0.4519230769230769,
+     "k": 47,
+     "n": 104,
+     "low": 0.35968918595107724,
+     "high": 0.5475820981231969
+    },
+    "recall_index": {
+     "p": 0.7230769230769231,
+     "k": 47,
+     "n": 65,
+     "low": 0.6041936164611803,
+     "high": 0.817064161871699
+    }
+   },
+   "stratum=unambiguous": {
+    "precision": {
+     "p": 0.9930555555555556,
+     "k": 143,
+     "n": 144,
+     "low": 0.9617152764243428,
+     "high": 0.9987730813929403
+    },
+    "recall_all": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    }
+   },
+   "ambiguous, source=gdelt": {
+    "precision": {
+     "p": 1.0,
+     "k": 5,
+     "n": 5,
+     "low": 0.5655175352168252,
+     "high": 1.0
+    },
+    "recall_all": {
+     "p": 0.23809523809523808,
+     "k": 5,
+     "n": 21,
+     "low": 0.10628013022636469,
+     "high": 0.4509117368295075
+    },
+    "recall_index": {
+     "p": 0.29411764705882354,
+     "k": 5,
+     "n": 17,
+     "low": 0.1327998961029523,
+     "high": 0.5313311006653985
+    }
+   },
+   "ambiguous, source=hackernews": {
+    "precision": {
+     "p": 0.6923076923076923,
+     "k": 18,
+     "n": 26,
+     "low": 0.5001174167780164,
+     "high": 0.8349868440453624
+    },
+    "recall_all": {
+     "p": 0.5142857142857142,
+     "k": 18,
+     "n": 35,
+     "low": 0.35568804595868575,
+     "high": 0.6700576399749026
+    },
+    "recall_index": {
+     "p": 0.782608695652174,
+     "k": 18,
+     "n": 23,
+     "low": 0.5809651698373599,
+     "high": 0.903360219734138
+    }
+   },
+   "ambiguous, source=wikipedia": {
+    "precision": {
+     "p": 0.6857142857142857,
+     "k": 24,
+     "n": 35,
+     "low": 0.5202023638793082,
+     "high": 0.8144915532573417
+    },
+    "recall_all": {
+     "p": 0.5,
+     "k": 24,
+     "n": 48,
+     "low": 0.36389330502679385,
+     "high": 0.6361066949732062
+    },
+    "recall_index": {
+     "p": 0.96,
+     "k": 24,
+     "n": 25,
+     "low": 0.8045593626380625,
+     "high": 0.9929037664980126
+    }
+   }
+  },
+  "L": {
+   "overall": {
+    "precision": {
+     "p": 0.9289340101522843,
+     "k": 183,
+     "n": 197,
+     "low": 0.88426101739497,
+     "high": 0.9571987140386614
+    },
+    "recall_all": {
+     "p": 0.7408906882591093,
+     "k": 183,
+     "n": 247,
+     "low": 0.6828553293055076,
+     "high": 0.7915479075416488
+    },
+    "recall_index": {
+     "p": 0.8798076923076923,
+     "k": 183,
+     "n": 208,
+     "low": 0.8285920953040405,
+     "high": 0.9172486899679946
+    }
+   },
+   "stratum=ambiguous": {
+    "precision": {
+     "p": 0.7547169811320755,
+     "k": 40,
+     "n": 53,
+     "low": 0.6243344231264808,
+     "high": 0.8506709789194319
+    },
+    "recall_all": {
+     "p": 0.38461538461538464,
+     "k": 40,
+     "n": 104,
+     "low": 0.2968126300610473,
+     "high": 0.48063845171721087
+    },
+    "recall_index": {
+     "p": 0.6153846153846154,
+     "k": 40,
+     "n": 65,
+     "low": 0.49384202806013094,
+     "high": 0.7240499262499791
+    }
+   },
+   "stratum=unambiguous": {
+    "precision": {
+     "p": 0.9930555555555556,
+     "k": 143,
+     "n": 144,
+     "low": 0.9617152764243428,
+     "high": 0.9987730813929403
+    },
+    "recall_all": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    },
+    "recall_index": {
+     "p": 1.0,
+     "k": 143,
+     "n": 143,
+     "low": 0.9738394125777184,
+     "high": 1.0
+    }
+   },
+   "ambiguous, source=gdelt": {
+    "precision": {
+     "p": 1.0,
+     "k": 5,
+     "n": 5,
+     "low": 0.5655175352168252,
+     "high": 1.0
+    },
+    "recall_all": {
+     "p": 0.23809523809523808,
+     "k": 5,
+     "n": 21,
+     "low": 0.10628013022636469,
+     "high": 0.4509117368295075
+    },
+    "recall_index": {
+     "p": 0.29411764705882354,
+     "k": 5,
+     "n": 17,
+     "low": 0.1327998961029523,
+     "high": 0.5313311006653985
+    }
+   },
+   "ambiguous, source=hackernews": {
+    "precision": {
+     "p": 0.7142857142857143,
+     "k": 15,
+     "n": 21,
+     "low": 0.5004361928391441,
+     "high": 0.8618613704787786
+    },
+    "recall_all": {
+     "p": 0.42857142857142855,
+     "k": 15,
+     "n": 35,
+     "low": 0.27984568177180685,
+     "high": 0.5914258885602507
+    },
+    "recall_index": {
+     "p": 0.6521739130434783,
+     "k": 15,
+     "n": 23,
+     "low": 0.44890335377263,
+     "high": 0.8118872406120228
+    }
+   },
+   "ambiguous, source=wikipedia": {
+    "precision": {
+     "p": 0.7407407407407407,
+     "k": 20,
+     "n": 27,
+     "low": 0.5532142868544693,
+     "high": 0.868296254380928
+    },
+    "recall_all": {
+     "p": 0.4166666666666667,
+     "k": 20,
+     "n": 48,
+     "low": 0.2884966777841157,
+     "high": 0.5571866771602373
+    },
+    "recall_index": {
+     "p": 0.8,
+     "k": 20,
+     "n": 25,
+     "low": 0.6086904963045967,
+     "high": 0.9113941531319742
+    }
+   }
+  }
+ },
+ "changes_vs_P": {
+  "P-C2": [
+   {
+    "id": "m0009",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0021",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q834621",
+    "P-C2": null
+   },
+   {
+    "id": "m0023",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0035",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "Q834621",
+    "P": "Q834621",
+    "P-C2": null
+   },
+   {
+    "id": "m0044",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "P-C2": null
+   },
+   {
+    "id": "m0061",
+    "alias": "Ninja",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "P-C2": null
+   },
+   {
+    "id": "m0069",
+    "alias": "Pelé",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q12897",
+    "P-C2": null
+   },
+   {
+    "id": "m0110",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q75834402",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0112",
+    "alias": "Pelé",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q12897",
+    "P-C2": null
+   },
+   {
+    "id": "m0119",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0128",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "P-C2": null
+   },
+   {
+    "id": "m0139",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0151",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q16142686",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0153",
+    "alias": "Zendaya",
+    "source": "hackernews",
+    "gold": "Q189489",
+    "P": "Q189489",
+    "P-C2": null
+   },
+   {
+    "id": "m0159",
+    "alias": "KSI",
+    "source": "wikipedia",
+    "gold": "Q16235544",
+    "P": "Q16235544",
+    "P-C2": null
+   },
+   {
+    "id": "m0163",
+    "alias": "Zendaya",
+    "source": "hackernews",
+    "gold": "Q189489",
+    "P": "Q189489",
+    "P-C2": null
+   },
+   {
+    "id": "m0172",
+    "alias": "KSI",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q16235544",
+    "P-C2": null
+   },
+   {
+    "id": "m0186",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "P-C2": null
+   },
+   {
+    "id": "m0190",
+    "alias": "KSI",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q16235544",
+    "P-C2": null
+   },
+   {
+    "id": "m0196",
+    "alias": "Adele",
+    "source": "wikipedia",
+    "gold": "Q2825427",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0210",
+    "alias": "Pelé",
+    "source": "wikipedia",
+    "gold": "Q12897",
+    "P": "Q12897",
+    "P-C2": null
+   },
+   {
+    "id": "m0216",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "P-C2": null
+   },
+   {
+    "id": "m0221",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "P-C2": null
+   },
+   {
+    "id": "m0240",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "P-C2": null
+   },
+   {
+    "id": "m0243",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0244",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0246",
+    "alias": "Ninja",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "P-C2": null
+   },
+   {
+    "id": "m0250",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "OTHER_PERSON",
+    "P": "Q23215",
+    "P-C2": null
+   },
+   {
+    "id": "m0281",
+    "alias": "Lorde",
+    "source": "hackernews",
+    "gold": "Q13476175",
+    "P": "Q13476175",
+    "P-C2": null
+   },
+   {
+    "id": "m0300",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q834621",
+    "P-C2": null
+   },
+   {
+    "id": "m0303",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "P-C2": null
+   }
+  ],
+  "M1": [
+   {
+    "id": "m0008",
+    "alias": "Tiger",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q10993"
+   },
+   {
+    "id": "m0031",
+    "alias": "Harry",
+    "source": "hackernews",
+    "gold": "Q152316",
+    "P": null,
+    "M1": "Q152316"
+   },
+   {
+    "id": "m0033",
+    "alias": "Speed",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q114834007"
+   },
+   {
+    "id": "m0048",
+    "alias": "Tiger",
+    "source": "wikipedia",
+    "gold": "Q16202406",
+    "P": null,
+    "M1": "Q10993"
+   },
+   {
+    "id": "m0071",
+    "alias": "Snoop",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q6096"
+   },
+   {
+    "id": "m0075",
+    "alias": "Barry",
+    "source": "hackernews",
+    "gold": "Q2885812",
+    "P": null,
+    "M1": "Q76"
+   },
+   {
+    "id": "m0086",
+    "alias": "Harry",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q152316"
+   },
+   {
+    "id": "m0088",
+    "alias": "Francis",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q450675"
+   },
+   {
+    "id": "m0101",
+    "alias": "JJ",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q16235544"
+   },
+   {
+    "id": "m0126",
+    "alias": "Barry",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q76"
+   },
+   {
+    "id": "m0132",
+    "alias": "Tiger",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q10993"
+   },
+   {
+    "id": "m0138",
+    "alias": "Barry",
+    "source": "hackernews",
+    "gold": "Q4864056",
+    "P": null,
+    "M1": "Q76"
+   },
+   {
+    "id": "m0141",
+    "alias": "Harry",
+    "source": "hackernews",
+    "gold": "OTHER_PERSON",
+    "P": null,
+    "M1": "Q152316"
+   },
+   {
+    "id": "m0184",
+    "alias": "King Charles",
+    "source": "hackernews",
+    "gold": "Q122553",
+    "P": null,
+    "M1": "Q43274"
+   },
+   {
+    "id": "m0193",
+    "alias": "Speed",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q114834007"
+   },
+   {
+    "id": "m0200",
+    "alias": "Speed",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q114834007"
+   },
+   {
+    "id": "m0209",
+    "alias": "Speed",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q114834007"
+   },
+   {
+    "id": "m0213",
+    "alias": "Drake",
+    "source": "wikipedia",
+    "gold": "Q124411869",
+    "P": null,
+    "M1": "Q33240"
+   },
+   {
+    "id": "m0252",
+    "alias": "JJ",
+    "source": "wikipedia",
+    "gold": "Q44833",
+    "P": null,
+    "M1": "Q16235544"
+   },
+   {
+    "id": "m0262",
+    "alias": "Speed",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q114834007"
+   },
+   {
+    "id": "m0269",
+    "alias": "Tiger",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q10993"
+   },
+   {
+    "id": "m0273",
+    "alias": "Tiger",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M1": "Q10993"
+   },
+   {
+    "id": "m0298",
+    "alias": "Mike",
+    "source": "hackernews",
+    "gold": "Q554077",
+    "P": "Q128121",
+    "M1": null
+   },
+   {
+    "id": "m0301",
+    "alias": "Mike",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q128121",
+    "M1": null
+   },
+   {
+    "id": "m0306",
+    "alias": "Harry",
+    "source": "wikipedia",
+    "gold": "Q215026",
+    "P": null,
+    "M1": "Q152316"
+   }
+  ],
+  "M2": [
+   {
+    "id": "m0009",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0015",
+    "alias": "Hamilton",
+    "source": "wikipedia",
+    "gold": "Q716346",
+    "P": "Q9673",
+    "M2": null
+   },
+   {
+    "id": "m0018",
+    "alias": "Lisa",
+    "source": "wikipedia",
+    "gold": "Q237324",
+    "P": "Q26707663",
+    "M2": null
+   },
+   {
+    "id": "m0021",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q834621",
+    "M2": null
+   },
+   {
+    "id": "m0031",
+    "alias": "Harry",
+    "source": "hackernews",
+    "gold": "Q152316",
+    "P": null,
+    "M2": "Q152316"
+   },
+   {
+    "id": "m0035",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "Q834621",
+    "P": "Q834621",
+    "M2": null
+   },
+   {
+    "id": "m0044",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "M2": null
+   },
+   {
+    "id": "m0048",
+    "alias": "Tiger",
+    "source": "wikipedia",
+    "gold": "Q16202406",
+    "P": null,
+    "M2": "Q10993"
+   },
+   {
+    "id": "m0049",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "OTHER_PERSON",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0056",
+    "alias": "Woods",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q10993",
+    "M2": null
+   },
+   {
+    "id": "m0061",
+    "alias": "Ninja",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "M2": null
+   },
+   {
+    "id": "m0083",
+    "alias": "KSI",
+    "source": "hackernews",
+    "gold": "Q16235544",
+    "P": "Q16235544",
+    "M2": null
+   },
+   {
+    "id": "m0084",
+    "alias": "Psy",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "M2": null
+   },
+   {
+    "id": "m0100",
+    "alias": "Barry",
+    "source": "wikipedia",
+    "gold": "Q809019",
+    "P": "Q76",
+    "M2": null
+   },
+   {
+    "id": "m0102",
+    "alias": "Snoop",
+    "source": "wikipedia",
+    "gold": "Q6096",
+    "P": "Q6096",
+    "M2": null
+   },
+   {
+    "id": "m0110",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q75834402",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0119",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0124",
+    "alias": "Bono",
+    "source": "wikipedia",
+    "gold": "Q979387",
+    "P": "Q834621",
+    "M2": null
+   },
+   {
+    "id": "m0127",
+    "alias": "Barry",
+    "source": "wikipedia",
+    "gold": "Q302762",
+    "P": "Q76",
+    "M2": null
+   },
+   {
+    "id": "m0148",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q2825427",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0151",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q16142686",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0184",
+    "alias": "King Charles",
+    "source": "hackernews",
+    "gold": "Q122553",
+    "P": null,
+    "M2": "Q43274"
+   },
+   {
+    "id": "m0186",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "M2": null
+   },
+   {
+    "id": "m0193",
+    "alias": "Speed",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "M2": "Q114834007"
+   },
+   {
+    "id": "m0216",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "M2": null
+   },
+   {
+    "id": "m0221",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "M2": null
+   },
+   {
+    "id": "m0240",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "M2": null
+   },
+   {
+    "id": "m0244",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0246",
+    "alias": "Ninja",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "M2": null
+   },
+   {
+    "id": "m0250",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "OTHER_PERSON",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0252",
+    "alias": "JJ",
+    "source": "wikipedia",
+    "gold": "Q44833",
+    "P": null,
+    "M2": "Q16235544"
+   },
+   {
+    "id": "m0254",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "M2": null
+   },
+   {
+    "id": "m0283",
+    "alias": "Woods",
+    "source": "wikipedia",
+    "gold": "Q193105",
+    "P": "Q10993",
+    "M2": null
+   },
+   {
+    "id": "m0291",
+    "alias": "Psy",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "M2": null
+   },
+   {
+    "id": "m0298",
+    "alias": "Mike",
+    "source": "hackernews",
+    "gold": "Q554077",
+    "P": "Q128121",
+    "M2": null
+   },
+   {
+    "id": "m0300",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q834621",
+    "M2": null
+   },
+   {
+    "id": "m0301",
+    "alias": "Mike",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q128121",
+    "M2": null
+   }
+  ],
+  "L": [
+   {
+    "id": "m0005",
+    "alias": "Avicii",
+    "source": "wikipedia",
+    "gold": "Q505476",
+    "P": "Q505476",
+    "L": null
+   },
+   {
+    "id": "m0009",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0015",
+    "alias": "Hamilton",
+    "source": "wikipedia",
+    "gold": "Q716346",
+    "P": "Q9673",
+    "L": null
+   },
+   {
+    "id": "m0018",
+    "alias": "Lisa",
+    "source": "wikipedia",
+    "gold": "Q237324",
+    "P": "Q26707663",
+    "L": null
+   },
+   {
+    "id": "m0021",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q834621",
+    "L": null
+   },
+   {
+    "id": "m0030",
+    "alias": "Neymar",
+    "source": "wikipedia",
+    "gold": "Q142794",
+    "P": "Q142794",
+    "L": null
+   },
+   {
+    "id": "m0031",
+    "alias": "Harry",
+    "source": "hackernews",
+    "gold": "Q152316",
+    "P": null,
+    "L": "Q152316"
+   },
+   {
+    "id": "m0035",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "Q834621",
+    "P": "Q834621",
+    "L": null
+   },
+   {
+    "id": "m0039",
+    "alias": "Avicii",
+    "source": "hackernews",
+    "gold": "Q505476",
+    "P": "Q505476",
+    "L": null
+   },
+   {
+    "id": "m0044",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "L": null
+   },
+   {
+    "id": "m0048",
+    "alias": "Tiger",
+    "source": "wikipedia",
+    "gold": "Q16202406",
+    "P": null,
+    "L": "Q10993"
+   },
+   {
+    "id": "m0049",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "OTHER_PERSON",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0056",
+    "alias": "Woods",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q10993",
+    "L": null
+   },
+   {
+    "id": "m0059",
+    "alias": "Queen B",
+    "source": "wikipedia",
+    "gold": "Q36153",
+    "P": "Q36153",
+    "L": null
+   },
+   {
+    "id": "m0061",
+    "alias": "Ninja",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "L": null
+   },
+   {
+    "id": "m0080",
+    "alias": "Macca",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "L": "Q2599"
+   },
+   {
+    "id": "m0083",
+    "alias": "KSI",
+    "source": "hackernews",
+    "gold": "Q16235544",
+    "P": "Q16235544",
+    "L": null
+   },
+   {
+    "id": "m0084",
+    "alias": "Psy",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "L": null
+   },
+   {
+    "id": "m0100",
+    "alias": "Barry",
+    "source": "wikipedia",
+    "gold": "Q809019",
+    "P": "Q76",
+    "L": null
+   },
+   {
+    "id": "m0102",
+    "alias": "Snoop",
+    "source": "wikipedia",
+    "gold": "Q6096",
+    "P": "Q6096",
+    "L": null
+   },
+   {
+    "id": "m0110",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q75834402",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0119",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0124",
+    "alias": "Bono",
+    "source": "wikipedia",
+    "gold": "Q979387",
+    "P": "Q834621",
+    "L": null
+   },
+   {
+    "id": "m0127",
+    "alias": "Barry",
+    "source": "wikipedia",
+    "gold": "Q302762",
+    "P": "Q76",
+    "L": null
+   },
+   {
+    "id": "m0128",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "L": null
+   },
+   {
+    "id": "m0148",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q2825427",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0151",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q16142686",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0153",
+    "alias": "Zendaya",
+    "source": "hackernews",
+    "gold": "Q189489",
+    "P": "Q189489",
+    "L": null
+   },
+   {
+    "id": "m0159",
+    "alias": "KSI",
+    "source": "wikipedia",
+    "gold": "Q16235544",
+    "P": "Q16235544",
+    "L": null
+   },
+   {
+    "id": "m0163",
+    "alias": "Zendaya",
+    "source": "hackernews",
+    "gold": "Q189489",
+    "P": "Q189489",
+    "L": null
+   },
+   {
+    "id": "m0172",
+    "alias": "KSI",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q16235544",
+    "L": null
+   },
+   {
+    "id": "m0180",
+    "alias": "Starboy",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q16233663",
+    "L": null
+   },
+   {
+    "id": "m0184",
+    "alias": "King Charles",
+    "source": "hackernews",
+    "gold": "Q122553",
+    "P": null,
+    "L": "Q43274"
+   },
+   {
+    "id": "m0186",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "L": null
+   },
+   {
+    "id": "m0190",
+    "alias": "KSI",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q16235544",
+    "L": null
+   },
+   {
+    "id": "m0193",
+    "alias": "Speed",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": null,
+    "L": "Q114834007"
+   },
+   {
+    "id": "m0196",
+    "alias": "Adele",
+    "source": "wikipedia",
+    "gold": "Q2825427",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0216",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "L": null
+   },
+   {
+    "id": "m0221",
+    "alias": "Psy",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "L": null
+   },
+   {
+    "id": "m0230",
+    "alias": "Starboy",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q16233663",
+    "L": null
+   },
+   {
+    "id": "m0240",
+    "alias": "Ninja",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "L": null
+   },
+   {
+    "id": "m0244",
+    "alias": "Adele",
+    "source": "hackernews",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0246",
+    "alias": "Ninja",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q50825725",
+    "L": null
+   },
+   {
+    "id": "m0250",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "OTHER_PERSON",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0254",
+    "alias": "Adele",
+    "source": "gdelt",
+    "gold": "Q23215",
+    "P": "Q23215",
+    "L": null
+   },
+   {
+    "id": "m0283",
+    "alias": "Woods",
+    "source": "wikipedia",
+    "gold": "Q193105",
+    "P": "Q10993",
+    "L": null
+   },
+   {
+    "id": "m0288",
+    "alias": "Queen B",
+    "source": "wikipedia",
+    "gold": "Q229379",
+    "P": "Q36153",
+    "L": null
+   },
+   {
+    "id": "m0291",
+    "alias": "Psy",
+    "source": "wikipedia",
+    "gold": "NOT_PERSON",
+    "P": "Q20150",
+    "L": null
+   },
+   {
+    "id": "m0298",
+    "alias": "Mike",
+    "source": "hackernews",
+    "gold": "Q554077",
+    "P": "Q128121",
+    "L": null
+   },
+   {
+    "id": "m0300",
+    "alias": "Bono",
+    "source": "hackernews",
+    "gold": "NOT_PERSON",
+    "P": "Q834621",
+    "L": null
+   }
+  ]
+ }
+}
