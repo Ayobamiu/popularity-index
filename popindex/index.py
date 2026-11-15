@@ -5,6 +5,8 @@ Pipeline (each step is explained, with the attack it defeats, in METHOD.md "## D
 1. Cell totals: sum raw values per (source, day, person). Non-finite or negative values are dropped.
 2. Cell percentiles: inside each (source, day) cell, rank people by value (ties share the
    average rank) and map rank r of n to r / (n + 1). Only the order inside a cell is used.
+   W1 (decisions/w1-pool.md): an admitted source's cell holding reference-pool members ranks
+   everyone against the pool only, so a person outside the pool moves nobody else.
 3. Source weights (per day): w = agreement * vote share. Agreement = Spearman correlation (floored
    at 0) of the source with the other sources (its own copies excluded) over the people it shares
    with them, so sock puppets full of fake or inverted people get ~0. Vote share = GLS weights
@@ -41,6 +43,9 @@ _MEMORY = 30
 # agreement factor. YouGov 0.598 < 0.6 under it was accepted by the owner ("1 a", decisions/w4-yougov.md).
 # Days with no registry-admitted source (synthetic test worlds) keep the v1 agreement/GLS rule.
 WEIGHTING = "w4"
+# W1 comparability C: admitted sources rank against the fixed reference pool in force on the day
+# (decisions/w1-universe.md, decisions/w1-pool.md; helpers in popindex/universe/pool.py).
+REFERENCE_POOL = True
 
 
 def _cell_totals(observations: Iterable[Observation]) -> dict[date, dict[str, dict[str, float]]]:
@@ -204,19 +209,31 @@ def _comovement(cells: dict) -> dict[date, dict[tuple[str, str], float]]:
     return out
 
 
-def _day_scores(by_source: dict[str, dict[str, float]], prior: dict | None = None, decl: dict | None = None) -> dict[str, float]:
+def _day_scores(
+    by_source: dict[str, dict[str, float]],
+    prior: dict | None = None,
+    decl: dict | None = None,
+    ref: frozenset[str] | None = None,
+) -> dict[str, float]:
     """person -> daily score for one day, from source -> person -> raw total.
 
     Each source ranks the people it reports (r / (n + 1)); a person it does not report scores 0 there,
-    so deleting yourself from a weak platform can never raise your score. Daily score = weighted mean
-    over every source of the day, with the weights of _source_weights."""
+    so deleting yourself from a weak platform can never raise your score. With a reference pool
+    ``ref``, an admitted source's cell holding a pool member ranks against the pool. Daily score =
+    weighted mean over every source of the day, with the weights of _source_weights."""
     people = sorted({p for vals in by_source.values() for p in vals})
     pos = {p: i for i, p in enumerate(people)}
     q: dict[str, list[float]] = {}
     rep: dict[str, set[int]] = {}
     for s in sorted(by_source):
         if by_source[s]:
-            pct = _cell_percentiles(by_source[s])
+            vals = by_source[s]
+            if ref and decl and decl.get(s) and any(p in ref for p in vals):
+                from popindex.universe.pool import pool_percentiles
+
+                pct = pool_percentiles(vals, ref)
+            else:
+                pct = _cell_percentiles(vals)
             q[s] = [pct.get(p, 0.0) for p in people]
             rep[s] = {pos[p] for p in pct}
     if not q:
@@ -253,8 +270,14 @@ def daily_scores(observations: Iterable[Observation]) -> dict[str, dict[date, fl
     out: dict[str, dict[date, float]] = defaultdict(dict)
     cells = _cell_totals(obs_list)
     prior = _comovement({d: by for d, by in cells.items() if not decl or not any(decl.get(s) for s in by)})
+    pools: dict = {}
+    if REFERENCE_POOL and decl and any(decl.values()):
+        from popindex.universe.pool import scoring_versions, version_for_day
+
+        pools = scoring_versions()
     for day, by_source in sorted(cells.items()):
-        for person, score in _day_scores(by_source, prior.get(day), decl).items():
+        ref = version_for_day(pools, day) if pools else None
+        for person, score in _day_scores(by_source, prior.get(day), decl, ref).items():
             out[person][day] = score
     return dict(out)
 

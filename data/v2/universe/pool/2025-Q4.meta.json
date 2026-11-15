@@ -1,0 +1,16 @@
+{
+  "base_end": "2025-09-30",
+  "base_quarter": "2025-Q3",
+  "base_start": "2025-07-01",
+  "members_file": "2025-Q4.csv",
+  "n_from_sample": 0,
+  "n_from_tops": 210,
+  "n_members": 210,
+  "note": "stratified sample not drawn: no rule-D snapshot available at build time",
+  "refresh": "quarterly",
+  "refreshed": "2025-10-01",
+  "rule": "A",
+  "stratified_sample_size": 500,
+  "top_n_per_source": 500,
+  "version": "2025-Q4"
+}

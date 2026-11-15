@@ -75,6 +75,7 @@ from typing import Iterable
 
 from popindex import storage
 from popindex.index import MONTH_DAYS, daily_scores, month_changes, rank
+from popindex.universe.pool import use_reference_pool_dir
 from popindex.sources._keyed import (
     credentials_hint,
     credentials_ready,
@@ -550,6 +551,12 @@ def _w1_prior_quarter_observations(
     return out
 
 
+def _pool_dir(v2: Path) -> Path:
+    from popindex.universe.pool import pool_dir
+
+    return pool_dir(v2)
+
+
 def _default_sources(registry_sources: dict) -> dict:
     """Registered sources that run on a plain ``update`` (excludes opt-in)."""
     return {name: src for name, src in registry_sources.items() if not is_opt_in(src)}
@@ -621,26 +628,28 @@ def _recompute(
         # stale partitions that a resumed run (empty diff) would never refresh.
         storage.ensure_derived_fresh(name, v2, derived, policy)
         obs.extend(storage.load_observations(name, start, end, None, v2, derived, policy))
-    daily = daily_scores(obs)
-    rows = sorted(
-        (pid, day.isoformat(), fmt(score))
-        for pid, per in daily.items()
-        for day, score in per.items()
-    )
-    storage.write_csv_gz(scores_dir / "history.csv.gz", ("person_id", "date", "score"), rows)
-    latest = _latest_payload(
-        daily,
-        names,
-        _names(people_path),
-        start,
-        end,
-        observations=obs,
-        v2=v2,
-        today=today if today is not None else _utc_today(),
-        sources=sources,
-        retry_days=retry_days,
-        policy=policy,
-    )
+    # W1 comparability C: score against this v2 dir's versioned reference pool (decisions/w1-pool.md).
+    with use_reference_pool_dir(_pool_dir(v2)):
+        daily = daily_scores(obs)
+        rows = sorted(
+            (pid, day.isoformat(), fmt(score))
+            for pid, per in daily.items()
+            for day, score in per.items()
+        )
+        storage.write_csv_gz(scores_dir / "history.csv.gz", ("person_id", "date", "score"), rows)
+        latest = _latest_payload(
+            daily,
+            names,
+            _names(people_path),
+            start,
+            end,
+            observations=obs,
+            v2=v2,
+            today=today if today is not None else _utc_today(),
+            sources=sources,
+            retry_days=retry_days,
+            policy=policy,
+        )
     _write_json_atomic(scores_dir / "latest.json", latest)
     return latest
 
@@ -698,28 +707,29 @@ def scores_as_of(
                 name, start, end, None, v2, derived, policy, as_of=as_of
             )
         )
-    daily = daily_scores(obs)
-    if not daily:
-        return {
-            "as_of": as_of.isoformat(),
-            "date": None,
-            "window": None,
-            "sources": names,
-            "rows": [],
-        }
-    return _latest_payload(
-        daily,
-        names,
-        _names(people_path),
-        start,
-        end,
-        observations=obs,
-        as_of=as_of,
-        v2=v2,
-        today=as_of,
-        sources=sources,
-        policy=policy,
-    )
+    with use_reference_pool_dir(_pool_dir(v2)):
+        daily = daily_scores(obs)
+        if not daily:
+            return {
+                "as_of": as_of.isoformat(),
+                "date": None,
+                "window": None,
+                "sources": names,
+                "rows": [],
+            }
+        return _latest_payload(
+            daily,
+            names,
+            _names(people_path),
+            start,
+            end,
+            observations=obs,
+            as_of=as_of,
+            v2=v2,
+            today=as_of,
+            sources=sources,
+            policy=policy,
+        )
 
 
 def run(
@@ -924,8 +934,9 @@ def run(
     # membership from a mandatory rule-D SPARQL/dump snapshot, refresh the fixed
     # reference pool on quarter boundaries, write the API shortlist, and publish
     # the miss audit. Runs after score recompute so shortlist top-K can read
-    # yesterday's rows from history.csv.gz. Scoring itself stays unchanged until
-    # N/K are locked. A missing snapshot fails the update loudly (no false-D
+    # yesterday's rows from history.csv.gz; when the pool is refreshed (new
+    # quarter) the scores are recomputed against it below (decisions/w1-pool.md).
+    # A missing snapshot fails the update loudly (no false-D
     # seed+wiki-tops universe). Prior-quarter observations feed pool rule A's
     # top-N-per-source half from stored vintages.
     from popindex.universe import UniverseError, run_w1_daily
@@ -947,6 +958,12 @@ def run(
         )
     except UniverseError as exc:
         raise UpdateError(str(exc)) from exc
+    if w1_report.get("pool_refreshed"):
+        # A new quarter's pool was just written: rescore so the new quarter's days are scored
+        # against it from their first publication (a day's score then never changes later).
+        latest = _recompute(
+            sources, v2, derived, scores, policy, people_path, today=today, retry_days=retry_days
+        )
 
     finished = datetime.now(timezone.utc).isoformat()
     report = {

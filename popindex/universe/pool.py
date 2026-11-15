@@ -1,8 +1,10 @@
 """Fixed, versioned reference pool (comparability C, pool rule A, quarterly).
 
-Scores will eventually be percentiles against this pool (joiners cannot move
-others). This module only maintains pool membership; ``popindex/index.py`` is
-unchanged until N/K/stratification are owner-locked for a scoring switch.
+Scores are percentiles against this pool (joiners cannot move others):
+``popindex/index.py`` Step 2 reads the versioned ``<YYYY-Qn>.csv`` files written
+here (``load_versions`` / ``version_for_day``). N, K and the stratification are
+locked in ``decisions/w1-pool.md`` (delegated decision, owner standing rule
+2026-11-09).
 
 Pool membership = union of **only**:
   * top ``TOP_N_PER_SOURCE`` people per source over the prior calendar quarter
@@ -17,11 +19,15 @@ carries them) plus ``people.csv`` overlays; every member gets at least
 
 from __future__ import annotations
 
+import bisect
 import csv
+import hashlib
 import json
 import os
+import re
 import tempfile
 from collections import defaultdict
+from contextlib import contextmanager
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -101,19 +107,20 @@ def stratified_sample(
     size: int = params.STRATIFIED_SAMPLE_SIZE,
     seed_key: str = "",
 ) -> list[str]:
-    """Deterministic stratified sample by (region, field).
+    """Deterministic stratified sample by (region, field) (decisions/w1-pool.md).
 
     ``attrs`` maps qid -> (region, field). Within each stratum, people are
-    sorted by qid; strata are walked in round-robin so every cell gets a turn
-    before any cell gets a second pick. ``seed_key`` only affects the docstring
-    version stamp (selection itself is fully determined by attrs + size).
+    ordered by ``sha256(seed_key + "|" + qid)`` (a keyed shuffle: the pool
+    version is the key, so the draw changes each quarter and is not biased
+    towards old, low-numbered Wikidata items); strata are walked in round-robin
+    (equal allocation) so every region × field cell gets a turn before any cell
+    gets a second pick. Fully determined by attrs, size and seed_key.
     """
-    del seed_key  # reserved for future keyed shuffles; keep selection stable
     strata: dict[tuple[str, str], list[str]] = defaultdict(list)
     for qid, (region, field) in attrs.items():
         strata[(region or "unknown", field or "unknown")].append(qid)
     for key in strata:
-        strata[key].sort()
+        strata[key].sort(key=lambda q: (hashlib.sha256(f"{seed_key}|{q}".encode()).hexdigest(), q))
     keys = sorted(strata)
     if not keys or size <= 0:
         return []
@@ -170,8 +177,9 @@ def write_pool(
     base_quarter: str,
     per_source_tops: dict[str, list[str]],
     stratified: list[str],
+    note: str | None = None,
 ) -> dict:
-    """Write versioned CSV + current.json pointer. Idempotent for same inputs."""
+    """Write versioned CSV + meta + current.json pointer. Idempotent for same inputs."""
     version = quarter_id(today)
     root = pool_dir(v2_dir)
     root.mkdir(parents=True, exist_ok=True)
@@ -194,8 +202,42 @@ def write_pool(
         "members_file": csv_path.name,
         "members": members,
     }
+    if note:
+        payload["note"] = note
+    meta = {k: v for k, v in payload.items() if k != "members"}
+    _atomic_write_text(root / f"{version}.meta.json", json.dumps(meta, indent=2, sort_keys=True) + "\n")
     _atomic_write_text(current_path(v2_dir), json.dumps(payload, indent=2, sort_keys=True) + "\n")
     return payload
+
+
+_VERSION_RE = re.compile(r"^(\d{4})-Q([1-4])\.csv$")
+
+
+def load_versions(directory: Path) -> dict[str, frozenset[str]]:
+    """``version -> member qids`` for every ``<YYYY-Qn>.csv`` in a pool directory."""
+    out: dict[str, frozenset[str]] = {}
+    d = Path(directory)
+    if not d.is_dir():
+        return out
+    for path in sorted(d.iterdir()):
+        if not _VERSION_RE.match(path.name):
+            continue
+        with path.open(newline="", encoding="utf-8") as f:
+            out[path.stem] = frozenset(
+                (r.get("qid") or "").strip() for r in csv.DictReader(f) if (r.get("qid") or "").strip()
+            )
+    return out
+
+
+def version_for_day(versions: dict[str, frozenset[str]], day: date) -> frozenset[str] | None:
+    """Pool in force on ``day``: the version of ``day``'s quarter, else the latest earlier
+    version (a pool stays in force until it is refreshed). None before the first version."""
+    want = quarter_id(day)
+    best = None
+    for v in sorted(versions):  # "YYYY-Qn" sorts chronologically
+        if v <= want:
+            best = v
+    return versions[best] if best is not None else None
 
 
 def load_pool_qids(v2_dir: Path) -> list[str]:
@@ -242,3 +284,59 @@ def _atomic_write_text(path: Path, text: str) -> None:
         except OSError:
             pass
         raise
+
+
+# --- Scoring side (popindex/index.py Step 2; decisions/w1-pool.md) ---------------------------
+
+_ROOT = Path(__file__).resolve().parents[2]
+_POOL_DIR_OVERRIDE: list[Path] = []
+_POOL_CACHE: dict[tuple, dict[str, frozenset[str]]] = {}
+
+
+def reference_pool_dir() -> Path:
+    """Directory of the versioned pool files used for scoring: the innermost
+    ``use_reference_pool_dir`` override, else ``$POPINDEX_V2_DIR/universe/pool``, else the
+    committed ``data/v2/universe/pool``."""
+    if _POOL_DIR_OVERRIDE:
+        return _POOL_DIR_OVERRIDE[-1]
+    v2 = os.environ.get("POPINDEX_V2_DIR")
+    return pool_dir(Path(v2) if v2 else _ROOT / "data" / "v2")
+
+
+@contextmanager
+def use_reference_pool_dir(path: Path):
+    """Score against the pool files under ``path`` (the daily update passes its own v2 pool dir)."""
+    _POOL_DIR_OVERRIDE.append(Path(path))
+    try:
+        yield
+    finally:
+        _POOL_DIR_OVERRIDE.pop()
+
+
+def scoring_versions() -> dict[str, frozenset[str]]:
+    """``load_versions(reference_pool_dir())``, cached on file names and mtimes."""
+    d = reference_pool_dir()
+    try:
+        key = (str(d),) + tuple(sorted((f.name, f.stat().st_mtime_ns) for f in d.iterdir() if f.suffix == ".csv"))
+    except OSError:
+        return {}
+    if key not in _POOL_CACHE:
+        _POOL_CACHE.clear()
+        _POOL_CACHE[key] = load_versions(d)
+    return _POOL_CACHE[key]
+
+
+def pool_percentiles(values: dict[str, float], ref: frozenset[str]) -> dict[str, float]:
+    """Percentile against the reference pool members present in one cell: (L + E/2 + 1/2) / (n + 1).
+
+    n = pool members the source reports that day, L = how many are below the value, E = how many
+    equal it. A pool member gets exactly ``index._cell_percentiles`` inside the pool (r / (n + 1),
+    ties averaged); anyone else lands between the pool members around them, strictly inside
+    (0, 1), saturates past the pool's top member, and never shifts another person's percentile."""
+    refv = sorted(v for p, v in values.items() if p in ref)
+    n = len(refv)
+    out: dict[str, float] = {}
+    for p, v in values.items():
+        lo, hi = bisect.bisect_left(refv, v), bisect.bisect_right(refv, v)
+        out[p] = (lo + (hi - lo) / 2 + 0.5) / (n + 1)
+    return out

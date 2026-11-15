@@ -1,15 +1,13 @@
-"""Pre-registered provisional parameters for the owner-approved W1 rules.
+"""Locked parameters for the owner-approved W1 rules.
 
 Owner decision (`decisions/w1-universe.md`): entry **D**, comparability **C**,
 pool rule **A** with **quarterly** refresh, plus a published miss audit.
 
-Exact N, K, shortlist window, and stratification recipe were **not** fixed in
-the owner's words. The values below come from the research examples in
-`research/v2/w1-universe.md` (top 500 per source; last 30 days; stratified
-region × field sample) so the daily pipeline can run with no human input.
-They enable universe / shortlist / pool / miss-audit **infrastructure** only;
-`popindex/index.py` scoring stays on the v1 live-universe percentile until a
-later task locks these numbers and switches Step 2 to the fixed pool.
+N, K, the shortlist window and the stratification recipe are locked in
+`decisions/w1-pool.md` (delegated decision, owner standing rule 2026-11-09):
+top 500 per source over the prior quarter, a 500-person region × field sample
+(equal allocation, keyed-hash order), yesterday's top 100, last 30 days.
+`popindex/index.py` Step 2 ranks admitted sources against this pool.
 """
 
 from __future__ import annotations

@@ -95,7 +95,7 @@ newcomers cannot move anyone else's score.
 | `population.json` | Population size: SPARQL COUNT when known, else snapshot row count / materialized size. |
 | `surfaced/<D>.csv` | That day's surfaced human QIDs (feeds the shortlist window). |
 | `shortlist/<D>.csv` | Mechanical API shortlist = pool ∪ last-30-days surfaced ∪ yesterday's top 100. |
-| `pool/current.json` + `pool/<YYYY-Qn>.csv` | Fixed reference pool = **only** top 500/source over the prior quarter ∪ stratified region×field sample drawn from **rule-D membership** (rule A; not a `people.csv` dump). Refreshed on quarter boundaries. |
+| `pool/current.json` + `pool/<YYYY-Qn>.csv` (+ `.meta.json`) | Fixed reference pool = **only** top 500/source over the prior quarter ∪ 500-person stratified region×field sample (equal allocation, keyed-hash order) drawn from **rule-D membership** (rule A; not a `people.csv` dump). Refreshed on quarter boundaries; committed versions 2025-Q1..2026-Q4 (rebuild: `uv run python scripts/build_reference_pool.py`). **Used by `index.py` Step 2** ([`decisions/w1-pool.md`](../decisions/w1-pool.md)). |
 | `miss-audit/latest.md` (+ `.json`, `open.csv`, `resolved.csv`) | Published check: high-attention GDELT names with no Wikipedia match, and days-to-entry when they later join. |
 
 **Rule-D snapshot is mandatory** before the update may claim `entry_rule: D`.
@@ -495,7 +495,7 @@ Trends (alpha) is not built: it has no public API schema. B4 platforms
 
 | Change | What it does | Decision |
 |---|---|---|
-| **W1 entry rule D, comparability C, pool A (quarterly)** | Anyone with a Wikipedia article in any language can enter; a rule-D snapshot is mandatory, else the update fails loudly (no fallback to the seed list). The fixed reference pool and the miss audit are built every run; `index.py` Step 2 does not use the pool yet (N/K provisional). | [`decisions/w1-universe.md`](../decisions/w1-universe.md) |
+| **W1 entry rule D, comparability C, pool A (quarterly)** | Anyone with a Wikipedia article in any language can enter; a rule-D snapshot is mandatory, else the update fails loudly (no fallback to the seed list). The fixed reference pool and the miss audit are built every run; `index.py` Step 2 ranks admitted sources against the pool in force on the day (N = 500, sample 500, K = 100 locked by delegated decision). | [`decisions/w1-universe.md`](../decisions/w1-universe.md), [`decisions/w1-pool.md`](../decisions/w1-pool.md) |
 | **W4 kinds and weights (live)** | Each source declares a kind and operator at admission; each populated kind gets an equal share, split per operator, then per source; a lone-operator kind gets half a share. Adding sources never adds weight. | [`decisions/w4-weights.md`](../decisions/w4-weights.md), [`decisions/w4-single-operator-kind.md`](../decisions/w4-single-operator-kind.md) |
 | **W4/W11 Definition** | `METHOD.md`'s Definition is the owner-approved draft (a), verbatim. | [`decisions/w4-weights.md`](../decisions/w4-weights.md) |
 | **YouGov 0.598 under W4 accepted** | The frozen v1 YouGov check sits just below 0.60 under W4; the owner accepted it ("1 a") and confirmed 2026-11-14 ("yes 1a confirmed"). | [`decisions/w4-yougov.md`](../decisions/w4-yougov.md) |
