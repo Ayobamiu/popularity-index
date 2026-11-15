@@ -862,32 +862,12 @@
   "m2": {
     "held_out": {
       "bluesky": {
-        "delta_anglo_share": -0.020000000000000018,
+        "delta_anglo_share": -0.010000000000000009,
         "delta_gaps_r1_region": {
           "Africa": 0.0,
-          "Americas": -0.020000000000000018,
+          "Americas": -0.030000000000000027,
           "Asia": 0.010000000000000009,
-          "Europe": 0.010000000000000009,
-          "Oceania": 0.0
-        },
-        "delta_gaps_r2_gender": {
-          "female": 0.0,
-          "male": 0.0,
-          "other": 0.0
-        },
-        "delta_tech_internet_share": 0.009999999999999995,
-        "delta_tv_r1_region": -0.010000000000000009,
-        "delta_tv_r2_gender": 0.0,
-        "spearman_vs_full": 0.9550673322686294,
-        "top100_pairwise_flip_fraction": 0.15041438899664963
-      },
-      "gdelt": {
-        "delta_anglo_share": -0.020000000000000018,
-        "delta_gaps_r1_region": {
-          "Africa": 0.0,
-          "Americas": 0.010000000000000009,
-          "Asia": -0.009999999999999898,
-          "Europe": 0.0,
+          "Europe": 0.019999999999999962,
           "Oceania": 0.0
         },
         "delta_gaps_r2_gender": {
@@ -896,10 +876,30 @@
           "other": 0.0
         },
         "delta_tech_internet_share": 0.009999999999999995,
-        "delta_tv_r1_region": 0.009999999999999898,
+        "delta_tv_r1_region": -0.01000000000000012,
         "delta_tv_r2_gender": 0.010000000000000007,
-        "spearman_vs_full": 0.9640924802311682,
-        "top100_pairwise_flip_fraction": 0.16298292902066486
+        "spearman_vs_full": 0.9665998257168125,
+        "top100_pairwise_flip_fraction": 0.1293800539083558
+      },
+      "gdelt": {
+        "delta_anglo_share": -0.030000000000000027,
+        "delta_gaps_r1_region": {
+          "Africa": 0.0,
+          "Americas": 0.010000000000000009,
+          "Asia": -0.009999999999999898,
+          "Europe": 0.0,
+          "Oceania": 0.0
+        },
+        "delta_gaps_r2_gender": {
+          "female": 0.0,
+          "male": 0.0,
+          "other": 0.0
+        },
+        "delta_tech_internet_share": 0.009999999999999995,
+        "delta_tv_r1_region": 0.009999999999999898,
+        "delta_tv_r2_gender": 0.0,
+        "spearman_vs_full": 0.9592579034833961,
+        "top100_pairwise_flip_fraction": 0.1659319344031035
       },
       "hackernews": {
         "delta_anglo_share": -0.010000000000000009,
@@ -918,28 +918,28 @@
         "delta_tech_internet_share": -0.010000000000000002,
         "delta_tv_r1_region": 0.0,
         "delta_tv_r2_gender": 0.0,
-        "spearman_vs_full": 0.9989283851593654,
-        "top100_pairwise_flip_fraction": 0.02118811881188119
+        "spearman_vs_full": 0.995631906133278,
+        "top100_pairwise_flip_fraction": 0.04792079207920792
       },
       "wikipedia": {
         "delta_anglo_share": 0.010000000000000009,
         "delta_gaps_r1_region": {
           "Africa": -0.010000000000000009,
-          "Americas": 0.030000000000000027,
+          "Americas": 0.040000000000000036,
           "Asia": -0.009999999999999898,
           "Europe": -0.010000000000000009,
-          "Oceania": 0.0
+          "Oceania": -0.010000000000000002
         },
         "delta_gaps_r2_gender": {
-          "female": 0.03999999999999998,
-          "male": -0.040000000000000036,
+          "female": 0.030000000000000027,
+          "male": -0.030000000000000027,
           "other": 0.0
         },
-        "delta_tech_internet_share": 0.03,
+        "delta_tech_internet_share": 0.039999999999999994,
         "delta_tv_r1_region": 0.019999999999999907,
-        "delta_tv_r2_gender": 0.029224376299999993,
-        "spearman_vs_full": 0.9558059301636254,
-        "top100_pairwise_flip_fraction": 0.1678951678951679
+        "delta_tv_r2_gender": 0.019224376300000012,
+        "spearman_vs_full": 0.9554936457904779,
+        "top100_pairwise_flip_fraction": 0.16875804375804376
       }
     },
     "top_k_compared": "100"
@@ -947,31 +947,31 @@
   "m3": {
     "mean_gap_vector": {
       "Africa": -0.1554979022,
-      "Americas": 0.3962520534,
+      "Americas": 0.39375205339999997,
       "Asia": -0.48797960980000005,
-      "Europe": 0.22035624139999999,
+      "Europe": 0.2228562414,
       "Oceania": 0.0268692184,
       "gender:female": -0.02748455549999998,
       "gender:male": 0.03329106820000005,
       "gender:other": -0.0058065128,
       "tech_internet_share_gap": -0.026309523809523814
     },
-    "mean_pairwise_pearson": 0.9907535821882286,
+    "mean_pairwise_pearson": 0.990189076958782,
     "pairwise_gap_cosine": {
       "bluesky__gdelt": 0.9923854933237708,
       "bluesky__hackernews": 0.9838538141676118,
-      "bluesky__wikipedia": 0.993678823605705,
+      "bluesky__wikipedia": 0.9914254254788738,
       "gdelt__hackernews": 0.9871969223989943,
-      "gdelt__wikipedia": 0.9993521229939258,
-      "hackernews__wikipedia": 0.9862481419993577
+      "gdelt__wikipedia": 0.9992525782191982,
+      "hackernews__wikipedia": 0.9852118969596206
     },
     "pairwise_gap_pearson": {
       "bluesky__gdelt": 0.9923879200579527,
       "bluesky__hackernews": 0.9843998606371965,
-      "bluesky__wikipedia": 0.993692543903856,
+      "bluesky__wikipedia": 0.9914383484942301,
       "gdelt__hackernews": 0.9876444178009159,
-      "gdelt__wikipedia": 0.9993924995046947,
-      "hackernews__wikipedia": 0.9870042512247561
+      "gdelt__wikipedia": 0.9992935581750689,
+      "hackernews__wikipedia": 0.985970356587328
     },
     "per_platform_top100": {
       "bluesky": {
@@ -1038,12 +1038,12 @@
         "us_share": 0.39
       },
       "wikipedia": {
-        "anglo_share": 0.59,
+        "anglo_share": 0.6,
         "gaps_r1_region": {
           "Africa": -0.1529979022,
-          "Americas": 0.3812520534,
+          "Americas": 0.3712520534,
           "Asia": -0.5004796098000001,
-          "Europe": 0.2378562414,
+          "Europe": 0.2478562414,
           "Oceania": 0.0343692184
         },
         "gaps_r2_gender": {
@@ -1063,12 +1063,12 @@
   "m4": {
     "monthly": [
       {
-        "anglo_share": 0.65,
+        "anglo_share": 0.64,
         "male_share": 0.76,
         "month": "2025-01",
         "n_top": 100,
         "tech_internet_share": 0.06,
-        "tv_r1_region": 0.6534775126000001,
+        "tv_r1_region": 0.6434775126000001,
         "tv_r2_gender": 0.018291068250000014,
         "us_share": 0.34
       },
@@ -1083,44 +1083,44 @@
         "us_share": 0.35
       },
       {
-        "anglo_share": 0.65,
+        "anglo_share": 0.64,
         "male_share": 0.74,
         "month": "2025-03",
         "n_top": 100,
         "tech_internet_share": 0.07,
-        "tv_r1_region": 0.6434775126000001,
+        "tv_r1_region": 0.6334775126000001,
         "tv_r2_gender": 0.007515444550000002,
+        "us_share": 0.35
+      },
+      {
+        "anglo_share": 0.67,
+        "male_share": 0.76,
+        "month": "2025-04",
+        "n_top": 100,
+        "tech_internet_share": 0.07,
+        "tv_r1_region": 0.6534775126000001,
+        "tv_r2_gender": 0.018291068250000014,
         "us_share": 0.36
       },
       {
         "anglo_share": 0.66,
         "male_share": 0.74,
-        "month": "2025-04",
+        "month": "2025-05",
         "n_top": 100,
         "tech_internet_share": 0.06,
         "tv_r1_region": 0.6534775126000001,
         "tv_r2_gender": 0.007515444550000002,
-        "us_share": 0.36
+        "us_share": 0.37
       },
       {
-        "anglo_share": 0.66,
-        "male_share": 0.73,
-        "month": "2025-05",
-        "n_top": 100,
-        "tech_internet_share": 0.05,
-        "tv_r1_region": 0.6534775126000001,
-        "tv_r2_gender": 0.01751544455000001,
-        "us_share": 0.36
-      },
-      {
-        "anglo_share": 0.66,
+        "anglo_share": 0.65,
         "male_share": 0.73,
         "month": "2025-06",
         "n_top": 100,
-        "tech_internet_share": 0.07,
-        "tv_r1_region": 0.6734775126000001,
+        "tech_internet_share": 0.06,
+        "tv_r1_region": 0.6634775126000001,
         "tv_r2_gender": 0.01751544455000001,
-        "us_share": 0.36
+        "us_share": 0.35
       },
       {
         "anglo_share": 0.66,
@@ -1130,7 +1130,7 @@
         "tech_internet_share": 0.05,
         "tv_r1_region": 0.6534775126000001,
         "tv_r2_gender": 0.007515444550000002,
-        "us_share": 0.35
+        "us_share": 0.36
       },
       {
         "anglo_share": 0.66,
@@ -1164,12 +1164,12 @@
       },
       {
         "anglo_share": 0.63,
-        "male_share": 0.74,
+        "male_share": 0.75,
         "month": "2025-11",
         "n_top": 100,
-        "tech_internet_share": 0.05,
+        "tech_internet_share": 0.06,
         "tv_r1_region": 0.6534775126,
-        "tv_r2_gender": 0.007515444550000002,
+        "tv_r2_gender": 0.008291068250000007,
         "us_share": 0.31
       },
       {
@@ -1177,8 +1177,8 @@
         "male_share": 0.77,
         "month": "2025-12",
         "n_top": 100,
-        "tech_internet_share": 0.07,
-        "tv_r1_region": 0.6534775126000001,
+        "tech_internet_share": 0.06,
+        "tv_r1_region": 0.6434775126000001,
         "tv_r2_gender": 0.02829106825000001,
         "us_share": 0.34
       },
@@ -1188,49 +1188,49 @@
         "month": "2026-01",
         "n_top": 100,
         "tech_internet_share": 0.07,
-        "tv_r1_region": 0.6634775126000001,
+        "tv_r1_region": 0.6434775126000001,
         "tv_r2_gender": 0.02829106825000001,
         "us_share": 0.36
       },
       {
         "anglo_share": 0.65,
-        "male_share": 0.77,
+        "male_share": 0.78,
         "month": "2026-02",
         "n_top": 100,
         "tech_internet_share": 0.08,
         "tv_r1_region": 0.6534775126000001,
-        "tv_r2_gender": 0.02829106825000001,
+        "tv_r2_gender": 0.03829106825000002,
         "us_share": 0.38
       },
       {
         "anglo_share": 0.65,
-        "male_share": 0.75,
+        "male_share": 0.76,
         "month": "2026-03",
         "n_top": 100,
-        "tech_internet_share": 0.06,
+        "tech_internet_share": 0.07,
         "tv_r1_region": 0.6534775126000001,
-        "tv_r2_gender": 0.008291068250000007,
+        "tv_r2_gender": 0.018291068250000014,
+        "us_share": 0.36
+      },
+      {
+        "anglo_share": 0.65,
+        "male_share": 0.76,
+        "month": "2026-04",
+        "n_top": 100,
+        "tech_internet_share": 0.07,
+        "tv_r1_region": 0.6534775126000001,
+        "tv_r2_gender": 0.018291068250000014,
         "us_share": 0.36
       },
       {
         "anglo_share": 0.64,
-        "male_share": 0.76,
-        "month": "2026-04",
-        "n_top": 100,
-        "tech_internet_share": 0.05,
-        "tv_r1_region": 0.6534775126000001,
-        "tv_r2_gender": 0.018291068250000014,
-        "us_share": 0.35
-      },
-      {
-        "anglo_share": 0.64,
-        "male_share": 0.76,
+        "male_share": 0.77,
         "month": "2026-05",
         "n_top": 100,
-        "tech_internet_share": 0.04,
-        "tv_r1_region": 0.6534775126000001,
-        "tv_r2_gender": 0.018291068250000014,
-        "us_share": 0.34
+        "tech_internet_share": 0.05,
+        "tv_r1_region": 0.6534775126,
+        "tv_r2_gender": 0.02829106825000001,
+        "us_share": 0.33
       },
       {
         "anglo_share": 0.66,
@@ -1238,7 +1238,7 @@
         "month": "2026-06",
         "n_top": 100,
         "tech_internet_share": 0.05,
-        "tv_r1_region": 0.6634775126,
+        "tv_r1_region": 0.6734775126,
         "tv_r2_gender": 0.02829106825000001,
         "us_share": 0.34
       },
@@ -1250,7 +1250,7 @@
         "tech_internet_share": 0.05,
         "tv_r1_region": 0.6734775126,
         "tv_r2_gender": 0.01751544455000001,
-        "us_share": 0.33
+        "us_share": 0.34
       },
       {
         "anglo_share": 0.66,
@@ -1263,7 +1263,7 @@
         "us_share": 0.33
       },
       {
-        "anglo_share": 0.62,
+        "anglo_share": 0.63,
         "male_share": 0.73,
         "month": "2026-09",
         "n_top": 100,
@@ -1274,16 +1274,18 @@
       },
       {
         "anglo_share": 0.62,
-        "male_share": 0.74,
+        "male_share": 0.75,
         "month": "2026-10",
         "n_top": 100,
-        "tech_internet_share": 0.04,
+        "tech_internet_share": 0.05,
         "tv_r1_region": 0.6734775126,
-        "tv_r2_gender": 0.007515444550000002,
+        "tv_r2_gender": 0.008291068250000007,
         "us_share": 0.3
       }
     ]
   },
+  "measured": "2026-11-14",
+  "measured_note": "G-8 re-run under live W4 weights + W3 redirects + W1 reference pool; prior committed run 2026-11-07",
   "n_observations": 558180,
   "n_ranked": 210,
   "recipe": "research/v2/W8-bias.md M1\u2013M4",
@@ -1304,103 +1306,103 @@
     "Q22686",
     "Q317521",
     "Q26876",
-    "Q7747",
     "Q6279",
+    "Q7747",
+    "Q26707663",
+    "Q7407093",
+    "Q312556",
     "Q76",
     "Q43723",
-    "Q312556",
-    "Q26707663",
-    "Q6383803",
-    "Q7407093",
-    "Q36159",
     "Q36215",
+    "Q6383803",
+    "Q5284",
+    "Q19837",
+    "Q36159",
     "Q10853588",
     "Q33240",
+    "Q39829",
     "Q3874799",
     "Q2599",
-    "Q39829",
-    "Q5284",
     "Q615",
     "Q11571",
+    "Q15935",
+    "Q2808",
     "Q21914464",
     "Q9673",
-    "Q2808",
-    "Q2239218",
-    "Q15935",
-    "Q19837",
-    "Q38111",
-    "Q1225",
     "Q41421",
+    "Q38111",
+    "Q2239218",
+    "Q1225",
+    "Q1058",
     "Q43416",
     "Q14752155",
-    "Q1058",
     "Q4391858",
     "Q451791",
-    "Q29564107",
-    "Q34086",
     "Q2263",
+    "Q34086",
+    "Q29564107",
     "Q37459",
     "Q180453",
-    "Q192682",
-    "Q12897",
-    "Q5771800",
     "Q450675",
+    "Q192682",
+    "Q5771800",
+    "Q47213",
     "Q47447",
+    "Q305177",
+    "Q12897",
     "Q52395487",
     "Q23215",
+    "Q313381",
     "Q21621995",
     "Q3626966",
-    "Q313381",
-    "Q6096",
     "Q873",
-    "Q34424",
-    "Q47213",
-    "Q8023",
-    "Q305177",
-    "Q3099714",
+    "Q6096",
     "Q15031",
+    "Q8023",
+    "Q34424",
+    "Q3099714",
+    "Q265852",
+    "Q180589",
+    "Q834621",
+    "Q28967995",
     "Q36844",
+    "Q189489",
     "Q3052772",
     "Q142794",
-    "Q180589",
-    "Q189489",
     "Q36153",
-    "Q28967995",
-    "Q4547",
-    "Q5105",
     "Q10520",
+    "Q4547",
     "Q129591",
     "Q19844712",
-    "Q834621",
+    "Q5105",
     "Q5812",
-    "Q106298476",
     "Q128121",
+    "Q106298476",
     "Q36970",
     "Q56226",
     "Q1354960",
-    "Q265852",
     "Q183337",
-    "Q43274",
-    "Q11998",
     "Q80046",
-    "Q44333953",
     "Q8991894",
-    "Q335680",
+    "Q11998",
+    "Q43274",
     "Q342604",
     "Q15280",
+    "Q335680",
+    "Q44333953",
     "Q10993",
-    "Q42455",
     "Q11459",
     "Q55800",
     "Q129817",
     "Q80966",
     "Q213854",
     "Q38257",
-    "Q6109517",
+    "Q57618112",
+    "Q42455",
     "Q39476",
-    "Q134895",
     "Q5162259",
-    "Q57618112"
+    "Q134895",
+    "Q6109517"
   ],
   "window": "2025-01-01..2026-10-31"
 }

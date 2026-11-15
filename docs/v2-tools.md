@@ -311,8 +311,10 @@ and still the v1 contract path.
 Thresholds are fixed in
 [`research/v2/W7-preregistration.md`](../research/v2/W7-preregistration.md)
 before measuring. Each check exits 0 whether it passes or fails and writes
-under `research/v2/results/`. Results below are the committed reports on this
-branch (honest: every check currently **FAIL**s).
+under `research/v2/results/`. Results below are the **G-8 re-run**
+(2026-11-14) under the live method (W4 weights + W3 redirects + W1 pool).
+FAILs are findings, not blockers ([`decisions/v2-done.md`](../decisions/v2-done.md));
+nothing was tuned. Disclosed in `METHOD.md` Known limits.
 
 ### Leave-one-platform-out (`popindex/check_lopo.py`)
 
@@ -324,10 +326,10 @@ uv run python -m popindex.check_lopo
   month) cells ≥ **0.60**, every source's monthly mean ≥ **0.50**, and
   skipped share ≤ **10%**.
 - **Current result** ([`research/v2/results/lopo.md`](../research/v2/results/lopo.md),
-  re-rendered under W4 weights on 2026-11-09): **FAIL** — mean ρ 0.610
+  G-8 2026-11-14): **FAIL** — mean ρ 0.610
   (clears 0.60) over 88/88 cells, but **hackernews** mean 0.435 &lt; 0.50
   floor. Others: bluesky 0.755, gdelt 0.611, wikipedia 0.640. (Only sources with observations in the reference window are held
-  out; live-only sources such as mastodon/ccnews are excluded.)
+  out; live-only sources such as mastodon/ccnews are excluded.) Same as the prior W4 render.
 
 ### YouGov UK and Pantheon HPI (`popindex/check_surveys.py`)
 
@@ -337,11 +339,11 @@ uv run python -m popindex.check_surveys
 
 - **YouGov UK (M3) bar:** Spearman(full-window period scores, `fame_pct`) ≥
   **0.60** over ≥ **100** people.
-- **Current:** **FAIL** — ρ = 0.590 over n = 149
-  ([`research/v2/results/surveys.md`](../research/v2/results/surveys.md)).
+- **Current (G-8 2026-11-14):** **FAIL** — ρ = 0.588 over n = 149
+  ([`research/v2/results/surveys.md`](../research/v2/results/surveys.md); was 0.590 pre-W4/W3).
 - **Pantheon HPI (M4) bar:** Spearman(full-window period scores, `hpi`) ≥
   **0.50** over ≥ **100** matched people.
-- **Current:** **FAIL** — ρ = 0.365 over n = 208 (same report).
+- **Current (G-8 2026-11-14):** **FAIL** — ρ = 0.367 over n = 208 (same report; was 0.365).
 
 ### Stability (`popindex/check_stability.py`)
 
@@ -352,17 +354,13 @@ uv run python -m popindex.check_stability
 - **S1 bar:** median person-day |Δrank| ≤ **5**.
 - **S2 bar:** share of person-days with |Δrank| &gt; **20** and no event within
   ±7 days ≤ **0.02**. Both must pass.
-- **Current** ([`research/v2/results/stability.md`](../research/v2/results/stability.md)):
-  **FAIL** — S1 median jitter **9.0** (&gt; 5); S2 unexplained jump rate
-  **0.205** (28 753 / 140 280) (&gt; 0.02). Measured against the committed
-  v1 events file (41 rows). The expanded 200-row file
-  (`data/reference/events_v2.csv`, below) now exists; re-running
-  `check_stability` against it is still to do, and the result notes estimate
-  the S2 rate would stay ≥ ~0.18 even at 200 rows.
+- **Current (G-8 2026-11-14)** ([`research/v2/results/stability.md`](../research/v2/results/stability.md)):
+  **FAIL** — S1 median jitter **10.0** (&gt; 5; was 9.0); S2 unexplained jump rate
+  **0.236** (33 082 / 140 280) (&gt; 0.02; was 0.205). Still measured against the
+  committed v1 events file (41 rows) as coded. The expanded 200-row file
+  (`data/reference/events_v2.csv`) exists for M2 but is not wired into S2; notes
+  estimate the S2 rate would stay ≥ ~0.21 even at 200 rows.
 
-The YouGov UK, Pantheon and stability results were each measured once on
-2026-11-07, before the W4 weights and W3 redirect views went live, and have
-not been re-measured since (the pre-registration measures each check once).
 Under W4 the frozen v1 YouGov US Spearman is 0.598, accepted by the owner
 below its 0.60 bar and confirmed 2026-11-14
 ([`decisions/w4-yougov.md`](../decisions/w4-yougov.md)).
@@ -459,12 +457,12 @@ directory `reports/`) comparing who the index ranks with UN population shares
 and Pantheon gender/occupation shares (M1), how that moves when each platform
 is removed (M2), whether platforms share the same tilt (M3), and monthly
 series (M4). Method: `METHOD.md`, "Shared-bias audit". Committed report
-([`reports/bias-audit.md`](../reports/bias-audit.md), measured 2026-11-07,
-before W4): top-100 total-variation distance by UN region ≈ 0.66 (US 36%,
-Anglo 67%, Asia under-represented); gender close to Pantheon (TV ≈ 0.01);
-mean pairwise correlation of the platforms' gap vectors ≈ 0.99, so the
-platforms share the same tilt. Gaps are informational only: no pass bar has
-been decided.
+([`reports/bias-audit.md`](../reports/bias-audit.md), **G-8 re-run 2026-11-14**
+under live W4+W3+W1): top-100 total-variation distance by UN region ≈ 0.66
+(US 36%, Anglo 67%, Asia under-represented); gender close to Pantheon
+(TV ≈ 0.01); mean pairwise correlation of the platforms' gap vectors ≈ 0.990,
+so the platforms share the same tilt. Gaps are informational only: no pass bar
+([`decisions/w8-bias.md`](../decisions/w8-bias.md)).
 
 ---
 
