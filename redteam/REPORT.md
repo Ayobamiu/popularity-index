@@ -455,6 +455,7 @@ and are now closed as measured in R2-10, each with a named residual.
 * **Works today?** **Yes.** Breaks SPEC criterion 3. `popindex/index.py` unchanged.
 * **Regression test.** `tests/redteam/*r2_split_under_floor.py`:
   `test_attack_is_tuned_under_the_floor`,
+  `test_unadmitted_suffix_pieces_get_zero_weight`,
   `test_split_gain_does_not_exceed_measured_bound`,
   `test_target_gain_does_not_exceed_measured_bound`,
   `test_control_one_noisy_piece_gains_no_votes`,
@@ -472,13 +473,29 @@ and are now closed as measured in R2-10, each with a named residual.
 * **Owner decision.** [decisions/redteam-fixes.md](../decisions/redteam-fixes.md) item 2 deferred
   it to W4; [decisions/w4-weights.md](../decisions/w4-weights.md) Q4 (a) settles it: within a kind,
   weight splits equally per declared operator. `sim_level` was not built.
-* **Status: fixed by W4 (re-attack R2-10, S2).** The pieces share one operator slot, 0.25
-  exactly (was a Wikipedia share of 0.725 / 0.917 at k = 5 / 10); the largest rank move is
-  5 / 7 / 6 places (Wikipedia k = 5, k = 10, Bluesky k = 10), from noise averaging. Note: the
-  share bounds in the file above use the v1 `_source_weights`, so they still describe v1; only
-  its rank assertions see W4. **Residual C7-C9 (suffix-named pieces): fixed in G-9.**
-* **Guarded by (live).** `tests/redteam/*r2_retest.py`:
-  `test_noisy_split_keeps_one_operator_slot`.
+* **Status: fixed by W4 (re-attack R2-10, S2); harness corrected after G-9.** The pieces share one
+  operator slot, 0.25 exactly (was a Wikipedia share of 0.725 / 0.917 at k = 5 / 10). **Residual
+  C7-C9 (suffix-named pieces): fixed in G-9** (`e53bcd5` / `b-r210-operator`): admission keys on
+  the exact registry name, so unreviewed `wikipedia_0..k-1` get weight 0 (the old harness without
+  `R.admitted` acted like deleting Wikipedia: τ ≈ 0.823, max gain 59). The live attack model
+  admits pieces under the same declared operator.
+* **Re-measured after G-9 (2026-11-14, `fix-slow-redteam-regressions`).** Same seeds, `full_load`
+  window, pieces admitted under the parent operator ([decisions/w4-weights.md](../decisions/w4-weights.md)
+  Q4 a). Old → new pins in `tests/redteam/test_r2_split_under_floor.py`:
+
+  | cell | old (v1 share / τ / max gain) | new (W4 share / τ / max gain) |
+  |---|---|---|
+  | wikipedia-5-0.25 | 0.725 / 0.785 / 70 | **0.25 / 0.990 / 6** |
+  | wikipedia-10-0.25 | 0.917 / 0.703 / 100 | **0.25 / 0.990 / 8** |
+  | wikipedia-3-0.5 | 0.682 / 0.812 / 53 | **0.25 / 0.969 / 11** |
+  | bluesky-10-0.75 | 0.893 / 0.755 / 100 | **0.25 / 0.987 / 5** |
+  | wikipedia-10-0.1 | 0.323 / 0.985 / 6 | **0.25 / 0.997 / 4** |
+  | wikipedia-10-0.15 | 0.416 / 0.934 / 28 | **0.25 / 0.995 / 5** |
+  | target Q152316 best | #81 / #51 (k=5 / 10) | **#153 / #153** |
+
+  Bounds tightened (defence stronger), never loosened. Unadmitted suffix pieces assert share 0.
+* **Guarded by (live).** `tests/redteam/*r2_split_under_floor.py` (admitted same-operator model)
+  and `tests/redteam/*r2_retest.py`: `test_noisy_split_keeps_one_operator_slot`.
 
 ### R2-3: Last-day-of-month pump on `month_change`
 
