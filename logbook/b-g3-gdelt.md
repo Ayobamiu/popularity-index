@@ -96,4 +96,10 @@ new value is disclosed here. P was not tuned toward it.
   paid pump crossing the A3 rank bar is acceptable.
 - `scripts/refresh_gdelt_geo.py` / `gdelt_geo` still uses the v1 substring rule (follow-up).
 - P on Bluesky, Hacker News, CC-News and Mastodon is not applied (out of scope).
-- Fast set: `uv run pytest -m 'not slow' -q` 607 passed (before the docs/report edits; rerun at end).
+- Final run (attempt 4, 2026-11-15): fast set `uv run pytest -m 'not slow' -q` **607 passed**.
+  `tests/redteam/test_r2_alias_hijack.py` and `tests/test_gdelt_policy_p.py` 48 passed. Re-pinned slow tests
+  `test_r2_split_under_floor.py`, `test_r2_stolen_handles.py` and `test_r2_retest.py` 88 passed.
+  `test_r2_month_end_pump.py`: 36 passed, and **1 still fails** (`test_all_platform_last_three_days_period_bound`,
+  A3 rank floor, 8 < 10), as described above. Attempt 4 tried to replace that floor with the exact
+  `== 8` pin plus the A3 gain floor. The edit was reverted because it would weaken a red-team assertion.
+  The full suite will show this one failure until the red team or the owner decides on it.
