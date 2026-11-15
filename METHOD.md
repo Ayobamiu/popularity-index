@@ -101,7 +101,7 @@ source's percentiles over all people of the day (0 where it doesn't report the p
 Q6) is implemented in `popindex/w4weights.py` and selected by `popindex.index.WEIGHTING = "w4"`. It is
 wired through `daily_scores`, so `period_score`, month changes, the daily update, queries and checks all
 use it. The v1 agreement/GLS rule above survives only for days with no registry-admitted source
-(synthetic test worlds). Under W4 the offline YouGov Spearman is 0.598, just under the frozen 0.6 bar;
+(synthetic test worlds). Under W4 (+ G-3) the offline YouGov Spearman is 0.5917, under the frozen 0.6 bar;
 the owner accepted this on 2026-11-08 ("1 a") and confirmed on 2026-11-14 ("yes 1a confirmed",
 [decisions/w4-yougov.md](decisions/w4-yougov.md)). On each day under W4:
 
@@ -171,12 +171,15 @@ a platform, not just multiplication.
 
 ### Known limits (see redteam/REPORT.md)
 
-* **YouGov agreement under W4**: the live W4 weights give an offline YouGov Spearman of **0.598**
-  (169 people; v1 weights gave 0.601), just under the frozen v1 contract's 0.6 bar. The owner
-  accepted this on 2026-11-08 ("1 a") and confirmed on 2026-11-14 ("yes 1a confirmed",
-  [decisions/w4-yougov.md](decisions/w4-yougov.md)); the frozen test is not edited and the shortfall
-  is accepted for release. A three-day all-platform month-end pump gains +0.0608 for the live
-  index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md)).
+* **YouGov agreement under W4**: after G-3 (P on GDELT), offline YouGov Spearman is **0.5917**
+  (169 people; was 0.598 under W4 before GDELT re-derivation; v1 weights gave 0.601), under the
+  frozen v1 contract's 0.6 bar. The owner accepted a shortfall on 2026-11-08 ("1 a") and confirmed
+  on 2026-11-14 ("yes 1a confirmed", [decisions/w4-yougov.md](decisions/w4-yougov.md)); the frozen
+  test is not edited and the shortfall is accepted for release. P was not tuned toward it
+  (`logbook/b-g3-gdelt.md`). A three-day all-platform month-end pump gains +0.0608 for the live
+  index-130 person, inside the design bound 3/30 ([decisions/w4-redteam-repins.md](decisions/w4-redteam-repins.md));
+  after GDELT P that person starts higher on month_change, so two slow top-20 floors fail as
+  disclosed (not weakened).
 
 * **W7/W8 checks under the live method (G-8, measured 2026-11-14).** Re-ran the pre-registered
   W7 checks and the W8 bias audit with W4 weights + W3 Wikipedia redirect views + W1 reference-pool
@@ -253,6 +256,13 @@ allows is built; the approved policy is reachable from code only through `popind
 (policy P; policies R and B and any model-based linker L stay research-only in `popindex/resolve.py`,
 whose pinned parameters `parameters_sha256` are unchanged).
 
+**Policy P is live on every name-queried source** (Wikipedia redirects, GDELT, CC-News, Mastodon,
+Hacker News, Bluesky). Some *committed historical* person-days still hold v1 counts where the
+cache has no document text to re-attribute (listed below); live and refresh paths use P. Sample-
+and-scale estimates (Bluesky and large HN days): when fewer than `hitsTotal` documents are read,
+the stored count is `round(hitsTotal * passing / sampled)` and the raw day record is marked
+`estimate=true` (`decisions/w3-context-sources.md`).
+
 * **Wikipedia redirect pageviews (Q3, changes scores).** A Wikipedia redirect's daily views count for
   a person only if the redirect title passes P's uniqueness rule C2: in the committed alias table
   (`data/v2/aliases.csv.gz`) its folded title maps to exactly one QID (that person), is not an enwiki
@@ -278,27 +288,30 @@ whose pinned parameters `parameters_sha256` are unchanged).
   once per person, value = sum of NUMARTS. Field choices: `decisions/w3-context-gdelt.md` (delegated).
   This closes red-team R2-8 a. Expected cost, by P's design: people whose name fails C2 ("Drake",
   "Lisa", "Ed Sheeran", ...) keep only rows whose name lists carry one of their context terms.
-  Before/after numbers: `logbook/b-g3-gdelt.md`.
+  Before/after numbers: `logbook/b-g3-gdelt.md`. All committed GDELT days are under P.
 * **P on CC-News, Mastodon, Hacker News, Bluesky (Q1, b-g3-text-sources).** Same
   `popindex/names/policy.py` entry point; field/sample choices in
   `decisions/w3-context-sources.md` (delegated). Fixed N = 100, Bluesky `sort=latest`, CC-News
   match+context = `<article>`/`<main>` inner HTML only when present, else ±500 characters around
-  each alias span, Mastodon route (a), scale by passing share and mark estimates. **Which days
-  are under P vs v1 (honest):**
+  each alias span, Mastodon route (a), sample-and-scale as above. **Which days are under P vs v1
+  (honest):**
   * **Mastodon** — all committed days (2026-11-01..2026-11-06, outside the v1 window) are under P
     route (a): one-word ambiguous hashtags are 0; multi-word / unique one-word keep `accounts` when
     the folded name or folded hashtag passes C2. Re-derived from the same raw tag payloads (no text).
   * **Hacker News** — refresh/live path applies P (page hits + `title`/`story_text`/`comment_text`,
-    or first-100 sample scaled). **Unique-name** person-days in the committed snapshot agree with P
-    without text and stay. **Ambiguous-name** person-days in the committed snapshot (2025-01-01..
-    2026-10-31) remain **v1** until those months are re-fetched with hit text; counts are not
-    invented. Ambiguous people.csv names today: Snoop Dogg, Drake, Ed Sheeran, Burna Boy, Jung Kook,
-    Avicii, Lisa, Emma Watson, Prince Harry, Steve Jobs, Leo XIV, J. K. Rowling, IShowSpeed.
+    or first-100 sample scaled and marked `estimate`). **Unique-name** person-days in the committed
+    snapshot agree with P without text and stay. **Ambiguous-name** person-days in the committed
+    snapshot (2025-01-01..2026-10-31) remain **v1** until those months are re-fetched with hit text;
+    counts are not invented. Ambiguous people.csv names today: Snoop Dogg, Drake, Ed Sheeran,
+    Burna Boy, Jung Kook, Avicii, Lisa, Emma Watson, Prince Harry, Steve Jobs, Leo XIV,
+    J. K. Rowling, IShowSpeed.
   * **Bluesky** — unique-name committed days stay (P-agree on `hitsTotal`). Ambiguous-name committed
-    days remain **v1** (no post text in cache). Live refresh uses the N=100 `sort=latest` sample.
+    days remain **v1** (no post text in cache). Live refresh uses the N=100 `sort=latest` sample,
+    scaled and marked `estimate` when sampled < hitsTotal.
   * **CC-News** — committed day 2026-11-05 stays **v1** (summaries store URL hashes, not page text;
     re-download is ~13 GB/day). Live `fetch_latest` days after the snapshot use P on stripped HTML.
-  * `gdelt_geo` (W6) still uses the v1 PERSONS substring rule.
+  * `gdelt_geo` (W6) still uses the v1 PERSONS substring rule (follow-up; not a name-queried
+    score source for the global index).
 * **Recall floor 0.7 (Q2); escalation declined.** P's relative recall on people with shared names must
   be at least 0.7 on a sealed test split; below it, an entity-linking model (L) may be researched and
   evaluated, not used for scores without a new owner approval. **Disclosed finding:** on the current
