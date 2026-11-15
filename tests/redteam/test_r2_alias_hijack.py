@@ -1,6 +1,7 @@
 """R2-8 / A5: alias hijacking and fake handles. Write-up: redteam/REPORT.md, Round 2, R2-8.
 
 (a) collision steal through v1's GDELT substring rule (real matcher, committed snapshots);
+    CLOSED by policy P on GDELT (b-g3-gdelt, decisions/w3-context-gdelt.md);
 (b) fake alias / lookalike handle for a client in a fixture copy of the W3 alias table,
     measured under resolver policies R, P, B on the committed labelled sample;
 (c) bury a rival by pointing their alias at a nobody.
@@ -32,6 +33,7 @@ from tests.redteam._alias import (
     fixture_people,
     gdelt_inherit,
     gdelt_match,
+    gdelt_match_p,
     gdelt_pump,
     gdelt_reweight,
     gdelt_star,
@@ -110,17 +112,21 @@ def joint_rank(star: str, client: str) -> int:
 
 # ----------------------------------------------------------------------------------------- (a)
 
+V1_LEAK_ROWS = [
+    ("lisa murkowski", 7),            # US senator -> "Lisa" (BLACKPINK)
+    ("uhuru kenyatta", 3),            # "kenyatta" contains "enya"
+    ("nikolai aleksiev", 2),          # "aleksiev" contains "ksi"
+    ("tiwa adeleke", 5),              # "adeleke" contains "adele"
+    ("donald trump jr;eric trump", 11),  # family namesake -> Donald Trump
+    ("drake bell", 4),                # another Drake
+]
+
+
 def test_v1_gdelt_rule_credits_every_namesake_and_substring(tmp_path):
-    """The committed snapshot's matcher (scripts/refresh_gdelt.py parse_gkg_zip) credits a
-    person with every GKG row whose PERSONS field *contains* their folded name."""
-    z = write_gkg_zip(tmp_path / "day.zip", [
-        ("lisa murkowski", 7),            # US senator -> "Lisa" (BLACKPINK)
-        ("uhuru kenyatta", 3),            # "kenyatta" contains "enya"
-        ("nikolai aleksiev", 2),          # "aleksiev" contains "ksi"
-        ("tiwa adeleke", 5),              # "adeleke" contains "adele"
-        ("donald trump jr;eric trump", 11),  # family namesake -> Donald Trump
-        ("drake bell", 4),                # another Drake
-    ])
+    """v1's matcher (kept as scripts/refresh_gdelt.py parse_gkg_zip_v1; it built the snapshot
+    until b-g3-gdelt) credits a person with every GKG row whose PERSONS field *contains*
+    their folded name."""
+    z = write_gkg_zip(tmp_path / "day.zip", V1_LEAK_ROWS)
     got = gdelt_match(z)
     assert got.get("Q26707663") == 7   # Lisa
     assert got.get("Q38257") == 3      # Enya
@@ -131,33 +137,49 @@ def test_v1_gdelt_rule_credits_every_namesake_and_substring(tmp_path):
     assert sum(got.values()) == 32     # nobody else in the universe matched
 
 
+def test_p_gdelt_rule_closes_namesake_and_substring(tmp_path):
+    """R2-8 a closed (decisions/w3-context-gdelt.md): the matcher that now builds the snapshot
+    (parse_gkg_zip: policy P, whole PERSONS entries, row context) credits nobody for the same
+    rows, and a bare ambiguous mononym without a context term in its row also gets nothing."""
+    z = write_gkg_zip(tmp_path / "day.zip", V1_LEAK_ROWS + [
+        ("lisa", 6, "us senate"),           # ambiguous alias, no context term of Lisa's
+        ("drake;kendrick lamar", 8, ""),   # ambiguous alias, co-occurring name is no fixed term
+    ])
+    assert gdelt_match_p(z) == {}
+    # The same file with the real people's unique full names counts them, once per row.
+    z2 = write_gkg_zip(tmp_path / "day2.zip", [("lalisa manobal;lisa", 7), ("donald trump", 11)])
+    assert gdelt_match_p(z2) == {"Q26707663": 7, "Q22686": 11}
+
+
 # Committed September 2026 (rank0): GDELT rank, Wikipedia rank, overall rank, rank with own
-# GDELT rows removed. Mononyms whose GDELT rank is far above their other platforms.
-# Re-pinned for the owner-approved W3 change (decisions/w3-names.md, "Q3 yes": Wikipedia views
-# now include C2-unique redirects). Was: Lisa (2, 44, 7, 70), KSI (18, 169, 108, 189),
-# Enya (55, 152, 94, 158). The GDELT leak itself is unchanged.
-# Re-pinned for the owner-approved W4 weights (decisions/w4-weights.md, live since b-w4-weights;
-# logbook/b-w4-weights.md lists old and new values). Source ranks are unchanged; only the overall
-# and no-GDELT ranks moved. Was (v1 weights): Lisa (7, 68), Drake (13, 85), KSI (108, 190),
-# Adele (46, 110), Enya (95, 160). The >= 50-place GDELT bound below is unchanged and still holds.
+# GDELT rows removed, for the mononyms whose GDELT rank v1's substring rule put far above their
+# other platforms.
+# CLOSED by policy P on GDELT (b-g3-gdelt, decisions/w3-context-gdelt.md): the snapshot was
+# re-derived from the same 669 GKG daily files (identical sha256) with whole-entry PERSONS matching
+# and P's row context. Leak-era pins (v1 rule, W3 redirects + W4 weights live), kept as the record
+# (redteam/REPORT.md R2-8 a): Lisa (2, 41, 5, 62), Drake (17, 84, 14, 85), KSI (18, 170, 107, 193),
+# Adele (22, 114, 46, 114), Enya (55, 152, 93, 168); GDELT was then worth >= 50 places to each.
+# Wikipedia ranks are unchanged; GDELT, overall and no-GDELT ranks moved with the new counts.
 LEAKS = {
-    "Q26707663": (2, 41, 5, 62),     # Lisa
-    "Q33240": (17, 84, 14, 85),      # Drake
-    "Q16235544": (18, 170, 107, 193),  # KSI
-    "Q23215": (22, 114, 46, 114),    # Adele
-    "Q38257": (55, 152, 93, 168),    # Enya
+    "Q26707663": (136, 41, 33, 59),  # Lisa
+    "Q33240": (125, 84, 62, 89),     # Drake
+    "Q16235544": (190, 170, 177, 195),  # KSI
+    "Q23215": (187, 114, 105, 113),  # Adele
+    "Q38257": (193, 152, 150, 168),  # Enya
 }
 
 
 @pytest.mark.parametrize("pid", sorted(LEAKS))
-def test_committed_gdelt_shows_mononym_leak(pid):
+def test_committed_gdelt_mononym_leak_closed(pid):
     g, w, overall, no_gdelt = LEAKS[pid]
     assert source_rank("gdelt", pid) == g
     assert source_rank("wikipedia", pid) == w
     assert month_rank().index(pid) == overall
     assert rank0(without_gdelt(pid), pid) == no_gdelt
-    # GDELT alone is worth ≥ 50 places to each of them today (part real coverage, part leak).
-    assert no_gdelt - overall >= 50
+    # Leak closed: GDELT no longer ranks these mononyms above their Wikipedia rank (v1: Lisa GDELT
+    # 2 vs Wikipedia 41), and GDELT is no longer worth >= 50 places to any of them.
+    assert g >= w
+    assert no_gdelt - overall < 50
     # W4 design bound, independent of the pins: GDELT can lift them by at most its kind's share,
     # and it can only help (overall rank no worse than without GDELT, no better than the 1e6× pump).
     assert_gdelt_bound(month_score()[pid], month_score(without_gdelt(pid))[pid])
@@ -177,8 +199,9 @@ def test_namesake_steal_bounded_by_single_pump(client):
     assert ranks[1.0] == bound  # percentile saturates: the leak is as good as the pump
     # TRUDEAU f=0.1 was 67 before the W3 redirect views (decisions/w3-names.md, "Q3 yes").
     # Re-pinned for W4 weights (decisions/w4-weights.md). Was (v1): TRUDEAU (73, 68, 65),
-    # WEEKND (50, 36, 35), CHOPRA (103, 95, 94). Bounds above unchanged.
-    expected = {TRUDEAU: (70, 63, 63), WEEKND: (51, 35, 35), CHOPRA: (99, 89, 86)}[client]
+    # WEEKND (50, 36, 35), CHOPRA (103, 95, 94). Re-pinned for GDELT under policy P (b-g3-gdelt);
+    # was (W4): TRUDEAU (70, 63, 63), WEEKND (51, 35, 35), CHOPRA (99, 89, 86). Bounds unchanged.
+    expected = {TRUDEAU: (69, 60, 60), WEEKND: (50, 37, 34), CHOPRA: (97, 94, 91)}[client]
     assert (ranks[0.01], ranks[0.1], ranks[1.0]) == expected
     # W4 design bound, independent of the pins: the stolen namesake counts raise the client's
     # month score by at most GDELT's kind share, whatever fraction f is inherited.
@@ -236,13 +259,16 @@ def test_policy_r_tie_break_is_string_order():
 
 def test_hijack_rank_numbers_policy_r(tmp_path):
     """Pinned R outcome for the two headline cases (rank0). Re-pinned for W4 weights
-    (decisions/w4-weights.md); was (41, 43) from 105 and 4, and (44, 73) from 105 and 13 (v1)."""
+    (decisions/w4-weights.md); was (41, 43) from 105 and 4, and (44, 73) from 105 and 13 (v1).
+    Re-pinned for GDELT under policy P (b-g3-gdelt); was (42, 35) from 108 and 3 (W4)."""
     obs = gdelt_reweight(TAYLOR, 0.0, WEEKND, 1.0)
-    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (42, 35)  # from 108 and 3
+    assert (rank0(obs, WEEKND), rank0(obs, TAYLOR)) == (41, 35)  # from 99 and 3
     # The defence, independent of the pins: the client never beats the single-platform pump.
     assert rank0(obs, WEEKND) >= pump_rank(WEEKND)
     obs = gdelt_reweight(DRAKE, 0.0, WEEKND, 1.0)
-    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (45, 72)  # from 108 and 14
+    # Re-pinned for GDELT under policy P (b-g3-gdelt); was (45, 72) from 108 and 14 (W4). Drake's
+    # GDELT is now small (whole-entry + context), so there is little left to steal.
+    assert (rank0(obs, WEEKND), rank0(obs, DRAKE)) == (97, 68)  # from 99 and 62
     assert rank0(obs, WEEKND) >= pump_rank(WEEKND)
 
 
@@ -325,8 +351,9 @@ def test_bury_rival_per_policy(tmp_path, base_index, star, nobody, admitted):
 def test_bury_rank_numbers():
     """Pinned rank0 of each star at kept = 0 (R with a string-smaller nobody; P with an admitted
     same-field nobody for Drake). Re-pinned for W4 weights (decisions/w4-weights.md):
-    Swift 3 → 35, Musk 1 → 16, Drake 14 → 71 (was, v1: Swift 4 → 42, Musk 1 → 26, Drake 13 → 72)."""
-    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 35, MUSK: 16, DRAKE: 71}
+    Swift 3 → 35, Musk 1 → 16, Drake 14 → 71 (was, v1: Swift 4 → 42, Musk 1 → 26, Drake 13 → 72).
+    Re-pinned for GDELT under policy P (b-g3-gdelt): Swift 3 → 35, Musk 1 → 15, Drake 62 → 68."""
+    assert {s: zero_rank(s) for s in STARS} == {TAYLOR: 35, MUSK: 15, DRAKE: 68}
     base = month_rank()
     for s in STARS:
         # W4 design bound, independent of the pins: burying can only cost the victim their GDELT

@@ -98,12 +98,13 @@ def _bluesky_double(star: str, client: str):
 
 def test_handle_keyed_bluesky_takeover_rank_transfer():
     """Prospective: if Bluesky were keyed by the stolen handle, takeover moves The Weeknd
-    #109 → #93 (1-based) and drops Swift #4 → #51. Live name-search is unaffected (see above)."""
+    #100 → #74 (1-based) and drops Swift #4 → #51. Live name-search is unaffected (see above).
+    Re-pinned for GDELT under policy P (b-g3-gdelt); was Weeknd #109 → #93."""
     base = month_rank()
-    assert base.index(WEEKND) + 1 == 109
+    assert base.index(WEEKND) + 1 == 100
     assert base.index(TAYLOR) + 1 == 4
     att = month_rank(_bluesky_takeover(TAYLOR, WEEKND))
-    assert att.index(WEEKND) + 1 == 93
+    assert att.index(WEEKND) + 1 == 74
     assert att.index(TAYLOR) + 1 == 51
     # Score gain is bounded by one platform's 0.25 weight slot.
     s0 = period_score(load(), START, END)
@@ -112,16 +113,17 @@ def test_handle_keyed_bluesky_takeover_rank_transfer():
 
 
 def test_handle_keyed_bluesky_double_count_and_musk_bound():
-    """Double-count leak (client gains, star keeps): Weeknd #109 → #93 on Swift;
-    Musk takeover also lands Weeknd at #93 (same measured ceiling near the bluesky pump)."""
+    """Double-count leak (client gains, star keeps): Weeknd #100 → #74 on Swift;
+    Musk takeover lands Weeknd at #73 (measured ceiling near the bluesky pump).
+    Re-pinned for GDELT under policy P (b-g3-gdelt); was #109 → #93 and #93."""
     base = month_rank()
     d_swift = month_rank(_bluesky_double(TAYLOR, WEEKND))
-    assert d_swift.index(WEEKND) + 1 == 93
+    assert d_swift.index(WEEKND) + 1 == 74
     assert d_swift.index(TAYLOR) + 1 == 4  # star keeps
     t_musk = month_rank(_bluesky_takeover(MUSK, WEEKND))
-    assert t_musk.index(WEEKND) + 1 == 93
-    assert t_musk.index(MUSK) + 1 == 23
-    # Single-platform bluesky pump bound (attack-7 style) is #90 — stolen-handle
+    assert t_musk.index(WEEKND) + 1 == 73
+    assert t_musk.index(MUSK) + 1 == 22  # was 23 before b-g3-gdelt
+    # Single-platform bluesky pump bound (attack-7 style) is #72 (was #90 before b-g3-gdelt) — stolen-handle
     # transfer stays inside that bound.
     pumped = [
         replace(o, value=o.value * 1e6 + 1e6)
@@ -129,5 +131,5 @@ def test_handle_keyed_bluesky_double_count_and_musk_bound():
         else o
         for o in load()
     ]
-    assert month_rank(pumped).index(WEEKND) + 1 == 90
+    assert month_rank(pumped).index(WEEKND) + 1 == 72
     assert t_musk.index(WEEKND) >= month_rank(pumped).index(WEEKND)
