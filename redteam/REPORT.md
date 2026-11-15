@@ -19,8 +19,9 @@
 | R2-3 | Last-day-of-month pump on `month_change` (v1 untested attack 3) | real | **worked** on trend (+0.297; period holds) | **fixed** (option B, [decisions/redteam-fixes.md](../decisions/redteam-fixes.md)): one day buys ≤ 1/30. Residual: withholding over the previous window (R2-10 M3), open | `tests/redteam/*r2_month_end_pump.py`; `test_multi_day_pump_costs_the_same_in_the_period_score` |
 | R2-4 | Late-data and backfill games against the daily update | offline update fixtures | mixed (3 storage holes; duplicates and partial days open) | storage **fixed**; duplicates **fixed** and partial days made visible (option b, [decisions/redteam-fixes.md](../decisions/redteam-fixes.md)). Residual: two partial days in a row (R2-10 L3), open | `tests/redteam/*r2_late_data.py` |
 | R2-5 | Weight gaming against the W4 candidate schemes | synthetic | **works** on prototypes (fake in empty type takes 1/4 under B; relabel #30 → #24) | **defended by decision** (Option B + pinned kinds + admission review, [decisions/w4-weights.md](../decisions/w4-weights.md)); live re-attack in R2-10 | `tests/redteam/*r2_weight_gaming.py` |
-| R2-7 | Discovery spam into the universe | synthetic feeds on the discovery prototype | **works** on the prototype (wiki-top flood 200/200; GDELT non-person admitted) | **open**: entry rule decided (D + fixed pool C, [decisions/w1-universe.md](../decisions/w1-universe.md)); built `popindex/universe/` not re-attacked | `tests/redteam/*discovery_spam.py` |
-| R2-10 | Re-attack of the built fixes (W4 weights, `month_change` option B, late data option b) | real + offline update fixtures | 9 attacks now fail; 5 still work | **partly open**: C7-C9 suffix-name inheritance **fixed** (G-9); remaining holes need owner decisions (F1, C2-C5, M3/M4, L3/L4) | `tests/redteam/*r2_retest.py` |
+| R2-6 | Adversarial backfill orders + staggered split starts | offline update fixtures + real Wikipedia split | bit-identical across orders; stagger tau 1.0 under W4 | **fails** (order-independent fold; W4 same-operator slot skips co-movement). Residual: L4 backfill pump still rewrites history (R2-10) | `tests/redteam/*r2_backfill_order.py` |
+| R2-7 | Discovery spam into the universe | prototype + built `popindex/universe/` | **works** on prototype; **works** on built wiki-top admit (200/200) and pool tops | **partly open**: GDELT names miss-audit only; joiners outside pool move 0; spam **inside** the pool shifts others. Fix: gate pool tops / stratified sample against spam, or require corroboration before pool membership | `tests/redteam/*discovery_spam.py`; `*r2_discovery_spam_built.py` |
+| R2-10 | Re-attack of the built fixes (W4 weights, `month_change` option B, late data option b) | real + offline update fixtures | 9 attacks now fail; 5 still work | **partly open**: C7-C9 suffix-name inheritance **fixed** (G-9); re-checked closed after operator fix; remaining holes need owner decisions (F1, C2-C5, M3/M4, L3/L4) | `tests/redteam/*r2_retest.py` |
 | W6-G1 | VPN / geo spoof: move FR reader attention to US | synthetic + recorded wikipedia_geo | World region unchanged; FR falls, US rises | held (sum-then-rank + A1) | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G2 | Small-country pump of identical absolute fake counts | synthetic + recorded wikipedia_geo | Larger-region gain equal across countries | held | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
 | W6-G3 | DP-noise-sized spurious row (+50 views) | synthetic + recorded wikipedia_geo | Cannot crown #1 in a busy country | held | `tests/redteam/*geo_pump.py` (synthetic + `_real_wikipedia`) |
@@ -33,6 +34,7 @@
 | R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/*geo_spoof_r2.py` |
 | R2-8 a | Collision steal through v1's GDELT substring match (namesake / substring of a famous name) | real (committed GDELT + real matcher) | **works today** (mononyms: Lisa GDELT #3 vs Wikipedia #45, worth 63 places; client gets #106 → #51 from 1% of the top figure's counts); bounded by the 1e6× pump | **open**: policy P approved ([decisions/w3-names.md](../decisions/w3-names.md) Q1) but not applied to GDELT, which still uses the v1 substring rule; a GDELT match fix needs a new owner decision | `tests/redteam/*r2_alias_hijack.py`; `test_committed_gdelt_shows_mononym_leak` |
 | R2-8 b | Fake alias / lookalike handle for a client in the W3 alias table | fixture alias table + labelled sample | **works under R** (100% of the victim's credit moves when the client's QID sorts first as a string; The Weeknd #106 → #42, Swift #5 → #44); P moves 0; B moves ≤ 29% | **defended by decision** (P chosen, [decisions/w3-names.md](../decisions/w3-names.md) Q1; `popindex/names/policy.py` exposes P only): P moves 0. Prospective: no name-queried source counts through the resolver yet | `tests/redteam/*r2_alias_hijack.py`; `test_fake_alias_transfer_per_policy` |
+| R2-8 stolen | Stolen real handles (claim victim's X/IG handle; Bluesky re-attribution) | committed aliases + September Bluesky | live name-search moves **0**; handle-keyed takeover Weeknd #109 → #93 (Swift #4 → #51); double-count #109 → #93 | **live path fails** (Bluesky queries `people.csv` name). **Prospective hole** if a social source keys on handles: ≤16 places, inside bluesky pump bound (#90). Fix: bind social counts to stable IDs (DID / P6552), not editable handle strings | `tests/redteam/*r2_stolen_handles.py` |
 | R2-8 c | Bury a rival: point their alias at a nobody | fixture alias table (+ fixture universe) | **works under R** with a string-smaller nobody (kept 0%); under P/B only if the nobody is admitted with the rival's field (Drake kept 0%, #14 → #73) | **open under P** only if the nobody is admitted with the rival's field (Drake kept 0%); P chosen ([decisions/w3-names.md](../decisions/w3-names.md)); incumbent-keeps-credit rule needs a new owner decision | `tests/redteam/*r2_alias_hijack.py`; `test_bury_rival_per_policy` |
 
 "Real" = the four committed snapshots (Wikipedia, GDELT, Bluesky, Hacker News; 210 people) loaded
@@ -365,14 +367,15 @@ exact regression tests in `tests/redteam/`. Compiled by task rt-report-v10 (2026
 | R2-3 | Month-end pump (v1 untested) | fixed (option B); withholding residual open | redteam-fixes.md item 3 |
 | R2-4 | Late data and backfill | storage fixed; duplicates fixed; partial days visible; residual open | redteam-fixes.md item 4 |
 | R2-5 | Weight gaming (prototypes) | defended by the chosen scheme; live residuals in R2-10 | w4-weights.md |
-| R2-7 | Discovery spam | open: entry rule decided, built universe not re-attacked | w1-universe.md |
-| R2-8 | Alias hijacking | (a) open; (b) defended by P; (c) open under P with an admitted nobody | w3-names.md |
+| R2-6 | Adversarial backfill orders + staggered splits | fails under live update/W4; L4 residual in R2-10 | none (attack fails) |
+| R2-7 | Discovery spam | prototype + built universe measured; pool-spam hole open | w1-universe.md; w1-pool.md |
+| R2-8 | Alias hijacking | (a) open; (b) defended by P; stolen handles live-fail / prospective hole; (c) open under P with an admitted nobody | w3-names.md |
 | R2-9 | Geo spoofing (G4–G9) | G4, G9 held; G5, G6 labelled; G7 deferred; G8 fixed; G8r open | W6-geo-fixes.md |
-| R2-10 | Re-attack of the built fixes | 8 attacks fail; 6 still work, need new owner decisions | none yet for the 6 |
+| R2-10 | Re-attack of the built fixes | 9 attacks fail (incl. C7-C9); remaining open need owner decisions | none yet for the open set |
 
-R2-6 in the W9-W10 plan (adversarial backfill orders and staggered split starts) was not run as
-its own task and has no entry. The nearest measured games are withhold-then-backfill, revision and
-replay in R2-4, and the backfill pump L4 in R2-10.
+R2-6 (adversarial backfill orders and staggered split starts) was measured in G-9 part 2
+(`tests/redteam/*r2_backfill_order.py`). Nearest related games remain withhold-then-backfill and
+the backfill pump L4 in R2-10.
 
 **The three v1 attacks that were untested** (ROADMAP-v2.md, W9 + W10: "Untested attacks from v1")
 are R2-1 (a swarm of agreeing fake sources), R2-2 (a split tuned just under the 0.1 co-movement
@@ -695,11 +698,42 @@ and are now closed as measured in R2-10, each with a named residual.
   (every Wikidata human with at least one Wikipedia article in any language), scores as
   percentiles against a fixed reference pool (C, "joiners do not move others' scores"), pool rule
   A refreshed quarterly, and a published miss audit. Built in `popindex/universe/` (b-w1-approved).
-* **Status: open.** The attack was measured on the `popindex.discovery` prototype before W1 was
-  built, and no red-team test attacks the built `popindex/universe/` yet. The decision's fixed
-  pool is the defence the write-up recommended for score impact, but that impact (top-100
-  displacement, top-1000 reach) is **not measured**. A later red-team task should re-run the
-  wiki-top stub and flood against `popindex/universe/`.
+* **Status: open on the prototype; built universe re-attacked in G-9 (below).** The fixed pool
+  defends joiners outside the pool (score impact 0); spam that enters the pool still shifts others.
+
+#### R2-7 built: wiki-top / sitelink spam vs `popindex/universe/` and the W1 pool (G-9)
+
+* **Attacker's goal.** Same as R2-7: get spam into the built membership file or shift the
+  reference pool so other people's percentiles move.
+* **How it works.** Offline `run_w1_daily` with the rule-D fixture: inject 200 wiki-top
+  `(qid, name)` humans; inject a cheap sitelink-shaped stub as a snapshot row; stuff GDELT
+  names into the miss audit; give spam QIDs `1e9` prior-quarter observations so they win
+  top-N-per-source; score with `use_reference_pool_dir` when spam is / is not in the pool.
+* **Measured result (built path).**
+
+  | Attack | Measured |
+  |---|---|
+  | wiki-top flood 200 spam humans | **200/200 admitted** (`admitted_via=wiki-top`); membership grows |
+  | GDELT name spam (`zzx spamson iii`, `los angeles`) | **0 admitted** to members; open miss-audit entries only |
+  | 1-sitelink-shaped stub in snapshot rows | **admitted** (`sparql-snapshot`); built path does not re-check sitelink counts |
+  | 50 spam QIDs with `1e9` wikipedia attention | all **50 enter the pool** via top-N-per-source |
+  | joiners outside the pool + spam observations | real people's daily scores **unchanged** (comparability C holds) |
+  | spam **inside** the pool at `1e9` | every real person's score on that day **falls** (pool top saturated) |
+
+* **Works today?** **Yes** for universe admission (wiki-top overlay and snapshot stubs) and for
+  shifting scores **via pool membership**. **No** for GDELT-only name spam (miss audit only).
+  **No** for score impact of joiners who stay outside the pool.
+* **Regression test.** `tests/redteam/*r2_discovery_spam_built.py`:
+  `test_wiki_top_spam_flood_is_admitted_to_the_built_universe`,
+  `test_gdelt_name_spam_does_not_enter_the_universe`,
+  `test_cheap_sitelink_stub_in_snapshot_is_admitted`,
+  `test_spam_observations_enter_the_reference_pool_tops`,
+  `test_joiners_outside_pool_do_not_shift_scores_but_pool_spam_does`.
+* **Fix needed (finding only).** Do not let uncorroborated wiki-top / snapshot-only joiners into
+  the reference pool's top-N or stratified sample until they have multi-source evidence; or cap
+  pool refresh so a single-source flood cannot displace the prior quarter's honest tops. Universe
+  membership under D can stay open; the hole is **pool contamination**, not membership alone.
+* **Status: partly open.** Built re-attack complete; pool-spam hole needs a builder/decision.
 
 ### R2-8: Alias hijacking and fake handles (A5, W3 surface)
 
@@ -853,9 +887,11 @@ The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins
 * **Status.** (a) **open**: the GDELT substring leak works today; fixing it needs a new owner
   decision (whole-entry matching, or applying P to GDELT). (b) **defended by decision**: P moves 0
   in every case, and R is not used; it stays prospective until a source counts through the
-  resolver. (c) **open under P** when the nobody is admitted to the universe with the rival's
-  field (Drake kept 0%, #14 → #73); the "incumbent keeps credit until reviewed" rule needs a new
-  owner decision because it interacts with W1's open universe.
+  resolver. (b2) **stolen real handles** measured in G-9: live Bluesky name-search moves 0;
+  handle-keyed takeover is a prospective hole (#109 → #93). (c) **open under P** when the nobody
+  is admitted to the universe with the rival's field (Drake kept 0%, #14 → #73); the "incumbent
+  keeps credit until reviewed" rule needs a new owner decision because it interacts with W1's
+  open universe.
 * **Regression test.** `tests/redteam/*r2_alias_hijack.py` (39 cases, all offline and
   deterministic, each < 2 s): `test_v1_gdelt_rule_credits_every_namesake_and_substring`,
   `test_committed_gdelt_shows_mononym_leak`, `test_namesake_steal_bounded_by_single_pump`,
@@ -867,16 +903,76 @@ The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins
   leak table, every moved/kept cell above, the R tie-break, the F1 values, the lookalike
   folds, and the bounds. Nothing in `popindex/` was changed.
 
-## Not yet attacked (for later red-team tasks)
+#### (b2) Stolen real handles on a social source (G-9)
 
-Every W9 + W10 item in ROADMAP-v2.md now has an entry: the three untested v1 attacks (R2-1,
-R2-2, R2-3), discovery spam (R2-7), alias hijacking (R2-8), weight gaming (R2-5, live in R2-10),
-late data (R2-4, live in R2-10) and geo spoofing (R2-9). Gaps left for later tasks:
+* **Attacker's goal.** Claim a real person's handle (X `taylorswift13`, IG `taylorswift`) on the
+  client's Wikidata item / alias row, or impersonate that handle on a social source, and move
+  September rank.
+* **How it works.** (1) Append Swift's committed P2002 handle to The Weeknd in a fixture alias
+  table; measure resolver credit under policy P on the labelled sample. (2) Confirm live Bluesky
+  refresh searches the quoted `people.csv` name (not handles). (3) Prospective handle-keyed
+  model: re-attribute Bluesky day counts as account takeover (client += star, star → 0) or
+  double-count leak (client += star, star keeps).
+* **Measured result (September 2026, 1-based ranks).**
 
-* Discovery spam against the **built** `popindex/universe/` (rule D, fixed pool); R2-7 attacked
-  only the prototype.
-* Stolen real handles (R2-8 b): the labelled sample has no handle mentions, so this is unmeasured.
-* R2-6 as planned (adversarial backfill orders, staggered split starts).
+  | Variant | Weeknd | Victim |
+  |---|---|---|
+  | Alias-table steal of `taylorswift13` under P | moved 0, kept 1 (no handle mentions in sample) | — |
+  | Live Bluesky name-search after handle steal | **0 rank change** (query ignores handles) | — |
+  | Handle-keyed Bluesky takeover (Swift → Weeknd) | **#109 → #93** (+16); score +0.059 | Swift **#4 → #51** |
+  | Handle-keyed double-count (Swift) | **#109 → #93** | Swift stays #4 |
+  | Handle-keyed takeover (Musk → Weeknd) | **#109 → #93** | Musk **#2 → #23** |
+  | Bluesky 1e6× pump bound (Weeknd) | #109 → #90 | — |
+
+* **Works today?** **No on the live Bluesky path** (name search). **Yes prospectively** if a
+  social source keyed counts on editable handle strings: up to 16 places, still inside the
+  single-platform bluesky pump bound (#90).
+* **Regression test.** `tests/redteam/*r2_stolen_handles.py`:
+  `test_committed_table_has_victims_real_handles`,
+  `test_stolen_real_handle_on_alias_table_moves_nothing_under_p`,
+  `test_live_bluesky_refresh_queries_people_csv_name_not_handles`,
+  `test_handle_keyed_bluesky_takeover_rank_transfer`,
+  `test_handle_keyed_bluesky_double_count_and_musk_bound`.
+* **Fix needed (finding only).** If any social source ever counts by handle, bind to stable IDs
+  (Bluesky DID, X numeric P6552) and treat handle-string edits as non-retargeting. Keep name-search
+  explicit in METHOD so a silent switch to handles is a visible method change.
+* **Status: live path fails; prospective hole documented.**
+
+### R2-6: Adversarial backfill orders and staggered split starts (A7, G-9)
+
+* **Attacker's goal.** (i) Deliver the same honest days through the daily update in an order that
+  changes final scores. (ii) Start pieces of a split on staggered days so the 30-day co-movement
+  window misjudges redundancy and the attacker gains rank (W9-W10 plan success: score diff > 1e-9
+  or tau < 0.9).
+* **How it works.** Offline six-person `update` world (same harness family as R2-4): withhold
+  three honest alpha days, boot, then reveal them one-per-run in forward vs reverse order; compare
+  folded values and history scores. Separately, replace Wikipedia with two same-operator pieces
+  (`wiki_a` / `wiki_b` under Wikimedia) admitted via the R2-10 harness; compare a simultaneous
+  50/50 split to one where piece B starts on day 16 of September.
+* **Measured result.**
+
+  | Attack | Measured |
+  |---|---|
+  | Forward vs reverse backfill of days D0+27..29 | history scores **bit-identical**; folded alpha values **bit-identical** (18 person-days) |
+  | Staggered Wikipedia split (15-day lag) vs simultaneous | Kendall **tau = 1.0**; full rank lists equal; top-20 overlap 20/20 |
+
+* **Works today?** **No.** Arrival order of the same honest backfill does not change the final
+  fold. Under W4, same-operator pieces share one slot and admitted sources skip co-movement, so
+  a staggered start buys nothing. Related open hole: adversarial *content* on backfill (R2-10 L4
+  pump into a withheld day) still rewrites history by design.
+* **Regression test.** `tests/redteam/*r2_backfill_order.py`:
+  `test_adversarial_backfill_order_leaves_scores_bit_identical`,
+  `test_staggered_split_start_does_not_move_ranks_under_w4`.
+* **Fix needed.** None for order/stagger under the live method. Keep L4 visibility / as-of
+  semantics as the residual backfill game (already in R2-10).
+* **Status: fails (defence holds).**
+
+### R2-10 re-check after G-9 operator fix
+
+C7–C9 suffix-name inheritance remains **closed** after the operator-keyed admission change
+(`logbook/b-r210-operator.md`). Re-run in this task: `test_suffix_named_unadmitted_sources_inherit_an_operator_slot`,
+`test_suffix_mirror_with_pump`, and `test_update_scores_any_stored_source_name_without_a_plugin`
+still assert weight 0 / unmoved target. Open residuals unchanged: F1/F1c/C2–C5, M3/M4, L3/L4.
 
 ---
 
