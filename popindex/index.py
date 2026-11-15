@@ -239,8 +239,10 @@ def _day_scores(
     if not q:
         return {}
     if decl and any(decl.get(s) for s in q):
-        from popindex.w4weights import _kind_weights
+        from popindex.w4weights import _kind_weights, collapse_operator_percentiles
 
+        # One rank signal per operator (trimmed mean, n // 3 cut per end); live one-source operators unchanged.
+        q = collapse_operator_percentiles(q, decl)
         w = _kind_weights(q, decl)
         if sum(w.values()) <= _EPS:
             return {}

@@ -238,15 +238,17 @@ def test_fake_alias_transfer_per_policy(tmp_path, base_index, star, client):
     # Applied to GDELT (if counts were attributed through the resolver): client never beats the
     # single-platform pump; the star never falls below the joint worst case "star's GDELT at zero
     # AND client pumped 1e6×". (Zero-GDELT alone is not a bound: the client's new GDELT counts
-    # lower everyone else's GDELT percentile too, measured: Musk rank0 28 vs 26 at zero alone.)
-    # Nor is the joint case alone: the two differ by near-ties in other people's GDELT
-    # percentiles. With the W3 redirect views (decisions/w3-names.md, "Q3 yes") Musk under the
-    # Trudeau hijack ranks 26 (= his rank with GDELT at zero), joint 25 (was a 26 = 26 tie).
-    # The bound is the worse of the two worst cases.
+    # lower everyone else's GDELT percentile too.) Restored to the joint-only bound by
+    # rt-restore-alias-split (was loosened to max(joint, zero) in 1dacef0); re-measured on today's
+    # data it holds in all 9 cases (attacked vs joint: Swift 34/34, 35/36, 3/35; Musk 14/14 ×3;
+    # Drake 68/68, 68/69, 68/69). A second like-with-like bound pins the same deterministic
+    # ordering: with the client's attacked GDELT counts held fixed, zeroing the star's own GDELT
+    # can only hurt the star (no near-tie in other people's percentiles can differ between the runs).
     moved, kept = worst
     obs = gdelt_reweight(star, kept, client, moved)
     assert rank0(obs, client) >= pump_rank(client)
-    assert rank0(obs, star) <= max(joint_rank(star, client), zero_rank(star))
+    assert rank0(obs, star) <= joint_rank(star, client)
+    assert rank0(obs, star) <= rank0(gdelt_reweight(star, 0.0, client, moved), star)
 
 
 def test_policy_r_tie_break_is_string_order():

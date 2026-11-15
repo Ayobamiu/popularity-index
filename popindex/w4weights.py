@@ -7,6 +7,11 @@ Equal share per populated pinned kind (Q3 B), split equally per declared operato
 merged first (Q4 a), counts of people over counts of actions inside an operator (Q5 a), and no
 agreement factor, co-movement floor or GLS redundancy (Q6). Weights never look at the data except to
 detect exact copies, so a fake source can only ever share its operator's (or its copy's) slot.
+
+Same-operator sources contribute one rank signal (decisions/rt-split-floor-gain.md): the
+element-wise trimmed mean of their percentiles (drop the lowest and highest n // 3, average the
+rest).
+Live data has one source per operator, so scores are unchanged.
 """
 
 from __future__ import annotations
@@ -32,6 +37,57 @@ def _declared(source: str, reg) -> tuple[str, str, str] | None:
     """
     rec = reg.get(source)
     return (rec.kind, rec.operator, rec.measure) if rec is not None else None
+
+
+def _operator_rank_cell(xs: list[float]) -> float:
+    """One person-day of an operator's rank signal from its sources' percentiles.
+
+    Trimmed mean: sort, drop ``n // 3`` values from each end, average the rest
+    ([decisions/rt-split-floor-gain.md]). One value is itself; two values give their mean (nothing
+    is trimmed); three give the median; ten average the middle four. No special cases, no
+    interpolation, deterministic.
+    """
+    s = sorted(xs)
+    t = len(s) // 3
+    mid = s[t : len(s) - t]
+    return sum(mid) / len(mid)
+
+
+def collapse_operator_percentiles(
+    q: dict[str, list[float]],
+    decl: dict[str, tuple[str, str, str] | None],
+) -> dict[str, list[float]]:
+    """Replace each multi-source operator's percentile vectors with one rank signal per person.
+
+    Refines W4 Q4 a ([decisions/rt-split-floor-gain.md](../decisions/rt-split-floor-gain.md)): one
+    operator → one rank signal via ``_operator_rank_cell``. Q5 a people-over-actions is applied
+    first (same rule as ``_kind_weights``). Members keep identical vectors so equal within-unit
+    weights still blend to that signal; share instrumentation that sums piece weights is unchanged.
+    A lone source per operator (today's live registry) is a no-op.
+    """
+    groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+    out: dict[str, list[float]] = {}
+    for s, vec in q.items():
+        d = decl.get(s)
+        if d is None:
+            out[s] = vec
+        else:
+            groups[d[0], d[1]].append(s)
+    for srcs in groups.values():
+        people = [s for s in srcs if decl[s][2] == "people"]
+        use = sorted(people or srcs)
+        if len(use) == 1:
+            for s in srcs:
+                out[s] = q[s]
+            continue
+        n = len(q[use[0]])
+        med = [_operator_rank_cell([q[s][i] for s in use]) for i in range(n)]
+        for s in use:
+            out[s] = med
+        for s in srcs:
+            if s not in out:
+                out[s] = q[s]
+    return out
 
 
 def _kind_weights(q: dict[str, list[float]], decl: dict[str, tuple[str, str, str] | None]) -> dict[str, float]:

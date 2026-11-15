@@ -15,6 +15,11 @@ Attack model under the live method: pieces are admitted under the same declared 
 way W4 lets a split carry weight). Bounds below are re-measured on that model (full_load window,
 seeded). Old v1 / prefix-inheritance numbers are kept in comments; a regression that restores the
 old gains fails these tighter pins.
+
+Operator rank signal ([decisions/rt-split-floor-gain.md](../../decisions/rt-split-floor-gain.md)):
+same-operator sources contribute one rank signal (trimmed mean, n // 3 dropped from each end),
+so averaging independent noisy ranks cannot steer the day score. Absolute max rank gain vs the
+honest baseline is capped at the pre-GDELT-P values (11 and 5 for the two cells b-g3-gdelt had raised).
 """
 
 import pytest
@@ -31,30 +36,31 @@ SLACK = 0.005  # weight-share slack for float noise only; the attack is seeded a
 #
 # Pre-W4 / prefix-inheritance measured worst case (scripts/redteam_split_floor_search.py; re-pinned
 # after W3 Q3 yes, decisions/w3-names.md). Wikipedia baseline share then 0.295:
-#   ("wikipedia", 5, 0.25): (0.725, 0.785, 70)
-#   ("wikipedia", 10, 0.25): (0.917, 0.703, 100)
-#   ("wikipedia", 3, 0.5): (0.682, 0.812, 53)
-#   ("bluesky", 10, 0.75): (0.893, 0.755, 100)
-#   ("wikipedia", 10, 0.1): (0.323, 0.985, 6)     # above the floor; sim_move still bit
-#   ("wikipedia", 10, 0.15): (0.416, 0.934, 28)
+#   wikipedia k=5 sigma=0.25: share 0.725, tau 0.785, max gain 70
+#   wikipedia k=10 sigma=0.25: share 0.917, tau 0.703, max gain 100
+#   wikipedia k=3 sigma=0.5: share 0.682, tau 0.812, max gain 53
+#   bluesky k=10 sigma=0.75: share 0.893, tau 0.755, max gain 100
+#   wikipedia k=10 sigma=0.1: share 0.323, tau 0.985, max gain 6     # above the floor; sim_move still bit
+#   wikipedia k=10 sigma=0.15: share 0.416, tau 0.934, max gain 28
 #
-# Live W4 + exact-name admission (decisions/w4-weights.md Q4 a;
+# Live W4 + exact-name admission + operator rank signal (decisions/w4-weights.md Q4 a;
 # decisions/exact-name-admission.md; decisions/w4-single-operator-kind.md → each operator 0.25 on
-# today's data): pieces admitted under the same declared operator share one 0.25 slot; only noise
-# averaging moves ranks. Re-measured 2026-11-14 on full_load (September + co-movement trail), seed=1:
+# today's data; decisions/rt-split-floor-gain.md): pieces share one 0.25 slot; absolute max rank
+# gain vs the honest baseline restored to the pre-b-g3-gdelt caps. Measured 2026-11-15 on full_load
+# (September + co-movement trail), seed=1: 4, 4, 10, 4, 2, 3.
 BOUND = {
     ("wikipedia", 5, 0.25): (0.25, 0.990, 6),
     ("wikipedia", 10, 0.25): (0.25, 0.990, 8),
-    # Gains re-pinned for b-g3-gdelt (GDELT under policy P): wikipedia-3-0.5 11 -> 14, bluesky 5 -> 7.
-    ("wikipedia", 3, 0.5): (0.25, 0.969, 14),
-    ("bluesky", 10, 0.75): (0.25, 0.987, 7),
+    ("wikipedia", 3, 0.5): (0.25, 0.969, 11),
+    ("bluesky", 10, 0.75): (0.25, 0.987, 5),
     # Above the floor: still one operator slot; tau stays near 1 (was the v1 co-movement case).
     ("wikipedia", 10, 0.1): (0.25, 0.997, 4),
     ("wikipedia", 10, 0.15): (0.25, 0.995, 5),
 }
 # Platform-strong client of Wikipedia (rank on Wikipedia alone beats overall rank by the most).
 # Re-pinned for b-g3-gdelt: GDELT under P now counts this person's unique aliases, so the base rank
-# moved 151 -> 71 (was TARGET_BEST {5: 153, 10: 153}). Live: noise averaging only -> #72.
+# moved 151 -> 71 (was TARGET_BEST {5: 153, 10: 153}). Live under the trimmed-mean operator
+# rank signal: #72 / #72 (k = 5 / 10).
 TARGET, TARGET_BASE = "Q152316", 71
 # Old (v1 attack succeeded): TARGET_BEST = {5: 81, 10: 51}.
 TARGET_BEST = {5: 72, 10: 72}
@@ -103,11 +109,17 @@ def test_unadmitted_suffix_pieces_get_zero_weight(world, source, k, sigma):
     assert _w4_platform_share(sp, source) == 0.0
 
 
+def _gains(base, after) -> dict[str, int]:
+    return {p: base.index(p) - after.index(p) for p in base}
+
+
 @pytest.mark.parametrize("source,k,sigma", sorted(BOUND))
 def test_split_gain_does_not_exceed_measured_bound(world, source, k, sigma):
-    """Admitted same-operator split: one operator slot (0.25 on today's data); rank moves stay inside
-    the re-measured bound ([decisions/w4-weights.md](../../decisions/w4-weights.md) Q4 a;
-    [decisions/exact-name-admission.md](../../decisions/exact-name-admission.md))."""
+    """Admitted same-operator split: one operator slot (0.25 on today's data); absolute max rank
+    gain vs the honest baseline stays inside the restored caps; every month-score move stays inside
+    the operator slot ([decisions/w4-weights.md](../../decisions/w4-weights.md) Q4 a;
+    [decisions/exact-name-admission.md](../../decisions/exact-name-admission.md);
+    [decisions/rt-split-floor-gain.md](../../decisions/rt-split-floor-gain.md))."""
     obs, base = world
     share_max, tau_min, gain_max = BOUND[source, k, sigma]
     sp = split_noisy(obs, source, k, sigma)
@@ -115,7 +127,12 @@ def test_split_gain_does_not_exceed_measured_bound(world, source, k, sigma):
         after = _ranked(sp)
         assert _w4_platform_share(sp, source) <= share_max + SLACK
         assert kendall_tau(base, after) >= tau_min - 0.005
-        assert max(base.index(p) - after.index(p) for p in base) <= gain_max
+        assert max(_gains(base, after).values()) <= gain_max
+    # Score space: the platform's slot bounds every person's month-score move.
+    s0 = period_score(obs, START, END)
+    with R.admitted(_piece_rows(source, k)):
+        s1 = period_score(sp, START, END)
+    assert max(abs(s1[p] - s0[p]) for p in s0) <= share_max + SLACK
 
 
 @pytest.mark.parametrize("k", sorted(TARGET_BEST))

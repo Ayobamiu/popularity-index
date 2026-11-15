@@ -50,7 +50,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 | 3 | No method change lacks a recorded answer | **FIXED** (W5, W8, G-1, G-3 context matching, G-5, G-6, G-7 tag) |
 | 4 | No-decision parts built, tested, documented (daily update, queries, name-resolution precision, LOPO, expanded events, bias audit) | PASS (note: several W7 checks report FAIL; disclosed) |
 | 5 | Red-team round 2: three untested v1 attacks + W9/W10 surfaces, each with REPORT.md write-up and passing `tests/redteam/` test | PASS (note: open holes — G-9 residual) |
-| 6 | No test was weakened (vs `contract-v1` and git history) | PASS (note: one documented loosening) |
+| 6 | No test was weakened (vs `contract-v1` and git history) | PASS |
 | 7 | Frozen v1 contract unchanged **and passing** | Unchanged: PASS. Passing: **SETTLED G-10** (owner confirmed 2026-11-14: YouGov shortfall accepted for release; frozen test unchanged) |
 | 8 | Logbook: one file per task | PASS (+ this task's file added) |
 | 9 | Full suite `uv run pytest tests -q` | **PASS** (`preflight-final-2` 2026-11-15): **695 passed, 1 deselected** (frozen YouGov); yougov_spearman **0.5917** |
@@ -224,7 +224,8 @@ Commands:
 | `871f964` | `test_kinds_registry.py` | task-scoped "index untouched" guard dropped when W4 went live; doc-count test replaced by generator-equality test (l.176) | equivalent/stronger |
 | `c5b7ea9` | `redteam/test_geo_spoof_r2.py` | G8 MEASURED-SUCCESS tests flipped to assert the approved defence; attack replay kept | stronger, per `W6-geo-fixes.md` |
 | `48c31ba` | `test_gdelt_geo.py`, `acceptance_v2/test_location_invariants.py` | press-only US query now asserts refusal; invariants also run on real data | stronger |
-| `ad8d966` | `redteam/test_r2_alias_hijack.py` | ranks re-pinned under W3/W4 with W4 design bound added in-test | per `w4-redteam-repins.md`; **one bound loosened**: a tie-based comparison now uses the worse of two worst cases (disclosed in `redteam/REPORT.md` R2-8 and `logbook/2026-11-08-b-w3-approved-v2.md`) |
+| `ad8d966` | `redteam/test_r2_alias_hijack.py` | ranks re-pinned under W3/W4 with W4 design bound added in-test | per `w4-redteam-repins.md`; the `max(joint, zero)` victim bound (introduced in `1dacef0`) was **restored to joint-only** by `rt-restore-alias-split` (holds in all 9 cases) plus a like-with-like bound; no longer weakened |
+| `cdb53de` | `redteam/test_r2_split_under_floor.py` | b-g3-gdelt raised gain pins wikipedia-3-0.5 11 → 14, bluesky-10-0.75 5 → 7 | **restored to absolute caps 11 and 5** by `rt-restore-alias-split` ([`decisions/rt-split-floor-gain.md`](../../decisions/rt-split-floor-gain.md), delegated): operator rank signal (trimmed mean, n // 3 dropped per end) cuts measured abs gains to 10 / 4; `assert max(_gains(base, after)) <= gain_max` is back; `TARGET_BEST` stays 72 / 72; retest pins tighten (wikipedia-5 9 → 8, wikipedia-10 6 → 5, bluesky 8 → 5; many-sources r stays 95), many-sources gain ceiling stays `0.0574 + TOL`, language-split τ floors hold; no longer weakened |
 | `9182f37` | `redteam/test_r2_month_end_pump.py` | three-day top-20 and A3 not-top-10 floors replaced by `rank0 >= 8` on index 130 | **weakened**; rejected at final acceptance and **reverted to stronger** by `rt-restore-month-end` (next row) |
 | `rt-restore-month-end` | `redteam/test_r2_month_end_pump.py` | three-day test asserts rank ≥ 20 + `_a3_floor` + all three-day bounds on the hardest person of the bottom quartile by month_change; sweep adds rank ≥ 20 for that whole quartile and keeps A3 for the bottom half; index-130 keeps all bounds; `>= 8` kept only as a separate regression pin ([decisions/month-end-floor.md](../../decisions/month-end-floor.md)) | stronger |
 
