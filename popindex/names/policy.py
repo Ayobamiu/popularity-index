@@ -13,9 +13,16 @@ What is wired into scores today:
   fetches their views; ``scripts/refresh_wikipedia.py`` adds them to the
   ``wikipedia`` snapshot that ``popindex/sources/wikipedia.py`` serves.
 
+* **GDELT GKG rows (decisions/w3-context-gdelt.md)** — names match only as
+  whole entries of a row's PERSONS list; ``attribute_document()`` credits each
+  row at most once per person, with the row's PERSONS + ORGANIZATIONS as the
+  context document for ambiguous aliases (``popindex/sources/gdelt_gkg.py``,
+  ``scripts/refresh_gdelt.py``).
+
 What is not wired yet (see METHOD.md, "W3 name matching"): P's context rule for
-name-queried sources (Bluesky, Hacker News, GDELT, CC-News, Mastodon) needs the
-text of each matched document, which the committed count snapshots do not hold.
+the other name-queried sources (Bluesky, Hacker News, CC-News, Mastodon) needs
+the text of each matched document, which their committed count snapshots do
+not hold.
 """
 
 from __future__ import annotations
@@ -23,11 +30,24 @@ from __future__ import annotations
 import csv
 import gzip
 import urllib.parse
+from collections.abc import Iterable
 from pathlib import Path
 
 from popindex import resolve
 
 APPROVED_POLICY: resolve.Policy = "P"
+
+# Re-exported so source modules use P through this module only (they may not
+# import the research resolver directly; tests/v2/test_resolver.py).
+AliasIndex = resolve.AliasIndex
+
+
+def load_index(
+    aliases_path: Path = resolve.DEFAULT_ALIASES,
+    people_path: Path = resolve.DEFAULT_PEOPLE,
+) -> resolve.AliasIndex:
+    """The committed W3 alias table + people context terms that P runs on."""
+    return resolve.load_alias_index(aliases_path, people_path)
 
 
 def attribute(alias: str, mention_text: str, index: resolve.AliasIndex) -> str | None:
@@ -37,6 +57,28 @@ def attribute(alias: str, mention_text: str, index: resolve.AliasIndex) -> str |
     """
     hit = resolve.resolve(alias, mention_text, APPROVED_POLICY, index)
     return hit.qid if hit.weight == 1.0 else None
+
+
+def attribute_document(
+    aliases: Iterable[str], context_text: str, index: resolve.AliasIndex
+) -> frozenset[str]:
+    """People one document counts for under P (source-agnostic).
+
+    ``aliases`` are the alias strings a source found in the document (how they
+    are found is the source's business, e.g. whole PERSONS entries on GDELT);
+    ``context_text`` is the document's context (text or joined fields). Each
+    alias goes through :func:`attribute` with the same context: a unique alias
+    (rule C2) counts directly; an ambiguous one counts only when exactly one
+    candidate's fixed context term is present (rule C3). The result is a set,
+    so a document counts once per person however many of their aliases hit.
+    P's parameters are used as pinned; nothing here is tunable.
+    """
+    out: set[str] = set()
+    for alias in aliases:
+        qid = attribute(alias, context_text, index)
+        if qid is not None:
+            out.add(qid)
+    return frozenset(out)
 
 
 def redirect_title(row: dict) -> tuple[str, str] | None:

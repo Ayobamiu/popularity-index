@@ -197,10 +197,10 @@ uv run python -m popindex rank --date 2026-09-15 --top 5
 ```
 rank  person           score
    1  Donald Trump    0.9899
-   2  Elon Musk       0.9751
-   3  Sam Altman      0.9650
-   4  Dolly Parton    0.9591
-   5  Vladimir Putin  0.9532
+   2  Elon Musk       0.9775
+   3  Dolly Parton    0.9615
+   4  Sam Altman      0.9615
+   5  Vladimir Putin  0.9556
 ```
 
 ### Period (`--from` / `--to`)
@@ -212,10 +212,10 @@ uv run python -m popindex rank --from 2026-09-01 --to 2026-09-30 --top 5
 ```
 rank  person         score
    1  Donald Trump  0.9889
-   2  Elon Musk     0.9686
-   3  Sam Altman    0.9287
-   4  Taylor Swift  0.8882
-   5  Dolly Parton  0.8659
+   2  Elon Musk     0.9692
+   3  Sam Altman    0.9290
+   4  Taylor Swift  0.8891
+   5  Dolly Parton  0.8663
 ```
 
 ### Calendar month (`--month`)
@@ -227,10 +227,10 @@ uv run python -m popindex rank --month 2026-09 --top 5
 ```
 rank  person         score
    1  Donald Trump  0.9889
-   2  Elon Musk     0.9686
-   3  Sam Altman    0.9287
-   4  Taylor Swift  0.8882
-   5  Dolly Parton  0.8659
+   2  Elon Musk     0.9692
+   3  Sam Altman    0.9290
+   4  Taylor Swift  0.8891
+   5  Dolly Parton  0.8663
 ```
 
 ### One person (`--person`)
@@ -241,7 +241,7 @@ uv run python -m popindex rank --month 2026-09 --person "Taylor Swift"
 
 ```
 rank  person         score
-   4  Taylor Swift  0.8882
+   4  Taylor Swift  0.8891
 ```
 
 ### Daily history
@@ -253,12 +253,12 @@ uv run python -m popindex history --person Q26876 --from 2026-09-01 --to 2026-09
 ```
 date        score
 2026-09-01  0.9437
-2026-09-02  0.8217
-2026-09-03  0.8045
-2026-09-04  0.9046
-2026-09-05  0.9105
-2026-09-06  0.9171
-2026-09-07  0.9117
+2026-09-02  0.8229
+2026-09-03  0.8033
+2026-09-04  0.9082
+2026-09-05  0.9153
+2026-09-06  0.9200
+2026-09-07  0.9153
 ```
 
 ### CSV / JSON export
@@ -270,8 +270,8 @@ uv run python -m popindex rank --month 2026-09 --top 3 --format csv
 ```
 person,person_id,score,rank
 Donald Trump,Q22686,0.9888625592417062,1
-Elon Musk,Q317521,0.9686413902053713,2
-Sam Altman,Q7407093,0.9287124802527646,3
+Elon Musk,Q317521,0.9691548183254344,2
+Sam Altman,Q7407093,0.9290086887835702,3
 ```
 
 ```sh
@@ -290,13 +290,13 @@ uv run python -m popindex history --person "Taylor Swift" --from 2026-09-01 --to
     "person": "Taylor Swift",
     "person_id": "Q26876",
     "date": "2026-09-02",
-    "score": 0.8216824644549763
+    "score": 0.8228672985781991
   },
   {
     "person": "Taylor Swift",
     "person_id": "Q26876",
     "date": "2026-09-03",
-    "score": 0.8045023696682464
+    "score": 0.8033175355450237
   }
 ]
 ```
@@ -411,8 +411,14 @@ matching on GDELT, Bluesky, HN, CC-News and Mastodon is
   only when the redirect title names exactly one person (uniqueness rule C2;
   `popindex/names/policy.py`). Impact on ranks:
   [`research/v2/results/w3-impact.md`](../research/v2/results/w3-impact.md).
-* **Not yet applied:** policy P on the name-queried sources (`gdelt`,
-  `bluesky`, `hackernews`, `ccnews`, `mastodon`) needs document text the
+* **GDELT (since b-g3-gdelt):** names match only as whole entries of a GKG
+  row's PERSONS list, through `popindex/names/policy.py::attribute_document`;
+  an ambiguous alias needs exactly one candidate's P context term in the same
+  row's PERSONS + ORGANIZATIONS (delegated details:
+  [`decisions/w3-context-gdelt.md`](../decisions/w3-context-gdelt.md)). This
+  closes red-team R2-8 a.
+* **Not yet applied:** policy P on the other name-queried sources
+  (`bluesky`, `hackernews`, `ccnews`, `mastodon`) needs document text the
   committed snapshots do not hold; they still use v1's quoted-full-name rule.
   Details in `METHOD.md`, "W3 name matching".
 * **Measured precision / recall** (research tool, never imported by scoring):

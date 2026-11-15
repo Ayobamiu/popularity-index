@@ -269,17 +269,25 @@ whose pinned parameters `parameters_sha256` are unchanged).
   (e.g. "Taylor (fragrance)", "Andrea Finlay" for Taylor Swift) still counts; it cannot be retuned
   without a new sealed evaluation (decision, "does not allow" 4). Its size is in the impact report.
   `wikipedia_geo` (per-country views) is unchanged: main articles only.
-* **P on name-queried sources (Q1): approved, not yet applied.** P lets a name count only if it is
-  unique (C2) or a fixed context term in the same document proves the person (C3), counts verified
-  handles by stable ID, and counts each document once. Applying C3 needs each matched document's text;
-  the committed `gdelt`, `bluesky`, `hackernews`, `ccnews` and `mastodon` snapshots hold only daily
-  counts per person (local `data/raw/*` caches hold counts and URLs, not texts), so P cannot be applied to
-  them offline without inventing a rule P does not contain (for example, dropping every count of the
-  13 people whose full name fails C2, such as "Ed Sheeran" or "Drake", which would also drop their real
-  mentions that P's context rule would keep). Those sources therefore still use v1's quoted-full-name
-  rule and their scores are unchanged by W3. Applying P there needs new pulls that keep document text
-  (or context-term queries) for those 13 names, and for GDELT a re-read of the GKG files with whole-name
-  matching inside `PERSONS` (the decision allows the GDELT fix only as part of P). That is later work.
+* **P on GDELT (Q1, changes scores since b-g3-gdelt).** The `gdelt` snapshot is re-derived from the
+  GDELT 1.0 daily GKG files with P (`scripts/refresh_gdelt.py`, `popindex/sources/gdelt_gkg.py`): an
+  alias from the committed alias table must equal a **whole entry** of the row's folded PERSONS list
+  (no substring match, so "lisa murkowski" never counts for Lisa); `popindex/names/policy.py::
+  attribute_document` then counts a unique alias (C2) directly and an ambiguous alias only when exactly
+  one candidate's fixed context term (C3) is in the same row's PERSONS + ORGANIZATIONS; each row counts
+  once per person, value = sum of NUMARTS. Field choices: `decisions/w3-context-gdelt.md` (delegated).
+  This closes red-team R2-8 a. Expected cost, by P's design: people whose name fails C2 ("Drake",
+  "Lisa", "Ed Sheeran", ...) keep only rows whose name lists carry one of their context terms.
+  Before/after numbers: `logbook/b-g3-gdelt.md`.
+* **P on the other name-queried sources (Q1): approved, not yet applied.** P lets a name count only if
+  it is unique (C2) or a fixed context term in the same document proves the person (C3), counts
+  verified handles by stable ID, and counts each document once. Applying C3 needs each matched
+  document's text; the committed `bluesky`, `hackernews`, `ccnews` and `mastodon` snapshots hold only
+  daily counts per person (local `data/raw/*` caches hold counts and URLs, not texts), so P cannot be
+  applied to them offline without inventing a rule P does not contain. Those sources therefore still
+  use v1's quoted-full-name rule and their scores are unchanged by W3; applying P there needs new pulls
+  that keep document text (or context-term queries). `gdelt_geo` (W6) still uses the v1 PERSONS
+  substring rule. That is later work.
 * **Recall floor 0.7 (Q2); escalation declined.** P's relative recall on people with shared names must
   be at least 0.7 on a sealed test split; below it, an entity-linking model (L) may be researched and
   evaluated, not used for scores without a new owner approval. **Disclosed finding:** on the current

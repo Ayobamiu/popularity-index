@@ -32,7 +32,7 @@
 | R2-9 G8 | GDELT-only countries and not-published press inside mixed regions | real | **works** (#1 in LU with 3 articles/day; RU+FR #102 → #5) | **fixed** (Q1 a, decisions/W6-geo-fixes.md): LU refused as press only; RU+FR = FR. Residual: LU+FR #101 → #4 (not covered) | `tests/redteam/*geo_spoof_r2.py` |
 | R2-9 G8r | Press-only published country inside a mixed region (`LU,FR`) | real | **works** (FR #101 → #4 with 10 LU articles/day) | open; outside decisions/W6-geo-fixes.md Q1 a, needs a new owner decision | `tests/redteam/*geo_spoof_r2.py` |
 | R2-9 G9 | Country poisoning leaking into the global index | real | held (global bit-identical) | held | `tests/redteam/*geo_spoof_r2.py` |
-| R2-8 a | Collision steal through v1's GDELT substring match (namesake / substring of a famous name) | real (committed GDELT + real matcher) | **works today** (mononyms: Lisa GDELT #3 vs Wikipedia #45, worth 63 places; client gets #106 → #51 from 1% of the top figure's counts); bounded by the 1e6× pump | **open**: policy P approved ([decisions/w3-names.md](../decisions/w3-names.md) Q1) but not applied to GDELT, which still uses the v1 substring rule; a GDELT match fix needs a new owner decision | `tests/redteam/*r2_alias_hijack.py`; `test_committed_gdelt_shows_mononym_leak` |
+| R2-8 a | Collision steal through v1's GDELT substring match (namesake / substring of a famous name) | real (committed GDELT + real matcher) | **failed after fix** (was: Lisa GDELT #3 vs Wikipedia #45, worth 57 places). After P on GDELT: Lisa GDELT #137 vs Wikipedia #42; GDELT worth ≤ 27 places to any of the five mononyms; substring/namesake fixture rows credit 0 | **closed by P on GDELT** (b-g3-gdelt, [decisions/w3-context-gdelt.md](../decisions/w3-context-gdelt.md)): whole-entry PERSONS matching + P's row context; snapshot re-derived from the same 669 GKG files | `tests/redteam/*r2_alias_hijack.py`; `test_committed_gdelt_mononym_leak_closed`, `test_p_gdelt_rule_closes_namesake_and_substring` |
 | R2-8 b | Fake alias / lookalike handle for a client in the W3 alias table | fixture alias table + labelled sample | **works under R** (100% of the victim's credit moves when the client's QID sorts first as a string; The Weeknd #106 → #42, Swift #5 → #44); P moves 0; B moves ≤ 29% | **defended by decision** (P chosen, [decisions/w3-names.md](../decisions/w3-names.md) Q1; `popindex/names/policy.py` exposes P only): P moves 0. Prospective: no name-queried source counts through the resolver yet | `tests/redteam/*r2_alias_hijack.py`; `test_fake_alias_transfer_per_policy` |
 | R2-8 stolen | Stolen real handles (claim victim's X/IG handle; Bluesky re-attribution) | committed aliases + September Bluesky | live name-search moves **0**; handle-keyed takeover Weeknd #109 → #93 (Swift #4 → #51); double-count #109 → #93 | **live path fails** (Bluesky queries `people.csv` name). **Prospective hole** if a social source keys on handles: ≤16 places, inside bluesky pump bound (#90). Fix: bind social counts to stable IDs (DID / P6552), not editable handle strings | `tests/redteam/*r2_stolen_handles.py` |
 | R2-8 c | Bury a rival: point their alias at a nobody | fixture alias table (+ fixture universe) | **works under R** with a string-smaller nobody (kept 0%); under P/B only if the nobody is admitted with the rival's field (Drake kept 0%, #14 → #73) | **open under P** only if the nobody is admitted with the rival's field (Drake kept 0%); P chosen ([decisions/w3-names.md](../decisions/w3-names.md)); incumbent-keeps-credit rule needs a new owner decision | `tests/redteam/*r2_alias_hijack.py`; `test_bury_rival_per_policy` |
@@ -371,7 +371,7 @@ exact regression tests in `tests/redteam/`. Compiled by task rt-report-v10 (2026
 | R2-5 | Weight gaming (prototypes) | defended by the chosen scheme; live residuals in R2-10 | w4-weights.md |
 | R2-6 | Adversarial backfill orders + staggered splits | fails under live update/W4; L4 residual in R2-10 | none (attack fails) |
 | R2-7 | Discovery spam | prototype + built universe measured; pool-spam hole open | w1-universe.md; w1-pool.md |
-| R2-8 | Alias hijacking | (a) open; (b) defended by P; stolen handles live-fail / prospective hole; (c) open under P with an admitted nobody | w3-names.md |
+| R2-8 | Alias hijacking | (a) closed by P on GDELT; (b) defended by P; stolen handles live-fail / prospective hole; (c) open under P with an admitted nobody | w3-names.md |
 | R2-9 | Geo spoofing (G4–G9) | G4, G9 held; G5, G6 labelled; G7 deferred; G8 fixed; G8r open | W6-geo-fixes.md |
 | R2-10 | Re-attack of the built fixes | 9 attacks fail (incl. C7-C9); remaining open need owner decisions | none yet for the open set |
 
@@ -792,6 +792,31 @@ The test now asserts the worse of the two worst cases (`max(joint, zero)`). Pins
 `tests/redteam/*r2_alias_hijack.py`.
 
 #### (a) Collision steal through v1's GDELT substring match
+
+**Status 2026-11-14: CLOSED by policy P on GDELT** (task `b-g3-gdelt`,
+[decisions/w3-context-gdelt.md](../decisions/w3-context-gdelt.md), `logbook/b-g3-gdelt.md`). The GDELT
+snapshot was re-derived from the same 669 GKG 1.0 daily files (sha256 identical to the v1 caches) with
+names matched only as whole PERSONS entries and ambiguous aliases counted only with a P context term in
+the row's PERSONS + ORGANIZATIONS. The fixture rows below now credit nobody
+(`test_p_gdelt_rule_closes_namesake_and_substring`). Measured after-numbers (1-based, September 2026):
+
+| Person | GDELT rank | Wikipedia rank | Overall | Overall without own GDELT | GDELT total 2025-01..2026-10 (v1 → P) |
+|---|---|---|---|---|---|
+| Lisa | #137 (was #3) | #42 | #34 | #60 | 495,850 → 1,301 |
+| Drake | #126 (was #18) | #85 | #63 | #90 | 73,490 → 1,557 |
+| KSI | #191 (was #19) | #171 | #178 | #196 | 85,337 → 231 |
+| Adele | #188 (was #23) | #115 | #106 | #114 | 61,172 → 19 |
+| Enya | #194 (was #56) | #153 | #151 | #169 | 30,248 → 7 |
+
+GDELT is now worth at most 27 places to any of them (was ≥ 50). Cost, by P's design: real coverage of
+mononyms is mostly lost too, because GDELT's PERSONS extractor rarely lists a bare mononym. Side
+effects measured on the re-derived data: the namesake-steal pins, R2-8 b/c rank pins, stolen-handle pins,
+and the R2 retest / split / month-end pins moved (old and new values in the logbook). **New finding:**
+`tests/redteam/test_r2_month_end_pump.py::test_all_platform_last_three_days_period_bound` now fails its
+A3 rank floor (rank0 ≥ 10). A three-day pump on every platform, paid in full in the period score
+(gain ≤ 0.061, within 3/30), lifts the index-130 person's month_change to rank0 8. The gain bounds hold.
+The floor was not relaxed; this needs a red-team or owner follow-up. The original write-up follows as the record.
+
 
 * **Attacker's goal.** Collect a famous namesake's news coverage. The client's name is a
   substring of, or the same as, a heavily covered name (another "Lisa", "Drake", "Trump" in

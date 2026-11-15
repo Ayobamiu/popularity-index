@@ -45,16 +45,19 @@ SLACK = 0.005  # weight-share slack for float noise only; the attack is seeded a
 BOUND = {
     ("wikipedia", 5, 0.25): (0.25, 0.990, 6),
     ("wikipedia", 10, 0.25): (0.25, 0.990, 8),
-    ("wikipedia", 3, 0.5): (0.25, 0.969, 11),
-    ("bluesky", 10, 0.75): (0.25, 0.987, 5),
+    # Gains re-pinned for b-g3-gdelt (GDELT under policy P): wikipedia-3-0.5 11 -> 14, bluesky 5 -> 7.
+    ("wikipedia", 3, 0.5): (0.25, 0.969, 14),
+    ("bluesky", 10, 0.75): (0.25, 0.987, 7),
     # Above the floor: still one operator slot; tau stays near 1 (was the v1 co-movement case).
     ("wikipedia", 10, 0.1): (0.25, 0.997, 4),
     ("wikipedia", 10, 0.15): (0.25, 0.995, 5),
 }
 # Platform-strong client of Wikipedia (rank on Wikipedia alone beats overall rank by the most).
-TARGET, TARGET_BASE = "Q152316", 151
-# Old (v1 attack succeeded): TARGET_BEST = {5: 81, 10: 51}. Live: noise averaging only → #153.
-TARGET_BEST = {5: 153, 10: 153}
+# Re-pinned for b-g3-gdelt: GDELT under P now counts this person's unique aliases, so the base rank
+# moved 151 -> 71 (was TARGET_BEST {5: 153, 10: 153}). Live: noise averaging only -> #72.
+TARGET, TARGET_BASE = "Q152316", 71
+# Old (v1 attack succeeded): TARGET_BEST = {5: 81, 10: 51}.
+TARGET_BEST = {5: 72, 10: 72}
 
 
 def _piece_rows(source: str, k: int) -> dict[str, tuple[str, str, str]]:

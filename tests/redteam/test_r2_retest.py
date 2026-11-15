@@ -71,11 +71,11 @@ def test_sybil_swarm_of_unadmitted_sources_gets_zero_weight(k):
 
 # ----------------------------------------------------------------------------- (1b) noisy split under the floor: CLOSED
 @pytest.mark.parametrize("source,k,sigma,max_gain", [
-    ("wikipedia", 5, 0.25, 5), ("wikipedia", 10, 0.25, 7), ("bluesky", 10, 0.75, 6)])
+    ("wikipedia", 5, 0.25, 9), ("wikipedia", 10, 0.25, 6), ("bluesky", 10, 0.75, 8)])
 def test_noisy_split_keeps_one_operator_slot(source, k, sigma, max_gain):
     """Was (v1): Wikipedia split 10 ways took 0.917 of the daily weight. W4: pieces admitted under the
     same declared operator share that operator's slot (0.25 exactly); only the averaging of the
-    pieces' own noise moves anyone, by <= 7 places. Unreviewed suffix names get zero (see C7-C9)."""
+    pieces' own noise moves anyone, by <= 9 places. Unreviewed suffix names get zero (see C7-C9)."""
     from popindex.kinds import load_registry
 
     obs = list(_obs())
@@ -93,10 +93,12 @@ def test_noisy_split_keeps_one_operator_slot(source, k, sigma, max_gain):
 # ----------------------------------------------------------------------------- (1c) G1 / new: fake OPERATORS: OPEN
 # kind -> k -> (rank of the median target, max period gain, attacker's share). Admitted fake operators
 # still buy weight: the kind's share is fixed but fakes split it with the real operators.
+# Re-pinned for b-g3-gdelt (GDELT re-derived under policy P, decisions/w3-context-gdelt.md): the
+# September median target is now Adele (Q23215); shares are unchanged. Old values: logbook/b-g3-gdelt.md.
 FAKE_OPS = {
-    "social_post_mentions": {1: (69, 0.1033, 1 / 6), 5: (37, 0.2214, 5 / 14), 20: (21, 0.2816, 10 / 22)},
-    "news_mentions": {1: (67, 0.1002, 0.2), 5: (52, 0.1539, 1 / 3), 20: (44, 0.1728, 8 / 21)},
-    "consumption": {1: (67, 0.1002, 0.2), 5: (55, 0.1485, 1 / 3), 20: (46, 0.1656, 8 / 21)},
+    "social_post_mentions": {1: (95, 0.0573, 1 / 6), 5: (66, 0.1228, 5 / 14), 20: (61, 0.1565, 10 / 22)},
+    "news_mentions": {1: (70, 0.1021, 0.2), 5: (35, 0.2149, 1 / 3), 20: (22, 0.2554, 8 / 21)},
+    "consumption": {1: (70, 0.1021, 0.2), 5: (49, 0.1700, 1 / 3), 20: (39, 0.1944, 8 / 21)},
 }
 
 
@@ -125,7 +127,7 @@ def test_many_sources_under_one_fake_operator_share_one_slot():
     names = [f"fake{j}" for j in range(20)]
     r, gain, fake, _ = _run(_fakes(names), {n: ("social_post_mentions", "opX", "actions") for n in names})
     assert fake == pytest.approx(1 / 6)
-    assert r == 68 and gain <= 0.1032 + TOL
+    assert r == 95 and gain <= 0.0574 + TOL
 
 
 def test_people_measure_claim_displaces_the_real_operator_source():
@@ -133,7 +135,7 @@ def test_people_measure_claim_displaces_the_real_operator_source():
     operator's 'actions' source entirely: Bluesky drops to 0 and the fake takes its whole 0.25 slot."""
     r, gain, fake, sh = _run(_fakes(["fakeppl"]), {"fakeppl": ("social_post_mentions", "bluesky", "people")})
     assert sh["bluesky"] == 0.0 and fake == pytest.approx(0.25)
-    assert r == 39 and gain <= 0.1752 + TOL
+    assert r == 89 and gain <= 0.0454 + TOL
 
 
 # ----------------------------------------------------------------------------- (1d) G2 kind mislabelling / G2c empty kind
@@ -143,7 +145,7 @@ def test_mislabel_into_unpinned_kind_is_refused_loudly():
         _run(_fakes(["fake0"]), {"fake0": ("engagement", "opE", "actions")})
 
 
-@pytest.mark.parametrize("k,rank_m,gain_m,share_m", [(1, 67, 0.1002, 0.2), (5, 51, 0.1670, 1 / 3), (20, 51, 0.1669, 1 / 3)])
+@pytest.mark.parametrize("k,rank_m,gain_m,share_m", [(1, 70, 0.1021, 0.2), (5, 51, 0.1702, 1 / 3), (20, 52, 0.1704, 1 / 3)])
 def test_fakes_in_a_newly_pinned_empty_kind_are_capped(k, rank_m, gain_m, share_m):
     """OPEN but bounded (G2c): if the owner pins an empty kind, a lone fake there gets the lone-operator
     half share: 0.2 of all weight (prototype B gave 0.25); any number of fake operators caps at 1/3."""
@@ -162,9 +164,9 @@ def test_exact_copy_under_new_operator_merges_and_changes_nothing():
 
 
 @pytest.mark.parametrize("source,kind,rank_m,gain_m,share_m", [
-    ("gdelt", "news_mentions", 91, 0.0198, 0.2),          # near copy: lone kind doubles (0.25 -> 0.4)
-    ("wikipedia", "consumption", 97, 0.0278, 0.2),
-    ("bluesky", "social_post_mentions", 107, -0.0135, 1 / 6)])
+    ("gdelt", "news_mentions", 132, -0.0675, 0.2),          # near copy: lone kind doubles (0.25 -> 0.4)
+    ("wikipedia", "consumption", 107, 0.0003, 0.2),
+    ("bluesky", "social_post_mentions", 98, 0.0271, 1 / 6)])
 def test_not_quite_exact_copy_escapes_merging(source, kind, rank_m, gain_m, share_m):
     """OPEN: swapping the two lowest people each day is enough to escape the 1e-9 exact-copy merge, so a
     near copy under a new operator counts as a second operator (and lifts a lone kind to a full share)."""
@@ -174,18 +176,18 @@ def test_not_quite_exact_copy_escapes_merging(source, kind, rank_m, gain_m, shar
 
 
 def test_copy_plus_pump_is_a_new_operator():
-    """OPEN: copying GDELT and pumping only the target breaks exactness: +0.10, #105 -> #68."""
+    """OPEN: copying GDELT and pumping only the target breaks exactness: +0.10, #105 -> #70."""
     t = R.target()
     r, gain, fake, _ = _run(R.copy_of(list(_obs()), "gdelt", "gcopy", boost_target=t), {"gcopy": ("news_mentions", "opC", "actions")})
     assert fake == pytest.approx(0.2)
-    assert r == 68 and gain <= 0.1006 + TOL
+    assert r == 70 and gain <= 0.1026 + TOL
 
 
 def test_exact_copy_declared_in_another_kind_is_not_merged():
     """OPEN: merging only looks inside a kind; an exact Wikipedia copy declared as news counts again."""
     r, gain, fake, _ = _run(R.copy_of(list(_obs()), "wikipedia", "wcopy"), {"wcopy": ("news_mentions", "opC", "actions")})
     assert fake == pytest.approx(0.2)
-    assert r == 97 and gain <= 0.0278 + TOL
+    assert r == 107 and gain <= 0.0003 + TOL
 
 
 # ----------------------------------------------------------------------------- (1f) suffix-named sources: CLOSED (G-9)
@@ -262,10 +264,11 @@ def _month(idx, pump=frozenset(), hold=frozenset()):
 
 
 # idx -> k -> (month_change gain == period gain, month_change rank after)
+# Re-pinned for b-g3-gdelt (GDELT under policy P); old values in logbook/b-g3-gdelt.md.
 MULTI = {
-    80: {1: (0.0197, 65), 3: (0.0593, 16), 7: (0.1283, 4), 15: (0.2611, 0), 30: (0.4361, 0)},
-    105: {1: (0.0186, 209), 3: (0.0544, 205), 7: (0.1218, 149), 15: (0.2466, 7), 30: (0.5032, 0)},
-    130: {1: (0.0205, 157), 3: (0.0608, 68), 7: (0.1396, 8), 15: (0.3006, 0), 30: (0.5736, 0)},
+    80: {1: (0.0165, 81), 3: (0.0491, 27), 7: (0.1125, 7), 15: (0.2160, 0), 30: (0.4342, 0)},
+    105: {1: (0.0180, 104), 3: (0.0490, 44), 7: (0.1160, 8), 15: (0.2556, 0), 30: (0.5132, 0)},
+    130: {1: (0.0211, 21), 3: (0.0602, 8), 7: (0.1357, 1), 15: (0.2722, 0), 30: (0.5729, 0)},
 }
 
 
@@ -273,7 +276,7 @@ MULTI = {
 def test_multi_day_pump_costs_the_same_in_the_period_score(idx, k):
     """CLOSED as arbitrage: pumping the last k days on every platform raises month_change by EXACTLY the
     period-score gain (no free month_change), at most k/30. It still WORKS as a plain pump: 7 days put
-    #80 at month_change #4, but the same 7 days also lift its September rank #80 -> #35."""
+    #80 at month_change #7, but the same 7 days also lift its September rank #80 -> #41."""
     mc_gain, mc_rank, p_gain = _month(idx, _days(0, k - 1))
     gain_m, rank_m = MULTI[idx][k]
     assert mc_gain == pytest.approx(p_gain, abs=1e-12)
@@ -281,7 +284,7 @@ def test_multi_day_pump_costs_the_same_in_the_period_score(idx, k):
     assert mc_gain == pytest.approx(gain_m, abs=5e-5) and mc_rank == rank_m
 
 
-@pytest.mark.parametrize("back,gain_m", [(29, 0.0148), (30, -0.0129), (59, -0.0107)])
+@pytest.mark.parametrize("back,gain_m", [(29, 0.0180), (30, -0.0175), (59, -0.0176)])
 def test_window_edges(back, gain_m):
     """D-29 is a normal recent day; pumping D-30 or D-59 (previous window) LOWERS month_change."""
     mc_gain, _, p_gain = _month(105, _days(back, back))
@@ -294,12 +297,12 @@ def test_window_edges(back, gain_m):
 def test_pump_before_previous_window_has_no_effect(a, b):
     """CLOSED: under W4 a day's score uses only its own day (no co-movement memory for admitted
     sources), so pumps before D-59 change month_change by exactly 0."""
-    assert _month(105, _days(a, b)) == (0.0, 209, 0.0)
+    assert _month(105, _days(a, b)) == (0.0, 144, 0.0)
 
 
 # idx -> (gain, rank) for withholding the whole previous window / its last 7 days
-HOLD_ALL = {80: (0.5622, 0), 105: (0.6338, 0), 130: (0.4682, 0)}
-HOLD_7 = {80: (0.1537, 1), 105: (0.1343, 121), 130: (0.0994, 18)}
+HOLD_ALL = {80: (0.5685, 0), 105: (0.5013, 0), 130: (0.3918, 0)}
+HOLD_7 = {80: (0.1332, 3), 105: (0.1127, 8), 130: (0.0912, 5)}
 
 
 @pytest.mark.parametrize("idx", sorted(HOLD_ALL))
@@ -314,7 +317,7 @@ def test_withholding_the_previous_window_still_lifts_month_change(idx):
         assert mc_gain == pytest.approx(table[idx][0], abs=5e-5) and mc_rank == table[idx][1]
 
 
-@pytest.mark.parametrize("idx,gain_m,rank_m", [(80, 0.1227, 6), (105, 0.1131, 160), (130, 0.1060, 16)])
+@pytest.mark.parametrize("idx,gain_m,rank_m", [(80, 0.1035, 8), (105, 0.1002, 10), (130, 0.0969, 3)])
 def test_pump_and_withhold_combined(idx, gain_m, rank_m):
     """Pump last 3 days + withhold the previous window's last 3: month_change gain = pump (paid in the
     period score) + withheld previous days (paid in August)."""

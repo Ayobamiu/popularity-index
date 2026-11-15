@@ -69,22 +69,34 @@ def people() -> dict[str, str]:
         return {r["person_id"]: r["name"] for r in csv.DictReader(f)}
 
 
-def write_gkg_zip(path: Path, persons_numarts: list[tuple[str, int]]) -> Path:
-    """A GKG 1.0-shaped daily file: tab-separated, header row, PERSONS and NUMARTS columns."""
+def write_gkg_zip(path: Path, persons_numarts: list[tuple]) -> Path:
+    """A GKG 1.0-shaped daily file: tab-separated, header row, PERSONS and NUMARTS columns.
+    Each item is ``(persons, numarts)`` or ``(persons, numarts, organizations)``."""
     header = ["DATE", "NUMARTS", "COUNTS", "THEMES", "LOCATIONS", "PERSONS", "ORGANIZATIONS", "TONE"]
     lines = ["\t".join(header)]
-    for persons, n in persons_numarts:
-        lines.append("\t".join(["20260915", str(n), "", "", "", persons, "", "0"]))
+    for item in persons_numarts:
+        persons, n = item[0], item[1]
+        orgs = item[2] if len(item) > 2 else ""
+        lines.append("\t".join(["20260915", str(n), "", "", "", persons, orgs, "0"]))
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("20260915.gkg.csv", "\n".join(lines) + "\n")
     return path
 
 
 def gdelt_match(path: Path) -> dict[str, int]:
-    """Run v1's real matcher over a GKG zip for the whole committed universe."""
+    """Run v1's real matcher (substring rule, ``parse_gkg_zip_v1``) over a GKG zip for the
+    whole committed universe. Not used for the snapshot since b-g3-gdelt."""
     mod = gdelt_rule()
     folded = [(pid, mod.fold(name)) for pid, name in sorted(people().items())]
-    counts, _ = mod.parse_gkg_zip(path, folded)
+    counts, _ = mod.parse_gkg_zip_v1(path, folded)
+    return counts
+
+
+def gdelt_match_p(path: Path) -> dict[str, int]:
+    """Run the current snapshot matcher (policy P, whole PERSONS entries, row context) over a
+    GKG zip with the committed alias table: exactly what ``scripts/refresh_gdelt.py`` runs."""
+    from popindex.resolve import load_alias_index
+    counts, _ = gdelt_rule().parse_gkg_zip(path, load_alias_index())
     return counts
 
 
