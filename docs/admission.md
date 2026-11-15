@@ -87,8 +87,8 @@ the W4 decision record; new platforms need a new file in this format.
 Per-platform files for the two free W2 sources already built:
 [`decisions/admission/mastodon.md`](../decisions/admission/mastodon.md),
 [`decisions/admission/ccnews.md`](../decisions/admission/ccnews.md)
-(registry live; owner sign-off on kind and operator still pending — see those
-files).
+(registry live; owner kind+operator sign-off recorded 2026-11-14, task
+`h-v2-signoff`: `"1a, 2a"` — see those files).
 
 ## How many platforms are there?
 

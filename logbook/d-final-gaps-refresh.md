@@ -23,10 +23,10 @@ Date: 2026-11-14. Role: docs (audit refresh). Docs-only — no code, tests, scor
 | G-1 | **FIXED** | merge `f06dbf9`; `decisions/w1-pool.md`; `logbook/b-g1-pool.md` |
 | G-2 | **SETTLED** | merge `222e874`; owner A in `decisions/w7-events.md` |
 | G-3 | **STILL OPEN** (escalation **SETTLED**) | keep P: `0ceb3b8` + `decisions/w3-escalation.md`; context plan only `research/v2/W3-context-matching.md` |
-| G-4 | **FIXED** (sign-off pending) | merge `db33cb3`; `decisions/W6-location.md` Q1–Q8; `decisions/admission/{mastodon,ccnews}.md` |
+| G-4 | **FIXED** (sign-off later recorded) | merge `db33cb3`; `decisions/W6-location.md` Q1–Q8; `decisions/admission/{mastodon,ccnews}.md` — owner `"1a, 2a"` via `h-v2-signoff` / `d-admission-signoff` |
 | G-5 | **FIXED** | merge `91b3005`; `git ls-files data/raw` = 0 |
 | G-6 | **FIXED** | merge `ba236db`; `popindex/update.py::_publishable_headline_day` |
-| G-7 | **STILL OPEN** | `types_v2.py` + `tests/acceptance_v2/` present (15 passed); `git tag` = `contract-v1`, `v1` only; `b-g7-tag-{1,2}` have no unique commits |
+| G-7 | **FIXED** (later) | annotated tag `contract-v2` on commit `2811798` (owner 1a, task `h-v2-signoff`); was open at this refresh |
 | G-8 | **FIXED** | merge `8adc51b`; FAILs disclosed in `METHOD.md` (findings per `decisions/v2-done.md`) |
 | G-9 | **PARTIAL** | R2-10 FIXED `1d84343`; measured `62724b6`; residuals: pool contamination / handle-ID / geo G7·G8r (`redteam/REPORT.md`) |
 | G-10 | **SETTLED** | merge `222e874`; owner 1a confirmed in `decisions/w4-yougov.md` |
@@ -41,11 +41,11 @@ Task brief listed `b-g7-tag` among merged G-fixes. On this branch that merge nev
 
 ## Later tasks must know
 
-1. **G-7** still needs an annotated `contract-v2` tag from a tag-capable environment; surface is
-   already frozen in-tree.
+1. **G-7** closed later: annotated `contract-v2` on `2811798` (owner 1a, `h-v2-signoff`).
 2. **G-3** context matching and **G-9** pool/handle/geo residuals remain the open builder/red-team
-   follow-ups; owner-pending list unchanged (B2/B4/B5, scheduler, mastodon/ccnews sign-off, merge).
-3. Acceptance grep `git tag | grep -q contract-v2` will fail until G-7 is closed; docs otherwise
+   follow-ups; owner-pending now B2/B4/B5, scheduler, merge (mastodon/ccnews sign-off recorded
+   in `d-admission-signoff`).
+3. Acceptance grep `git tag | grep -q contract-v2` should pass after G-7 closed; docs otherwise
    match the merged evidence.
 
 ## Test run

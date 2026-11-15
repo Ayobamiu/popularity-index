@@ -7,8 +7,9 @@ Date: 2026-11-14. Role: builder (docs / audit). Worktree `b-summary-1`.
 1. Wrote [`research/v2/SUMMARY.md`](../research/v2/SUMMARY.md) — one plain section per
    W1–W11 with decision links (owner vs delegated), modules/commands built, measured
    values+dates from `research/v2/results/` and `reports/`, and open items including
-   every owner-pending release item (B2 keys, B4 emails, B5, daily scheduler,
-   mastodon/ccnews admission sign-off, merge v2).
+   every owner-pending release item then listed (B2 keys, B4 emails, B5, daily
+   scheduler, merge v2; mastodon/ccnews admission sign-off was listed then —
+   recorded 2026-11-14 in `d-admission-signoff`).
 2. Listed every failing pre-registered check (incl. YouGov US 0.598 owner-accepted) in
    SUMMARY and cross-checked against `METHOD.md` Known limits.
 3. Updated [`research/v2/final-gaps.md`](../research/v2/final-gaps.md): G-1…G-10 status
@@ -89,10 +90,10 @@ uv run python -m popindex validate
 | G-1 | FIXED `f06dbf9` |
 | G-2 | SETTLED `222e874` |
 | G-3 | OPEN (escalation settled `0ceb3b8`) |
-| G-4 | FIXED `db33cb3` (owner sign-off still pending) |
+| G-4 | FIXED `db33cb3` (sign-off later recorded: `h-v2-signoff` / `d-admission-signoff`) |
 | G-5 | FIXED `91b3005` |
 | G-6 | FIXED `ba236db` |
-| G-7 | OPEN (no `contract-v2` tag) |
+| G-7 | FIXED later (`contract-v2` on `2811798`, owner 1a via `h-v2-signoff`) |
 | G-8 | FIXED `8adc51b` |
 | G-9 | PARTIAL (`1d84343` + `62724b6`; residuals open) |
 | G-10 | SETTLED `222e874` |
@@ -102,6 +103,7 @@ uv run python -m popindex validate
 1. SUMMARY is the one-page W1–W11 status; keep measured figures in sync with
    `research/v2/results/` / `reports/` when re-running checks.
 2. Re-pin or re-decide `test_r2_split_under_floor` BOUND under live W1 pool (3 fails above).
-3. Still open for builders: G-7 tag, G-3 context matching, G-9 pool/handle/geo residuals.
-4. Still open for owner: B2 keys, send B4 emails, B5, install scheduler, mastodon/ccnews
-   admission sign-off, merge v2.
+3. Still open for builders: G-3 context matching, G-9 pool/handle/geo residuals.
+   (G-7 tag closed by owner 1a / `h-v2-signoff`.)
+4. Still open for owner: B2 keys, send B4 emails, B5, install scheduler, merge v2.
+   (Mastodon/ccnews admission sign-off recorded in `d-admission-signoff`.)

@@ -10,7 +10,9 @@ evidence column cites files and commands on the branch rather than URLs.
 **Status refresh:** `preflight-acceptance` (2026-11-14) on tip `5f800c0` (includes
 `fix-slow-redteam-regressions`). Prior refresh: `d-final-gaps-refresh` on `2af7874`.
 See also [`research/v2/SUMMARY.md`](SUMMARY.md). Open residuals below match SUMMARY:
-**G-3**, **G-7**, **G-9** only (plus owner-pending release items).
+**G-3**, **G-9** only (plus owner-pending release items). **G-7 FIXED** (annotated
+tag `contract-v2` on commit `2811798`; owner 1a, task `h-v2-signoff`, 2026-11-14).
+Mastodon/ccnews admission sign-off recorded same task (owner `"1a, 2a"`).
 
 Legend: **PASS** = met with evidence; **PASS (note)** = met, with a caveat a later task should
 know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED** /
@@ -21,7 +23,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 | Gap | Status | What it is (plain) |
 |---|---|---|
 | **G-3** | **STILL OPEN** (disclosed; not a method change) | Policy P is approved but **not yet applied** to non-Wikipedia sources (GDELT, Bluesky, HN, CC-News, Mastodon) because committed snapshots lack mention text needed for context matching. Plan only: [`research/v2/W3-context-matching.md`](W3-context-matching.md). Escalation to L declined ([`decisions/w3-escalation.md`](../../decisions/w3-escalation.md)). |
-| **G-7** | **STILL OPEN** (owner action) | Annotated git tag `contract-v2` over the frozen v2 surface (`popindex/types_v2.py` + `tests/acceptance_v2/`) is an **owner / tag-capable** step. Asked in a human task. This branch still has only `contract-v1` and `v1`. Surface code is present and tests pass; the tag itself was never created. |
+| **G-7** | **FIXED** (owner 1a) | Annotated git tag `contract-v2` exists on commit `2811798` (owner choice 1a via task `h-v2-signoff`, 2026-11-14). Surface: `popindex/types_v2.py` + `tests/acceptance_v2/`. |
 | **G-9** | **PARTIAL** (residuals disclosed) | R2-10 C7–C9 closed; remaining holes are **disclosed** in [`redteam/REPORT.md`](../../redteam/REPORT.md) with **passing** `tests/redteam/` tests that document the residual: pool contamination (wiki-top spam in tops), prospective handle-keyed social takeover, geo G7 / G8r, R2-8 (a)/(c), L4 backfill content pump. Not blockers per [`decisions/v2-done.md`](../../decisions/v2-done.md). |
 
 ## G-1 … G-10 status (2026-11-14, `preflight-acceptance`)
@@ -31,10 +33,10 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 | **G-1** W1 pool wired into Step 2 | **FIXED** | merge `f06dbf9` (`b-g1-pool`); [`decisions/w1-pool.md`](../../decisions/w1-pool.md); `logbook/b-g1-pool.md` |
 | **G-2** W7 E6 / not-blind recall | **SETTLED** | merge `222e874` (`d-owner-1114`); owner A in [`decisions/w7-events.md`](../../decisions/w7-events.md) |
 | **G-3** W3 policy P on non-Wikipedia sources | **STILL OPEN** (escalation **SETTLED**) | keep P: merge `0ceb3b8` + [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md); plan only [`research/v2/W3-context-matching.md`](W3-context-matching.md) — snapshots lack mention text; disclosed, not a method change |
-| **G-4** W6 Q1–Q8 + admission records | **FIXED** (owner sign-off still pending) | merge `db33cb3` (`d-g3g4-records`); [`decisions/W6-location.md`](../../decisions/W6-location.md) Q1–Q8; [`decisions/admission/{mastodon,ccnews}.md`](../../decisions/admission/) |
+| **G-4** W6 Q1–Q8 + admission records | **FIXED** (sign-off recorded) | merge `db33cb3` (`d-g3g4-records`); [`decisions/W6-location.md`](../../decisions/W6-location.md) Q1–Q8; [`decisions/admission/{mastodon,ccnews}.md`](../../decisions/admission/) — owner `"1a, 2a"` 2026-11-14 task `h-v2-signoff` |
 | **G-5** untrack `data/raw/` | **FIXED** | merge `91b3005` (`b-g5-raw`); `git ls-files data/raw` = 0; `data/v2/raw-cache-manifest.jsonl.gz` |
 | **G-6** headline lag guard | **FIXED** | merge `ba236db` (`b-g6-lag`); `popindex/update.py::_publishable_headline_day`; [`decisions/w5-update.md`](../../decisions/w5-update.md) Q4 (a) |
-| **G-7** tag `contract-v2` | **STILL OPEN** | Owner action (human task). `popindex/types_v2.py` + `tests/acceptance_v2/` present; `git tag` = `contract-v1`, `v1` only |
+| **G-7** tag `contract-v2` | **FIXED** | Owner 1a (task `h-v2-signoff`, 2026-11-14). Annotated tag `contract-v2` on commit `2811798`; `popindex/types_v2.py` + `tests/acceptance_v2/` |
 | **G-8** re-run W7/W8 under live method | **FIXED** | merge `8adc51b` (`b-g8-rerun`); FAILs disclosed in `METHOD.md` Known limits + `research/v2/results/` (findings per [`decisions/v2-done.md`](../../decisions/v2-done.md)) |
 | **G-9** R2-10 + built-universe attacks | **PARTIAL** | R2-10 C7–C9 **FIXED**; attacks measured; residuals disclosed in `redteam/REPORT.md` with passing tests (pool contamination, handle-ID, geo G7·G8r, R2-8 a/c, L4) |
 | **G-10** YouGov 0.598 &lt; 0.6 | **SETTLED** | merge `222e874`; owner confirmed 1a in [`decisions/w4-yougov.md`](../../decisions/w4-yougov.md); frozen test unchanged |
@@ -45,7 +47,7 @@ know; **GAP** = not met, with the file and the follow-up; **FIXED** / **SETTLED*
 |---|---|---|
 | 1 | Every W1–W11 workstream has a cited research proposal (options, trade-offs, recommendation, one plain sentence) | PASS (note) |
 | 2 | Every owner decision is recorded verbatim in `decisions/` | PASS (note) |
-| 3 | No method change lacks a recorded answer | FIXED (W5, W8, G-1, G-5, G-6); residual **STILL OPEN:** G-3 context matching, G-7 tag |
+| 3 | No method change lacks a recorded answer | FIXED (W5, W8, G-1, G-5, G-6, G-7 tag); residual **STILL OPEN:** G-3 context matching |
 | 4 | No-decision parts built, tested, documented (daily update, queries, name-resolution precision, LOPO, expanded events, bias audit) | PASS (note: several W7 checks report FAIL; disclosed) |
 | 5 | Red-team round 2: three untested v1 attacks + W9/W10 surfaces, each with REPORT.md write-up and passing `tests/redteam/` test | PASS (note: open holes — G-9 residual) |
 | 6 | No test was weakened (vs `contract-v1` and git history) | PASS (note: one documented loosening) |
@@ -145,18 +147,17 @@ merge):
   [`decisions/w3-escalation.md`](../../decisions/w3-escalation.md) keeps P (merge `1a90e60`
   research + `0ceb3b8` build). Follow-up: apply P with mention text; sealed-split re-test of
   recall_index.
-- **G-4 FIXED (2026-11-14, merge `db33cb3` / `d-g3g4-records`):** W6 Q1–Q8 recorded in
+- **G-4 FIXED (2026-11-14, merge `db33cb3` / `d-g3g4-records`; sign-off 2026-11-14
+  task `h-v2-signoff` / `d-admission-signoff`):** W6 Q1–Q8 recorded in
   [`decisions/W6-location.md`](../../decisions/W6-location.md); admission files
-  `decisions/admission/{mastodon,ccnews}.md` exist. **Still open for owner:** kind+operator
-  sign-off on those two platforms (records do not invent it).
-- **G-7 STILL OPEN:** `popindex/types_v2.py` and `tests/acceptance_v2/` exist and match
-  owner-approved W6 §3 (`uv run pytest tests/acceptance_v2` → 15 passed); `git tag` on this
-  branch still lists only `contract-v1`, `v1`. Task `b-g7-tag` was claimed merged but branches
-  `cortex/popularity-index-v2/t/b-g7-tag-{1,2}` have no unique commits past `8adc51b`, and this
-  worker cannot write shared `refs/tags` (Operation not permitted). Follow-up: create annotated
-  tag `contract-v2` from a tag-capable environment over the frozen surface.
-- **Admission records for `mastodon` and `ccnews`:** created under G-4; owner sign-off still
-  pending (listed in SUMMARY owner-pending).
+  `decisions/admission/{mastodon,ccnews}.md` exist with owner kind+operator sign-off
+  (verbatim `"1a, 2a"`). Registry-approved: mastodon = kind `social_post_mentions`,
+  operator `mastodon`; ccnews = kind `news_mentions`, operator `commoncrawl`.
+- **G-7 FIXED (2026-11-14, owner 1a, task `h-v2-signoff`):** annotated tag `contract-v2`
+  on commit `2811798` over `popindex/types_v2.py` + `tests/acceptance_v2/` (owner-approved
+  W6 §3). `git tag` includes `contract-v1`, `contract-v2`, `v1`.
+- **Admission records for `mastodon` and `ccnews`:** created under G-4; owner sign-off
+  recorded in those files (task `h-v2-signoff`, 2026-11-14).
 
 ## 4. No-decision builds: built, tested, documented
 
@@ -253,19 +254,19 @@ This task adds `logbook/rv-final-gaps-v7.md`. PASS.
 
 ## Follow-up list (by priority)
 
-1. **G-7 STILL OPEN (owner action)** — create annotated tag `contract-v2` over
-   `popindex/types_v2.py` + `tests/acceptance_v2/` (asked in a human task; tag-capable write).
-2. **G-3 STILL OPEN (disclosed, not a method change)** — apply policy P with mention text on
+1. **G-3 STILL OPEN (disclosed, not a method change)** — apply policy P with mention text on
    non-Wikipedia sources; plan in `research/v2/W3-context-matching.md`; sealed-split re-test
    of recall_index (escalation to L declined 2026-11-14).
-3. **G-9 residual (PARTIAL)** — disclosed in `redteam/REPORT.md` with passing tests: pool
+2. **G-9 residual (PARTIAL)** — disclosed in `redteam/REPORT.md` with passing tests: pool
    contamination; handle→stable-ID if handle-keyed counts ship; geo G7 / G8r; R2-8 (a)/(c);
    L4 content pump. R2-10 C7–C9 closed.
-4. **Owner-pending** — B2 keys; send B4 emails; B5; install daily scheduler; mastodon/ccnews
-   admission sign-off; merge v2.
-5. **Closed this cycle (evidence only):** **G-1 FIXED** (`f06dbf9`). **G-5 FIXED** (`91b3005`).
+3. **Owner-pending** — B2 keys; send B4 emails; B5; install daily scheduler; merge v2.
+   (Mastodon/ccnews admission sign-off and `contract-v2` tag closed by owner `"1a, 2a"`,
+   task `h-v2-signoff`, 2026-11-14.)
+4. **Closed this cycle (evidence only):** **G-1 FIXED** (`f06dbf9`). **G-5 FIXED** (`91b3005`).
    **G-6 FIXED** (`ba236db`). **G-8 FIXED** (`8adc51b`). **G-2 / G-10 SETTLED** (`222e874`).
-   **G-4 FIXED** (`db33cb3`; sign-off still owner-pending). **G-9 R2-10 FIXED** (`1d84343`);
+   **G-4 FIXED** (`db33cb3`; sign-off recorded `h-v2-signoff`). **G-7 FIXED** (tag
+   `contract-v2` on `2811798`, owner 1a). **G-9 R2-10 FIXED** (`1d84343`);
    G-9 attacks measured (`62724b6`). Slow red-team regressions fixed (`5f800c0`).
 
 ## Test run
@@ -282,7 +283,10 @@ event_recall **0.878**, n_people 169, n_events 41. Full paste: `logbook/b-summar
 
 **Refresh (`d-final-gaps-refresh`, 2026-11-14):** docs-only; no `.py` / lock changes. Fast set
 `uv run pytest -m 'not slow' -q` result in `logbook/d-final-gaps-refresh.md`.
-`git tag` still lacks `contract-v2` (G-7 STILL OPEN).
+
+**Refresh (`d-admission-signoff`, 2026-11-14):** recorded owner `"1a, 2a"` (task
+`h-v2-signoff`) in `decisions/admission/{mastodon,ccnews}.md`; G-7 closed — annotated
+tag `contract-v2` on commit `2811798` (owner 1a).
 
 **Preflight (`preflight-acceptance`, 2026-11-14, tip `5f800c0`):**
 1. `git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py` → exit **0**.

@@ -20,10 +20,11 @@
 ## What was learned / decided
 
 - **Admission (mastodon, ccnews):** both already have registry rows and plugins.
-  Records state the facts: built under W2 "get the free ones first"; kind and
-  operator as in `sources.toml`; **owner sign-off on kind and operator still
-  pending** (not invented). Decision line = admitted to registry, not owner
-  kind/operator sign-off.
+  Records stated the facts: built under W2 "get the free ones first"; kind and
+  operator as in `sources.toml`. At this task, kind/operator owner sign-off was
+  not invented here. **Superseded 2026-11-14** by task `h-v2-signoff` /
+  `d-admission-signoff`: owner `"1a, 2a"` recorded in
+  `decisions/admission/{mastodon,ccnews}.md`.
 - **W6 Q1–Q8:** §3 approval ("W6: a.") covers Q1 (a), Q2 (a), Q3 (b), Q5 (a),
   Q6 (a), Q7 (a). Not covered: Q4 and Q8.
   - **Q4 delegated (standing rule 2026-11-09):** (a) GDELT press participates in
@@ -38,8 +39,9 @@
 
 ## Later tasks must know
 
-- Owner still owes kind/operator sign-off for mastodon and ccnews (and any other
-  pre-W4 plugins without per-platform admission files).
+- Mastodon/ccnews kind/operator sign-off is recorded (task `h-v2-signoff`,
+  2026-11-14). Any other pre-W4 plugins without per-platform admission files
+  still need their own records when admitted.
 - W6 Q1–Q8 are now on record in `decisions/W6-location.md`; do not re-ask unless
   changing beyond §3.
 - Google Trends regions (Q3 option c) remain an owner+alpha item, not opened here.

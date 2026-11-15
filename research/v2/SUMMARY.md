@@ -2,7 +2,7 @@
 
 Plain status of each ROADMAP-v2 workstream: what was decided, what was built, what was measured, and what is still open. Figures match `research/v2/results/` and `reports/` as of **2026-11-14** unless noted. Owner-pending release items are listed once under **Owner-pending** and again under the matching workstream.
 
-**Owner-pending (blocks “fully shipped”, not the disclosure bar in `decisions/v2-done.md`):** B2 API keys (Naver / Yandex); sending the B4 permission emails; B5 (TikTok / Meta); installing the daily scheduler on the owner machine; owner sign-off on mastodon / ccnews kind+operator admission; merging v2 to the release branch.
+**Owner-pending (blocks “fully shipped”, not the disclosure bar in `decisions/v2-done.md`):** B2 API keys (Naver / Yandex); sending the B4 permission emails; B5 (TikTok / Meta); installing the daily scheduler on the owner machine; merging v2 to the release branch. (Mastodon / ccnews kind+operator admission signed off 2026-11-14, task `h-v2-signoff` — [`decisions/admission/mastodon.md`](../../decisions/admission/mastodon.md), [`decisions/admission/ccnews.md`](../../decisions/admission/ccnews.md).)
 
 **Every failing pre-registered check (also in `METHOD.md` Known limits):**
 
@@ -35,13 +35,13 @@ Per `decisions/v2-done.md` (owner `"go"`): a FAIL is a finding, not a release bl
 
 ## W2 — More platforms
 
-**Decided (owner):** B2 and B4 yes; keys “soon”; B5 “I will find out” — [`decisions/W2-platforms.md`](../../decisions/W2-platforms.md). Admission records for mastodon / ccnews exist but **kind+operator sign-off still pending** — [`decisions/admission/mastodon.md`](../../decisions/admission/mastodon.md), [`decisions/admission/ccnews.md`](../../decisions/admission/ccnews.md).
+**Decided (owner):** B2 and B4 yes; keys “soon”; B5 “I will find out” — [`decisions/W2-platforms.md`](../../decisions/W2-platforms.md). Mastodon / ccnews kind+operator **signed off** 2026-11-14 (task `h-v2-signoff`, owner `"1a, 2a"`) — [`decisions/admission/mastodon.md`](../../decisions/admission/mastodon.md) (kind `social_post_mentions`, operator `mastodon`), [`decisions/admission/ccnews.md`](../../decisions/admission/ccnews.md) (kind `news_mentions`, operator `commoncrawl`).
 
 **Built:** keyless plugins `popindex/sources/mastodon.py`, `ccnews.py`; key-gated opt-in `naver.py`, `yandex.py` (`POPINDEX_NAVER_*`, `POPINDEX_YANDEX_OAUTH_TOKEN`); registry rows in `data/v2/sources.toml`; B4 permission drafts in `docs/v2/permission-requests.md`. Commands: `python -m popindex update` (default includes mastodon/ccnews); `--sources naver,yandex` for keyed panels.
 
 **Measured:** mastodon data from 2026-11-01; ccnews one complete day 2026-11-05; naver/yandex have no live data until keys (offline skip path exits 0).
 
-**Still open:** B2 keys from owner; send B4 emails; B5 decision; Google Trends alpha (no public API schema); owner admission sign-off for mastodon/ccnews.
+**Still open:** B2 keys from owner; send B4 emails; B5 decision; Google Trends alpha (no public API schema).
 
 ---
 
@@ -89,7 +89,7 @@ Per `decisions/v2-done.md` (owner `"go"`): a FAIL is a finding, not a release bl
 
 **Measured:** docs capture (2026-11-09, W4 live) e.g. 2026-09-15 top-1 Donald Trump 0.9899; month 2026-09 top-1 0.9889 (`docs/v2-tools.md`). Press-only countries refused; DP rank ranges printed. Red-team G7 / G8r still open (press-geo outlet spam; mixed region with press-only published country).
 
-**Still open:** tag `contract-v2` (G-7; surface frozen in tree but tag not on this branch); deferred press-geo hardening (Q3 c); Google Trends regions.
+**Still open:** deferred press-geo hardening (Q3 c); Google Trends regions. (G-7 closed: annotated tag `contract-v2` exists on commit `2811798`, owner 1a via task `h-v2-signoff` 2026-11-14.)
 
 ---
 
