@@ -279,15 +279,25 @@ whose pinned parameters `parameters_sha256` are unchanged).
   This closes red-team R2-8 a. Expected cost, by P's design: people whose name fails C2 ("Drake",
   "Lisa", "Ed Sheeran", ...) keep only rows whose name lists carry one of their context terms.
   Before/after numbers: `logbook/b-g3-gdelt.md`.
-* **P on the other name-queried sources (Q1): approved, not yet applied.** P lets a name count only if
-  it is unique (C2) or a fixed context term in the same document proves the person (C3), counts
-  verified handles by stable ID, and counts each document once. Applying C3 needs each matched
-  document's text; the committed `bluesky`, `hackernews`, `ccnews` and `mastodon` snapshots hold only
-  daily counts per person (local `data/raw/*` caches hold counts and URLs, not texts), so P cannot be
-  applied to them offline without inventing a rule P does not contain. Those sources therefore still
-  use v1's quoted-full-name rule and their scores are unchanged by W3; applying P there needs new pulls
-  that keep document text (or context-term queries). `gdelt_geo` (W6) still uses the v1 PERSONS
-  substring rule. That is later work.
+* **P on CC-News, Mastodon, Hacker News, Bluesky (Q1, b-g3-text-sources).** Same
+  `popindex/names/policy.py` entry point; field/sample choices in
+  `decisions/w3-context-sources.md` (delegated). Fixed N = 100, Bluesky `sort=latest`, CC-News
+  context = `<article>`/`<main>` else ±500 characters, Mastodon route (a), scale by passing share
+  and mark estimates. **Which days are under P vs v1 (honest):**
+  * **Mastodon** — all committed days (2026-11-01..2026-11-06, outside the v1 window) are under P
+    route (a): one-word ambiguous hashtags are 0; multi-word / unique one-word keep `accounts` when
+    the folded name or folded hashtag passes C2. Re-derived from the same raw tag payloads (no text).
+  * **Hacker News** — refresh/live path applies P (page hits + `title`/`story_text`/`comment_text`,
+    or first-100 sample scaled). **Unique-name** person-days in the committed snapshot agree with P
+    without text and stay. **Ambiguous-name** person-days in the committed snapshot (2025-01-01..
+    2026-10-31) remain **v1** until those months are re-fetched with hit text; counts are not
+    invented. Ambiguous people.csv names today: Snoop Dogg, Drake, Ed Sheeran, Burna Boy, Jung Kook,
+    Avicii, Lisa, Emma Watson, Prince Harry, Steve Jobs, Leo XIV, J. K. Rowling, IShowSpeed.
+  * **Bluesky** — unique-name committed days stay (P-agree on `hitsTotal`). Ambiguous-name committed
+    days remain **v1** (no post text in cache). Live refresh uses the N=100 `sort=latest` sample.
+  * **CC-News** — committed day 2026-11-05 stays **v1** (summaries store URL hashes, not page text;
+    re-download is ~13 GB/day). Live `fetch_latest` days after the snapshot use P on stripped HTML.
+  * `gdelt_geo` (W6) still uses the v1 PERSONS substring rule.
 * **Recall floor 0.7 (Q2); escalation declined.** P's relative recall on people with shared names must
   be at least 0.7 on a sealed test split; below it, an entity-linking model (L) may be researched and
   evaluated, not used for scores without a new owner approval. **Disclosed finding:** on the current

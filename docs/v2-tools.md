@@ -417,10 +417,13 @@ matching on GDELT, Bluesky, HN, CC-News and Mastodon is
   row's PERSONS + ORGANIZATIONS (delegated details:
   [`decisions/w3-context-gdelt.md`](../decisions/w3-context-gdelt.md)). This
   closes red-team R2-8 a.
-* **Not yet applied:** policy P on the other name-queried sources
-  (`bluesky`, `hackernews`, `ccnews`, `mastodon`) needs document text the
-  committed snapshots do not hold; they still use v1's quoted-full-name rule.
-  Details in `METHOD.md`, "W3 name matching".
+* **CC-News, Mastodon, Hacker News, Bluesky (since b-g3-text-sources):** same
+  `popindex/names/policy.py` entry point; sample size N=100, Bluesky
+  `sort=latest`, CC-News `<article>`/`<main>` else ±500 chars, Mastodon route
+  (a), scaled estimates marked
+  ([`decisions/w3-context-sources.md`](../decisions/w3-context-sources.md)).
+  Some historical days remain under v1 where committed caches hold no document
+  text (METHOD.md, "W3 name matching"); live/refresh paths use P.
 * **Measured precision / recall** (research tool, never imported by scoring):
 
 ```sh
@@ -517,7 +520,7 @@ Trends (alpha) is not built: it has no public API schema. B4 platforms
 | **Red-team re-pins under W4** | v1-era red-team numbers re-pinned with W4 design bounds asserted in the same test; no threshold loosened. | [`decisions/w4-redteam-repins.md`](../decisions/w4-redteam-repins.md) |
 | **Month-end fix (option B)** | `month_change` = last 30 days' period score minus the 30 before, everywhere it is produced (CLI, `latest.json`, queries), so trends no longer depend on where a calendar month ends; a month-end pump moves `month_change` by at most the measured caps in `tests/redteam/test_r2_month_end_pump.py`. | [`decisions/redteam-fixes.md`](../decisions/redteam-fixes.md) |
 | **Late-data fix (option b)** | Duplicate rows: last value wins (counted as `n_duplicates`). People present yesterday but absent today get `missing` rows, retried for 30 days, never scored as 0. | [`decisions/redteam-fixes.md`](../decisions/redteam-fixes.md) |
-| **W3 name matching (policy P, redirects via C2)** | See [Name resolution](#name-resolution-w3). | [`decisions/w3-names.md`](../decisions/w3-names.md) |
+| **W3 name matching (policy P, redirects via C2)** | See [Name resolution](#name-resolution-w3). | [`decisions/w3-names.md`](../decisions/w3-names.md), [`decisions/w3-context-gdelt.md`](../decisions/w3-context-gdelt.md), [`decisions/w3-context-sources.md`](../decisions/w3-context-sources.md) |
 | **W6 location lens** | Per-country attention with the same recipe (sum-then-rank). | [`decisions/W6-location.md`](../decisions/W6-location.md) |
 | **Geo fixes (Q1 a, Q2 a, Q3 c)** | Press-only countries refused; unpublished countries dropped from regions; each country rank shows `n_people` and a DP-noise rank range. Press-geo hardening deferred. | [`decisions/W6-geo-fixes.md`](../decisions/W6-geo-fixes.md) |
 | **W2 platforms (B2, B4)** | Key-gated `naver` / `yandex` built, inactive until keys; B4 permission letters drafted. | [`decisions/W2-platforms.md`](../decisions/W2-platforms.md) |

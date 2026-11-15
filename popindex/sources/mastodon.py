@@ -17,6 +17,12 @@ Uniform name rule
     keeping only Unicode letters and digits (``Taylor Swift`` -> ``taylorswift``,
     ``Beyoncé`` -> ``beyoncé``). The same rule for everyone, with no per-person tuning.
 
+Policy P (decisions/w3-names.md, decisions/w3-context-sources.md route (a))
+    One-word ambiguous hashtags contribute 0. Multi-word (and unique one-word) hashtags
+    keep the day's ``accounts`` when the folded ``name`` or the folded hashtag string
+    passes P's uniqueness rule C2. No status text is fetched; only counts are stored.
+    Attribution goes through ``popindex.names.policy`` (C2 via the alias index).
+
 Terms
     mastodon.social terms of service, https://mastodon.social/terms (same text served as JSON at
     https://mastodon.social/api/v1/instance/terms_of_service, effective 2026-08-31). They describe
@@ -65,6 +71,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
+from popindex.names import policy
 from popindex.sources._snapshot import SnapshotSource
 from popindex.types import Observation
 
@@ -76,11 +83,36 @@ USER_AGENT = "popindex/0.2 (Popularity Index research; daily public hashtag coun
 MIN_INTERVAL_S = 1.0
 HISTORY_DAYS = 7
 DEFAULT_CACHE = ROOT / ".popindex-cache" / "mastodon-raw"
+MATCHER_ID = "P-mastodon-route-a-v1"
 
 
 def hashtag(name: str) -> str:
     """Uniform rule: NFC, case-folded, Unicode letters and digits only."""
     return "".join(ch for ch in unicodedata.normalize("NFC", name).casefold() if ch.isalnum())
+
+
+def _name_tokens(name: str) -> list[str]:
+    return [t for t in name.replace(",", " ").split() if t]
+
+
+def hashtag_counts_under_p(
+    name: str,
+    accounts: float,
+    index: policy.AliasIndex | None = None,
+) -> float:
+    """Route (a): one-word ambiguous → 0; else keep accounts when C2 passes.
+
+    C2 is checked on the folded people.csv ``name`` and on the folded hashtag
+    string (decisions/w3-context-sources.md). Uses ``policy.load_index`` so
+    scoring code never imports the research resolver directly.
+    """
+    index = index or policy.load_index()
+    tokens = _name_tokens(name)
+    if len(tokens) <= 1 and not index.is_unique(name):
+        return 0.0
+    if index.is_unique(name) or index.is_unique(hashtag(name)):
+        return float(accounts)
+    return 0.0
 
 
 def parse_history(payload: dict, retrieved: date) -> dict[date, float]:
@@ -157,12 +189,25 @@ def pull(
     return out
 
 
-def counts(raw: dict[str, dict], retrieved: date) -> list[Observation]:
-    """Observations (accounts per complete UTC day) from one retrieval day's raw payloads."""
+def counts(
+    raw: dict[str, dict],
+    retrieved: date,
+    people: dict[str, str] | None = None,
+    index: policy.AliasIndex | None = None,
+) -> list[Observation]:
+    """Observations under policy P route (a) from one retrieval day's raw payloads."""
+    people = load_people() if people is None else people
+    index = index or policy.load_index()
     obs = [
-        Observation(pid, "mastodon", day, value)
+        Observation(
+            pid,
+            "mastodon",
+            day,
+            hashtag_counts_under_p(people.get(pid, ""), value, index),
+        )
         for pid, payload in raw.items()
         for day, value in parse_history(payload["response"], retrieved).items()
+        if pid in people
     ]
     obs.sort(key=lambda o: (o.date, o.person_id))
     return obs

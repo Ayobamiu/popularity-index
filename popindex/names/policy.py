@@ -19,10 +19,11 @@ What is wired into scores today:
   context document for ambiguous aliases (``popindex/sources/gdelt_gkg.py``,
   ``scripts/refresh_gdelt.py``).
 
-What is not wired yet (see METHOD.md, "W3 name matching"): P's context rule for
-the other name-queried sources (Bluesky, Hacker News, CC-News, Mastodon) needs
-the text of each matched document, which their committed count snapshots do
-not hold.
+* **CC-News, Mastodon, Hacker News, Bluesky (decisions/w3-context-sources.md)** —
+  the same ``attribute_document()`` / ``attribute()`` entry point; each source
+  supplies its own document text (article body, hit fields, post text) or, for
+  Mastodon route (a), a C2 hashtag gate with no status text. See METHOD.md
+  ("W3 name matching") for which historical days remain under v1.
 """
 
 from __future__ import annotations
