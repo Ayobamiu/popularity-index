@@ -52,8 +52,9 @@ settles duplicates (last value wins) and missing rows; it does not settle Q1 bel
   day's score moves when the late source arrives (attack 9 shows the final result does not depend
   on arrival order).
 - **Choice: (a) for the headline**, with an optional separate provisional view later.
-  **Not yet built:** `update._latest_payload` currently reports the newest day that has any data,
-  with no flag — follow-up builder task (gap G-6 in `research/v2/final-gaps.md`).
+  **Built** (G-6): `update._latest_payload` publishes the latest day every active scored source
+  that covers it has delivered (stored data, or a `missing` marker whose 30-day retry window
+  has closed); `history.csv.gz` is not held back.
 - **Idea in one sentence:** the daily headline shows the most recent day every platform has
   already reported, so a published score does not change afterwards because a slow platform
   arrived late.

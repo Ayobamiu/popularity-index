@@ -18,7 +18,9 @@ For every registered source the updater:
    explicit ``missing`` rows for gap days, never 0) and appends one immutable
    vintage per source, then rebuilds that source's derived partitions,
 5. recomputes scores over the full stored window and writes
-   ``data/scores/latest.json`` plus ``data/scores/history.csv.gz``.
+   ``data/scores/latest.json`` plus ``data/scores/history.csv.gz``. The
+   headline date is the latest day every active scored source that covers it
+   has delivered (stored data or a settled ``missing`` marker; W5 Q4 (a)).
 
 The run needs no human input: every default is fixed, unknown ``--sources``
 names fail loudly (exit 2), and there are no prompts. Key-gated opt-in
@@ -349,6 +351,90 @@ def _names(people_path: Path | None) -> dict[str, str]:
         return {r["person_id"]: r.get("name", r["person_id"]) for r in csv.DictReader(f)}
 
 
+def _source_delivered_days(
+    name: str,
+    v2: Path,
+    today: date,
+    *,
+    sources: dict | None = None,
+    retry_days: int = MISSING_RETRY_DAYS,
+    as_of: date | None = None,
+    policy: str = "latest",
+) -> set[date]:
+    """Calendar days this source has delivered for the headline lag guard.
+
+    A day counts when the source has stored valued data for it, or an explicit
+    ``missing`` marker whose 30-day retry window has closed
+    (``decisions/w5-update.md`` Q4 (a); gap G-6).
+    """
+    folded = storage.fold_vintages(name, v2, policy=policy, as_of=as_of)
+    valued = {date.fromisoformat(day) for _, day in folded}
+    missing = {
+        date.fromisoformat(day)
+        for _, day in storage.recorded_missing(name, v2, as_of=as_of)
+    }
+    src = _lookup_source(name, sources or {})
+    lag = lag_of(src) if src is not None else DEFAULT_LAG.get(name, 1)
+    due = today - timedelta(days=lag)
+    cap = latest_available(src) if src is not None else None
+    if cap is not None:
+        due = min(due, cap)
+    settled_cut = due - timedelta(days=retry_days)
+    settled_missing = {d for d in missing if d <= settled_cut}
+    return valued | settled_missing
+
+
+def _publishable_headline_day(
+    daily: dict,
+    source_names: list[str],
+    *,
+    v2: Path,
+    today: date,
+    sources: dict | None = None,
+    retry_days: int = MISSING_RETRY_DAYS,
+    as_of: date | None = None,
+    policy: str = "latest",
+) -> date | None:
+    """Latest day every active source has delivered (W5 Q4 (a) lag guard).
+
+    Candidates come from ``daily`` (days that have any score). A day D is
+    publishable when every scored source that covers D has either stored data
+    for D or a settled ``missing`` marker (retry window closed). Sources that
+    have not started, or whose genesis is after D, do not block D.
+    """
+    candidates = sorted({day for per in daily.values() for day in per}, reverse=True)
+    if not candidates:
+        return None
+    per_source: list[tuple[set[date], set[date]]] = []
+    for name in source_names:
+        delivered = _source_delivered_days(
+            name,
+            v2,
+            today,
+            sources=sources,
+            retry_days=retry_days,
+            as_of=as_of,
+            policy=policy,
+        )
+        missing = {
+            date.fromisoformat(d)
+            for _, d in storage.recorded_missing(name, v2, as_of=as_of)
+        }
+        folded_days = {
+            date.fromisoformat(d)
+            for _, d in storage.fold_vintages(name, v2, policy=policy, as_of=as_of)
+        }
+        known = folded_days | missing
+        per_source.append((delivered, known))
+    for day in candidates:
+        if all(
+            (not known or day < min(known) or day in delivered)
+            for delivered, known in per_source
+        ):
+            return day
+    return None
+
+
 def _latest_payload(
     daily: dict,
     source_names: list[str],
@@ -357,14 +443,58 @@ def _latest_payload(
     end: date,
     observations: list | None = None,
     as_of: date | None = None,
+    *,
+    v2: Path | None = None,
+    today: date | None = None,
+    sources: dict | None = None,
+    retry_days: int = MISSING_RETRY_DAYS,
+    policy: str = "latest",
 ) -> dict:
     """`latest.json`-shaped payload from daily scores (shared with as-of).
+
+    The headline day is the latest day every active source has delivered
+    (stored data, or a ``missing`` marker whose retry window has closed) —
+    ``decisions/w5-update.md`` Q4 (a). ``history.csv.gz`` still holds every
+    scored day; only this payload waits for the lag guard.
 
     ``month_change`` is option B via :func:`popindex.index.month_changes`
     (``period_score(D−29…D) − period_score(D−59…D−30)``). ``observations`` must
     cover both windows (callers already load the full stored span).
     """
-    latest_day = max(day for per in daily.values() for day in per)
+    if not daily:
+        payload = {
+            "date": None,
+            "window": [start.isoformat(), end.isoformat()] if start and end else None,
+            "sources": source_names,
+            "rows": [],
+        }
+        if as_of is not None:
+            payload["as_of"] = as_of.isoformat()
+        return payload
+    ref_today = today if today is not None else (as_of if as_of is not None else _utc_today())
+    if v2 is not None:
+        latest_day = _publishable_headline_day(
+            daily,
+            source_names,
+            v2=v2,
+            today=ref_today,
+            sources=sources,
+            retry_days=retry_days,
+            as_of=as_of,
+            policy=policy,
+        )
+    else:
+        latest_day = max(day for per in daily.values() for day in per)
+    if latest_day is None:
+        payload = {
+            "date": None,
+            "window": [start.isoformat(), end.isoformat()],
+            "sources": source_names,
+            "rows": [],
+        }
+        if as_of is not None:
+            payload["as_of"] = as_of.isoformat()
+        return payload
     prev_day = latest_day - timedelta(days=1)
     scored = {p: per.get(latest_day, 0.0) for p, per in daily.items()}
     changes = month_changes(observations or [], latest_day) if observations else {}
@@ -457,12 +587,16 @@ def _recompute(
     scores_dir: Path,
     policy: str,
     people_path: Path | None,
+    today: date | None = None,
+    retry_days: int = MISSING_RETRY_DAYS,
 ) -> dict:
     """Score the full stored window; write history.csv.gz + latest.json.
 
     Scores cover every scored source with v2 state, not just the ones this
     run fetched, so a filtered run (``--sources a``) cannot narrow the index.
     Opt-in ``scored=False`` sources are stored when fetched but never scored.
+    The headline in ``latest.json`` waits for every active source to deliver
+    the day (W5 Q4 (a)); history still lists every scored day.
     """
     names = _scored_names(sources, v2)
     folded_all = {name: storage.fold_vintages(name, v2, policy=policy) for name in names}
@@ -494,7 +628,19 @@ def _recompute(
         for day, score in per.items()
     )
     storage.write_csv_gz(scores_dir / "history.csv.gz", ("person_id", "date", "score"), rows)
-    latest = _latest_payload(daily, names, _names(people_path), start, end, observations=obs)
+    latest = _latest_payload(
+        daily,
+        names,
+        _names(people_path),
+        start,
+        end,
+        observations=obs,
+        v2=v2,
+        today=today if today is not None else _utc_today(),
+        sources=sources,
+        retry_days=retry_days,
+        policy=policy,
+    )
     _write_json_atomic(scores_dir / "latest.json", latest)
     return latest
 
@@ -562,7 +708,17 @@ def scores_as_of(
             "rows": [],
         }
     return _latest_payload(
-        daily, names, _names(people_path), start, end, observations=obs, as_of=as_of
+        daily,
+        names,
+        _names(people_path),
+        start,
+        end,
+        observations=obs,
+        as_of=as_of,
+        v2=v2,
+        today=as_of,
+        sources=sources,
+        policy=policy,
     )
 
 
@@ -760,7 +916,9 @@ def run(
         )
         report_sources[name] = entry
 
-    latest = _recompute(sources, v2, derived, scores, policy, people_path)
+    latest = _recompute(
+        sources, v2, derived, scores, policy, people_path, today=today, retry_days=retry_days
+    )
 
     # W1 open universe (owner-approved D / C / A-quarterly + miss audit): grow
     # membership from a mandatory rule-D SPARQL/dump snapshot, refresh the fixed

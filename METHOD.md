@@ -265,6 +265,13 @@ The same helper (`popindex.index.month_changes`) feeds the updater's `latest.jso
 research-query trend rows. Code: `popindex/__main__.py::rank_rows`,
 `popindex/queries.py::day_trend_rows`.
 
+The daily updater's headline (`data/scores/latest.json`) is stricter than offline `rank`: it
+publishes only the latest day every active scored source that covers that day has already
+delivered (stored data, or an explicit `missing` marker whose 30-day retry window has closed),
+so a published headline does not move later because a slow platform arrived
+([`decisions/w5-update.md`](decisions/w5-update.md) Q4 (a)). `history.csv.gz` still holds every
+scored day. Code: `popindex/update.py::_latest_payload`.
+
 ### Shared-bias audit (`python -m popindex audit-bias`)
 
 A **read-only** diagnostic (ROADMAP W8; recipe in `research/v2/W8-bias.md`). It never changes

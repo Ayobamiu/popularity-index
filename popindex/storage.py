@@ -321,15 +321,22 @@ def fold_vintages(
 
 
 def recorded_missing(
-    source: str, v2_dir: Path | None = None
+    source: str,
+    v2_dir: Path | None = None,
+    as_of: date | None = None,
 ) -> set[tuple[str, str]]:
     """`(person_id, day)` pairs currently recorded as missing.
 
     Vintages fold oldest-first: a `missing` row marks the key, a later
     `new`/`revised` row (the day backfilled) supersedes the marker.
+    ``as_of`` keeps only vintages retrieved on or before that day.
     """
     out: set[tuple[str, str]] = set()
     for path in list_vintages(source, v2_dir):
+        parsed = _parse_vintage_name(path.name)
+        assert parsed is not None
+        if as_of is not None and parsed[0] > as_of:
+            continue
         for r in read_csv_gz(path):
             key = (r.get("person_id", ""), r.get("date", ""))
             if r.get("status") == "missing":

@@ -341,6 +341,35 @@ def test_offline_mode_never_fetches(tmp_path):
     assert latest["date"] == "2026-11-01"
 
 
+def test_headline_waits_for_every_source_then_advances(tmp_path):
+    """W5 Q4 (a) / G-6: headline stays on the earlier day while one source lags."""
+    v2 = tmp_path / "v2"
+    _seed("demo-a", date(2026, 10, 25), date(2026, 10, 31), v2)
+    _seed("demo-b", date(2026, 10, 25), date(2026, 10, 31), v2)
+    d = _dirs(tmp_path)
+    # demo-b is capped one day behind demo-a's due day on 2026-11-03.
+    sources = {
+        "demo-a": FakeSource("demo-a", FixtureTransport(), lag_days=1, latest=None),
+        "demo-b": FakeSource(
+            "demo-b", FixtureTransport(), lag_days=1, latest=date(2026, 11, 1)
+        ),
+    }
+    update.run(date(2026, 11, 3), sources=sources, **d)
+    assert _max_stored_day("demo-a", v2) == "2026-11-02"
+    assert _max_stored_day("demo-b", v2) == "2026-11-01"
+    latest = json.loads((d["scores_dir"] / "latest.json").read_text())
+    assert latest["date"] == "2026-11-01"  # waits for demo-b; does not publish 11-02
+    history_days = {r["date"] for r in storage.read_csv_gz(d["scores_dir"] / "history.csv.gz")}
+    assert "2026-11-02" in history_days  # history still has the incomplete day
+
+    # Catch-up: lift demo-b's cap so it can deliver 2026-11-02.
+    sources["demo-b"] = FakeSource("demo-b", FixtureTransport(), lag_days=1, latest=None)
+    update.run(date(2026, 11, 3), sources=sources, **d)
+    assert _max_stored_day("demo-b", v2) == "2026-11-02"
+    latest = json.loads((d["scores_dir"] / "latest.json").read_text())
+    assert latest["date"] == "2026-11-02"
+
+
 def test_cli_update_end_to_end_with_no_human_input(tmp_path, monkeypatch, capsys):
     """The real CLI on the real registry: exit 0, scores written, repeat identical."""
     from popindex.__main__ import main
@@ -353,12 +382,10 @@ def test_cli_update_end_to_end_with_no_human_input(tmp_path, monkeypatch, capsys
 
     assert main(["update", "--date", "2026-11-07", "--offline"]) == 0
     latest = json.loads((tmp_path / "scores" / "latest.json").read_text())
-    # Latest committed day across snapshots (2026-10-31 for the v1 sources; later once a
-    # live-only source such as mastodon commits days after the v1 window).
-    from popindex.sources import registry
-
-    committed = max(d for s in registry().values() for _, d, _ in s._v1_rows())
-    assert latest["date"] == committed.isoformat()
+    # W5 Q4 (a): headline is the latest day every scored source that covers it
+    # has delivered. V1 snapshots end 2026-10-31; mastodon/ccnews start later
+    # so they do not block 2026-10-31, and days after it wait for the v1 sources.
+    assert latest["date"] == "2026-10-31"
     assert len(latest["rows"]) == 210
     scores = [r["score"] for r in latest["rows"]]
     assert scores == sorted(scores, reverse=True)
