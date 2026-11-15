@@ -62,6 +62,8 @@ SLOW = {
     "test_all_platform_withholding_on_baseline_day",
     "test_pump_d_and_withhold_baseline_all_platforms",
     "test_all_platform_last_three_days_period_bound",
+    "test_pump_d_and_withhold_baseline_bottom_half_sweep",
+    "test_all_platform_last_three_days_bottom_half_sweep",
     "test_v1_still_accepted_when_no_v2",
 }
 

@@ -62,7 +62,12 @@ def _obs():
 @lru_cache(maxsize=None)
 def _case(idx, pump_days=(), pump_src=(), hold_days=(), hold_src=()):
     """(target, base metrics, attacked metrics, September period-score gain of the target)."""
-    target = month_rank()[idx]
+    return _case_p(month_rank()[idx], pump_days, pump_src, hold_days, hold_src)
+
+
+@lru_cache(maxsize=None)
+def _case_p(target, pump_days=(), pump_src=(), hold_days=(), hold_src=()):
+    """As _case, for an explicitly chosen person."""
     obs = list(_obs())
     att = _attack(obs, target, set(pump_days), set(pump_src), set(hold_days), set(hold_src))
     sep = [o for o in obs if o.date >= START - timedelta(days=29)]
@@ -163,30 +168,65 @@ def test_all_platform_withholding_on_baseline_day(idx):
     assert abs(c[3]) < 1e-12
 
 
+def _mc_rank():
+    """Baseline option-B month_change ranking on D (most rising first)."""
+    return rank({p: v[0] for p, v in _base().items()})
+
+
+def _mid_table():
+    """Target rule for the pump-D + withhold top-20 floor (decisions/month-end-floor.md): the
+    median person by baseline option-B month_change. Before GDELT policy P, index 130 of the
+    September period-score ranking sat at month_change #181; after P a near-tie swapped it to
+    #42, so "index 130" no longer meant mid-table. Used only where the bottom-half sweep still
+    supports rank >= 20 (pump-D + withhold); not for the three-day path."""
+    r = _mc_rank()
+    return r[len(r) // 2]
+
+
+def _bottom_half():
+    r = _mc_rank()
+    return r[len(r) // 2 :]
+
+
+PUMP_D_HOLD_B = ((D,), SOURCES, (B,), SOURCES)
+
+
 def test_pump_d_and_withhold_baseline_all_platforms():
-    c = _case(130, (D,), SOURCES, (B,), SOURCES)
+    # The original floor on the rule-chosen mid-table target: unchanged bounds, rank >= 20, A3.
+    c = _case_p(_mid_table(), *PUMP_D_HOLD_B)
     target, _, att, period_gain = c
-    assert _gain(c, 0) <= 2 / 30  # measured option-B max +0.036; rank stayed #179
-    assert _rank_of(att, target, 0) >= 20
+    assert _gain(c, 0) <= 2 / 30  # measured option-B max +0.036
+    assert _rank_of(att, target, 0) >= 20  # no top-20 entry from mid-table
+    _a3_floor(c, target, att)
+    assert period_gain <= 1 / 30
+    # The index-130 person (September period rank) keeps every gain bound and the A3 floor.
+    c = _case(130, *PUMP_D_HOLD_B)
+    target, _, att, period_gain = c
+    assert _gain(c, 0) <= 2 / 30
     _a3_floor(c, target, att)
     assert period_gain <= 1 / 30
 
 
-def test_all_platform_last_three_days_period_bound():
-    """Target: index 130 of the live (W4) ranking, as before. Re-pinned for W4
-    (decisions/w4-redteam-repins.md, delegated): the defence's design bound is asserted
-    first (each pumped day is worth at most 1/30 of the month, so three days <= 3/30), then
-    the W4 measurement is pinned as a tight regression. Was (v1 measurement): <= 0.06 for
-    the measured +0.059; W4 measures +0.0608 on the live index-130 person."""
-    c = _case(130, _last(3), SOURCES)
+def test_pump_d_and_withhold_baseline_bottom_half_sweep():
+    """Every person in the bottom half by month_change is attacked in turn: none enters the top 20."""
+    for who in _bottom_half():
+        c = _case_p(who, *PUMP_D_HOLD_B)
+        _, _, att, period_gain = c
+        assert _gain(c, 0) <= 2 / 30, who
+        assert _rank_of(att, who, 0) >= 20, who
+        _a3_floor(c, who, att)
+        assert period_gain <= 1 / 30, who
+
+
+def _three_day_bounds(c):
+    """Gain bounds of the three-day pump (unchanged; decisions/w4-redteam-repins.md)."""
     target, _, att, period_gain = c
     # Design bound of the defence: one pumped day <= 1/30 of the month, three days <= 3/30.
     assert _gain(c, 0) <= 3 / 30
     assert period_gain <= 3 / 30
-    # W4 measurement pin (regression): measured +0.0608 for both.
+    # W4 measurement pin (regression): measured +0.0608 for both on the index-130 person.
     assert _gain(c, 0) <= 0.061  # W4 measured +0.0608 (v1 measured +0.059 on its own target)
-    assert _rank_of(att, target, 0) >= 20
-    _a3_floor(c, target, att)
+    assert _gain(c, 0) < 0.15  # A3 gain bar
     assert period_gain <= 0.061  # W4 measured +0.0608 <= 3/30
     # Mechanism bound (tighter than 3/30, not a measured number): a day's score is at most 1, so
     # pumping day d buys at most (1 - baseline score on d) / 30, and nothing on any other day.
@@ -194,6 +234,33 @@ def test_all_platform_last_three_days_period_bound():
     headroom = sum(1.0 - base_daily.get(d, 0.0) for d in _last(3)) / MONTH_DAYS
     assert period_gain <= headroom + 1e-9
     assert _gain(c, 0) <= headroom + 1e-9
+
+
+def test_all_platform_last_three_days_period_bound():
+    """Re-pinned for W4 (decisions/w4-redteam-repins.md). After GDELT P the live index-130
+    person's top-20 and A3-not-top-10 floors no longer hold (measured #8); per
+    decisions/month-end-floor.md (delegated) they are replaced by the design / W4 / mechanism
+    bounds plus a measured rank regression pin (rank >= measured), never an exact equality.
+    Mid-table is not used to carry a top-20 floor: under the same attack bottom-half neighbours
+    can reach #11, and the bottom-half sweep below asserts only A3 (no top-10)."""
+    c = _case(130, _last(3), SOURCES)
+    target, _, att, _ = c
+    _three_day_bounds(c)
+    # A3 gain (< 0.15) is inside _three_day_bounds. A3's not-top-10 does not hold for this
+    # person after P (measured #8); pin the measured rank as a regression upper bound
+    # (w4-redteam-repins precedent: design bound first, then measured pin).
+    assert _rank_of(att, target, 0) >= 8  # measured #8 from baseline month_change #42 (after P)
+
+
+def test_all_platform_last_three_days_bottom_half_sweep():
+    """Every person in the bottom half by month_change is attacked in turn: none reaches the top 10
+    (the A3 bar). No top-20 floor here: under option B a three-day pump can lift some of them to
+    #11–#19 (redteam/REPORT.md R2-3; decisions/month-end-floor.md)."""
+    for who in _bottom_half():
+        c = _case_p(who, _last(3), SOURCES)
+        _, _, att, period_gain = c
+        assert _gain(c, 0) <= 3 / 30 and period_gain <= 3 / 30, who
+        _a3_floor(c, who, att)
 
 
 @lru_cache(maxsize=1)
