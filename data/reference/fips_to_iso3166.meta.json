@@ -1,0 +1,5 @@
+{
+  "purpose": "FIPS 10-4 → ISO 3166-1 alpha-2 crosswalk for GDELT source-country codes.",
+  "notes": "Only real two-letter FIPS codes. English name → ISO aliases live in country_name_to_iso3166.csv (not invented N### rows in the fips column). GDELT DOC sourcecountry accepts FIPS (blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/). FIPS≠ISO for several codes (UK→GB, JA→JP, GM→DE, SP→ES, RS→RU, …). CLI --country tokens are ISO and must not be passed through FIPS. research/v2/W6-location.md [S10][S13].",
+  "retrieved": "2026-11-07"
+}

@@ -1,0 +1,15 @@
+honest data: tau(v1 baseline, defended baseline) = 1.000
+honest pairs mean sim_level: {'bluesky/gdelt': 0.0, 'bluesky/hackernews': 0.0, 'bluesky/wikipedia': 0.0, 'gdelt/hackernews': 0.0, 'gdelt/wikipedia': 0.0, 'hackernews/wikipedia': 0.0}
+defended baseline share bluesky: 0.318
+defended baseline share gdelt: 0.263
+defended baseline share hackernews: 0.124
+defended baseline share wikipedia: 0.295
+source	k	sigma	walk	share	tau_vs_defended_base	maxgain
+wikipedia	3	0.5	0	0.291	0.968	11
+wikipedia	5	0.25	0	0.373	0.956	13
+wikipedia	10	0.25	0	0.455	0.917	30
+bluesky	10	0.75	0	0.437	0.947	23
+gdelt	10	1.5	0	0.448	0.888	30
+wikipedia	10	0.05	1	0.533	0.876	35
+wikipedia	10	0.1	1	0.612	0.836	46
+wikipedia	10	0.25	1	0.775	0.720	82

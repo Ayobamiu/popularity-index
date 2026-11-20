@@ -1,0 +1,15 @@
+{
+  "source_url_template": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/all-access/user/{title}/daily/20250101/20261031",
+  "retrieved": "2026-11-09T03:09:13Z",
+  "window": "2025-01-01..2026-10-31",
+  "decision": "decisions/w3-names.md (owner answer Q3: yes)",
+  "selection": {
+    "redirect_rows": 8406,
+    "redirect_rows_counted": 8294,
+    "redirect_rows_excluded": 112,
+    "distinct_titles_counted": 8294
+  },
+  "people": 210,
+  "people_missing_from_cache": [],
+  "notes": "Daily pageviews (agent=user, all-access) of Wikipedia redirects whose title passes the W3 uniqueness rule C2 (popindex.resolve.AliasIndex.is_unique, parameters pinned), summed per person; only nonzero days are written (absent = 0). Redirect list = kind=redirect rows of data/v2/aliases.csv.gz (main namespace, no fragment, v1 top-10 languages). Values are exactly what the API returned. Added to the main-article Wikipedia snapshot by scripts/refresh_wikipedia.py. User-Agent: popindex/0.2 (+https://github.com/ayobamiu; W3 redirect pageviews)"
+}

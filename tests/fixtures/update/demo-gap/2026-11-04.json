@@ -1,0 +1,10 @@
+{
+  "retrieved": "2026-11-07T12:30:00Z",
+  "status": 200,
+  "url": "https://data.test/demo-gap/2026-11-04.json",
+  "values": {
+    "Q1": 253,
+    "Q2": 266,
+    "Q3": 286
+  }
+}

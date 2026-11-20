@@ -1,40 +1,122 @@
 {
-  "id": "popularity-index",
-  "objective": "Build v1 of the Popularity Index: a transparent, cross-platform, global ranking of people by attention, with daily and monthly trends. It must satisfy the owner's three criteria: simple, scalable to any platform (including future ones), and arbitrage-free (nobody can game it). SPEC.md is the source of truth. The frozen contract (tests/acceptance/, popindex/types.py, tag contract-v1) defines done and must never be edited. Work is split into researcher (sources, reference data, prior art; cite everything), builder (sources, scoring, CLI), red team (attack the score; every attack becomes a passing regression test in tests/redteam/ plus a write-up in redteam/REPORT.md), and logbook (each task writes logbook/YYYY-MM-DD-<task>.md).",
-  "context_files": ["SPEC.md", "METHOD.md", "redteam/REPORT.md"],
+  "id": "popularity-index-v2",
+  "objective": "Popularity Index v2: fix v1's known limits, as laid out in ROADMAP-v2.md (workstreams W1-W11). Open universe (everyone has an equal chance to be #1), more platforms, name resolution, typed counts with weights, a daily update, research queries by date/period/location, stronger checks, a shared-bias audit, and red-team round 2. SPEC.md's three criteria (simple, scalable, arbitrage-free) are non-negotiable, and the v1 contract (tests/acceptance/, popindex/types.py, tag contract-v1) stays frozen and must keep passing. Method changes (owner's standing rule, 2026-11-09): research each open question first, then decide it yourself by taking the option that best serves the goal, and record it in decisions/<topic>.md marked 'Delegated decision (owner standing rule 2026-11-09)', with the options, trade-offs, the choice and the idea in one plain sentence. Ask the owner with a 'human' task only when every reasonable option would change the goal itself: break SPEC.md's three criteria (simple, scalable, arbitrage-free), change the frozen v1 contract, drop or redefine a W1-W11 workstream, or change what the index measures (the Definition beyond what the owner already approved). Such a question gives options, trade-offs, a recommendation, and the idea in one plain sentence; record the answer verbatim. Owner answers already in decisions/ stand, and build only what recorded decisions allow. Work that doesn't depend on a decision proceeds in parallel. The daily index must need no human input. Roles: researcher (cite every claim, write to research/v2/), builder, red team (each attack gets a write-up in redteam/REPORT.md and a passing test in tests/redteam/), and logbook (one file per task in logbook/). Tests: while working, run the fast set `uv run pytest -m 'not slow' -q` (about 2 minutes). Run a slow test only by name when your change touches it (tests/conftest.py lists them); the full suite (about 8.5 minutes) runs once at acceptance. A new test that takes more than about 3 seconds goes into the SLOW list in tests/conftest.py.",
+  "context_files": [
+    "SPEC.md",
+    "ROADMAP-v2.md",
+    "METHOD.md",
+    "redteam/REPORT.md"
+  ],
+  "base_branch": "v2",
+  "protected_paths": [
+    "tests/acceptance/",
+    "popindex/types.py"
+  ],
   "task_checks": [
-    { "kind": "command", "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py || (echo 'Frozen contract was modified: revert tests/acceptance/ and popindex/types.py' && exit 1)" }
+    {
+      "kind": "command",
+      "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py || (echo 'Frozen v1 contract was modified: revert tests/acceptance/ and popindex/types.py' && exit 1)"
+    },
+    {
+      "kind": "command",
+      "timeout_min": 15,
+      "run": "if git diff --quiet $(git merge-base HEAD cortex/popularity-index-v2/main) -- '*.py' pyproject.toml uv.lock; then echo 'No code changed: fast tests skipped'; else uv run pytest -m 'not slow' -q -x -p no:cacheprovider; fi"
+    }
   ],
   "acceptance": [
-    { "kind": "command", "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py" },
-    { "kind": "command", "run": "uv run pytest tests -q", "timeout_min": 30 },
-    { "kind": "judge", "criterion": "redteam/REPORT.md documents at least 5 genuinely distinct attempts to game the score (not trivial variants), each with a matching passing test in tests/redteam/, and none of those tests were weakened to pass." },
-    { "kind": "judge", "criterion": "The reference data (data/reference/yougov.csv, events.csv) and committed source snapshots are real: rows trace to their cited source URLs, nothing looks fabricated or hand-tuned to hit the validation thresholds, and at least 3 independent platforms are actually used." },
-    { "kind": "judge", "criterion": "The '## Definition' in METHOD.md is one plain-language paragraph a non-technical reader would understand, and the code in popindex/index.py actually implements what it says." }
+    {
+      "kind": "command",
+      "run": "git diff --quiet contract-v1 HEAD -- tests/acceptance popindex/types.py"
+    },
+    {
+      "kind": "command",
+      "run": "uv run pytest tests -q --deselect tests/acceptance/test_real_world.py::test_agrees_with_surveys_and_catches_known_events && uv run python -c \"from popindex.validate import run; r=run(offline=True); assert r['n_people']>=100 and r['n_events']>=20 and r['event_recall']>=0.8, r; print('yougov_spearman', r['yougov_spearman'], '- below 0.6 accepted by the owner 2026-11-08 (W4 decision 1a)')\"",
+      "timeout_min": 45
+    },
+    {
+      "kind": "judge",
+      "criterion": "Every workstream W1-W11 in ROADMAP-v2.md has a research proposal in research/v2/. Each proposal cites sources for its claims, compares options with trade-offs, makes a recommendation, and states its idea in one plain sentence. Every owner decision asked is recorded in decisions/ with the owner's answer quoted verbatim, every delegated decision is recorded and marked as delegated with its options and trade-offs, and no method change was made without one of the two."
+    },
+    {
+      "kind": "judge",
+      "criterion": "The parts of ROADMAP-v2.md that need no owner decision are built, tested and documented: the daily update command (idempotent, resumable, offline-tested), rank queries by date, range, month and person, name resolution with measured precision on a labelled sample, the leave-one-platform-out check, the expanded pre-registered event set, and the shared-bias audit. Anything that was approved by the owner is built too."
+    },
+    {
+      "kind": "judge",
+      "criterion": "Red-team round 2 covers the three untested v1 attacks and the new attack surfaces listed in ROADMAP-v2.md W9+W10. Each attack has a write-up in redteam/REPORT.md and a passing regression test in tests/redteam/, and no existing test was weakened."
+    }
   ],
   "agents": {
-    "claude": { "adapter": "claude", "model": "opus", "permission_mode": "auto" },
-    "claude-judge": { "adapter": "claude", "model": "sonnet", "permission_mode": "auto" },
-    "muse": { "adapter": "muse" },
-    "cursor": { "adapter": "cursor" }
+    "claude": {
+      "adapter": "claude",
+      "model": "opus",
+      "permission_mode": "auto"
+    },
+    "claude-judge": {
+      "adapter": "claude",
+      "model": "sonnet",
+      "permission_mode": "auto"
+    },
+    "cursor-judge": {
+      "adapter": "cursor",
+      "extra_args": [
+        "--mode",
+        "ask",
+        "--trust"
+      ],
+      "provider": "cursor"
+    },
+    "cursor": {
+      "adapter": "cursor",
+      "extra_args": [
+        "--force",
+        "--trust"
+      ],
+      "provider": "cursor"
+    }
   },
   "routing": {
     "plan": "claude",
-    "research": ["claude", "muse"],
-    "code": ["muse", "claude"],
-    "review": ["claude", "muse"],
-    "redteam": ["claude"],
-    "judge": ["claude-judge", "muse"]
+    "research": [
+      "cursor",
+      "claude"
+    ],
+    "code": [
+      "cursor",
+      "claude"
+    ],
+    "review": [
+      "cursor",
+      "claude"
+    ],
+    "redteam": [
+      "cursor",
+      "claude"
+    ],
+    "deep": [
+      "claude",
+      "cursor"
+    ],
+    "judge": [
+      "cursor-judge",
+      "claude-judge"
+    ]
+  },
+  "limits": {
+    "soft": 0.85,
+    "hard": 0.97
   },
   "budget": {
-    "usd_total": 50,
-    "usd_per_attempt": 4,
+    "usd_total": 185,
+    "usd_per_attempt": 5,
     "max_attempts_per_task": 3,
-    "max_replans": 8,
-    "max_hours": 72,
+    "max_replans": 10,
+    "max_hours": 168,
     "attempt_timeout_min": 60
   },
   "concurrency": 2,
-  "checkpoint_every": 5,
-  "notify": { "macos": true }
+  "checkpoint_every": 6,
+  "notify": {
+    "macos": true
+  }
 }

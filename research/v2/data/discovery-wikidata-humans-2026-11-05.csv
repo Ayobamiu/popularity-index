@@ -1,0 +1,995 @@
+qid,name,rule,count
+Q302,Jesus Christ,wikidata-humans,347
+Q76,Barack Obama,wikidata-humans,341
+Q22686,Donald J. Trump,wikidata-humans,336
+Q692,William Shakespeare,wikidata-humans,336
+Q352,Adolf Hitler,wikidata-humans,329
+Q2831,Michael Jackson,wikidata-humans,324
+Q937,Albert Einstein,wikidata-humans,322
+Q868,Aristotle,wikidata-humans,320
+Q7747,Vladimir Putin,wikidata-humans,316
+Q4604,Confucius,wikidata-humans,314
+Q9061,Karl Marx,wikidata-humans,313
+Q762,Leonardo da Vinci,wikidata-humans,307
+Q9960,Ronald Reagan,wikidata-humans,306
+Q859,Plato,wikidata-humans,304
+Q935,Isaac Newton,wikidata-humans,303
+Q1394,Vladimir Lenin,wikidata-humans,297
+Q91,Abraham Lincoln,wikidata-humans,297
+Q8023,Nelson Mandela,wikidata-humans,296
+Q9458,Muhammad,wikidata-humans,290
+Q517,Napoleon,wikidata-humans,288
+Q1001,Mahatma Gandhi,wikidata-humans,287
+Q1048,Julius Caesar,wikidata-humans,283
+Q207,George W. Bush,wikidata-humans,282
+Q7243,Leo Tolstoy,wikidata-humans,282
+Q5879,Johann Wolfgang von Goethe,wikidata-humans,280
+Q1035,Charles Darwin,wikidata-humans,279
+Q855,Joseph Stalin,wikidata-humans,279
+Q6279,Joe Biden,wikidata-humans,278
+Q913,Socrates,wikidata-humans,278
+Q9441,The Buddha,wikidata-humans,277
+Q23,George Washington,wikidata-humans,275
+Q254,Wolfgang Amadeus Mozart,wikidata-humans,274
+Q255,Ludwig van Beethoven,wikidata-humans,274
+Q1067,Dante Alighieri,wikidata-humans,272
+Q307,Galileo Galilei,wikidata-humans,271
+Q535,Victor Hugo,wikidata-humans,269
+Q5582,Vincent van Gogh,wikidata-humans,268
+Q5593,Q5593,wikidata-humans,265
+Q8016,Winston Churchill,wikidata-humans,265
+Q882,Charlie Chaplin,wikidata-humans,264
+Q8409,Alexander the Great,wikidata-humans,263
+Q9554,Martin Luther,wikidata-humans,260
+Q1339,Johann Sebastian Bach,wikidata-humans,259
+Q5592,Michelangelo,wikidata-humans,259
+Q991,Fyodor Dostoyevsky,wikidata-humans,258
+Q9068,Voltaire,wikidata-humans,257
+Q8743,Thomas Edison,wikidata-humans,256
+Q9191,René Descartes,wikidata-humans,256
+Q9358,Friedrich Nietzsche,wikidata-humans,256
+Q9312,Immanuel Kant,wikidata-humans,255
+Q9682,Elizabeth II,wikidata-humans,255
+Q9215,Sigmund Freud,wikidata-humans,254
+Q5152,Mustafa Kemal Atatürk,wikidata-humans,253
+Q7245,Mark Twain,wikidata-humans,252
+Q9696,John F. Kennedy,wikidata-humans,251
+Q5682,Miguel de Cervantes,wikidata-humans,250
+Q5686,Charles Dickens,wikidata-humans,250
+Q8027,Martin Luther King Jr.,wikidata-humans,250
+Q1398,Virgil,wikidata-humans,248
+Q5577,Salvador Dalí,wikidata-humans,248
+Q7186,Q7186,wikidata-humans,248
+Q7241,Rabindranath Tagore,wikidata-humans,248
+Q1405,Augustus,wikidata-humans,247
+Q8007,Franklin Delano Roosevelt,wikidata-humans,247
+Q8739,Archimedes,wikidata-humans,247
+Q5284,Bill Gates,wikidata-humans,245
+Q7200,Alexander Pushkin,wikidata-humans,245
+Q5673,Hans Christian Andersen,wikidata-humans,244
+Q7322,Christopher Columbus,wikidata-humans,244
+Q4616,Marilyn Monroe,wikidata-humans,243
+Q905,Franz Kafka,wikidata-humans,242
+Q5685,Anton Chekhov,wikidata-humans,240
+Q450675,Pope Francis,wikidata-humans,238
+Q181,Jimmy Wales,wikidata-humans,237
+Q34424,Q34424,wikidata-humans,237
+Q6527,Jean-Jacques Rousseau,wikidata-humans,236
+Q5816,Mao Zedong,wikidata-humans,233
+Q19837,Steve Jobs,wikidata-humans,232
+Q1399,Niccolò Machiavelli,wikidata-humans,230
+Q8018,Augustine of Hippo,wikidata-humans,228
+Q5809,Che Guevara,wikidata-humans,227
+Q615,Lionel Messi,wikidata-humans,226
+Q687,Molière,wikidata-humans,226
+Q9381,Adam Smith,wikidata-humans,226
+Q11812,Thomas Jefferson,wikidata-humans,225
+Q16867,Edgar Allan Poe,wikidata-humans,225
+Q4617,Corbin Bleu,wikidata-humans,225
+Q1124,Bill Clinton,wikidata-humans,224
+Q30875,Oscar Wilde,wikidata-humans,224
+Q2042,Charles de Gaulle,wikidata-humans,222
+Q383541,Basshunter,wikidata-humans,221
+Q567,Angela Merkel,wikidata-humans,221
+Q9036,Nikola Tesla,wikidata-humans,221
+Q1615,Neil Armstrong,wikidata-humans,220
+Q8442,Otto von Bismarck,wikidata-humans,220
+Q5679,Lord Byron,wikidata-humans,219
+Q8704,Walt Disney,wikidata-humans,218
+Q157,François Hollande,wikidata-humans,217
+Q34969,Benjamin Franklin,wikidata-humans,217
+Q303,Elvis Presley,wikidata-humans,216
+Q7235,Sophocles,wikidata-humans,216
+Q1043,Q1043,wikidata-humans,215
+Q3874799,Volodymyr Zelenskyy,wikidata-humans,215
+Q9333,Laozi,wikidata-humans,215
+Q11571,Q11571,wikidata-humans,214
+Q6101,Marco Polo,wikidata-humans,214
+Q619,Nicolaus Copernicus,wikidata-humans,214
+Q3335,George Orwell,wikidata-humans,213
+Q529,Louis Pasteur,wikidata-humans,213
+Q10261,Pythagoras,wikidata-humans,212
+Q9353,John Locke,wikidata-humans,210
+Q23434,Ernest Hemingway,wikidata-humans,209
+Q5878,Gabriel García Márquez,wikidata-humans,209
+Q6882,James Joyce,wikidata-humans,209
+Q7416,Margaret Thatcher,wikidata-humans,209
+Q989,John Paul II,wikidata-humans,209
+Q720,Genghis Khan,wikidata-humans,208
+Q9438,Thomas Aquinas,wikidata-humans,208
+Q5598,Rembrandt,wikidata-humans,207
+Q9047,Gottfried Wilhelm Leibniz,wikidata-humans,207
+Q11256,Fidel Castro,wikidata-humans,206
+Q1511,Richard Wagner,wikidata-humans,206
+Q7327,Yuri Gagarin,wikidata-humans,206
+Q892,J. R. R. Tolkien,wikidata-humans,206
+Q34670,Albert Camus,wikidata-humans,205
+Q36322,Jane Austen,wikidata-humans,204
+Q4612,Marlene Dietrich,wikidata-humans,204
+Q8768,Henry Ford,wikidata-humans,204
+Q30487,Mikhail Gorbachev,wikidata-humans,203
+Q317521,Elon Musk,wikidata-humans,203
+Q7198,Ovid,wikidata-humans,203
+Q8747,Euclid,wikidata-humans,203
+Q9364,Jean-Paul Sartre,wikidata-humans,203
+Q1541,Cicero,wikidata-humans,202
+Q17714,Stephen Hawking,wikidata-humans,202
+Q3052772,Emmanuel Macron,wikidata-humans,202
+Q5676,Matsuo Bashō,wikidata-humans,202
+Q23559,Benito Mussolini,wikidata-humans,201
+Q1268,Frédéric Chopin,wikidata-humans,200
+Q23685,Jimmy Carter,wikidata-humans,200
+Q2494,Benedict XVI,wikidata-humans,200
+Q30547,Mother Teresa,wikidata-humans,200
+Q34787,Friedrich Engels,wikidata-humans,200
+Q4724,Le Corbusier,wikidata-humans,200
+Q5588,Frida Kahlo,wikidata-humans,200
+Q6722,Carl Friedrich Gauss,wikidata-humans,200
+Q11613,Harry S. Truman,wikidata-humans,199
+Q26825,Herodotus,wikidata-humans,199
+Q35064,Agatha Christie,wikidata-humans,199
+Q7071,Li Bai,wikidata-humans,199
+Q19848,Q19848,wikidata-humans,198
+Q23505,George H. W. Bush,wikidata-humans,198
+Q1496,Ferdinand Magellan,wikidata-humans,197
+Q6294,Q6294,wikidata-humans,197
+Q7192,Qin Shi Huang,wikidata-humans,197
+Q9200,Paul the Apostle,wikidata-humans,197
+Q1290,Blaise Pascal,wikidata-humans,196
+Q7226,Joan of Arc,wikidata-humans,196
+Q1744,Madonna,wikidata-humans,195
+Q4605,Sarah Bernhardt,wikidata-humans,195
+Q5597,Raphael,wikidata-humans,195
+Q33866,Theodore Roosevelt,wikidata-humans,194
+Q8011,Avicenna,wikidata-humans,194
+Q909,Jorge Luis Borges,wikidata-humans,194
+Q9235,Georg Wilhelm Friedrich Hegel,wikidata-humans,194
+Q1047,Jawaharlal Nehru,wikidata-humans,193
+Q10853588,Q10853588,wikidata-humans,193
+Q23810,Alfred Nobel,wikidata-humans,193
+Q329,Nicolas Sarkozy,wikidata-humans,193
+Q7315,Pyotr Ilyich Tchaikovsky,wikidata-humans,192
+Q9588,Richard Nixon,wikidata-humans,192
+Q9916,Dwight D. Eisenhower,wikidata-humans,192
+Q15031,Xi Jinping,wikidata-humans,191
+Q7199,Marcel Proust,wikidata-humans,191
+Q7231,Rosa Luxemburg,wikidata-humans,191
+Q7251,Alan Turing,wikidata-humans,191
+Q7604,Leonhard Euler,wikidata-humans,191
+Q926,Roald Amundsen,wikidata-humans,191
+Q33977,Jules Verne,wikidata-humans,190
+Q34296,Woodrow Wilson,wikidata-humans,190
+Q34743,Q34743,wikidata-humans,190
+Q7207,Elizabeth I of England,wikidata-humans,190
+Q217096,Naruhito,wikidata-humans,189
+Q7197,Simone de Beauvoir,wikidata-humans,189
+Q7374,Alfred Hitchcock,wikidata-humans,189
+Q9049,Noam Chomsky,wikidata-humans,189
+Q3044,Q3044,wikidata-humans,188
+Q37388,Francis Bacon,wikidata-humans,188
+Q5432,Francisco Goya,wikidata-humans,188
+Q5580,Q5580,wikidata-humans,188
+Q11806,John Adams,wikidata-humans,187
+Q19185,George Bernard Shaw,wikidata-humans,187
+Q33760,Bertrand Russell,wikidata-humans,187
+Q8440,Hugo Chávez,wikidata-humans,187
+Q9317,John Maynard Keynes,wikidata-humans,187
+Q1203,John Lennon,wikidata-humans,186
+Q19878,Muammar Gaddafi,wikidata-humans,186
+Q7085,Niels Bohr,wikidata-humans,186
+Q7324,James Cook,wikidata-humans,186
+Q8963,Johannes Kepler,wikidata-humans,186
+Q12897,Pelé,wikidata-humans,185
+Q33391,Leon Trotsky,wikidata-humans,185
+Q36107,Muhammad Ali,wikidata-humans,185
+Q392,Bob Dylan,wikidata-humans,185
+Q39259,Recep Tayyip Erdoğan,wikidata-humans,185
+Q4688112,Sung Jae-gi,wikidata-humans,185
+Q7328,Vasco da Gama,wikidata-humans,184
+Q22670,Friedrich Schiller,wikidata-humans,183
+Q34660,J. K. Rowling,wikidata-humans,183
+Q35610,Arthur Conan Doyle,wikidata-humans,183
+Q7742,Louis XIV of France,wikidata-humans,183
+Q8958,Johannes Gutenberg,wikidata-humans,183
+Q9021,Max Planck,wikidata-humans,183
+Q12706,Maxim Gorky,wikidata-humans,182
+Q5589,Henri Matisse,wikidata-humans,182
+Q8479,Peter the Great,wikidata-humans,182
+Q34086,Q34086,wikidata-humans,181
+Q5683,Geoffrey Chaucer,wikidata-humans,181
+Q8750,Michael Faraday,wikidata-humans,180
+Q9106,Dmitri Mendeleev,wikidata-humans,180
+Q1779,Louis Armstrong,wikidata-humans,179
+Q26876,Taylor Swift,wikidata-humans,179
+Q501,Charles Baudelaire,wikidata-humans,179
+Q5603,Andy Warhol,wikidata-humans,179
+Q5604,Frank Lloyd Wright,wikidata-humans,179
+Q7317,Giuseppe Verdi,wikidata-humans,179
+Q1254,Kofi Annan,wikidata-humans,178
+Q1317,Osama bin Laden,wikidata-humans,178
+Q8589,Ashoka,wikidata-humans,178
+Q11813,James Madison,wikidata-humans,177
+Q1430,Marcus Aurelius,wikidata-humans,177
+Q35802,Benedictus de Spinoza,wikidata-humans,177
+Q36153,Q36153,wikidata-humans,177
+Q40909,Virginia Woolf,wikidata-humans,177
+Q43274,Charles III,wikidata-humans,177
+Q5586,Katsushika Hokusai,wikidata-humans,177
+Q56226,Kim Jong-un,wikidata-humans,177
+Q83287,Selena Gomez,wikidata-humans,177
+Q9439,Victoria,wikidata-humans,177
+Q9711,Honoré de Balzac,wikidata-humans,177
+Q15869,Freddie Mercury,wikidata-humans,176
+Q17515,Diego Maradona,wikidata-humans,176
+Q444,Lech Wałęsa,wikidata-humans,176
+Q6109517,Leo XIV,wikidata-humans,176
+Q7011,Kalidasa,wikidata-humans,176
+Q8006,Akira Kurosawa,wikidata-humans,176
+Q9640,Lyndon B. Johnson,wikidata-humans,176
+Q38193,Arthur Schopenhauer,wikidata-humans,175
+Q5264,Hippocrates,wikidata-humans,175
+Q5599,Peter Paul Rubens,wikidata-humans,175
+Q635,Cleopatra,wikidata-humans,175
+Q8605,Simón Bolívar,wikidata-humans,175
+Q9582,Gerald Ford,wikidata-humans,175
+Q1058,Narendra Modi,wikidata-humans,174
+Q1149,Indira Gandhi,wikidata-humans,174
+Q38337,Alexandre Dumas,wikidata-humans,174
+Q5608,Eminem,wikidata-humans,174
+Q7312,Franz Schubert,wikidata-humans,174
+Q9123,Ernest Rutherford,wikidata-humans,174
+Q9391,Ludwig Wittgenstein,wikidata-humans,174
+Q13909,Q13909,wikidata-humans,173
+Q19581,Rafael Correa,wikidata-humans,173
+Q43723,Benjamin Netanyahu,wikidata-humans,173
+Q7176,Naguib Mahfouz,wikidata-humans,173
+Q9387,Max Weber,wikidata-humans,173
+Q1316,Saddam Hussein,wikidata-humans,172
+Q36661,Henrik Ibsen,wikidata-humans,172
+Q5208,Huang Xianfan,wikidata-humans,172
+Q7326,Hernán Cortés,wikidata-humans,172
+Q8753,Enrico Fermi,wikidata-humans,172
+Q9671,Michael Schumacher,wikidata-humans,172
+Q2908,Antoine de Saint-Exupéry,wikidata-humans,171
+Q36740,Aung San Suu Kyi,wikidata-humans,171
+Q4583,Anne Frank,wikidata-humans,171
+Q6512,Søren Kierkegaard,wikidata-humans,171
+Q8877,Steven Spielberg,wikidata-humans,171
+Q17293,Tenzin Gyatso,wikidata-humans,170
+Q23530,Dmitry Medvedev,wikidata-humans,170
+Q35314,Nikita Khrushchev,wikidata-humans,170
+Q6197,Horace,wikidata-humans,170
+Q1340,Antonio Vivaldi,wikidata-humans,169
+Q16397,Bruce Lee,wikidata-humans,169
+Q36215,Mark Zuckerberg,wikidata-humans,169
+Q38203,Helen Keller,wikidata-humans,169
+Q42511,H. G. Wells,wikidata-humans,169
+Q78516,Anna Netrebko,wikidata-humans,169
+Q8597,Akbar,wikidata-humans,169
+Q35900,Omar Khayyám,wikidata-humans,168
+Q44403,Heinrich Heine,wikidata-humans,168
+Q297,Diego Velázquez,wikidata-humans,167
+Q34189,Pablo Neruda,wikidata-humans,167
+Q37030,Thomas Mann,wikidata-humans,167
+Q504,Émile Zola,wikidata-humans,167
+Q7314,Igor Stravinsky,wikidata-humans,167
+Q9038,Muḥammad ibn Musa al-Khwarizmi,wikidata-humans,167
+Q9294,Ibn Khaldun,wikidata-humans,167
+Q11816,John Quincy Adams,wikidata-humans,166
+Q37151,Sun Tzu,wikidata-humans,166
+Q43423,Aesop,wikidata-humans,166
+Q7282241,Q7282241,wikidata-humans,166
+Q7331,Ibn Battuta,wikidata-humans,166
+Q11817,Andrew Jackson,wikidata-humans,165
+Q1401,Petrarch,wikidata-humans,165
+Q409,Bob Marley,wikidata-humans,165
+Q41585,David Hilbert,wikidata-humans,165
+Q7546,Ingmar Bergman,wikidata-humans,165
+Q9130,Erwin Schrödinger,wikidata-humans,165
+Q11860,Silvio Berlusconi,wikidata-humans,164
+Q132345,Shinzō Abe,wikidata-humans,164
+Q25973,Hermann Hesse,wikidata-humans,164
+Q35236,Herbert Hoover,wikidata-humans,164
+Q80,Tim Berners-Lee,wikidata-humans,164
+Q15975,Q15975,wikidata-humans,163
+Q34981,Isaac Asimov,wikidata-humans,163
+Q36970,Jackie Chan,wikidata-humans,163
+Q6240,Hafez,wikidata-humans,163
+Q7371,Federico Fellini,wikidata-humans,163
+Q83338,Robin Williams,wikidata-humans,163
+Q9095,James Clerk Maxwell,wikidata-humans,163
+Q1426,Q1426,wikidata-humans,162
+Q181383,Mahathir Mohamad,wikidata-humans,162
+Q36303,Thales,wikidata-humans,162
+Q41166,Jonathan Swift,wikidata-humans,162
+Q41513,William Blake,wikidata-humans,162
+Q41523,Plutarch,wikidata-humans,162
+Q5105,Céline Dion,wikidata-humans,162
+Q7294,Johannes Brahms,wikidata-humans,162
+Q7321,Jacques Cartier,wikidata-humans,162
+Q23441,Octave Mirbeau,wikidata-humans,161
+Q34286,Alexander Graham Bell,wikidata-humans,161
+Q34453,Boris Yeltsin,wikidata-humans,161
+Q34836,Ulysses S. Grant,wikidata-humans,161
+Q36023,Calvin Coolidge,wikidata-humans,161
+Q37150,Lana Del Rey,wikidata-humans,161
+Q37621,Thomas Hobbes,wikidata-humans,161
+Q41117,Kim Il-sung,wikidata-humans,161
+Q42443,Anatole France,wikidata-humans,161
+Q4414537,Guillermo Lasso,wikidata-humans,161
+Q5670,Abu Nuwas,wikidata-humans,161
+Q57336,Ali Khamenei,wikidata-humans,161
+Q7302,George Frideric Handel,wikidata-humans,161
+Q81731,Murasaki Shikibu,wikidata-humans,161
+Q2105,Q2105,wikidata-humans,160
+Q34474,Aleksandr Solzhenitsyn,wikidata-humans,160
+Q37767,T. S. Eliot,wikidata-humans,160
+Q43347,Rumi,wikidata-humans,160
+Q43444,Gustave Flaubert,wikidata-humans,160
+Q8462,Timur,wikidata-humans,160
+Q9041,James Watt,wikidata-humans,160
+Q142794,Neymar,wikidata-humans,159
+Q2001,Stanley Kubrick,wikidata-humans,159
+Q2054,Seneca,wikidata-humans,159
+Q296,Claude Monet,wikidata-humans,159
+Q34012,Marlon Brando,wikidata-humans,159
+Q37160,David Hume,wikidata-humans,159
+Q39246,Richard Feynman,wikidata-humans,159
+Q8620,Kwame Nkrumah,wikidata-humans,159
+Q11815,James Monroe,wikidata-humans,158
+Q2866,Alexander Lukashenka,wikidata-humans,158
+Q32732,Malala Yousafzai,wikidata-humans,158
+Q35149,Wilhelm Röntgen,wikidata-humans,158
+Q36844,Rihanna,wikidata-humans,158
+Q47737,Kahlil Gibran,wikidata-humans,158
+Q48305,Euripides,wikidata-humans,158
+Q7349,Joseph Haydn,wikidata-humans,158
+Q8413,Constantine the Great,wikidata-humans,158
+Q25089,Woody Allen,wikidata-humans,157
+Q34436,Scarlett Johansson,wikidata-humans,157
+Q34479,Hirohito,wikidata-humans,157
+Q38082,Lewis Carroll,wikidata-humans,157
+Q43718,Nikolai Gogol,wikidata-humans,157
+Q10132,Rafael Nadal,wikidata-humans,156
+Q38757,Bertolt Brecht,wikidata-humans,156
+Q43499,Erasmus,wikidata-humans,156
+Q48226,Ralph Waldo Emerson,wikidata-humans,156
+Q56434717,Greta Thunberg,wikidata-humans,156
+Q79759,John Milton,wikidata-humans,156
+Q8581,Saladin,wikidata-humans,156
+Q9327,Guy de Maupassant,wikidata-humans,156
+Q9545,Tony Blair,wikidata-humans,156
+Q2685,Arnold Schwarzenegger,wikidata-humans,155
+Q33923,Saint Peter,wikidata-humans,155
+Q34211,Yasser Arafat,wikidata-humans,155
+Q44519,Selma Lagerlöf,wikidata-humans,155
+Q5812,Q5812,wikidata-humans,155
+Q1512,Robert Louis Stevenson,wikidata-humans,154
+Q36450,Catherine II of Russia,wikidata-humans,154
+Q36591,Vladimir Nabokov,wikidata-humans,154
+Q40213,William Butler Yeats,wikidata-humans,154
+Q40939,Aeschylus,wikidata-humans,154
+Q7333,Zheng He,wikidata-humans,154
+Q11637,Judy Garland,wikidata-humans,153
+Q1253,Ban Ki-moon,wikidata-humans,153
+Q192,David Cameron,wikidata-humans,153
+Q34253,Linus Torvalds,wikidata-humans,153
+Q36014,Ho Chi Minh,wikidata-humans,153
+Q37103,Florence Nightingale,wikidata-humans,153
+Q41532,Carl Jung,wikidata-humans,153
+Q41980,Democritus,wikidata-humans,153
+Q42831,Ivan Turgenev,wikidata-humans,153
+Q7304,Gustav Mahler,wikidata-humans,153
+Q8467,Umar ibn Al-Khattāb,wikidata-humans,153
+Q8474,Suleiman the Magnificent,wikidata-humans,153
+Q36268,Brigitte Bardot,wikidata-humans,152
+Q39619,Alī ibn Abī Ṭālib,wikidata-humans,152
+Q42786,Audrey Hepburn,wikidata-humans,152
+Q7298,Antonín Dvořák,wikidata-humans,152
+Q8573,Sun Yat-sen,wikidata-humans,152
+Q9685,"Diana, Princess of Wales",wikidata-humans,152
+Q12807,Umberto Eco,wikidata-humans,151
+Q1402,Giovanni Boccaccio,wikidata-humans,151
+Q180589,Boris Johnson,wikidata-humans,151
+Q221310,Anggun,wikidata-humans,151
+Q36330,Giordano Bruno,wikidata-humans,151
+Q44329,Bashar al-Assad,wikidata-humans,151
+Q50020,John Stuart Mill,wikidata-humans,151
+Q6105,Hebe Camargo,wikidata-humans,151
+Q8423,Cyrus the Great,wikidata-humans,151
+Q10304982,Jair Bolsonaro,wikidata-humans,150
+Q17892,Sappho,wikidata-humans,150
+Q34413,Benazir Bhutto,wikidata-humans,150
+Q37181,Luiz Inácio Lula da Silva,wikidata-humans,150
+Q38111,Leonardo DiCaprio,wikidata-humans,150
+Q43216,Epicurus,wikidata-humans,150
+Q44301,Jim Morrison,wikidata-humans,150
+Q448,Denis Diderot,wikidata-humans,150
+Q1362169,Agnez Mo,wikidata-humans,149
+Q231690,Q231690,wikidata-humans,149
+Q2599,Paul McCartney,wikidata-humans,149
+Q37175,Johnny Depp,wikidata-humans,149
+Q38392,William Faulkner,wikidata-humans,149
+Q39212,John Steinbeck,wikidata-humans,149
+Q43353,Aristophanes,wikidata-humans,149
+Q48301,Martin Heidegger,wikidata-humans,149
+Q81438,Walt Whitman,wikidata-humans,149
+Q83396,Eleanor Roosevelt,wikidata-humans,149
+Q34597,James A. Garfield,wikidata-humans,148
+Q35648,William Howard Taft,wikidata-humans,148
+Q39829,Stephen King,wikidata-humans,148
+Q8003,Sergei Eisenstein,wikidata-humans,148
+Q11975,Britney Spears,wikidata-humans,147
+Q1835,Zinedine Zidane,wikidata-humans,147
+Q2492,Konrad Adenauer,wikidata-humans,147
+Q264766,Theresa May,wikidata-humans,147
+Q34851,Elizabeth Taylor,wikidata-humans,147
+Q35332,Brad Pitt,wikidata-humans,147
+Q41155,Heraclitus,wikidata-humans,147
+Q4441,Emily Dickinson,wikidata-humans,147
+Q7311,Giacomo Puccini,wikidata-humans,147
+Q11820,Martin Van Buren,wikidata-humans,146
+Q1631,Édith Piaf,wikidata-humans,146
+Q19526,Maya Angelou,wikidata-humans,146
+Q35171,Grover Cleveland,wikidata-humans,146
+Q4573,Sean Connery,wikidata-humans,146
+Q45765,Jack London,wikidata-humans,146
+Q49496,Jean de La Fontaine,wikidata-humans,146
+Q82083,John Keats,wikidata-humans,146
+Q9546,Al-Ghazali,wikidata-humans,146
+Q11891,James K. Polk,wikidata-humans,145
+Q131149,Henry David Thoreau,wikidata-humans,145
+Q2161,Tacitus,wikidata-humans,145
+Q34448,Mahmoud Ahmadinejad,wikidata-humans,145
+Q36233,Václav Havel,wikidata-humans,145
+Q39476,Emma Watson,wikidata-humans,145
+Q47484,André Gide,wikidata-humans,145
+Q8612,Andrew Johnson,wikidata-humans,145
+Q11896,Zachary Taylor,wikidata-humans,144
+Q12325,James Buchanan,wikidata-humans,144
+Q40946,Daniel Defoe,wikidata-humans,144
+Q410,Carl Sagan,wikidata-humans,144
+Q47213,Warren Buffett,wikidata-humans,144
+Q493,Arthur Rimbaud,wikidata-humans,144
+Q66107,Henry Kissinger,wikidata-humans,144
+Q80900,Pearl S. Buck,wikidata-humans,144
+Q8873,Satyajit Ray,wikidata-humans,144
+Q9045,Chanakya,wikidata-humans,144
+Q9372,Sima Qian,wikidata-humans,144
+Q11881,John Tyler,wikidata-humans,143
+Q2185,Georges Pompidou,wikidata-humans,143
+Q35548,Paul Cézanne,wikidata-humans,143
+Q41408,Federico García Lorca,wikidata-humans,143
+Q4235,Miley Cyrus,wikidata-humans,143
+Q81447,Aldous Huxley,wikidata-humans,143
+Q855252,Bhumibol Adulyadej,wikidata-humans,143
+Q93343,Percy Bysshe Shelley,wikidata-humans,143
+Q151892,Ariana Grande,wikidata-humans,142
+Q27645,Mikhail Bakunin,wikidata-humans,142
+Q35041,William McKinley,wikidata-humans,142
+Q35286,Warren G. Harding,wikidata-humans,142
+Q35811,Zoroaster,wikidata-humans,142
+Q41223,Boris Pasternak,wikidata-humans,142
+Q11758,L. L. Zamenhof,wikidata-humans,141
+Q12306,Millard Fillmore,wikidata-humans,141
+Q20055561,Q20055561,wikidata-humans,141
+Q3099714,Justin Trudeau,wikidata-humans,141
+Q359442,Bernie Sanders,wikidata-humans,141
+Q36456,Hannibal,wikidata-humans,141
+Q36949,Robert De Niro,wikidata-humans,141
+Q40904,Werner Heisenberg,wikidata-humans,141
+Q41421,Michael Jordan,wikidata-humans,141
+Q45546,William Wordsworth,wikidata-humans,141
+Q47162,Romain Rolland,wikidata-humans,141
+Q58132,Nicolás Maduro,wikidata-humans,141
+Q6694,Alexander von Humboldt,wikidata-humans,141
+Q10520,David Beckham,wikidata-humans,140
+Q106529,Alain Delon,wikidata-humans,140
+Q11869,William Henry Harrison,wikidata-humans,140
+Q35686,Rutherford B. Hayes,wikidata-humans,140
+Q37327,Samuel Beckett,wikidata-humans,140
+Q40912,Frank Sinatra,wikidata-humans,140
+Q41502,Henryk Sienkiewicz,wikidata-humans,140
+Q41568,Michel de Montaigne,wikidata-humans,140
+Q41749,Joseph Goebbels,wikidata-humans,140
+Q676555,Francis of Assisi,wikidata-humans,140
+Q7439,Q7439,wikidata-humans,140
+Q10707,Robert Mugabe,wikidata-humans,139
+Q12312,Franklin Pierce,wikidata-humans,139
+Q47478,Swami Vivekananda,wikidata-humans,139
+Q5600,Mimar Sinan,wikidata-humans,139
+Q765165,Leonid Brezhnev,wikidata-humans,139
+Q79025,Walter Scott,wikidata-humans,139
+Q131333,George Eliot,wikidata-humans,138
+Q1463,Ferdinand Marcos,wikidata-humans,138
+Q16574,Chiang Kai-shek,wikidata-humans,138
+Q16977,Deng Xiaoping,wikidata-humans,138
+Q241248,Orhan Pamuk,wikidata-humans,138
+Q30449,Avril Lavigne,wikidata-humans,138
+Q33772,Du Fu,wikidata-humans,138
+Q34943,Ptolemy,wikidata-humans,138
+Q37876,Natalie Portman,wikidata-humans,138
+Q40715,Jennifer Lopez,wikidata-humans,138
+Q42156,Henri Bergson,wikidata-humans,138
+Q42493,Katy Perry,wikidata-humans,138
+Q42992,Golda Meir,wikidata-humans,138
+Q82006,Benjamin Disraeli,wikidata-humans,138
+Q1189,Usain Bolt,wikidata-humans,137
+Q13133,Michelle Obama,wikidata-humans,137
+Q134958,Taras Shevchenko,wikidata-humans,137
+Q1413,Nero,wikidata-humans,137
+Q2263,Tom Hanks,wikidata-humans,137
+Q23215,Adele,wikidata-humans,137
+Q23873,John XXIII,wikidata-humans,137
+Q34105,Hosni Mubarak,wikidata-humans,137
+Q34389,Whitney Houston,wikidata-humans,137
+Q35678,Benjamin Harrison,wikidata-humans,137
+Q360,Julian Assange,wikidata-humans,137
+Q3816,George Sand,wikidata-humans,137
+Q40096,Will Smith,wikidata-humans,137
+Q40722,Dilma Rousseff,wikidata-humans,137
+Q40787,Nicholas II of Russia,wikidata-humans,137
+Q6538,Günter Grass,wikidata-humans,137
+Q9535,Shah Rukh Khan,wikidata-humans,137
+Q10665,Kim Jong-il,wikidata-humans,136
+Q19673,Al Gore,wikidata-humans,136
+Q37060,José Saramago,wikidata-humans,136
+Q37064,Alexander Fleming,wikidata-humans,136
+Q37577,John Calvin,wikidata-humans,136
+Q43203,Clint Eastwood,wikidata-humans,136
+Q44461,Richard Dawkins,wikidata-humans,136
+Q47426,Milton Friedman,wikidata-humans,136
+Q502,Stendhal,wikidata-humans,136
+Q5383,David Bowie,wikidata-humans,136
+Q55800,Oprah Winfrey,wikidata-humans,136
+Q5928,Jimi Hendrix,wikidata-humans,136
+Q6107,Tupac Shakur,wikidata-humans,136
+Q8962,James Prescott Joule,wikidata-humans,136
+Q1151,Hector Berlioz,wikidata-humans,135
+Q126462,Thomas Paine,wikidata-humans,135
+Q127332,Charlotte Brontë,wikidata-humans,135
+Q1403,Luigi Pirandello,wikidata-humans,135
+Q2038,François Mitterrand,wikidata-humans,135
+Q205707,Bradley Cooper,wikidata-humans,135
+Q33817,Edmund Hillary,wikidata-humans,135
+Q40826,Knut Hamsun,wikidata-humans,135
+Q41163,Al Pacino,wikidata-humans,135
+Q43303,Malcolm X,wikidata-humans,135
+Q7259,Ada Lovelace,wikidata-humans,135
+Q76483,Rainer Maria Rilke,wikidata-humans,135
+Q873,Q873,wikidata-humans,135
+Q8778,Galen,wikidata-humans,135
+Q12881,Paulo Coelho,wikidata-humans,134
+Q131018,François Rabelais,wikidata-humans,134
+Q183266,Samuel Johnson,wikidata-humans,134
+Q202765,Kate Winslet,wikidata-humans,134
+Q29179,Francisco Franco,wikidata-humans,134
+Q37459,Nicole Kidman,wikidata-humans,134
+Q37610,David Ben-Gurion,wikidata-humans,134
+Q37693,Paul Gauguin,wikidata-humans,134
+Q37970,Gregor Mendel,wikidata-humans,134
+Q40874,Doris Lessing,wikidata-humans,134
+Q41173,Demi Lovato,wikidata-humans,134
+Q47152,Mary Shelley,wikidata-humans,134
+Q47365,Marie Antoinette,wikidata-humans,134
+Q72334,Toni Morrison,wikidata-humans,134
+Q80966,Cate Blanchett,wikidata-humans,134
+Q12718,Auguste Comte,wikidata-humans,133
+Q155979,Q155979,wikidata-humans,133
+Q21621995,Kylian Mbappé,wikidata-humans,133
+Q23380,Jean-Auguste-Dominique Ingres,wikidata-humans,133
+Q35498,Chester A. Arthur,wikidata-humans,133
+Q38222,George Lucas,wikidata-humans,133
+Q38823,Ruhollah Khomeini,wikidata-humans,133
+Q41683,Thucydides,wikidata-humans,133
+Q42,Q42,wikidata-humans,133
+Q42544,Thomas More,wikidata-humans,133
+Q43252,Sophia Loren,wikidata-humans,133
+Q44197,Maximilien Robespierre,wikidata-humans,133
+Q539,Giuseppe Garibaldi,wikidata-humans,133
+Q8772,Joseph Fourier,wikidata-humans,133
+Q10390,John McCain,wikidata-humans,132
+Q34460,Gwyneth Paltrow,wikidata-humans,132
+Q37463,Q37463,wikidata-humans,132
+Q39464,Pol Pot,wikidata-humans,132
+Q39837,Averroes,wikidata-humans,132
+Q40523,Julia Roberts,wikidata-humans,132
+Q44371,Valentina Tereshkova,wikidata-humans,132
+Q49747,Maurice Maeterlinck,wikidata-humans,132
+Q4985,Herman Melville,wikidata-humans,132
+Q82925,Joseph Conrad,wikidata-humans,132
+Q9204,C. S. Lewis,wikidata-humans,132
+Q101638,Mary Wollstonecraft,wikidata-humans,131
+Q1276,Leonard Cohen,wikidata-humans,131
+Q234679,Charlotte Rampling,wikidata-humans,131
+Q25328,Antoni Gaudí,wikidata-humans,131
+Q30755,Auguste Rodin,wikidata-humans,131
+Q39803,Mario Vargas Llosa,wikidata-humans,131
+Q41594,Christina Aguilera,wikidata-humans,131
+Q4700,Claude Debussy,wikidata-humans,131
+Q56016,Katharine Hepburn,wikidata-humans,131
+Q7351,Robert Schumann,wikidata-humans,131
+Q80137,Emily Brontë,wikidata-humans,131
+Q80440,Anna Akhmatova,wikidata-humans,131
+Q81082,Henri Poincaré,wikidata-humans,131
+Q9397,Zhu Xi,wikidata-humans,131
+Q132537,J. Robert Oppenheimer,wikidata-humans,130
+Q134798,Haruki Murakami,wikidata-humans,130
+Q1409,Caligula,wikidata-humans,130
+Q15897,Amy Winehouse,wikidata-humans,130
+Q2677,Wilhelm II,wikidata-humans,130
+Q311440,António Guterres,wikidata-humans,130
+Q334923,Abu Bakr,wikidata-humans,130
+Q36488,Guglielmo Marconi,wikidata-humans,130
+Q37979,Akihito,wikidata-humans,130
+Q39792,Jack Nicholson,wikidata-humans,130
+Q41921,Rosa Parks,wikidata-humans,130
+Q43179,Ellen Johnson Sirleaf,wikidata-humans,130
+Q44306,Q44306,wikidata-humans,130
+Q46795,Wangari Muta Maathai,wikidata-humans,130
+Q57371,Ilham Aliyev,wikidata-humans,130
+Q79822,Adam Mickiewicz,wikidata-humans,130
+Q9161,Josip Broz Tito,wikidata-humans,130
+Q2039,Titus Livius,wikidata-humans,129
+Q2518,Helmut Kohl,wikidata-humans,129
+Q39607,Antoine Lavoisier,wikidata-humans,129
+Q40791,Sandra Bullock,wikidata-humans,129
+Q43459,Ferdowsi,wikidata-humans,129
+Q48337,Morgan Freeman,wikidata-humans,129
+Q81244,Karl Popper,wikidata-humans,129
+Q8446,Kurt Cobain,wikidata-humans,129
+Q10648,Gordon Brown,wikidata-humans,128
+Q168728,Robert Frost,wikidata-humans,128
+Q17163,Johan Cruyff,wikidata-humans,128
+Q23114,Lu Xun,wikidata-humans,128
+Q234819,Alice Munro,wikidata-humans,128
+Q23844,George Clooney,wikidata-humans,128
+Q32522,Jennifer Aniston,wikidata-humans,128
+Q32927,Valery Leontiev,wikidata-humans,128
+Q39524,Gamal Abdel Nasser,wikidata-humans,128
+Q44272,Michel Foucault,wikidata-humans,128
+Q46599,Mikhail Lermontov,wikidata-humans,128
+Q47087,Arthur C. Clarke,wikidata-humans,128
+Q47619,Nadine Gordimer,wikidata-humans,128
+Q57410,Shimon Peres,wikidata-humans,128
+Q76127,Sukarno,wikidata-humans,128
+Q7721,Napoleon III,wikidata-humans,128
+Q129772,Xenophon,wikidata-humans,127
+Q32500,"Charles V, Holy Roman Emperor",wikidata-humans,127
+Q37079,Tom Cruise,wikidata-humans,127
+Q37278,John Paul I,wikidata-humans,127
+Q38049,Herta Müller,wikidata-humans,127
+Q40504,Jim Carrey,wikidata-humans,127
+Q41309,Franz Liszt,wikidata-humans,127
+Q42013,Anwar Sadat,wikidata-humans,127
+Q44233,Hesiod,wikidata-humans,127
+Q44481,Pierre-Simon Laplace,wikidata-humans,127
+Q451791,Giorgia Meloni,wikidata-humans,127
+Q47243,Elfriede Jelinek,wikidata-humans,127
+Q503706,Chris Pratt,wikidata-humans,127
+Q61053,Olaf Scholz,wikidata-humans,127
+Q78491,Stefan Zweig,wikidata-humans,127
+Q80976,"Prince Philip, Duke of Edinburgh",wikidata-humans,127
+Q82110,Steven Seagal,wikidata-humans,127
+Q82778,Pliny the Elder,wikidata-humans,127
+Q83003,Antonio Gramsci,wikidata-humans,127
+Q11459,Serena Williams,wikidata-humans,126
+Q129817,Russell Crowe,wikidata-humans,126
+Q132524,Ayn Rand,wikidata-humans,126
+Q19943,Juan Carlos I of Spain,wikidata-humans,126
+Q20110,Francesco Totti,wikidata-humans,126
+Q202943,Brahmagupta,wikidata-humans,126
+Q23365,Jeremy Renner,wikidata-humans,126
+Q23891,Q23891,wikidata-humans,126
+Q25351,Theodor Mommsen,wikidata-humans,126
+Q29564107,Q29564107,wikidata-humans,126
+Q3355,Amelia Earhart,wikidata-humans,126
+Q36359,Hammurabi,wikidata-humans,126
+Q40026,Sylvester Stallone,wikidata-humans,126
+Q41076,Mariah Carey,wikidata-humans,126
+Q43736,Yasunari Kawabata,wikidata-humans,126
+Q46405,Bjørnstjerne Bjørnson,wikidata-humans,126
+Q46602,Ivan Bunin,wikidata-humans,126
+Q60025,Hannah Arendt,wikidata-humans,126
+Q7732,Louis XVI of France,wikidata-humans,126
+Q79969,Emma Goldman,wikidata-humans,126
+Q80871,Gabriela Mistral,wikidata-humans,126
+Q8763,Fibonacci,wikidata-humans,126
+Q9570,Amitabh Bachchan,wikidata-humans,126
+Q125249,William James,wikidata-humans,125
+Q15948,Émile Durkheim,wikidata-humans,125
+Q165257,Lope de Vega,wikidata-humans,125
+Q16975,Paul VI,wikidata-humans,125
+Q180453,Dolly Parton,wikidata-humans,125
+Q2643,George Harrison,wikidata-humans,125
+Q37001,Toshirō Mifune,wikidata-humans,125
+Q37193,Robert Koch,wikidata-humans,125
+Q42985,Ivan Pavlov,wikidata-humans,125
+Q43247,Ingrid Bergman,wikidata-humans,125
+Q44279,Oliver Cromwell,wikidata-humans,125
+Q45661,Coco Chanel,wikidata-humans,125
+Q47154,Lucretius,wikidata-humans,125
+Q47293,Erich Maria Remarque,wikidata-humans,125
+Q47480,Paul Dirac,wikidata-humans,125
+Q529207,Ronaldo,wikidata-humans,125
+Q6383803,Keir Starmer,wikidata-humans,125
+Q862,Joseph Brodsky,wikidata-humans,125
+Q1267,Dag Hammarskjöld,wikidata-humans,124
+Q132964,Vladimir Mayakovsky,wikidata-humans,124
+Q165792,Edmund Burke,wikidata-humans,124
+Q23543,Q23543,wikidata-humans,124
+Q2514,Willy Brandt,wikidata-humans,124
+Q2530,Gerhard Schröder,wikidata-humans,124
+Q33550,Frederick II of Prussia,wikidata-humans,124
+Q3772,Quentin Tarantino,wikidata-humans,124
+Q42247,Sully Prudhomme,wikidata-humans,124
+Q42596,Frédéric Mistral,wikidata-humans,124
+Q43416,Keanu Reeves,wikidata-humans,124
+Q46096,Felix Mendelssohn,wikidata-humans,124
+Q81960,Robert Burns,wikidata-humans,124
+Q11998,Kylie Minogue,wikidata-humans,123
+Q33477,Eugène Delacroix,wikidata-humans,123
+Q348144,Hassan Rouhani,wikidata-humans,123
+Q36620,Tycho Brahe,wikidata-humans,123
+Q43440,Giosuè Carducci,wikidata-humans,123
+Q43523,Gerhart Hauptmann,wikidata-humans,123
+Q440,Salvador Allende,wikidata-humans,123
+Q45970,Czesław Miłosz,wikidata-humans,123
+Q72984,Bing Crosby,wikidata-humans,123
+Q82409,Samuel Taylor Coleridge,wikidata-humans,123
+Q93354,F. Scott Fitzgerald,wikidata-humans,123
+Q102124,Sigourney Weaver,wikidata-humans,122
+Q131248,Kuan Yew Lee,wikidata-humans,122
+Q15029,Hu Jintao,wikidata-humans,122
+Q164047,Alexander Pope,wikidata-humans,122
+Q171195,Nagarjuna,wikidata-humans,122
+Q17455,John von Neumann,wikidata-humans,122
+Q184746,Jane Goodall,wikidata-humans,122
+Q2604,Pius XII,wikidata-humans,122
+Q274334,Svetlana Alexievich,wikidata-humans,122
+Q3318231,Joko Widodo,wikidata-humans,122
+Q34503,Mehmed II,wikidata-humans,122
+Q36517,Francis Drake,wikidata-humans,122
+Q39978,Nostradamus,wikidata-humans,122
+Q40531,John Wayne,wikidata-humans,122
+Q41142,Jane Fonda,wikidata-humans,122
+Q42410,Evo Morales,wikidata-humans,122
+Q42552,Wisława Szymborska,wikidata-humans,122
+Q43969,Muhammad Yunus,wikidata-humans,122
+Q46739,Octavio Paz,wikidata-humans,122
+Q49074,Kurt Vonnegut,wikidata-humans,122
+Q49325,Albert Schweitzer,wikidata-humans,122
+Q58077,Petro Poroshenko,wikidata-humans,122
+Q59180,Diogenes of Sinope,wikidata-humans,122
+Q65932,Anthony Hopkins,wikidata-humans,122
+Q83158,Jean Cocteau,wikidata-humans,122
+Q163079,Catullus,wikidata-humans,121
+Q189490,Jennifer Lawrence,wikidata-humans,121
+Q23760,Rowan Atkinson,wikidata-humans,121
+Q280856,George VI,wikidata-humans,121
+Q37628,Q37628,wikidata-humans,121
+Q39599,Christiaan Huygens,wikidata-humans,121
+Q42323,Pius XI,wikidata-humans,121
+Q42869,Nicolas Cage,wikidata-humans,121
+Q43033,Desmond Tutu,wikidata-humans,121
+Q43067,Heinrich Himmler,wikidata-humans,121
+Q432473,Melania Trump,wikidata-humans,121
+Q43330,Mikheil Saakashvili,wikidata-humans,121
+Q82248,John Galsworthy,wikidata-humans,121
+Q83059,Saul Bellow,wikidata-humans,121
+Q1033016,Halle Berry,wikidata-humans,120
+Q10664,Neville Chamberlain,wikidata-humans,120
+Q12003,Cher,wikidata-humans,120
+Q123469,Sinclair Lewis,wikidata-humans,120
+Q132805,Thomas Hardy,wikidata-humans,120
+Q1407,Tiberius,wikidata-humans,120
+Q144535,Herbert Spencer,wikidata-humans,120
+Q159577,Jet Li,wikidata-humans,120
+Q191045,Felipe VI of Spain,wikidata-humans,120
+Q272201,Liz Truss,wikidata-humans,120
+Q28614,Garry Kasparov,wikidata-humans,120
+Q368,Augusto Pinochet,wikidata-humans,120
+Q38370,Henry VIII of England,wikidata-humans,120
+Q39666,Penélope Cruz,wikidata-humans,120
+Q40640,Ray Bradbury,wikidata-humans,120
+Q41406,Edvard Munch,wikidata-humans,120
+Q41866,Justinian I,wikidata-humans,120
+Q42747,Heinrich Böll,wikidata-humans,120
+Q46896,Zlatan Ibrahimović,wikidata-humans,120
+Q47285,Joseph John Thomson,wikidata-humans,120
+Q47561,Ivo Andrić,wikidata-humans,120
+Q488006,Anatoliy Solovyanenko,wikidata-humans,120
+Q5752,Peter Kropotkin,wikidata-humans,120
+Q58978,Max Born,wikidata-humans,120
+Q60772,Ursula von der Leyen,wikidata-humans,120
+Q675,André-Marie Ampère,wikidata-humans,120
+Q7728,Grazia Deledda,wikidata-humans,120
+Q80398,Pericles,wikidata-humans,120
+Q102513,Harriet Beecher Stowe,wikidata-humans,119
+Q1459658,Viktor Yanukovych,wikidata-humans,119
+Q151403,Thomas Carlyle,wikidata-humans,119
+Q16390,Humphrey Bogart,wikidata-humans,119
+Q170302,Saadi,wikidata-humans,119
+Q2023710,Q2023710,wikidata-humans,119
+Q24313,Mike Pence,wikidata-humans,119
+Q320,Michelle Bachelet,wikidata-humans,119
+Q3925,Grace Kelly,wikidata-humans,119
+Q40649,Cristina Fernández de Kirchner,wikidata-humans,119
+Q42229,Mel Gibson,wikidata-humans,119
+Q42574,Q42574,wikidata-humans,119
+Q42775,Johnny Cash,wikidata-humans,119
+Q44183,William Golding,wikidata-humans,119
+Q44819,Suharto,wikidata-humans,119
+Q46373,Edgar Degas,wikidata-humans,119
+Q55767,Astrid Lindgren,wikidata-humans,119
+Q60206,Ariel Sharon,wikidata-humans,119
+Q742,Jean Racine,wikidata-humans,119
+Q80504,Nicolae Ceaușescu,wikidata-humans,119
+Q835,Mikhail Bulgakov,wikidata-humans,119
+Q173869,Alfred Tennyson,wikidata-humans,118
+Q183167,G. K. Chesterton,wikidata-humans,118
+Q272855,Kazuo Ishiguro,wikidata-humans,118
+Q2808,Elton John,wikidata-humans,118
+Q36724,Attila,wikidata-humans,118
+Q37571,Jackson Pollock,wikidata-humans,118
+Q41351,Jodie Foster,wikidata-humans,118
+Q42398,Mikhail Sholokhov,wikidata-humans,118
+Q43739,Pius X,wikidata-humans,118
+Q755,Paul Verlaine,wikidata-humans,118
+Q7724,Q7724,wikidata-humans,118
+Q80046,Charlize Theron,wikidata-humans,118
+Q80889,Sigrid Undset,wikidata-humans,118
+Q81685,François Mauriac,wikidata-humans,118
+Q10514,Fernando Alonso,wikidata-humans,117
+Q12927,Marine Le Pen,wikidata-humans,117
+Q133337,Solon,wikidata-humans,117
+Q13424289,Edward Snowden,wikidata-humans,117
+Q169566,H. P. Lovecraft,wikidata-humans,117
+Q179126,John Ruskin,wikidata-humans,117
+Q183144,Epictetus,wikidata-humans,117
+Q188500,Elisha Cuthbert,wikidata-humans,117
+Q19794,Josh Duhamel,wikidata-humans,117
+Q23466,Chris Pine,wikidata-humans,117
+Q2680,Q2680,wikidata-humans,117
+Q37615,Q37615,wikidata-humans,117
+Q3956186,Sergio Mattarella,wikidata-humans,117
+Q40495,Pervez Musharraf,wikidata-humans,117
+Q40599,Édouard Manet,wikidata-humans,117
+Q41617,Liu Xiaobo,wikidata-humans,117
+Q41688,Hendrik Lorentz,wikidata-humans,117
+Q43293,J. M. Coetzee,wikidata-humans,117
+Q4631,Mohamed Morsi,wikidata-humans,117
+Q512,Vladimir Vysotsky,wikidata-humans,117
+Q5443,Greta Garbo,wikidata-humans,117
+Q57641,Q57641,wikidata-humans,117
+Q60429,Chandrasekhara Venkata Raman,wikidata-humans,117
+Q680,Alessandro Volta,wikidata-humans,117
+Q69339,Nathaniel Hawthorne,wikidata-humans,117
+Q79904,J. D. Salinger,wikidata-humans,117
+Q7996,Ivan the Terrible,wikidata-humans,117
+Q80938,John Travolta,wikidata-humans,117
+Q81328,Harrison Ford,wikidata-humans,117
+Q9673,Lewis Hamilton,wikidata-humans,117
+Q125121,Aretha Franklin,wikidata-humans,116
+Q140694,Alexis de Tocqueville,wikidata-humans,116
+Q1425,Trajan,wikidata-humans,116
+Q152513,Q152513,wikidata-humans,116
+Q162202,Q162202,wikidata-humans,116
+Q179277,Giovanni Pierluigi da Palestrina,wikidata-humans,116
+Q2124,Valéry Giscard d'Estaing,wikidata-humans,116
+Q25369,Kobe Bryant,wikidata-humans,116
+Q2632,Ringo Starr,wikidata-humans,116
+Q2757,Lech Kaczyński,wikidata-humans,116
+Q312556,Jeff Bezos,wikidata-humans,116
+Q41178,Haile Selassie I,wikidata-humans,116
+Q41264,Johannes Vermeer,wikidata-humans,116
+Q41314,Bobby Fischer,wikidata-humans,116
+Q41914,Manmohan Singh,wikidata-humans,116
+Q42207,Caravaggio,wikidata-humans,116
+Q43393,Robert Boyle,wikidata-humans,116
+Q4457,Franz Beckenbauer,wikidata-humans,116
+Q45936,Strabo,wikidata-humans,116
+Q47059,Aishwarya Rai,wikidata-humans,116
+Q7474,Rosalind Franklin,wikidata-humans,116
+Q82984,Pierre de Coubertin,wikidata-humans,116
+Q93166,Milan Kundera,wikidata-humans,116
+Q153232,Jean Le Rond d'Alembert,wikidata-humans,115
+Q181677,George R. R. Martin,wikidata-humans,115
+Q183126,Ramakrishna,wikidata-humans,115
+Q185,Larry Sanger,wikidata-humans,115
+Q2252,Buzz Aldrin,wikidata-humans,115
+Q23880,Q23880,wikidata-humans,115
+Q301,El Greco,wikidata-humans,115
+Q39444,Ronaldinho,wikidata-humans,115
+Q39931,Pierre-Auguste Renoir,wikidata-humans,115
+Q41563,Julia Gillard,wikidata-humans,115
+Q42852,Abdullah Gül,wikidata-humans,115
+Q43922,Leo XIII,wikidata-humans,115
+Q44071,Yuri Andropov,wikidata-humans,115
+Q5669,Sandro Botticelli,wikidata-humans,115
+Q76420,Georg Cantor,wikidata-humans,115
+Q76658,Frank-Walter Steinmeier,wikidata-humans,115
+Q100948,Rachel Carson,wikidata-humans,114
+Q102585,Johann Gottlieb Fichte,wikidata-humans,114
+Q10819,Mariano Rajoy,wikidata-humans,114
+Q11903,Hypatia,wikidata-humans,114
+Q12154,Tutankhamun,wikidata-humans,114
+Q127417,Douglas MacArthur,wikidata-humans,114
+Q134942,William Somerset Maugham,wikidata-humans,114
+Q14277,William Herschel,wikidata-humans,114
+Q147077,Q147077,wikidata-humans,114
+Q161672,Patrice Lumumba,wikidata-humans,114
+Q165219,Robert Downey Jr.,wikidata-humans,114
+Q172599,Giacomo Leopardi,wikidata-humans,114
+Q175535,Matt Damon,wikidata-humans,114
+Q180795,Mohammad Khatami,wikidata-humans,114
+Q186304,Kim Kardashian,wikidata-humans,114
+Q21914464,Q21914464,wikidata-humans,114
+Q23359,Taylor Lautner,wikidata-humans,114
+Q233984,Tsai Ing-wen,wikidata-humans,114
+Q34060,Yizhak Rabin,wikidata-humans,114
+Q36159,LeBron James,wikidata-humans,114
+Q38257,Enya,wikidata-humans,114
+Q40852,Edward Jenner,wikidata-humans,114
+Q41042,Harold Pinter,wikidata-humans,114
+Q41148,Martin Scorsese,wikidata-humans,114
+Q41390,Kurt Gödel,wikidata-humans,114
+Q44077,Jessica Alba,wikidata-humans,114
+Q457786,Rodrigo Duterte,wikidata-humans,114
+Q46633,Charles Babbage,wikidata-humans,114
+Q47674,Amerigo Vespucci,wikidata-humans,114
+Q484265,Andrew Carnegie,wikidata-humans,114
+Q57394,Nursultan Nazarbayev,wikidata-humans,114
+Q60684,Novalis,wikidata-humans,114
+Q70991,Hildegard of Bingen,wikidata-humans,114
+Q75612,Isaac Bashevis Singer,wikidata-humans,114
+Q75655,Pierre de Fermat,wikidata-humans,114
+Q80596,Arthur Miller,wikidata-humans,114
+Q997,Andrei Sakharov,wikidata-humans,114
+Q10738,Dwayne Johnson,wikidata-humans,113
+Q1220,Giorgio Napolitano,wikidata-humans,113
+Q128245,Mohammad Reza I of Iran,wikidata-humans,113
+Q131152,Shirin Ebadi,wikidata-humans,113
+Q1325,Friedrich Hayek,wikidata-humans,113
+Q1375057,Kendall Jenner,wikidata-humans,113
+Q180338,Christopher Lee,wikidata-humans,113
+Q24829,Orson Welles,wikidata-humans,113
+Q26517,Luis Suárez,wikidata-humans,113
+Q28935729,JD Vance,wikidata-humans,113
+Q37594,William the Conqueror,wikidata-humans,113
+Q41284,John Dalton,wikidata-humans,113
+Q41488,Wole Soyinka,wikidata-humans,113
+Q42101,Denzel Washington,wikidata-humans,113
+Q43044,Demi Moore,wikidata-humans,113
+Q4448,Benedict XV,wikidata-humans,113
+Q44980,Alex Ferguson,wikidata-humans,113
+Q46809,Raúl Castro,wikidata-humans,113
+Q48259,Q48259,wikidata-humans,113
+Q48283,Yulia Tymoshenko,wikidata-humans,113
+Q483837,Luka Modrić,wikidata-humans,113
+Q57792,Mark Rutte,wikidata-humans,113
+Q590,Q590,wikidata-humans,113
+Q68060,Gianluigi Buffon,wikidata-humans,113
+Q72292,Fridtjof Nansen,wikidata-humans,113
+Q7504,Irène Joliot-Curie,wikidata-humans,113
+Q83041,Anaxagoras,wikidata-humans,113

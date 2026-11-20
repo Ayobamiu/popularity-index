@@ -1,0 +1,22 @@
+{
+  "dataset": "Pantheon 2025 person dataset (Pantheon 2.0, 2025 update)",
+  "download_url": "https://storage.googleapis.com/pantheon-public-data/person_2025_update.csv.bz2",
+  "datasets_page": "https://pantheon.world/data/datasets",
+  "retrieved": "2026-11-07",
+  "source_last_modified": "Fri, 25 Jul 2025 16:32:13 GMT",
+  "bytes": 12354476,
+  "sha256": "11962cce36e2928fbf868b4b1b686bfc9abe7a72b9ded49e35ea4d50b432c662",
+  "rows_in_source": 126582,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licence_page": "https://pantheon.world/en/data/permissions",
+  "citation": "Yu, A. Z., Ronen, S., Hu, K., Lu, T. & Hidalgo, C. A. (2016). Pantheon 1.0, a manually verified dataset of globally famous biographies. Scientific Data 3, 150075. doi:10.1038/sdata.2015.75",
+  "match": "exact join wd_id == people.csv person_id (Wikidata QID)",
+  "matched": 208,
+  "universe": 210,
+  "unmatched": [
+    "Caitlin Clark (Q106298476)",
+    "Kai Cenat (Q113818347)"
+  ],
+  "committed_subset": "data/reference/pantheon.csv (only the matched reference people)"
+}

@@ -1,0 +1,71 @@
+# W4 kind registry (decisions/w4-weights.md).
+# Every plugin under popindex/sources/ (non-_ modules with SOURCE) must appear here.
+# kind / operator / measure are human-reviewed at admission; never rewritten by a daily step.
+# pinned_kinds changes only by owner decision (Bpin).
+
+taxonomy = [
+  "consumption",
+  "news_mentions",
+  "social_post_mentions",
+  "engagement",
+  "creation",
+  "following",
+]
+
+# Owner-pinned active kinds (Bpin). Empty taxonomy kinds stay off until a decision activates them.
+pinned_kinds = [
+  "consumption",
+  "news_mentions",
+  "social_post_mentions",
+]
+
+# measure: "people" (distinct accounts/users) or "actions" (one actor can add many units).
+# stock_as: only for following-kind sources; Q2 (b) = daily_change (helper in popindex.kinds).
+
+[sources.wikipedia]
+kind = "consumption"
+operator = "wikimedia"
+measure = "actions"
+notes = "Wikimedia pageviews (requests per article-day)."
+
+[sources.gdelt]
+kind = "news_mentions"
+operator = "gdelt"
+measure = "actions"
+notes = "GDELT DOC 2.0 distinct article counts."
+
+[sources.ccnews]
+kind = "news_mentions"
+operator = "commoncrawl"
+measure = "actions"
+notes = "Common Crawl News distinct article URLs."
+
+[sources.bluesky]
+kind = "social_post_mentions"
+operator = "bluesky"
+measure = "actions"
+notes = "Bluesky searchPosts hitsTotal (posts)."
+
+[sources.hackernews]
+kind = "social_post_mentions"
+operator = "ycombinator"
+measure = "actions"
+notes = "Hacker News Algolia story+comment hits."
+
+[sources.mastodon]
+kind = "social_post_mentions"
+operator = "mastodon"
+measure = "people"
+notes = "mastodon.social tag history accounts (prefer people over uses)."
+
+[sources.naver]
+kind = "consumption"
+operator = "naver"
+measure = "actions"
+notes = "Naver DataLab search ratios; opt-in, unscored until relative anchoring settles."
+
+[sources.yandex]
+kind = "consumption"
+operator = "yandex"
+measure = "actions"
+notes = "Yandex Wordstat query counts; opt-in, unscored until type weights wire in."
