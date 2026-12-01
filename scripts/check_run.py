@@ -22,9 +22,9 @@ MAX_STALE_DAYS = 4
 
 # source: (cache dir, lag days, {metric: max})
 BUDGETS = {
-    "wikipedia": ("wikipedia", 1, {"bytes": 700_000_000, "scan_seconds": 180}),
-    "gdelt": ("gdelt", 1, {"bytes": 60_000_000, "scan_seconds": 60}),
-    "hackernews": ("hackernews", 1, {"requests": 120, "seconds": 300}),
+    "wikipedia": ("wikipedia-extract", 1, {"bytes": 700_000_000, "scan_seconds": 180}),
+    "gdelt": ("gdelt-extract", 1, {"bytes": 60_000_000, "scan_seconds": 60}),
+    "hackernews": ("hackernews-extract", 1, {"requests": 120, "seconds": 300}),
     "bluesky": ("bluesky-live", 1, {"requests": 1_000, "seconds": 1_200}),
 }
 
@@ -53,7 +53,9 @@ def main() -> int:
         if (today - day).days > lag + 2:
             problems.append(f"{src}: newest day {day} is more than {lag + 2} days old")
         for metric, cap in limits.items():
-            if metric in doc and doc[metric] > cap:
+            if metric not in doc:  # a budget that is not recorded cannot pass
+                problems.append(f"{src} {day}: {metric} not recorded")
+            elif doc[metric] > cap:
                 problems.append(f"{src} {day}: {metric}={doc[metric]} over budget {cap}")
         print(f"{src:11} {day}  " + "  ".join(f"{m}={doc.get(m)}" for m in limits))
     ccnews = sorted((CACHE / "ccnews-raw").rglob("CC-NEWS-*.json"))

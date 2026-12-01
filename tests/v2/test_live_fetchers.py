@@ -111,3 +111,34 @@ def test_hn_day_items_splits_full_windows():
     items, n_req = hn.day_items(date(2026, 11, 28), get)
     assert n_req == 24 * 3  # every full hour split once into two halves
     assert len(items) == len({i["objectID"] for i in items})
+
+
+def test_wikipedia_unpublished_day_is_a_gap(tmp_path):
+    # Wikimedia publishes day D's dump during D+1: a 404 is "not yet", not a crash.
+    def missing(url, dest):
+        raise FileNotFoundError(url)
+
+    src = wp.WikipediaSource(cache_dir=tmp_path, titles_path=_titles(tmp_path),
+                             today=lambda: date(2026, 12, 1), fetch_dump=missing,
+                             directory=tmp_path, use_v2=False)
+    assert src.extract(date(2026, 11, 30)) is None
+    assert src.fetch_latest(None, date(2026, 11, 30), date(2026, 11, 30)) == []
+
+
+def test_extract_caches_never_share_the_updaters_per_day_files(tmp_path):
+    # The updater keeps <cache>/<source name>/<day>.json; a fetcher that saved its
+    # own results there would have them overwritten and redo the day every run.
+    from popindex import update
+    from popindex.sources import bluesky, gdelt, hackernews
+
+    day = date(2026, 11, 28)
+    src = wp.WikipediaSource(cache_dir=tmp_path, titles_path=_titles(tmp_path),
+                             today=lambda: date(2026, 11, 30), fetch_dump=_fake_dump,
+                             directory=tmp_path, use_v2=False)
+    src.extract(day)
+    assert not update._cache_path(tmp_path, "wikipedia", day).exists()  # noqa: SLF001
+    for name, folder in (("wikipedia", wp.EXTRACT_DIR), ("gdelt", gdelt.EXTRACT_DIR),
+                         ("hackernews", hackernews.EXTRACT_DIR)):
+        assert folder != name
+    assert hackernews.HackerNewsSource(cache_dir=tmp_path).cache.name != "hackernews"
+    assert bluesky.BlueskySource(cache_dir=tmp_path).cache.name != "bluesky"

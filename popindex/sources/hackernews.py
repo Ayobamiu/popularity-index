@@ -121,6 +121,8 @@ LIST_API = "https://hn.algolia.com/api/v1/search_by_date"
 USER_AGENT = "popindex/0.3 (+https://github.com/Ayobamiu/popularity-index/issues)"
 FIELDS = ("title", "url", "author", "story_text", "comment_text")
 LIVE_MATCHER_ID = "P-hackernews-items-v1"
+# Own folder: the updater keeps its per-day files at <cache>/hackernews/<day>.json.
+EXTRACT_DIR = "hackernews-extract"
 _TAG = _re.compile(r"<[^>]+>")
 _SPLIT = _re.compile(r"[^0-9a-z]+")
 
@@ -205,7 +207,7 @@ class HackerNewsSource(SnapshotSource):
     def __init__(self, cache_dir=None, today=None, get=_get_json, **kw):
         super().__init__("hackernews", lag_days=1, **kw)
         self.cache = _Path(cache_dir or _os.environ.get("POPINDEX_CACHE")
-                           or _ROOT / ".popindex-cache") / "hackernews"
+                           or _ROOT / ".popindex-cache") / EXTRACT_DIR
         self._today = today or (lambda: _dt.now(_tz.utc).date())
         self._get = get
         self._matcher: Matcher | None = None

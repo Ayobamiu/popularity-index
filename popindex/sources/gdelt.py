@@ -9,7 +9,7 @@ same route and parser that produced the committed snapshot
 (``scripts/refresh_gdelt.py --route bulk``); one file per day, so the cost of
 a day does not grow with the number of people ranked.
 
-Cache: ``.popindex-cache/gdelt/YYYY-MM-DD.json`` (counts, URL, sha256 and the
+Cache: ``.popindex-cache/gdelt-extract/YYYY-MM-DD.json`` (counts, URL, sha256 and the
 matcher stamp; a cache made under another alias table or policy is rebuilt).
 The zip itself is not kept: GDELT serves it permanently and the sha256 pins it.
 """
@@ -30,6 +30,8 @@ from popindex.sources.wikipedia import DEFAULT_CACHE, download, sha256_file
 from popindex.types import Observation
 
 URL = "https://data.gdeltproject.org/gkg/{ymd}.gkg.csv.zip"
+# Own folder: the updater keeps its per-day files at <cache>/gdelt/<day>.json.
+EXTRACT_DIR = "gdelt-extract"
 
 
 def matcher_stamp() -> dict:
@@ -64,13 +66,13 @@ class GdeltSource(SnapshotSource):
         """The day's counts (cached), or None when GDELT has no file for it."""
         if self._stamp is None:
             self._stamp = matcher_stamp()
-        out = self.cache / "gdelt" / f"{day.isoformat()}.json"
+        out = self.cache / EXTRACT_DIR / f"{day.isoformat()}.json"
         if out.exists():
             doc = json.loads(out.read_text())
             if doc.get("stamp") == self._stamp:
                 return doc
         url = URL.format(ymd=f"{day:%Y%m%d}")
-        tmp = self.cache / "gdelt" / f"{day.isoformat()}.zip"
+        tmp = self.cache / EXTRACT_DIR / f"{day.isoformat()}.zip"
         try:
             self._fetch_file(url, tmp)
         except FileNotFoundError:

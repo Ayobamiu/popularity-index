@@ -16,7 +16,7 @@ W3 C2-unique redirect titles. A title with no row in the dump has 0 views.
 Cache (``.popindex-cache/``, gitignored):
 * ``wikipedia-dumps/pageviews-YYYYMMDD-user.bz2``: raw dump, kept
   ``KEEP_DUMP_DAYS`` days so the updater's 7-day look-back never re-downloads.
-* ``wikipedia/YYYY-MM-DD.json``: the day's extract (views per matched title)
+* ``wikipedia-extract/YYYY-MM-DD.json``: the day's extract (views per matched title)
   with the dump's URL, size and sha256, so any day can be re-verified against
   Wikimedia's permanent archive.
 """
@@ -132,6 +132,10 @@ def scan(dump: Path, keys: set[bytes]) -> dict[str, int]:
     return {k.decode(): v for k, v in sorted(views.items())}
 
 
+# Own folder: the updater keeps its per-day files at <cache>/wikipedia/<day>.json.
+EXTRACT_DIR = "wikipedia-extract"
+
+
 class WikipediaSource(SnapshotSource):
     """Committed data for ``fetch()``; the daily dump for ``fetch_latest()``."""
 
@@ -155,11 +159,15 @@ class WikipediaSource(SnapshotSource):
         live = self._today() - timedelta(days=self.lag_days)
         return max(d for d in (snap, live) if d is not None)
 
-    def extract(self, day: date) -> dict:
-        """The day's extract, from cache when built for the same title set."""
+    def extract(self, day: date) -> dict | None:
+        """The day's extract, from cache when built for the same title set.
+
+        None when Wikimedia has not published the day's dump yet (it appears
+        during the following day); the updater retries the day on its next run.
+        """
         titles = self.titles()
         digest = titles_digest(titles)
-        out = self.cache / "wikipedia" / f"{day.isoformat()}.json"
+        out = self.cache / EXTRACT_DIR / f"{day.isoformat()}.json"
         if out.exists():
             cached = json.loads(out.read_text())
             if cached.get("titles_digest") == digest:
@@ -167,7 +175,10 @@ class WikipediaSource(SnapshotSource):
         url = dump_url(day)
         dump = self.cache / "wikipedia-dumps" / url.rsplit("/", 1)[1]
         if not dump.exists():
-            self._fetch_dump(url, dump)
+            try:
+                self._fetch_dump(url, dump)
+            except FileNotFoundError:
+                return None
         t0 = time.monotonic()
         views = scan(dump, set(titles))
         payload = {
@@ -203,7 +214,11 @@ class WikipediaSource(SnapshotSource):
             if snap_end is not None and day <= snap_end:
                 obs.extend(self._fetch_v1(person_ids, day, day))
             else:
-                views = self.extract(day)["views"]
+                doc = self.extract(day)
+                if doc is None:  # not published yet = no rows (a gap, retried)
+                    day += timedelta(days=1)
+                    continue
+                views = doc["views"]
                 per: dict[str, int] = dict.fromkeys(people, 0)
                 for key, v in views.items():
                     q = titles.get(key.encode())
