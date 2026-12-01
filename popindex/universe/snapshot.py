@@ -14,10 +14,9 @@ Sources (first match wins), none require a human click:
 2. ``POPINDEX_W1_SNAPSHOT`` env pointing at a CSV/TSV (optionally ``.gz``).
 3. Drop-in under ``{v2_dir}/universe/snapshots/latest.csv(.gz)``.
 4. Cached file under ``{cache_dir}/universe/rule-d-latest.csv.gz``.
-5. Live paginated SPARQL against QLever (when network is allowed); on success
-   the full materialization is always written to the cache **and** to
-   ``{v2_dir}/universe/snapshots/latest.csv.gz`` so later offline runs need
-   no human dump drop.
+5. One live streamed SPARQL query against QLever (when network is allowed); on success
+   the full materialization is written to the cache (refreshed every
+   SNAPSHOT_REFRESH_DAYS), so later offline runs need no human dump drop.
 
 The full ~4.85M file stays out of git (laptop / 50 MB guards). Offline tests
 use a small fixture under ``tests/fixtures/universe/``.
@@ -30,6 +29,7 @@ import gzip
 import io
 import json
 import os
+import re
 import tempfile
 import urllib.parse
 from dataclasses import dataclass
@@ -234,64 +234,74 @@ def _cache_is_fresh(cache_dir: Path, today: date) -> bool:
     return 0 <= age <= int(params.SNAPSHOT_REFRESH_DAYS)
 
 
-def _sparql_page_query(*, after_qid: str | None, page_size: int) -> str:
-    """Keyset page of rule-D humans (P31=Q5 + Wikipedia sitelink)."""
-    filt = ""
-    if after_qid:
-        # Lexicographic on the QID string keeps pagination stable offline.
-        filt = f'FILTER(STRAFTER(STR(?p), "/entity/") > "{after_qid}") '
+def _sparql_query(*, limit: int | None = None) -> str:
+    """Every rule-D human (P31=Q5 with a Wikipedia sitelink), with English label."""
     return (
         SPARQL_PREFIXES
-        + "SELECT ?p ?label WHERE { "
+        + "SELECT DISTINCT ?p ?label WHERE { "
         + "?p wdt:P31 wd:Q5 . "
-        + filt
         + '?a schema:about ?p ; schema:isPartOf ?w . ?w wikibase:wikiGroup "wikipedia" . '
         + 'OPTIONAL { ?p rdfs:label ?label . FILTER(LANG(?label) = "en") } '
-        + f"}} ORDER BY ASC(?p) LIMIT {int(page_size)}"
+        + "}"
+        + (f" LIMIT {int(limit)}" if limit else "")
     )
+
+
+_TSV_ESCAPE = re.compile(r"\\(.)")
+_TSV_UNESCAPE = {"t": "\t", "n": "\n", "r": "\r"}
+
+
+def _tsv_term(cell: str) -> str:
+    """A SPARQL TSV term as plain text: <iri> -> iri, "lit"@en -> lit."""
+    cell = cell.strip()
+    if cell.startswith("<") and cell.endswith(">"):
+        return cell[1:-1]
+    if cell.startswith('"'):
+        cell = cell[1:cell.rindex('"')] if cell.count('"') >= 2 else cell[1:]
+        cell = _TSV_ESCAPE.sub(lambda m: _TSV_UNESCAPE.get(m.group(1), m.group(1)), cell)
+    return cell
+
+
+def _parse_results(raw: bytes) -> list[tuple[str, str]]:
+    """(person IRI, label) pairs from a SPARQL TSV or JSON result."""
+    text = raw.decode("utf-8")
+    if text.lstrip().startswith("{"):
+        return [(b["p"]["value"], b.get("label", {}).get("value", ""))
+                for b in json.loads(text)["results"]["bindings"]]
+    out: list[tuple[str, str]] = []
+    lines = text.split("\n")
+    for line in lines[1:]:  # first line is the header (?p ?label)
+        if not line:
+            continue
+        cells = line.split("\t")
+        out.append((_tsv_term(cells[0]), _tsv_term(cells[1]) if len(cells) > 1 else ""))
+    return out
 
 
 def fetch_sparql_snapshot(
     fetcher: Fetcher = http_fetch,
     *,
-    page_size: int | None = None,
     max_rows: int | None = None,
 ) -> list[SnapshotRow]:
-    """Paginated live SPARQL materialization of rule D (injectable fetcher).
+    """Live rule-D materialization in ONE streamed query (injectable fetcher).
 
+    One request returns the whole set (~4.86M rows, ~150 MB of TSV), refreshed
+    every SNAPSHOT_REFRESH_DAYS. It replaced ~485 keyset-paged queries, each
+    re-sorting the full set, which the free QLever endpoint rate-limited (429).
     Raises on transport/parse failure. An empty result set is not a valid
     rule-D snapshot (callers must refuse to claim entry rule D).
     """
-    page_size = int(page_size or params.SNAPSHOT_PAGE_SIZE)
-    out: list[SnapshotRow] = []
-    seen: set[str] = set()
-    after: str | None = None
-    while True:
-        if max_rows is not None and len(out) >= max_rows:
-            break
-        limit = page_size
-        if max_rows is not None:
-            limit = min(page_size, max_rows - len(out))
-        body = urllib.parse.urlencode({"query": _sparql_page_query(after_qid=after, page_size=limit)}).encode()
-        raw = fetcher(QLEVER, data=body, accept="application/sparql-results+json")
-        bindings = json.loads(raw)["results"]["bindings"]
-        if not bindings:
-            break
-        last = after
-        for b in bindings:
-            q = b["p"]["value"].rsplit("/", 1)[1]
-            if not q.startswith("Q") or q in seen:
-                continue
-            seen.add(q)
-            label = b.get("label", {}).get("value") or q
-            out.append(SnapshotRow(qid=q, name=label))
-            last = q
-            if max_rows is not None and len(out) >= max_rows:
-                break
-        if last is None or last == after or len(bindings) < limit:
-            break
-        after = last
-    return out
+    body = urllib.parse.urlencode({"query": _sparql_query(limit=max_rows)}).encode()
+    raw = fetcher(QLEVER, data=body, accept="text/tab-separated-values")
+    best: dict[str, str] = {}
+    for iri, label in _parse_results(raw):
+        q = iri.rsplit("/", 1)[-1]
+        if not q.startswith("Q"):
+            continue
+        if q not in best or (label and not best[q]):
+            best[q] = label
+    rows = [SnapshotRow(qid=q, name=best[q] or q) for q in sorted(best)]
+    return rows[:max_rows] if max_rows is not None else rows
 
 
 def _allow_live_snapshot(offline: bool) -> bool:
@@ -339,9 +349,9 @@ def persist_materialization(
         latest_meta_path(cache_dir).write_text(
             json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
-    if v2_dir is not None:
-        dump = entry.universe_dir(v2_dir) / "snapshots" / "latest.csv.gz"
-        write_snapshot_file(dump, rows)
+    # Not copied into data/v2/universe/snapshots/: a drop-in there is read before
+    # the cache with no age check, so a copy would freeze the weekly refresh.
+    # ``v2_dir`` is kept for callers; the cache serves later offline runs.
 
 
 def resolve_snapshot(
@@ -386,7 +396,7 @@ def resolve_snapshot(
             parsed = parse_snapshot_file(candidate)
             if parsed:
                 return SnapshotLoad(
-                    rows=parsed, source=str(candidate), retrieved=today.isoformat()
+                    rows=parsed, source=f"drop-in:{candidate.name}", retrieved=today.isoformat()
                 )
 
     if cache_dir is not None and latest_cache_path(cache_dir).exists():
@@ -406,11 +416,7 @@ def resolve_snapshot(
 
     if _allow_live_snapshot(offline):
         try:
-            fetched = fetch_sparql_snapshot(
-                fetcher or http_fetch,
-                page_size=params.SNAPSHOT_PAGE_SIZE,
-                max_rows=max_rows,
-            )
+            fetched = fetch_sparql_snapshot(fetcher or http_fetch, max_rows=max_rows)
         except Exception as exc:
             # Stale cache may still save an offline-capable run after a blip.
             if cache_dir is not None and latest_cache_path(cache_dir).exists():

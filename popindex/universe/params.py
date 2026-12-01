@@ -35,5 +35,4 @@ MISS_AUDIT_MIN_ARTICLES = 5
 # Rule-D SPARQL/dump snapshot: page size for live QLever pagination, and how
 # many days a cached materialization stays fresh before a live refresh.
 # Research allows daily or weekly refresh of the dated universe snapshot.
-SNAPSHOT_PAGE_SIZE = 10_000
 SNAPSHOT_REFRESH_DAYS = 7

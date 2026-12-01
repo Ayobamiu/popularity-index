@@ -48,7 +48,6 @@ def test_params_match_research_examples():
     assert params.SHORTLIST_SURFACED_DAYS == 30
     assert params.YESTERDAY_TOP_K == 100
     assert params.POOL_REFRESH == "quarterly"
-    assert params.SNAPSHOT_PAGE_SIZE == 10_000
     assert params.SNAPSHOT_REFRESH_DAYS == 7
 
 
@@ -616,39 +615,35 @@ def test_rule_d_fixture_parses_and_ingests_as_sparql_snapshot(tmp_path):
     assert n2 == 0
 
 
-def test_fetch_sparql_snapshot_paginates_with_injected_fetcher():
-    """Live path pages keyset SPARQL; offline tests inject the JSON bindings."""
-    pages = {
-        None: [
-            {"p": {"value": "http://www.wikidata.org/entity/Q10"}, "label": {"value": "Ten"}},
-            {"p": {"value": "http://www.wikidata.org/entity/Q20"}, "label": {"value": "Twenty"}},
-        ],
-        "Q20": [
-            {"p": {"value": "http://www.wikidata.org/entity/Q30"}, "label": {"value": "Thirty"}},
-        ],
-        "Q30": [],
-    }
+def test_fetch_sparql_snapshot_is_one_query_with_injected_fetcher():
+    """Live path sends ONE query for the whole set (no paging); TSV is parsed."""
+    calls = []
+    tsv = (
+        "?p\t?label\n"
+        "<http://www.wikidata.org/entity/Q30>\t\"Thirty\"@en\n"
+        "<http://www.wikidata.org/entity/Q10>\t\"Ten \\\"T\\\" Ten\"@en\n"
+        "<http://www.wikidata.org/entity/Q20>\t\n"
+        "<http://www.wikidata.org/entity/Q10>\t\"Ten \\\"T\\\" Ten\"@en\n"
+    ).encode()
 
     def fake(url, data=None, accept="application/json"):
-        from urllib.parse import parse_qs, unquote_plus
+        from urllib.parse import parse_qs
 
-        q = parse_qs(data.decode())["query"][0] if data else ""
-        q = unquote_plus(q)
-        assert "wdt:P31 wd:Q5" in q
-        assert 'wikibase:wikiGroup "wikipedia"' in q
-        after = None
-        if 'STRAFTER(STR(?p), "/entity/") > "' in q:
-            after = q.split('STRAFTER(STR(?p), "/entity/") > "')[1].split('"')[0]
-        bindings = pages.get(after, [])
-        return json.dumps({"results": {"bindings": bindings}}).encode()
+        q = parse_qs(data.decode())["query"][0]
+        calls.append(q)
+        assert "wdt:P31 wd:Q5" in q and 'wikibase:wikiGroup "wikipedia"' in q
+        assert "LIMIT" not in q and "OFFSET" not in q
+        assert accept == "text/tab-separated-values"
+        return tsv
 
-    got = snapshot.fetch_sparql_snapshot(fake, page_size=2)
-    assert [r.qid for r in got] == ["Q10", "Q20", "Q30"]
-    assert got[0].name == "Ten"
+    got = snapshot.fetch_sparql_snapshot(fake)
+    assert len(calls) == 1
+    assert [(r.qid, r.name) for r in got] == [("Q10", 'Ten "T" Ten'), ("Q20", "Q20"), ("Q30", "Thirty")]
 
 
 def test_live_success_caches_full_materialization(tmp_path, monkeypatch):
-    """On live SPARQL success, always write cache + v2 snapshots/latest.csv.gz."""
+    """On live SPARQL success, write the cache only (a v2 drop-in copy would be
+    read first forever and freeze the weekly refresh)."""
     monkeypatch.delenv("POPINDEX_W1_SNAPSHOT", raising=False)
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
     monkeypatch.setenv("POPINDEX_W1_SNAPSHOT_FETCH", "1")
@@ -678,7 +673,7 @@ def test_live_success_caches_full_materialization(tmp_path, monkeypatch):
     assert report["entry_rule"] == "D"
     assert report["n_via_snapshot"] == 3
     assert snapshot.latest_cache_path(cache).exists()
-    assert (v2 / "universe" / "snapshots" / "latest.csv.gz").exists()
+    assert not (v2 / "universe" / "snapshots" / "latest.csv.gz").exists()
     cached = snapshot.parse_snapshot_file(snapshot.latest_cache_path(cache))
     assert {r.qid for r in cached} == {"Q900001", "Q900002", "Q900003"}
 

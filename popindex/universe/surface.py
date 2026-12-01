@@ -18,7 +18,7 @@ from typing import Callable
 
 Fetcher = Callable[..., bytes]
 
-UA = "popindex/0.2 (W1 open-universe daily update; +https://github.com/local/popularity-index)"
+UA = "popindex/0.3 (+https://github.com/Ayobamiu/popularity-index/issues)"
 QLEVER = "https://qlever.dev/api/wikidata"
 TOP_URL = (
     "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/"

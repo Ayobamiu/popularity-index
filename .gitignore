@@ -13,3 +13,9 @@ data/v2-derived/
 data/raw/
 # Daily job log (scripts/daily.sh).
 logs/
+
+# Rule-D universe snapshot (~4.86M rows): rebuilt weekly from QLever, never committed.
+data/v2/universe/snapshots/
+# Rule-D membership built from that snapshot (~55 MB): local, never committed
+# (docs/daily-update.md: commit "when small"; no v2 file near 50 MB).
+data/v2/universe/members.csv.gz

@@ -2,7 +2,7 @@
 
 **Ranks people by the attention the world actually gives them: no editors, no votes, and no single platform's numbers that money or bots can inflate.**
 
-Live ranking: **https://ayobamiu.github.io/popularity-index/** (full ranking and daily history as CSV on the same page).
+Live ranking, updated daily: **https://ayobamiu.github.io/popularity-index/** (full ranking and daily history as CSV on the same page).
 
 Each day, each platform ranks the people it sees by attention; only the order counts, so fake views can't lift the person at the top. Each kind of attention (reading, news coverage, social posts) gets an equal share fixed in advance, and platforms of one kind split that share, so adding or copying a platform can't buy weight. No person votes on or adjusts the score. Outside surveys and events are used only to check it, never to tune it.
 

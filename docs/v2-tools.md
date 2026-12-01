@@ -101,11 +101,11 @@ newcomers cannot move anyone else's score.
 **Rule-D snapshot is mandatory** before the update may claim `entry_rule: D`.
 Resolution (no human input; first match wins): injected path/rows (tests) →
 `POPINDEX_W1_SNAPSHOT` → `data/v2/universe/snapshots/latest.csv(.gz)` →
-`.popindex-cache/universe/rule-d-latest.csv.gz` → live paginated QLever SPARQL
+`.popindex-cache/universe/rule-d-latest.csv.gz` → one live streamed QLever SPARQL query
 (when not `--offline` / not under pytest). **Bootstrap / self-heal:** a live
 cron on a fresh checkout with no dump or cache fetches SPARQL once and
-persists the full materialization to the cache **and**
-`data/v2/universe/snapshots/latest.csv.gz`, so later offline runs need no
+persists the full materialization to the cache (refreshed every 7 days;
+a drop-in file is only ever placed by hand), so later offline runs need no
 human dump drop. One live SPARQL success **or** one dropped dump file is
 enough; after that the daily job needs no human input. If none of those
 sources yields a non-empty snapshot (e.g. `--offline` with empty cache), the

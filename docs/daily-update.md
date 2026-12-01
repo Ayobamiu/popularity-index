@@ -59,7 +59,7 @@ grow with the number of people ranked (measured: `reports/scale-test.json`).
 | gdelt | GDELT 1.0 GKG daily file, every article (`data.gdeltproject.org/gkg/`) | 17-19 MB, 1 request, <1 s parse | 60 MB, 60 s | 1 |
 | hackernews | Every story and comment of the day, one Algolia listing per UTC hour | 24 requests, ~27 s (match: 0.3 s at 210 people, 0.5 s at 20,210) | 120 requests, 300 s | 1 |
 | bluesky | `searchPosts` per person per day (the snapshot recipe) | 222 requests, 50 s at 210 people (grows with people) | 1,000 requests, 1,200 s | 1 |
-| ccnews | Common Crawl News WARC files, ~10 GB/day; files scanned in parallel processes (`POPINDEX_CCNEWS_WORKERS`, default min(6, cores-2)) | network-bound | newest file at most 4 days old | 2 |
+| ccnews | Common Crawl News WARC files, ~10 GB/day; files scanned in parallel processes (`POPINDEX_CCNEWS_WORKERS`, default min(6, cores-2); the scheduled job sets 2 and runs at low priority: launchd `Nice 15`, `ProcessType Background`, `LowPriorityIO`) | network-bound | newest file at most 4 days old | 2 |
 | mastodon | mastodon.social tag history (unchanged) | | | 1 |
 
 `scripts/check_run.py` checks the newest extract of each source against these
@@ -101,7 +101,7 @@ raw dumps so look-back never re-downloads). User-Agent:
 | `data/v2/runs/<D>.progress.json` | Resume marker; exists only while a run is incomplete | no (transient) |
 | `data/v2-derived/obs/…` | Month partitions rebuilt from vintages | no (gitignored) |
 | `data/scores/latest.json`, `history.csv.gz` | Latest index and full daily history | yes |
-| `data/v2/universe/members.csv.gz` | Rule-D membership (`sparql-snapshot` + optional seed / wiki-top) | yes when small |
+| `data/v2/universe/members.csv.gz` | Rule-D membership (`sparql-snapshot` + optional seed / wiki-top) | no (~55 MB at full rule D; rebuilt locally from the snapshot) |
 | `data/v2/universe/snapshots/latest.csv.gz` | Optional drop-in rule-D dump (~4.85M; keep out of git) | no (local / cache) |
 | `data/raw/…` | Historical + refresh raw responses (re-downloadable) | no (gitignored; G-5) |
 | `.popindex-cache/<source>/<day>.json` | Raw per-day fetch cache | no (gitignored) |
@@ -146,10 +146,9 @@ Yandex https://yandex.com/support2/wordstat/en/content/api-structure .
 A non-empty rule-D snapshot is required before the update may claim entry
 rule D. On a **live** (non-`--offline`) run with network access, the cron
 job **self-heals**: if no dump/cache exists, it materializes the universe via
-paginated QLever SPARQL and writes both
-`.popindex-cache/universe/rule-d-latest.csv.gz` and
-`data/v2/universe/snapshots/latest.csv.gz`. Later offline runs reuse that
-cache with no further human input.
+one streamed QLever SPARQL query and writes
+`.popindex-cache/universe/rule-d-latest.csv.gz`, refreshed every 7 days.
+Later offline runs reuse that cache with no further human input.
 
 `--offline` (or a live run whose SPARQL call fails with no prior cache)
 **exits 2** rather than inventing a false-D universe from `people.csv` +

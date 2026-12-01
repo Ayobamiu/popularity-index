@@ -1,0 +1,184 @@
+{
+  "source": "bluesky",
+  "vintages": [
+    {
+      "days": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "file": "vintages/bluesky/2026-12/2026-12-01.2.csv.gz",
+      "n_missing": 0,
+      "n_new": 6300,
+      "n_revised": 0,
+      "raw": [
+        {
+          "cache": "bluesky/2026-11-01.json",
+          "day": "2026-11-01",
+          "sha256": "a99a013cc25c0931f139fb911743920abde71534a015127bea896ac4ad4ef6d5"
+        },
+        {
+          "cache": "bluesky/2026-11-02.json",
+          "day": "2026-11-02",
+          "sha256": "df1d4557555ef3be2f79a8ccbcab859dd95b18f811b65af91d6bdeccb4ed451b"
+        },
+        {
+          "cache": "bluesky/2026-11-03.json",
+          "day": "2026-11-03",
+          "sha256": "1f94f9ca29f5839418421e24ee6f81ed8f05dcf4f86180187534893a32e9374b"
+        },
+        {
+          "cache": "bluesky/2026-11-04.json",
+          "day": "2026-11-04",
+          "sha256": "36e4557f3697efa05ac2bf8b17bd357e40e5672291008eae18ad73bd64256be4"
+        },
+        {
+          "cache": "bluesky/2026-11-05.json",
+          "day": "2026-11-05",
+          "sha256": "591d6811108b95301dae4595529cff00681a29279c17a0874e05d362851733f4"
+        },
+        {
+          "cache": "bluesky/2026-11-06.json",
+          "day": "2026-11-06",
+          "sha256": "c700430de9441bf28714503f0d98bd699efcf2ba7a06ab64bda1d2865b4f5d4f"
+        },
+        {
+          "cache": "bluesky/2026-11-07.json",
+          "day": "2026-11-07",
+          "sha256": "4ce1d4cd0a568da227f4e5e4d25ad0fc1ecf84b9c42aaa8b3ebfac8c6f1753d8"
+        },
+        {
+          "cache": "bluesky/2026-11-08.json",
+          "day": "2026-11-08",
+          "sha256": "10f8d3b48d60e4f8e3fccf4b9e2d66eb9a7500353ed4c877e8dd92bb7f8749ca"
+        },
+        {
+          "cache": "bluesky/2026-11-09.json",
+          "day": "2026-11-09",
+          "sha256": "54a6d4db25bbdf3d739da687da8ee51c2e2ecb7733b059888335e5ed89c1089a"
+        },
+        {
+          "cache": "bluesky/2026-11-10.json",
+          "day": "2026-11-10",
+          "sha256": "6ff2f6b5367f6248f24df6087684b0f7c4e8eeb8190c063cd12ce31a6fe7ece6"
+        },
+        {
+          "cache": "bluesky/2026-11-11.json",
+          "day": "2026-11-11",
+          "sha256": "4ed2b5ff78364f7e3a6654f0da7e6806c2c89f56d96f54515e4673fc0f5a2e42"
+        },
+        {
+          "cache": "bluesky/2026-11-12.json",
+          "day": "2026-11-12",
+          "sha256": "019dfdc583316507021a3fdb9d5cbd22eaeb1bb500f6c74aa4dab27d6fb96ee7"
+        },
+        {
+          "cache": "bluesky/2026-11-13.json",
+          "day": "2026-11-13",
+          "sha256": "f557cf851ca60487c494149076960e3137c02ceae9d18be17a8d898ee0de3a10"
+        },
+        {
+          "cache": "bluesky/2026-11-14.json",
+          "day": "2026-11-14",
+          "sha256": "3aa32bee94716efef94b7eee897f16f4add8e8536fc85e32c2386ca1faeb0f1d"
+        },
+        {
+          "cache": "bluesky/2026-11-15.json",
+          "day": "2026-11-15",
+          "sha256": "bdee48b973450ee4ad9312476e55e254827ec2026f669e790f4a5c98c4884b51"
+        },
+        {
+          "cache": "bluesky/2026-11-16.json",
+          "day": "2026-11-16",
+          "sha256": "b7806379412ee6f505e08d4b0567a688881a42444b2cfbbf86b6f7a092ed446a"
+        },
+        {
+          "cache": "bluesky/2026-11-17.json",
+          "day": "2026-11-17",
+          "sha256": "2d1d2a81da5f9a96f4adc4bdff3aa12faf2f3d94000ec70c047bba0ef51542ef"
+        },
+        {
+          "cache": "bluesky/2026-11-18.json",
+          "day": "2026-11-18",
+          "sha256": "e8b175ec4411ec27ae37f3c6864936c65009af40538547eceb8cbecba66c6e70"
+        },
+        {
+          "cache": "bluesky/2026-11-19.json",
+          "day": "2026-11-19",
+          "sha256": "e84db0084ab7fc3540ec308936808b6b6f9a4eda49713286eb90ff9589f9d024"
+        },
+        {
+          "cache": "bluesky/2026-11-20.json",
+          "day": "2026-11-20",
+          "sha256": "16d1bec10c9a3dd970f82ab2d055587e497a62fde0b0038bfef3eda1ff8b70ff"
+        },
+        {
+          "cache": "bluesky/2026-11-21.json",
+          "day": "2026-11-21",
+          "sha256": "537996e512fdba40d21993f2ebcb5bd3e528e89f7e17ae4bdd82dd538578ba8a"
+        },
+        {
+          "cache": "bluesky/2026-11-22.json",
+          "day": "2026-11-22",
+          "sha256": "136b13dc9f2a8b6f6d89284509b563e2f235b457682b788c4f36557072d57779"
+        },
+        {
+          "cache": "bluesky/2026-11-23.json",
+          "day": "2026-11-23",
+          "sha256": "d38e9b098d0eaef25a8480819c1a8ee1a5ae820816637c95a28a75037428fbc2"
+        },
+        {
+          "cache": "bluesky/2026-11-24.json",
+          "day": "2026-11-24",
+          "sha256": "0840f0a05bd5152751656a1bdda92739df123cba3eb0eb66f12ffda8b573ab0b"
+        },
+        {
+          "cache": "bluesky/2026-11-25.json",
+          "day": "2026-11-25",
+          "sha256": "a3ee688a17bdce3f9d651a4c4f8caa6574a73d75e87155369297e237d8abe801"
+        },
+        {
+          "cache": "bluesky/2026-11-26.json",
+          "day": "2026-11-26",
+          "sha256": "20974dcf0e582b166f3e80cb35f63cb54a6b9723a5ccc42a1b51e780bb51d067"
+        },
+        {
+          "cache": "bluesky/2026-11-27.json",
+          "day": "2026-11-27",
+          "sha256": "f8ae5dba86cf5e025dc15d494f3aa804e00c5179fd3b8e6a4fe8486f9b0f958f"
+        },
+        {
+          "cache": "bluesky/2026-11-28.json",
+          "day": "2026-11-28",
+          "sha256": "26c58b1b1c4940c8be9c477e1690c87a28e92c899b2a3c9f91b4ae330265a057"
+        },
+        {
+          "cache": "bluesky/2026-11-29.json",
+          "day": "2026-11-29",
+          "sha256": "8e86a818324b293d3d04ce329cf30c90d0e02f1127fe8634c6f5157ada47a546"
+        },
+        {
+          "cache": "bluesky/2026-11-30.json",
+          "day": "2026-11-30",
+          "sha256": "36a3e559a48e275fba2a230d26689facac15ec4b7efa153da80ed9ae2dadecea"
+        }
+      ],
+      "retrieved": "2026-12-01",
+      "rows": 6300,
+      "sha256": "8a59452bde23f74b2785cf228b435ee779a2fb16d68c9f9897fad0b53c434f32"
+    },
+    {
+      "days": [
+        "2025-01-01",
+        "2026-10-31"
+      ],
+      "file": "vintages/bluesky/2026-12/2026-12-01.csv.gz",
+      "n_missing": 0,
+      "n_new": 140490,
+      "n_revised": 0,
+      "raw": [],
+      "retrieved": "2026-12-01",
+      "rows": 140490,
+      "sha256": "02aac3a1c9064d2c3b9419183e561bf1230bb028b562a0c7b7a4e78632422cee"
+    }
+  ]
+}

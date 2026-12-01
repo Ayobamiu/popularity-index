@@ -30,7 +30,7 @@ SITE = ROOT / "site"
 SCORES = ROOT / "data" / "scores"
 TOP = 20
 # Say "updated daily" only while the daily job is actually scheduled.
-UPDATED_DAILY = False
+UPDATED_DAILY = True
 
 HEADLINE = (
     "The Popularity Index ranks people by the attention the world actually gives them: "

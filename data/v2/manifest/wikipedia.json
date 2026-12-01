@@ -1,0 +1,184 @@
+{
+  "source": "wikipedia",
+  "vintages": [
+    {
+      "days": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "file": "vintages/wikipedia/2026-12/2026-12-01.2.csv.gz",
+      "n_missing": 210,
+      "n_new": 6090,
+      "n_revised": 0,
+      "raw": [
+        {
+          "cache": "wikipedia/2026-11-01.json",
+          "day": "2026-11-01",
+          "sha256": "a412d79ff46231ea950c3b5fb8042cf9879b2700811653e77e578c3be7419467"
+        },
+        {
+          "cache": "wikipedia/2026-11-02.json",
+          "day": "2026-11-02",
+          "sha256": "b3b189fb9dba8a5f3b631ed719826696ff0c064d675b7919dcefde46863339c0"
+        },
+        {
+          "cache": "wikipedia/2026-11-03.json",
+          "day": "2026-11-03",
+          "sha256": "1aafad0fa39058cf77e20dce6770d74993d3187e17eec1fff76e85adfd328371"
+        },
+        {
+          "cache": "wikipedia/2026-11-04.json",
+          "day": "2026-11-04",
+          "sha256": "c72948e1780512786095a48299d42d66ccb69e7c1f3bcba4f40e62985bf848b1"
+        },
+        {
+          "cache": "wikipedia/2026-11-05.json",
+          "day": "2026-11-05",
+          "sha256": "41212c1ad66f010e318d071d4b9b1f881449abdfde66de138b27bb5b69e99a6f"
+        },
+        {
+          "cache": "wikipedia/2026-11-06.json",
+          "day": "2026-11-06",
+          "sha256": "4a882148939bb9fc8503943e309df1930e14929500347343f6d7c84306788a34"
+        },
+        {
+          "cache": "wikipedia/2026-11-07.json",
+          "day": "2026-11-07",
+          "sha256": "d6371895705b6748a1086dde1bcd06a66628c5c996b3cb4489c74943f50b16ac"
+        },
+        {
+          "cache": "wikipedia/2026-11-08.json",
+          "day": "2026-11-08",
+          "sha256": "70d24ab93d94e9141e3eb4d420439122ed375ee023ac1836c90c3283e1435e6a"
+        },
+        {
+          "cache": "wikipedia/2026-11-09.json",
+          "day": "2026-11-09",
+          "sha256": "b0317ed2a80f295397eff0f6c65e5be988f53d8f505cda1b98327717408276ee"
+        },
+        {
+          "cache": "wikipedia/2026-11-10.json",
+          "day": "2026-11-10",
+          "sha256": "cc865ae8a0efe515ef93c0be311d6dab1c9ee8e3ac07f6d6a30f528b376520ca"
+        },
+        {
+          "cache": "wikipedia/2026-11-11.json",
+          "day": "2026-11-11",
+          "sha256": "82bed215a7587f71950b8b99140dbd36955fbf939d3fd0989c8887231c7e4c79"
+        },
+        {
+          "cache": "wikipedia/2026-11-12.json",
+          "day": "2026-11-12",
+          "sha256": "0aac8b5d6f1b1d83109e76f3c7cf1754d2c272ce1c8449ee7732323260224c86"
+        },
+        {
+          "cache": "wikipedia/2026-11-13.json",
+          "day": "2026-11-13",
+          "sha256": "359dcbea3e78ef308c8992567e3cd595bf59a44719703e37b27308a062c38b65"
+        },
+        {
+          "cache": "wikipedia/2026-11-14.json",
+          "day": "2026-11-14",
+          "sha256": "8d029798f12ffd74cbfc61f168689b95f407e4cbe67b744026c6480452e56f0d"
+        },
+        {
+          "cache": "wikipedia/2026-11-15.json",
+          "day": "2026-11-15",
+          "sha256": "a06b31814338234deea5e72b3623f1dabcb2e0d3be96c01cfab386b973868e9c"
+        },
+        {
+          "cache": "wikipedia/2026-11-16.json",
+          "day": "2026-11-16",
+          "sha256": "da9fa33eb5179898a8d40f892867b38a767a0bef3f74164085fbb475525c47c6"
+        },
+        {
+          "cache": "wikipedia/2026-11-17.json",
+          "day": "2026-11-17",
+          "sha256": "ce6e836daa21a5237f2a67ce4eff111ebe5da25f51b5a3e20c6859d2b4a6fe3f"
+        },
+        {
+          "cache": "wikipedia/2026-11-18.json",
+          "day": "2026-11-18",
+          "sha256": "e15d3e8d3c0446d9e29dd8af87f647c27ad74381f5faaa110ed98e3f5c396d89"
+        },
+        {
+          "cache": "wikipedia/2026-11-19.json",
+          "day": "2026-11-19",
+          "sha256": "76575f7991949c0749a04246cb457193ce4c8ba1dbfdc845b45dd93433d6b7b7"
+        },
+        {
+          "cache": "wikipedia/2026-11-20.json",
+          "day": "2026-11-20",
+          "sha256": "4d5f3aea0ed14057c9f8f99bccbaf719ff3f0c8d35e19e8a1387e15277b176a5"
+        },
+        {
+          "cache": "wikipedia/2026-11-21.json",
+          "day": "2026-11-21",
+          "sha256": "d5e341dc482a78c4f4c95b229d4d432d08804f3a1b7928a3544444558e7ad723"
+        },
+        {
+          "cache": "wikipedia/2026-11-22.json",
+          "day": "2026-11-22",
+          "sha256": "7f7f998822b14463c93a17e2945f083d405ebe4385f1385d4f2743561d7928e0"
+        },
+        {
+          "cache": "wikipedia/2026-11-23.json",
+          "day": "2026-11-23",
+          "sha256": "6e682df51368b5bc0e8fcbaff16bc76745d2f6f793ca583be6e48d0076094b74"
+        },
+        {
+          "cache": "wikipedia/2026-11-24.json",
+          "day": "2026-11-24",
+          "sha256": "d2c84e9c1f9dad0f627068afb3239fa4a2b1440c2c5031ea7cc335f7868aec67"
+        },
+        {
+          "cache": "wikipedia/2026-11-25.json",
+          "day": "2026-11-25",
+          "sha256": "004d1af06feafc5f395d2d106d8026b10a15c6cbbab3b6f2b448635e2db07090"
+        },
+        {
+          "cache": "wikipedia/2026-11-26.json",
+          "day": "2026-11-26",
+          "sha256": "9f4101b98de68000c713aab8c24c5520b153f21a0322b2b6fe607de787992e20"
+        },
+        {
+          "cache": "wikipedia/2026-11-27.json",
+          "day": "2026-11-27",
+          "sha256": "1b1e262678a1d17552be97f94b28819c31dc9286085be16f3aea8849d72cbb10"
+        },
+        {
+          "cache": "wikipedia/2026-11-28.json",
+          "day": "2026-11-28",
+          "sha256": "45dd628ca160b143d48dba4411bf81a2fbb581eaf37a9fced60ad9fa62f14f9f"
+        },
+        {
+          "cache": "wikipedia/2026-11-29.json",
+          "day": "2026-11-29",
+          "sha256": "e2e4217c41d60b818d7eb6f647558153a37d298e70af47132cbaa50c88e8063a"
+        },
+        {
+          "cache": "wikipedia/2026-11-30.json",
+          "day": "2026-11-30",
+          "sha256": "25eec7699b422d6df7a73f6016af515d320fc0442c148113f585bd17acd3b111"
+        }
+      ],
+      "retrieved": "2026-12-01",
+      "rows": 6300,
+      "sha256": "5535b0f26255149594029f225d7c3e1c94ba5bef441e906c6b4197aedd8e9470"
+    },
+    {
+      "days": [
+        "2025-01-01",
+        "2026-10-31"
+      ],
+      "file": "vintages/wikipedia/2026-12/2026-12-01.csv.gz",
+      "n_missing": 0,
+      "n_new": 140490,
+      "n_revised": 0,
+      "raw": [],
+      "retrieved": "2026-12-01",
+      "rows": 140490,
+      "sha256": "76bae75d6dc948fef905506f65cfe17eab20fb1fc2d2528c0e77197cb4e8c5a7"
+    }
+  ]
+}
