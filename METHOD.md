@@ -237,6 +237,8 @@ a platform, not just multiplication.
 
 ## Sources
 
+**Daily fetch (since 2026-12-01).** New days come from each source's own daily output where one exists: the Wikimedia pageview-complete dump, the GDELT GKG daily file, every Hacker News item of the day, and Common Crawl News WARC files. Each is read once and everyone is counted in one pass, so the cost of a day does not depend on how many people are ranked. Bluesky still uses one search per person per day, the recipe its committed history was built with. The definitions of the values are unchanged; parity checks against the committed data and each platform's API, the per-source budgets, and the one known difference (Wikimedia revised 2026-10-15 after the snapshot was pulled) are in [docs/daily-update.md](docs/daily-update.md#daily-fetch-routes-and-budgets).
+
 Each source is one plugin module in `popindex/sources/` (auto-registered; the scoring above never
 names a platform). Every plugin uses one uniform rule for everyone and stores counts only.
 

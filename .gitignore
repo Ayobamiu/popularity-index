@@ -11,3 +11,5 @@ data/v2-derived/
 # data/v2/raw-cache-manifest.jsonl.gz (and per-vintage raw entries in
 # data/v2/manifest/<source>.json). Re-download and verify; do not commit bodies.
 data/raw/
+# Daily job log (scripts/daily.sh).
+logs/

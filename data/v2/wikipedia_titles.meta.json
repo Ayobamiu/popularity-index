@@ -1,0 +1,14 @@
+{
+  "built": "2026-12-01T02:10:06Z",
+  "people": 210,
+  "rows": 10376,
+  "articles": 2082,
+  "redirects": 8294,
+  "redirect_stats": {
+    "redirect_rows": 8406,
+    "redirect_rows_counted": 8294,
+    "redirect_rows_excluded": 112,
+    "distinct_titles_counted": 8294
+  },
+  "rule": "articles: English + fixed top-10 editions from Wikidata sitelinks (scripts/refresh_wikipedia.py choose_languages); redirects: W3 C2 (popindex.names.policy.counted_redirects)"
+}

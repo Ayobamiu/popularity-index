@@ -3,8 +3,8 @@
 How to run the popularity index's daily update (`python -m popindex update`),
 including the W1 open-universe step (membership, reference pool, shortlist,
 miss audit), what to do when it is interrupted, and how the owner can schedule
-it. Scoring (`popindex/index.py`) is unchanged. No scheduler is installed by
-anything here; the last section is instructions only.
+it. Scoring (`popindex/index.py`) is unchanged. The owner's machine runs it daily through `scripts/daily.sh` (launchd);
+the last section shows how to set that up elsewhere.
 
 ## What one run does
 
@@ -46,6 +46,49 @@ Flags:
 Exit codes: 0 on success, 2 on bad flags (`--date`, `--as-of`, unknown
 sources, or `--as-of` together with `--gaps`) or when the W1 step lacks a
 rule-D snapshot.
+
+## Daily fetch routes and budgets
+
+Every scored source fetches new days live. Four of the five read each source's
+own daily output once and count everyone in one pass, so a day's cost does not
+grow with the number of people ranked (measured: `reports/scale-test.json`).
+
+| Source | Raw material read per day | Measured cost (2026-11-28) | Budget (fails the run) | Lag |
+|---|---|---|---|---|
+| wikipedia | Wikimedia *pageview complete* user dump, every article in every language (`dumps.wikimedia.org/other/pageview_complete/`) | 530 MB, 1 request, 42 s scan (flat from 10k to 140k titles) | 700 MB, 180 s scan | 1 |
+| gdelt | GDELT 1.0 GKG daily file, every article (`data.gdeltproject.org/gkg/`) | 17-19 MB, 1 request, <1 s parse | 60 MB, 60 s | 1 |
+| hackernews | Every story and comment of the day, one Algolia listing per UTC hour | 24 requests, ~27 s (match: 0.3 s at 210 people, 0.5 s at 20,210) | 120 requests, 300 s | 1 |
+| bluesky | `searchPosts` per person per day (the snapshot recipe) | 222 requests, 50 s at 210 people (grows with people) | 1,000 requests, 1,200 s | 1 |
+| ccnews | Common Crawl News WARC files, ~10 GB/day; files scanned in parallel processes (`POPINDEX_CCNEWS_WORKERS`, default min(6, cores-2)) | network-bound | newest file at most 4 days old | 2 |
+| mastodon | mastodon.social tag history (unchanged) | | | 1 |
+
+`scripts/check_run.py` checks the newest extract of each source against these
+budgets and the published day against a 4-day staleness limit;
+`scripts/daily.sh` runs it after every update and fails with a macOS
+notification when any check fails.
+
+**Parity (how the routes were accepted).** On days both cover, the live route
+was compared with the committed snapshot and with each platform's own API:
+
+* Wikipedia: 20/20 random titles equal the per-article REST API on 2026-11-28,
+  and 20/20 on 2026-10-15. On 2026-10-31, 207/210 people equal the snapshot
+  (the rest: sitelink titles that changed since 2026-11-05). On 2026-10-15
+  only 1/210 equal the snapshot, but the REST API *today* equals the dump on
+  every sampled title: Wikimedia revised that day after the snapshot was pulled
+  on 2026-11-06. The dump route reports current official numbers.
+* GDELT: 210/210 people equal the snapshot on 2026-10-31 (same files, same parser).
+* Hacker News: 418/420 person-days equal the snapshot on 2026-10-12 and
+  2026-10-30. Both differences are ambiguous names (Lisa, Drake) where live days
+  apply policy P and the committed days stay v1, as decided in
+  `decisions/w3-context-sources.md`.
+* Bluesky: same recipe as the snapshot. `hitsTotal` drifts down slowly as posts
+  are deleted (Taylor Swift 2026-10-30: 526 at pull, 520 a month later), so the
+  7-day look-back records small downward revisions.
+
+Raw dumps are re-downloadable from their publishers, so caches keep only each
+day's extract with the file's URL, size and sha256 (Wikipedia keeps the last 8
+raw dumps so look-back never re-downloads). User-Agent:
+`popindex/0.3 (+https://github.com/Ayobamiu/popularity-index/issues)`.
 
 ## Where state lives
 

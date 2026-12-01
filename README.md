@@ -1,22 +1,38 @@
 # Popularity Index
 
-A "Forbes list for popularity": ranking people by attention across every platform, with daily and monthly trends. It is designed to be simple, scalable to any platform, and arbitrage-free.
+**Ranks people by the attention the world actually gives them: no editors, no votes, and no single platform's numbers that money or bots can inflate.**
 
-- **[SPEC.md](SPEC.md)**: goal, criteria, contract, validation, roles. Start here.
-- **[docs/v2-tools.md](docs/v2-tools.md)**: every finished v2 tool and check on this branch — daily update (incl. W1 open universe), rank/history/country queries, name resolution (W3), W7 checks incl. the expanded event check, the shared-bias audit (W8), new sources, and the owner-approved method changes with links to `decisions/`.
-- **[docs/daily-update.md](docs/daily-update.md)**: operating the daily update — idempotent, resumable, offline mode, late data / vintages / gaps, scheduling (cron / launchd).
-- **`tests/acceptance/`** plus **`popindex/types.py`**: the frozen contract (git tag `contract-v1`). Done means these pass. Only the owner changes them, by re-tagging.
-- **`cortex.goal.json`**: the goal for the [cortex](../cortex) orchestrator, which builds this unattended.
+Live ranking: **https://ayobamiu.github.io/popularity-index/** (full ranking and daily history as CSV on the same page).
+
+Each day, each platform ranks the people it sees by attention; only the order counts, so fake views can't lift the person at the top. Each kind of attention (reading, news coverage, social posts) gets an equal share fixed in advance, and platforms of one kind split that share, so adding or copying a platform can't buy weight. No person votes on or adjusts the score. Outside surveys and events are used only to check it, never to tune it.
+
+Sources: Wikipedia pageviews, GDELT and Common Crawl News (news), Bluesky, Hacker News and Mastodon (posts). All free, public and keyless.
+
+Read next:
+
+- **[METHOD.md](METHOD.md)**: the method, every step, its properties, known limits, and validation.
+- **[redteam/REPORT.md](redteam/REPORT.md)**: attacks tried against the method and how each was fixed.
+- **[decisions/](decisions/)**: every method change, the options considered, and what was chosen.
+- **[SPEC.md](SPEC.md)**: the goal, the three criteria (simple, scalable, arbitrage-free) and the frozen test contract.
+- **[docs/daily-update.md](docs/daily-update.md)**: running the daily update (resumable, late data, vintages, gaps, scheduling).
+- **[docs/v2-tools.md](docs/v2-tools.md)**: every query and check available.
+
+## Reproduce it
+
+Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/). No API keys.
 
 ```sh
-uv run pytest tests/acceptance -q        # how close v1 is
-node ../cortex/bin/cortex.mjs run .      # let the agents work on it
-node ../cortex/bin/cortex.mjs status     # check in
+git clone https://github.com/Ayobamiu/popularity-index && cd popularity-index
+uv run python -m popindex update           # fetch new days from every source, rescore -> data/scores/
+uv run python scripts/build_site.py        # rebuild the public page -> site/
+uv run pytest tests -q                     # acceptance + red-team regression suite
 ```
+
+The contract the method must keep passing is `tests/acceptance/` plus `popindex/types.py` (git tag `contract-v1`).
 
 ## Running the index
 
-Everything runs offline from the committed snapshots in `data/snapshots/` (Wikipedia, GDELT, Bluesky, Hacker News for 2025-01..2026-10; Mastodon and CC-News for a few November 2026 days). Scores use the owner-approved W4 weights (METHOD.md):
+The commands below run offline from the committed snapshots in `data/snapshots/` (Wikipedia, GDELT, Bluesky, Hacker News for 2025-01..2026-10; Mastodon and CC-News for a few November 2026 days). Scores use the owner-approved W4 weights (METHOD.md):
 
 ```sh
 uv run python -m popindex rank             # top 20 by the latest day's score, with day_change / month_change
@@ -50,5 +66,3 @@ uv run python -m popindex history --person "Taylor Swift" --out taylor.json
 ```
 
 Rank rows are `{person, person_id, score, rank}`; history rows are `{person, person_id, date, score}` with `0.0` on days with no data. The plain `rank --top N [--json]` output is unchanged.
-
-Agents work on the branch `cortex/popularity-index/main`. `main` only changes when you merge.

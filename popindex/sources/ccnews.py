@@ -70,6 +70,7 @@ import csv
 import gzip
 import hashlib
 import io
+import multiprocessing
 import json
 import os
 import re
@@ -78,6 +79,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import BinaryIO, Callable, Iterable, Iterator
@@ -485,6 +487,26 @@ def pull_days(start: date, end: date, cache_dir: Path, people: dict[str, str] | 
     paths: list[str] = []
     for y, m in _months(start - timedelta(days=1), end + timedelta(days=1)):
         paths += list_paths(y, m, opener)
+    # Scan every uncached file the range needs, in parallel: one WARC per process.
+    # Scanning is CPU-bound (~1 core per stream), so this scales with cores until
+    # the network is the limit. Each file writes its own summary, so resume is unchanged.
+    needed: list[str] = []
+    day = start
+    while day <= end:
+        files = files_for_day(paths, day)
+        if files is None:
+            break
+        needed += [p for p in files if p not in needed]
+        day += timedelta(days=1)
+    todo = [p for p in needed if not summary_path(cache_dir, p).exists()]
+    workers = min(len(todo), WORKERS)
+    if workers > 1 and opener is _open:
+        log(f"scanning {len(todo)} files with {workers} processes")
+        ctx = multiprocessing.get_context("spawn")
+        with ProcessPoolExecutor(workers, mp_context=ctx, initializer=_init_worker,
+                                 initargs=(people,)) as ex:
+            for p in ex.map(_scan_in_worker, todo, [str(cache_dir)] * len(todo)):
+                log(f"scanned {p}")
     obs: list[Observation] = []
     day = start
     while day <= end:
@@ -498,6 +520,21 @@ def pull_days(start: date, end: date, cache_dir: Path, people: dict[str, str] | 
         obs += day_counts(summaries, day, people)
         day += timedelta(days=1)
     return obs
+
+
+WORKERS = int(os.environ.get("POPINDEX_CCNEWS_WORKERS") or max(1, min(6, (os.cpu_count() or 2) - 2)))
+_WORKER_MATCHER: "Matcher | None" = None
+
+
+def _init_worker(people: dict[str, str]) -> None:
+    global _WORKER_MATCHER
+    _WORKER_MATCHER = Matcher(people)
+
+
+def _scan_in_worker(path: str, cache_dir: str) -> str:
+    assert _WORKER_MATCHER is not None
+    scan_file(path, Path(cache_dir), _WORKER_MATCHER)
+    return path
 
 
 class CCNewsSource(SnapshotSource):

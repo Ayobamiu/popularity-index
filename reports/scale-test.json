@@ -1,0 +1,33 @@
+{
+  "day": "2026-11-28",
+  "wikipedia": [
+    {
+      "titles": 10374,
+      "scan_seconds": 41.8
+    },
+    {
+      "titles": 99510,
+      "scan_seconds": 41.2
+    },
+    {
+      "titles": 139794,
+      "scan_seconds": 41.3
+    }
+  ],
+  "hackernews": [
+    {
+      "people": 210,
+      "items": 9278,
+      "requests": 24,
+      "match_seconds": 0.3,
+      "matches": 53
+    },
+    {
+      "people": 20210,
+      "items": 9278,
+      "requests": 24,
+      "match_seconds": 0.5,
+      "matches": 113
+    }
+  ]
+}

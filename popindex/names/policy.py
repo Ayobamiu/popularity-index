@@ -130,3 +130,15 @@ def counted_redirects(
         "distinct_titles_counted": sum(len(v) for v in out.values()),
     }
     return {q: sorted(v) for q, v in out.items()}, stats
+
+
+def matcher_stamp_parts() -> tuple[str, str]:
+    """(P parameters sha256, alias table sha256): what a matcher's counts depend on.
+
+    Lets source caches stamp themselves without importing the resolver directly.
+    """
+    import hashlib  # noqa: PLC0415
+
+    return (resolve.parameters_sha256(resolve.policy_parameters()),
+            hashlib.sha256(resolve.DEFAULT_ALIASES.read_bytes()).hexdigest())
+

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popularity Index — method</title>
+</head>
+<body>
+<p><a href="index.html">&larr; ranking</a></p>
+<p><b>Method, in one paragraph</b></p>
+<p>Each day, each platform ranks the people it sees from least to most attention. Only the order matters, so extra fake views cannot push the top person any higher. If a person beats 90 of 100 people on a platform, they score about 0.9 there. A person a platform does not show scores 0 there. Each platform&#x27;s numbers belong to one kind of attention, such as views or written mentions. Each kind counts equally; platforms of one kind split its share, so adding platforms never adds weight. A person&#x27;s day score blends these shares. A month scores as the average of its days (absent days count zero). A country&#x27;s ranking uses the same recipe on attention counted from that place.</p>
+<p>Sources in use: bluesky, ccnews, gdelt, hackernews, mastodon, wikipedia. All are free public APIs; no keys, no paid data.</p>
+<p>Full method with every step, the proofs of the properties above, and the known limits: <a href="https://github.com/Ayobamiu/popularity-index/blob/main/METHOD.md">METHOD.md</a>.<br>
+Every method change and who decided it: <a href="https://github.com/Ayobamiu/popularity-index/tree/main/decisions">decisions/</a>.<br>
+Reproduce it: <code>git clone https://github.com/Ayobamiu/popularity-index &amp;&amp; cd popularity-index &amp;&amp; uv run python -m popindex update</code></p>
+</body>
+</html>
