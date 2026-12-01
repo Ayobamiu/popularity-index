@@ -1,0 +1,70 @@
+{
+  "code_commit": "df20d7049b7e0432989e5eec3696bfbba680108b",
+  "csv_sha256": "3985a4e13a5caa5a4fc1e0c8fc5714fff7dd3c0aeccd9370cbd878979fab658e",
+  "data": {
+    "bluesky": [
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "8a59452bde23f74b2785cf228b435ee779a2fb16d68c9f9897fad0b53c434f32"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-01.csv.gz",
+        "sha256": "02aac3a1c9064d2c3b9419183e561bf1230bb028b562a0c7b7a4e78632422cee"
+      }
+    ],
+    "ccnews": [
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "09bd672d8280697b17488a68e2ca854b18dc6e1772f235902f4b04a49fe831dd"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-01.csv.gz",
+        "sha256": "b27787858750550be7de8be8d65f9f4d13d4215bedafabb49998962e4f631951"
+      }
+    ],
+    "gdelt": [
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "2be147687703e53c99f5d7c695e44dae270f84dddceeb4f05b7e09d6ab5c8710"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-01.csv.gz",
+        "sha256": "e7b81181d8533870bee8b8b49414d5f5ea46a217c7c30d79d8043606aca48715"
+      }
+    ],
+    "hackernews": [
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "0aa30e1f19e589ab7f44a0707a9a383ca532b0d443003fcd2340f6f0da201b5e"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-01.csv.gz",
+        "sha256": "253395a775477aa9bd8f2f1826e4ce622979ee8d9a374628c518efc10fcc2756"
+      }
+    ],
+    "mastodon": [
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "cbefdd96781edcb8735c8a89c543e6d800587864d93c95a9fff0f6e1facbf9f9"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-01.csv.gz",
+        "sha256": "b5bec523cbf5f4f30320a2396b681c43ba8d27414b821c59788e807ee8ddb834"
+      }
+    ],
+    "wikipedia": [
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "5535b0f26255149594029f225d7c3e1c94ba5bef441e906c6b4197aedd8e9470"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-01.csv.gz",
+        "sha256": "76bae75d6dc948fef905506f65cfe17eab20fb1fc2d2528c0e77197cb4e8c5a7"
+      }
+    ]
+  },
+  "date": "2025-12-08",
+  "n_people": 210,
+  "recorded_at": "2026-12-01T06:10:39Z",
+  "status": "retrospective"
+}

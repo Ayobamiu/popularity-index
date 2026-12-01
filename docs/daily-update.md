@@ -280,3 +280,19 @@ Notes: create `logs/` first (the scheduler will not make it for you); rotate
 or truncate `logs/update.log` occasionally; keep the machine's Python
 environment (`uv run` handles it) and repo path stable, since the plist and
 crontab point at absolute paths.
+
+## Ranking archive
+
+`python -m popindex.archive` (run by `scripts/daily.sh` after the update)
+records every published day under `site/archive/YYYY/MM/DD.csv` (rank,
+person_id, person, score) with `DD.json` (status, `recorded_at`, code commit,
+sha256 of the CSV and of every stored vintage). Files are never rewritten: a
+day whose ranking later changes (look-back revisions or a method change) gets
+`DD.revN.csv` / `DD.revN.json` with the reason and the version it revises.
+Status is `published` for days recorded by the daily run and `retrospective`
+for the one-time backfill of 2025-01-01..2026-11-28 (computed 2026-12-01).
+Every run first checks each archived CSV against its recorded sha256 and fails
+if one changed (`python -m popindex.archive --verify` runs only the check).
+After pushing, `daily.sh` asks the Wayback Machine to save the page, the
+archive index and each archive CSV the commit added (at most 20). Errors and
+method changes are listed in [CHANGELOG.md](../CHANGELOG.md).

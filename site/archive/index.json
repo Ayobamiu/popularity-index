@@ -1,0 +1,7688 @@
+{
+ "days": [
+  {
+   "date": "2026-11-29",
+   "status": "published",
+   "versions": [
+    {
+     "file": "2026/11/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9d397304b404e5441306052286fb1e1b9437c4e9e0ed94c97151a7525236c830"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "51507d13cc9ebd596cd72df9fc35ec453a2403d82f67dd3b85674353763aeff3"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d15be00132c92c57e92e7625dfabe3f621f0823c0b1606a1ed76d7478bfa98f5"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f3c81bb8628d7a9abaccca9d1b0dc536cf34b5adb2b9897855b1ec5750b70ffd"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "feb5db1f9673ac74dd028e4242047bb2d047666f51aaee1ce6b81c310a02dd10"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b78c62a38b1ea4542da00700a1eb269b2deabaece497d9bc16aa1069658ba934"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "14dd41d838a8d2edba7fd255aa1d34397b1e9f3039043c087f139f5babba6141"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c34476a2be2fa2c709bce14d902445b6ca5ac9d1fcecf80627558bb8507b90ec"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c49e2e18fbe0e6c2215fbc8d8aa49d553564fe09adc208608c66d01d877bcb77"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6bf0606ed5a3c4adfecc6d8bb372aaa90d3b0b813fd6f94be3338805e8ac66e0"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "93463bc1e906e68ee1d0923653802cede4dd0de2ff1e3de234eb3fa61f9b772a"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "023d7e11540a5aecbbeb146076d624bfae5843666db32ed8a984bb234d7d0ffd"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c007853c790fcca0e301de929dfca8a85c3449a165742a2cc65cc4f747b60d10"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0d59dd92c17fe1b25cde836c264deb428fd675876015c0131256dc7d675265a1"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "48d0842c68e0afbec8bdddf95d46f05abf55e216e036a65320b90ba61fccca37"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9d57d4bfc9c9c213cef52772441f524dc933f969f41cab1a70d4ebad71f5cc13"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d12ba4f7417dcc9daeafc7c03898d8fc3aeb046653b33404ce56cf9f52092705"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ec1a90557127ece065600fa6c432da3ca6fb17390394d33567efcdf8710222da"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ac43ba4216dbed8db5ba6a0d7de62ade05f94804097255dd61cc4a772c1bb2a2"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "be0236a3edc192d1883b229e455e8dfd13f29f0db0ffbb951b5668feb8aad11f"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bd524d77d47e9461fbf5aed8b1ea71a805fec260053d3c22b85c5e21b2e648eb"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cfea0a55dff09db62dd21d9ccfbcfd0fdca43976a726be87fa62abd25f849165"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "aa67ed57af66818c1a06ec9152ab78166d7f86bb06e4845127994f1c937755cc"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c0dc99eb9f78b8c4509c480b8f71093de6159cc42b9e020dcd6ac708528138fe"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f7dcf7340cb708aa6f94274908ef1f4559b4b8aa5aacfa656b50300939a70b46"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "78f7b01722bb136a3cd952a052243d6622d134af17994104fc7f0849bd62ac5a"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6f756b3fc1a1f7090190e8ca7e31f47c1e0a07307d37aa7d9e464f63c18a9f02"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "de69d3b1c6822ca25e6a61fbdd242857249f95c7ab53c5dd78b3814242739cfb"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/11/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0baeba52add9378191e39352fb91e6d0e075d5ccb38597359b3d1a65622518c3"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-31",
+   "status": "published",
+   "versions": [
+    {
+     "file": "2026/10/31.csv",
+     "recorded_at": "2026-12-01T06:10:27Z",
+     "sha256": "bbd62eb2aa125b86d47ad1308ba23b1c7553d88ec90b58d7fd26b01ba6534806"
+    },
+    {
+     "file": "2026/10/31.rev1.csv",
+     "reason": "the original was built from stale score files (last written at commit 97f75f2, before the current method) and served 04:53-05:22 UTC on 2026-12-01; this revision is the current method's ranking for the day (CHANGELOG.md, 2026-12-01)",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1709b1817877280bb28651f405ffd904251417585a4e0e3ca92398b905d96cba"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2dbcdd3d0c5a22dc949dbfaa044e6a0e6baffbb4cd0f7683077a2b1d9d20dbad"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "39ea4437872f0033b1d0dfadb0b7efe91240c235f14320bafb32efb074ff3ab1"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6c517fa4ab0a78d90c70db2738bac958bd1721840c166a4f62380fb316c845a9"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "01b8690edae9ed69c76a3f9658a43cc1f449c4bdf8c443a4459fcef829bd50e5"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d346c0eadb5746858552881d368d4f3a5e8cf3f41d35d732930cda98841f1ca6"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "da3e884cb5727d13af8a53e591670a4abd36684448230ce089d67c808035aa22"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "814ce165bc92c6b6ffb596f19272e197840a810edbf6b383ef008b209a6eae06"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "18a5c6c14eee1d7a496971826e4ae7952d23584844fe4ebd802ec17534287436"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f06e72abad3d955940e897345ef18dbf4d0d6e1f4601d214b2f4ea87026bc3e9"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9cdf1dc6451dcf1e6cbd4a92302116b525ae32edf086a04917ed4e8d2617d990"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8d1785b2bddf59a2f92a00728cf9ade5ed88fccce70f72351efc317624a8720b"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fae7c4e30a8044bce022ac737df0e69beb6e381e2ff80c54005435efcf36ca69"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c604375387792d5cc9c49bf7b5a7f23cc5f221891a26ae01529ce552037ba12a"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6d6a33c2f9d6432f3e8f7be749cebee1795c7be508faaef6951d7a9acce3fc95"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4b5987d39a8350020f69dee9a28fdf60fae1d0e2a322f9fb4efba480b1dc4bff"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a52507bf2d5d2aaaf9639d89a264a386ff5614b07d690bf49b554a120c7abe9f"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "891e6f1858469d8b91cc30da09ddc0577d5082751366a0fa81111f55cb5c5d98"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5fde8868da3f240b8754f9d075de668b0bebbfcb1dc65b053af6fc02ffd2dbf4"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "48167329f661336a91571c441879902697bbdf57ba146d2e42442a454288eb96"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c16c6db26371cdf1153d08c0a8d905208cfdec4c2ebe762e973d9c1e2ccd16f1"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d9d493cc3656b8cf8a115a988b7d27c0cd46531e5a370edffda7dab2832d5e4c"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f683ea8d802fc96357f59f7dfc4af20b49f65e37999d7011a8826198ab89ddaa"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bc151949d663bf92f3c9ce1d1fbaeac6330790f2f6b2bcbaf2dc84c28d777562"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b041dad6ad2c39f93827ca9b5528f0b7c9398901818b0b0caac8e6bd26c93c2c"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0984a7a7fc965a28663d70fadff18f67dc2752e6e499b329be2f36111353569f"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b87ec0693eede8afd0d2369efe94ec02fdc286f1b483fc3e2cd3bd4afd6782a4"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "eb41b4a189e9b982d4cb61ece505e94223e85cb2308959722d6891d0989f9b3e"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "660697e94413d366b807a419e428a1e9519eb2a59d5347592e5d82a70788aeeb"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d11946575049b93a8684b4564830cc3d56bf8eb7aa98f64a42d52aaea6f0bfbb"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/10/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "038b0a9f84b8feba96024f3a71c7b8505f115fb1ead464398af1663ff9d6952f"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "605413390b8ef4acc7aafa6aa862051ffb65433b4479f1a0702d061758a7b44d"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "62457482b73d08db500116e4b4b7100458d314b66af4705286468bf1f17b4eb8"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5fdf45dd84cea960bf96c137d78ea784a4255322d675f6aef6a857cb21b7df6c"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8854205960d06ea913a0f642a8d6db06d40b59d3b4d25c10ddfe26515beb7eb5"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ca02c075ecf506cf063489b522b17947b6e36b64ce74945ca45a3b147cc944ce"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7bd4dc6da664138979c883992f7ca6dd4318fe66bdeafa761694583ea7826af1"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "de0bd52f717125c99e6a3e74cb6329ed2b5737f325086f11ab2600191d0bc7fb"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "88aafa727cf90f12bbf162d21f7df21ea1f5362ac6ffac60ddd28084ac45de34"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4b4fcc39c6517a996166bb4c899d8a043794fc0bd31fadd9278a8ef0d4a0fe6e"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9dac2f6e2154112b1458625e2c111715f8de0cb02b7e26e12e92cbae256785d7"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "17d7299671bb5e3b4769662df0f72a976007e62ca3104e9582597119d088bdae"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d377de30fe55bf418990d0ecd6abc5ae4354bfa3825601f1c412cccf681933e7"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bc94f0aff3f06c11d24ceaa5d5aa544edd14ad70dfee0646f6b62670158c0fb7"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "65fe28dd5493f59b4ba02ede5e7445698f118fd771e1e55fab8f28db515ba024"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8d27ac4a39f6ade36e80a9579d077149c8661fa8c00c7ee8299d165d458d0d22"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e6a1d27549e60370fe418148100b23209df4f76c0780121763e86d8cbbf7a2e0"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2f1510fae813d29436453f91062d72446f5c94beae8b0428a46e2e93872349bd"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e8052a310a0f756fbba0635955de5c3adec5c742f69be809b2810d35de5ccf57"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ffdad60de51a42e8a72f49169f5d98d95bdffa899c62a1f8dbcbaa03b3313014"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5f714c40500efc61c87723cadee99afe34ccfbdf2d757b3fbf1e01cab2a31a74"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "28f583d62826baa6a333fedc022a3b79566cba47f0703bf91d1cf6ee730a014a"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "156e07d91bb3646d7f2058742dddee5accd1823b2f81bd5e6fd3e83f7f438da3"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fd4e1e17ef5a29ceb86846b85c9d480856889bf69935d3fab85c06ab4aca09ee"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2833c397577de88e06dd5b1eb134a826593b724fe69ac764a4c1aed854dfd4e1"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9da06331c37df414ef69e9a5ce081b9c75136cf255af286c328e7f0c9509b74e"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "91b1ca50635d9951f8a1239ca3588b8580056a48dbec6115e083b4718c9e231a"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ae5ef0add1bb9409ad131ec60435c22dabc147b742e605a5255c80e31f146bf3"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dcbef1bc2740ae4b08ab8b7a2678327f014e35bd7e79657e4bf018e9d8500ac3"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "be022d3c30e4a37e890cdfea209fbaddb27327da101a5cd8e62d3c20e025b023"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/09/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dcd58b3be10d779febbb471b532e543eea264517bbc5a27156576ed9a139756d"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b57a9dcec59477a2f5765a6f00b2e301a2ec0ad42df35b0ffccb960a6c208485"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2081ae913f5f8e0b8beab32dc65d8c278c0a1aff9f67e65c2ab18e5caec5e521"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6ee1cee7fda6cbbf38fce8444f96c3ce669fdb11b17e4edf5e2ad0c8ed7f84e8"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1ae290edc7cb557726991ee9b4991899e976474920357164e027d438b093ea64"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b8da250c02e7301e0bb67c9c656b9a950a3f2d6c7647cacf6f691dae0d51ae08"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b3db988a079ae08c2a18aca4ed046d254954a34a24c717d54b38bdac32e5213a"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d45ada44639e48f6e554908403221036acfff620139311c544711e0ffed7246b"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a6ce941df95fb922d0a46402e2544f5be7ba62bff2d964cddb9b1c209bed1c49"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "01778fbd755462d4508a7a3a205fd5cedce27ba9a0e292677abb1da16819cc6f"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "327affe38099e438b0620a73557ef0faf138c626a1a9055bb747cbc8897920ef"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c36f7cbe13bb0d22bb572deb122bd5fda5026aa0a7d8774f94a46cc13ce9efb6"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3defadbf65ae576df71019ae951ae33f6ad5782bafae49abb5d026542c92b38d"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "07def05ac01b235e9d9eadc21be058bbe4caa48fbb82180864bc7b175af047fe"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "447b18a948c3e93cbad31f7d01b0cebf5e8ece867f48aead6e4e19f5f1310cf7"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6f8ca2e831579ca6fccc6a99086ce84be121cd619271abe4dae42e3b57c779ec"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2e284d771fb11bcd2f3ef009c34e7e4319c909ac3d137d0d562b434ea927173e"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "aba7d3b3f9800ca9d212e307eac28a6bcd9fb90093773df41f4b6a24a33e7dde"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "834266d57b917bf927c4bd3aa4602a52f37ca31f4cc1c82e48f9d2655b860191"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bfae9f749cc734e0c1d75330e4dd08bec212819ecdcae6cab6fafaacff71aae3"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bdb6ad30f1874fe2f9ad846ac9fd26fa1d2ba6ba6e6fe54ed25bcf3b34243e45"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a27314afe0a7befa32c9f0f874f283c239061f99012e9a27eb7402dc0f2d15e5"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "70f85532b0452d13e0b8cce404bc9989917ce80e430ef696c6ba310ec4460d4d"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "facab0217c4930c548a1f8e7d93fb0569ca0c491fe7aada6b722800b73129c26"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "199766ccbee0d993cdb98477c312080f8935b98a858bccbfd23b4ccb12f43694"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "48c38c5fe7d5c35ae19a6167537babb25a23d3b8af1839e194a4761bf8e6822c"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3debf22c35047297631ff9b2bbf01408fcebc48e8de72c3e066e7d24637de513"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7e62eec5799839e691fccf16f7cbb6b29824300ff29a5eb09fba7ddadde7f7ee"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "caacd8ae18f333f3b43141a06af41aedb41ffd85707180c4a4f4ef712964d05d"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3829f0ed6238b584708d68190030a121e61d3422aac7031ed213fd7c59b75f1d"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e88e27d2f44f1e602d1585dfeccf11f35a34bddfef8b17a2454b0d49cd6d2a07"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/08/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c29025bfb108cd9b9d541c8c19b0ecaa73700e7a9884901d3a12ccc49d0c0668"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "25f0eacf33a7b5558729f2a883cfdc3b6f04d5e9f331f9d653ebf25fb7edcb01"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bafec2552a5fa75bab31c80521aec5058969d16c7248ae9e04159fd6e63236a7"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5e3b31a23a3d39e758e75c9485dabc2e024263594c050bdec6619cb4962bec33"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "230bd817f9d5fd1e7a1791f40bad56a47bf9b8205924fbca13a89b29f5f87e4a"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4836fe32af5148e681e0c5fa09aa0a67b3c0781a1a6e617c343a19feb7232ef2"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "837311ffd3a4b3224e50f50bb2af2c474e2d4dd1501866d7a0865637157bb37d"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8716974d8963af333b98318e078e94d6dbfae95434b575711bd09e954b481326"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4a3ff09762ac5d083d96d5c807cfe1d9bf811725e066613e1fc98944cd1e0908"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5cad885c5619efd7df988347b68f143fab8aea142ed6bf26244dcaffe117401d"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c2f24defd8563e6d341f625dea7aa46082bf8fd440b2e3ead1ef6edbe60be7a8"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9a19d2a5d2a79dd9d88d49ca336b8de4d291d503ac0094fcce3dd8b732b82532"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4e995d78964632925a2b8c2fdded0e1c314bd66985ef9f1cc43f10fa0427972b"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "65afe32bee238b3bdb2718d12672a0ba59941b53925daba72b801a7943cb80f7"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2a1e6ddaebd9ec712b063e76bd07282ded6544a37551b4eaf3e0421728cb0c9e"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5b0de6b19eee830e9538292c5a6fc6d0677178bf001fe3ab2d2a828048f94587"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "23eae202686cd3e60e4bed4061c67996200c845210b0fdcb3cfd724393a60d76"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7c11827b128957acd4001c0e78c283fd604969c300c64e23c2ec4cbb8213719a"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bf39e1cc5fb47760779ff9adde8265e83a897a79cd2b95f845a697ab8e259d69"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "77063ba1c2ca318f34e31c697cadb301cdada9dbd241eedd96a2d5c487fa486d"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ccb66bedff7424ef652b62ea73ef88af8cb886d36c0b0162ddf484afeedcbf0a"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "65991929fdc535ed7199d550d9557c53218e60f53bc76b04bf11fd989b7cdb8c"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "04349be3ba19c7bff7ca6f99903eaa6910cbfc421b53539e659c386d6c5b8af7"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a18f132e572bed1f860c9500a62b454c3c31ec5d2992b88f21823c329c91a51c"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a94e01dcdd0553af9e063e3770852ef00aefde3a612fc6725473ef33d3965647"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3aec70ca3fc32dc8336a77c95bfb8d244effa4ef5ff33e67af2324a786ccd326"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9b42bda20b5d60a3fae8d04db0ec980f20c310abe5e67ddf9e4f1046842f30c8"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cd5bf69875c60fa12e92e7a743c01a0c37ea52c6db25dec95ebc4d299d1e2f00"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f70edca81b2fa7afa29ff55e380f6b98e2a6e864a7a48f8622945b7a2be6c7ec"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fceebf8553089c045aabdb7ee24bfe60501de78cb4fb1f6a5146286d189339b5"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "29d8ad23e07b5d4ff79a78926526e356416144798e9710df7620e2e43922eed1"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/07/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "794ed4f1845342241c3fc26384308b3108ff4a55f11d7aeeab61da36d2c59da5"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bfb85c7c19b65c722c6295481d86edc7335c3d41e893a6272d0ceac5edf53241"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9e9dab1d73e52f61a0ddac186dda67dc7fc483f2202ef17ecbd7afa953bb49d9"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "327f8aa471a84a65a36c791a9eec15030a9052b1ab214f7b2b668f400476c7a6"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f209c16bf4f7eabe21e9ad0764f456dd981d6506d09f737256e47fcc9be728ec"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ae4ab939f052fbec67b23df9467055c38149a6041b3dd3070c56b4448c36bb1a"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6c84e3aa11d66039ff123de79b7399ba6b164cb136ddd0f159fcd37c5617f0f9"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d88faa9bb7156662189fef9aa98a45679806708264a9364843195584951db4b9"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a85283160052ca06d189f7a03d73d7e5097cccd6cc00c3b40b785496363e8a48"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c81bd0dab2e9a7b0aa51010463d752f7340529e25663ebe4e065b0db100660c7"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d03e2fd61002ed921cffe695c1d58045d61ee1c8d38e576a63d1d195883868b3"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cf30a6ed3a3636efe436bdc59c90de96e4e1e9b5596bec11fb5db6404ae2f31f"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8d22375000347b62e598fc1bab7afc84f33a1c42216cd148ef3fa670c8ca0430"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b23fdf9737e91be6a5be2314f59d5f6e5d695b2e4211fe05c89619fc91423f02"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d600d71ee8ad1d2bc06331c09d8a04e8ce0a5b67e222accd4d7f650245716075"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "98f616154dfdcf3fc09460a8e60c460d817ecafde0365fd7afe3ff5df8a23a80"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d76e757ae6d4aec7a3431160c94db6c866aff0ec9686bf7e9208a0c6cf0c0224"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b3efd1a49c14bf759d084355697b517767605b7672ad370993798faa36085432"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "98e5d9300ce2c3662543e0de5051969794c7d690572d6c0de3077d4d1932837a"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "449c2df1d1931af6b302e66ef191f9c55abf434fbd29fca9c185b8fef048aaa4"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c3947c70f834052c121404e08d81a2ca0d7638827da41c1f3dad48887d240aa4"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f1b98d9cd663bceadbaa9bdc777f1a591ed095dbc3108bf0f800344555991bcc"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b0265ba6e8da5d052582a9a1727f4459dc984978c2df9c3de8b91bd601a5989c"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "26906adc0f4fd29db6d5d9cf711ee3b764aaa46bad2df2edcbbaa31d88e51419"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f5743398f18c66690cb7979ee4b0b14c4c7ae64449bb80b0ce17dd3876fe478c"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e5f954bda3c272ab4742c7e16a16fdaf256f859fd7f9bfac831340d6c361c40e"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "09581602d0d286900e51bf93f17a7d099f923bb9ea77cf93d72de102432d97f7"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "95157128a8cbd31cf5af9bebbe6ed12ba3c6a80591ee3a25eff1a5756b321fef"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "404ae4c43cf1ce7e9c4855dc3210caaf07b245b352d0622678b4d24cca58bbb8"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "358cc38873ef83dab542a917eec73284aca19d56edd6f9a48ad79b354bd31d51"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/06/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7b53d2fb91e52b3645cf5f16ce9ba1a071617e67a5245219866f687e4633eddb"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "49007614d37ed3c14209744c46884c4008f13fe0ea40fe0eb8bbaae04a35013e"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2d18df80833087ab2275f3ee67f957f2a5af803250531061e54f09db9c75486d"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e2f81ca34ea5924d63e8003ce937b7c3940051cd17a34ad73274a53f204f1046"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "31488bbd8818f2cf11089af9e372d97371cec5a9b014eb2ed05f0f81cd719802"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8a44dd2c44f839fd89abe5f2a087fa758f047515ad4a1ffd92b3dba548a04017"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "48add7fac675815ecec777903e310ec2d84478cd5c58cf3311691882f7bc2739"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "273c942205eccc329c760527a1cd2b0ccd3d917b442e07d5c75658df971e5ec2"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cd89bbc10722b6362ec48fa4a0637f4add3853091ada446518383c8471fb2155"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "489218e53ba1d6904c616c7c336a453fbeaafed83a56bded9e470457fe0b0204"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ddd4131b2cd02ae4bce0c3b6d613b7b2d8a778d2256153011bb2b627ad938b3f"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4617be2ede1964ce45584f939d91e5797a808ead8dd33141e3a00ddf22359e77"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8103e7dbae1fe8f49cdeb1c2acfdf5f6ff20cee9ce4ca91ab43b6eb8ac3274bf"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "02aa0f2785b18a9e763f071d0e0edbc75adaaacb4b9f264940bdee5db40584eb"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8c67ac0c5ef88656cc01ffde408af941a47cec1bf4ba3d4e1822bf56a5cb65ee"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "199e650cbe31a79086572d931f7d25e18606590f82a2e776cd3e2449e7d53f85"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "484b3baa4f99b219e2f84b1722b26e04af7a393e18bf2e4c51cf4aff732d611d"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "98e27a8a81a2a4bd74a5088a75f3ad8e2a0826826437245e0064093bc3d3c3d7"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b493e99e2ec976598b4dfbc9705c6a5eec330e6f169e93f29c16b4170c5a067b"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "36daa0d1debdfbba27ae4fe89e9b8e9256e34efeaa95385df6425c38c0559df3"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c8abb3ea8bfade92023f3627d990f2e31a89f649c65dc5dccc56fc11012fd0fb"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b358495f280d5db4ebed8e6df493214db3d5df664c827b432b7eba0f1821fef3"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c89fc910dfdd716a030d708e0ea28e48e5081ecb4defbc716f3e2ea6798c8d53"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cc2d35583cd788fa9ab81432f3b3b44efb96b2cc29fa11b439e62d7ecb368f8a"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3307763fcf2251ac6ee8dfbe7a297778ea195dec5876969c69fa40c48d48e0d6"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "28cfe68fd1332d021c750a1f757f532ef842a867127a378d7fe0409d062a9c5c"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "69cc575cc3209e4956093493b7be2b500f722e35c7ed2f03b8b34a2e5b5717b5"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6d10a178dda72912cf3532220dcf94b174e109eb4af1a70cba3160773d2e5ad5"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9cce7467148dc3e3c695f814104eb2de6aaa88da273c93c3a2347d58bdcdd2c0"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3554c08b0418db4d018a01c23f5e0228ae0c4fec703c5c4424d78d331cd0e24c"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "df301c825e1b1133c708ad1e69265e9965ba270fb0609cf221ec98a1c3872d86"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/05/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "785006996e074c415c980ad415e5e8ea449e01840320fb7abdf16b28b0351da5"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b29c4136e89381f772256a697b709eacac71becdecad10a6545d5115b191eef0"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c681822311b505e909a8f6d57e5ee30690c298c64fe2c966a1829fd9c684b188"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0c00e4e208d33a8693300736a4df2f719a690244e20df3e32c9fc1f5e40b413c"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d05874d2ac564faafae76351160d22e9895eb3d20081a8a4879357e53678b5f1"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "225857dbd6c4f4f3659fd1247a81ab7d4483afa80a0fdcb643aed2ba8bd61d01"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5321c5c3ba5169becdcdc274382f250cb0ff0a3a36e4b2255b40810574bad92c"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ee25643939b1b7f3329bff2054cdd7ead6c2ce226b78590ea22c4a3fbe9254be"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b94822180796cd69293a3faeeaef991c4ecfb76a797217b36321aac18c891303"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2312d3b6d36cd10dbac3e1acf43dc31d607a25a4737afae2ad42129859bab1db"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a406e2523279723b70ce91e99c8d62b42204f2ab12fafd1fae89bcb65a3672aa"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "004d32dc98529cf976cd5b45b71532b51e1f088d95ed2e908fbd2bb68ff9ae42"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ef792b490430b7d4e7a625b434ea1f6a471faa5c4b8d06c90548b9d37c820e1e"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1e52cb692d8b30d51f27bca2e32792f1201eb3c20abb4dc77bf8f64fce839105"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7fb7d01077f795a7d384016a8d6a21b4a9e0705fbd7490ea378c628ece613202"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "08465dabb1e080bfe29b65c5bec63a563df605879824a8b6292720e2bd412db6"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "03442bbb75d20d2ac853caeeff8a31b84148c6f242d7d061964013668d4aea4e"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "63f6b6876f6ec7272a4d2070b9ef6f3ef86ac9515c57a997728a34eed24a30ad"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "af6b53b6e696ec12f82fbd30e251320cb8c3598499bf80054cc6cf2ea115bb91"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2f06417c73edb860693850bc06115413bfba38bb7d1dad703e58bfa0ecd8c740"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2cfd3d4d46b86efe9a62963063b828e4a37a9a21d9777012501cf2d0c5b65a0a"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "14ca282f5fe6a79215dede6c4948568a450d390ad50ba77ddd6b9e4da849ad1f"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3c9e7d88235191c6c8a3a31267009c866843f4cf2b8cd51a68d432a2be980125"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7fd5e939a4a5c1d3ca83a70e17e8aee564b2a8472043dad71acb5e191e984dfb"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f84ca36910501e44e049158363d68422ed42af535714600615ac91935135d66c"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9f47fa64f3f2ee10560d86ab0748142f4406852bd804f24849f9d591b56b20dd"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dda8d25b76da7a2762f78211218cd912e66f87f8aec484921f731843dde4cef2"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a1dfbbc37ad96966615019ebcc9660f3c366ad8e7c6923a48469a59f04568063"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "af2e1be61bbc72343e053d89c2acbed49638052d32cf66b7e87d224ffe371005"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5893b777b6b0651829384199f9d3a5fe40fa86ef415667fac4f477a0549e6523"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/04/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8a70637add7949c6b8c20bc16b56c8330a806176ba20dc648ca8e4c953d97af4"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0b9df80dfb828c3e39c67038dd7d54a23e92253854ca70d1c84db1ea5f6d6121"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bdbeaae276a0574487a0b773dedd02dce3a3a42e05a1209fffb49fabf6e85d55"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e808cedde79840d8a38a67e89cb0e4c59ae929bd469a405bb6e40b698cacb0fa"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5b855faf7d269b1819ea7b940c7552ac9057d709baf008b36aa0812958a101f0"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e0362af93616daa8155ad82fce98fa8145d5c6a6ffcf7280b1163531b5dcd1fb"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b93ac21fb4980fcdd0d51f4e932027ce79f030a29f45ab498abd3970c7a8c412"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "851f0dbc4f31d61d828d734e58a92ab05aeeee0ac80e3909b45ab9a02441b7fe"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "eb4b8a4681035214cecf5164615f2a6111265cd04bccb12c579ae28f5968a236"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "16415872b5bf56d4dc9c960ec13b60fa8c3dd8b271d7b81a9cb17c237d823a4c"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1eb086e8432f8e2e77345ba9af649c723dcf61bc959598878be722e1e541d0f8"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "05079488e381e765b17a8903a04aaa5e7b87526b1eb1bdc883fafbb9351ea581"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9d4d8c199a0240e6dd5aa67935e6310855bcd419bb0f6da53a19c2e001a40433"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e66cefb4e0423a108250abfa749e5842c82251c5bd96b37813e667d3d28c15be"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cbca61a1f498d82af37c60dfacdc6783213fea3f84341c0eaa74d59536b296e9"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "460e18e3ac81711f75c377e2826d77e4b8b1e5a1700dbbf1637d354c7566a4ea"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5ae3a3d45a45824497f8377d57c2fc8edae8b4b7a8324f1c087c17efad640b21"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0509b93f5bf2762812708222a28a8d55e54a83545e1da974bf54e0807c24b0a1"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e7d2afc3a297d3202b2dc30ddb1ae88b5c5312dcc7e09130cdd42b8d90f201ba"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "63f3097b6f5aac8831dc4cf43ebfb6b674d93d2b0f750869c8ef2e25250750e1"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "265b47e1057b71aedfd7a9010a5151f36df26536db123bb208faef21c1f9cffa"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "228a998da2fc5cdbc6a843051c38fbdaf39c26b0eb0ad10cd7ed7f3438c5bfe9"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cd62e8d07e9391d9760603961268e662d16117a0aa71a3493f4f855f341ce283"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e0a9a2fd74292579cf5538bc05eb03c531eb4d3c4a121c44a03b2d4c5e2f4e93"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f90592fd725485de012a5bcb7f036dcff5be988f9b92df10225fe29b74d9a9f5"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "272a205668a6e3bd314ada04aafac7bcd2223f7f6de0283a1b158765426d7c8e"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "940824bf1c43e2f87f188ea7bbaea379debecaa147dbaf49786e3810984a607a"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0ed3c7b1a8070026e96ed734fb1935fcb90752a52cb0475a92d1f456b8f77513"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9005194e858b9e8aac718ed47e10e88ab013fbe011d34b6cb32bc1e7c37e9df6"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0814dd307a1a41839aa60bf9bc67d2cd3ece9ca30e6c838d56c266e71c262f25"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "10c6007a99043e97e8ea0d0c6638d3ab1dfd6d23838df8110a03667cb3b81db9"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/03/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "92945d7dd6ffd4a8b63375afd1549b8bb88a92686cf04df4cc05585dda914014"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ea63f758f11d0a005e04262801c608d214d0cfaf79854a9ff77f004c87ef43a6"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "96ae6229bdfbbe5926706300164430980bef67e68fe29ce196608a008167586b"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "766e30263d699bb48819ae6e47495869b544f57af8f2d12c43e30b24a3db987c"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c68166d7a308bafce18557b25cabde670bc46d6fd507b10c43c77cfa91b5e02a"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c34c0018fa7a9b464262d03d19ccf0533fbb42a474b2dd8ada45d3ce1833570d"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0352980c604e1bbd4f02f59f1636fc4415bcb08a5224792ed72ebbbf238f37b3"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7e264efadc17df6881aae0e747d349b507b5fbe5284b3d4e98ed402a48ca0022"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b4f4a3ed0ee778078305f9108b49be7f3acddbcbf6bf518aee728ca8ff8adc8b"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c1f1f47962c985f431354e44cef8102937c67f7c7a2294ce8aed3288a1130c7c"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "80a614acf85d7e792dbb6e8e31a56303a2faa80ac04cc6a9cc9300410a2bb697"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "08e7d2a075df9d88eba5b1595a021b2af8b2b3010e59be796687fb85ad95c6c4"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1e78dcacc663836033965f81d48fc996cfc5b4e917983dcae6e2ab9cad49a748"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3b31a97477dd4481c7297277ae507b60a078eb616ca35592c3c18a2bd953558f"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6e271e022dfd6465bf9e3f7aaa92aabef1266b1becd4ccec9556b4ef642b1e0c"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "65eed97288265dd500545f1cc432e81c55dbdc546bd0a9514d4b97c2f7aca1c6"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "677857f09874921941cfa06a4219b47e76c0dc2e30adf4a4ffe6679c275720e3"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ff3743da5e7c1ff9922a361dcde19d72784042063c4f6294e57f09dc952b7d10"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fb91e51dcd10e7788df33132c8b815ee9e21ef94b00267e3552acd60d77cc955"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3f635f21eddae113a8eb2ea5541467fedaef5b49ba1d105f2a38044a946c3f13"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0fb17aa3bfbeb4a209265b025ed5f8fa832debe5c35fe190211b80fcfbcae01b"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0961c54a8a8cea2018ed62113e49ca9832f734673a68f63316c4346e63f57229"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c9d82abd05cca5e386332445df7fc28f1c2274bb4a699340676181b995c68bb1"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3643edbe27df844ad32937bf24cc03ae2ba089c1dfdb6f9d913ad40908688bcb"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "51b8bc1c91b2dc4920eca60976707473c697434bbd77e55ff068e7a9c68726ad"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5cecb1f9305729abe3e8be2b41d522b9b02bdc102993a0f1fa91054f8d24cb54"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bfabc16ca7f5d5d77981c4767e387e415f7936983bb4155b4f7b43c2476dbb9b"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f06b705786bfb09f395e7e6ac6c535311d392930b62672d78ee3475583a684c2"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/02/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7d7bcb6109acfb4a464f9d978743ddd66b78a17881c259317680a3263d1b5b8c"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9f42e9dbd5b5f8f77a9d3dd771be1c7423eab35334f9f5b0bad7b382221e19f5"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "656fc0b2cdec55092e32eb2d7fdeae5ea9821f98a9660c152a1af31844e513ac"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f859e77bdcbf97e3c06bfa0d4aaf413e117e0d238a2f16fe2933b04bf6fefdf5"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ef4d58ee0c25425f64c644954fe69714ceade18ab1273b767c6a30dce275fe43"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7183406258300beb0f5d08171b63599bf1db175221d4a3b8ecad7a0c1c7ba100"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0fa1ab3ad1278ebd1b46a495142073dd05bce741b2617b74d1ff35cb7a4a749f"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5dfa71303895c892f42e3c02bc1023ab2ff548e85c750f82a01b7b4d205d6a2a"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bb96210c9b798aecaf437077ba80537236adfc090c18b52fcbf850391a179646"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d316d69bfca1d90910d64633d1982286808e182145705da9c832232f58e16f02"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "acb02d4d76ccdaa0c0920e100a124587735699a86b0937ad769dad6db37efe7e"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "90d75d30593250143f9aa5becc8ecf126f311f967ab2faeb6eefb3865cf7a6c3"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "90b5f205294cbe24085962c559b02b2a0d08477bffc15d83ec8b11814b68aa63"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "11906725f4c719c591c4a7a2a280633e20d96d2bb3c54a304719c3d501476db0"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2e2a94bff8bac1033206e531ccc529b91b232defebbf6c0637b70378d6ee41fe"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "953602faa10a83969c311ceb9367d6c332256a9b08d0bb22c219b5dfed17e35c"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c71f7053b87401b6dc7e7739428b45d7a436668a4c8cfb18422f82fa8a4a6e08"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9474bced2c30dfed014b1eb80ee8dd1c203414195aa09dd9e4e99bfa5165b12f"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8871698ba7c4a218c67e597584f6eb9dfe32b4ed35ae429fd3e829644d17efdf"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d21a253c7dc6e9c81720be097b5fab0df23a722236d41e3613cd086c64b90503"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b7cbd43356824adde27c432a8c170870cd4333fbd6455060ce6261ef4f988a47"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "762d66a7b472889990cf8c61a25fa9d73bd1c2d8ce82350552afb85803e6e0e8"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "20c2074eac8c79ed63a6da09ca5219fa0b3df5b9bbcf14d7d63ed23a8e3ca9f9"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "eb39b3256300a4fb84c12b0627b0c0e319d1f77026fa08951023b8abcb3a0d46"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "36c1006bcebb6a6ee477c71557dcc4339944816981d23806f31af731321ae837"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "85c21550a32bf19e7eb032a7f7743c70fc2c98a4652117f738a465641758bc67"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1013c85de2799238e463d314dfbe79e7be4e68d9275cf6e4e71c42340085a902"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "74c010d993c4846419680985a36ef5d975d5f8e840a66f2dc411ac2b07a25e7d"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f455c98040e4aaf2abaab0eee49640aba2a28248c0678a72975626d7d0219e67"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "06e159eb9ef9e57367c6d96e3df4e8a8d0316c5193304022f2f35bfbfe84fd7c"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "04fc64284f8b6b6563960829aa0da4a2700866f9ec6573042ebbfaf649aa9224"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2026/01/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8be2d9e5f06283f9ab6891ca9b0a25ccfb17f1ca3c6f51166a9119617cf25df7"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9584af684029757da20e7f5a4c763fc2d583e9b6638fbcf91907cae1c2b7701f"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a7f611f6bb78a5b9312ae72bf97cf21d1462090d046130db5c47a53c4a95c427"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ca867d52c1943cc6ec1d7e378d0ea509dca407638fa844c41082b98ec6605a1e"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1a70298aa99ff72452c6c0dac0a6a033d675b452c90bba8bf92cd5518a689246"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6ef8273110c0b62a4bd2d3dece8a790cd0d0c82698e17b9f03315bc9aa8c125a"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6ee79e8e99777340ec569e6dd46ca8f4d03134d1a5fdc8ce1375c20dea538a6a"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5ed78bf0d837307b64a6fa83d7477c486cbf4e1f48381ec6935eba7d6538ec6a"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "210376f4199a72b464892b4bafadcc934237166758a970c3c1b0f113ed1c9970"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3c587310de3788e5b9a656f59191075f71d2d8c2a52378445be1c7aef1da6c32"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7902f8f6b84ca4b358051f3775a4454beec06bd7d064284559de9684ab326b81"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6b4e3e5ece327d51b6773fc4bf9763f0e21991fcec8e9afdc86d2c3edc3df33f"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0c813bd803b6574af3dd7e1751788133dbc86888879209330fcf47d5d8c65bb8"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5374cff89742caf16ebdd1ed091ffe03894f3ba15c660042eb979d5384de63c0"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a0dfb5f15bae16e9c42b8df543b39f4919fc881df90977d12ecf5f03ce1f0b61"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4e06bd53ff1c0cbbb67be1dfb87023af4d721d37a542474d4c78020a01887ce5"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9655dd4f12cffc20dbd3620a856820d9d54ba3d047bacc3a64f542f0d7ceddd4"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d89943e4377c379dd1ea94112b7abf9148f22a143cf0504077628a84b5d860f0"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ccbaadd8251596c2a8f9b50ba16b6a972afc38af8f4256272433e3ddf94769de"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6275b433fdbd91a48811d5273e877171242b128322e873d6a43a9a0ad1bbd71c"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "be9bfd0fbea030408da2b482f881803a73deabc8384e8e3896f62ba093cb3602"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bdd8307b18b7c052d9b8abcfa811305b6da8e091c0ab42999d6a22f0224e834d"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cdab39f817823f27ba6a5f91ffee86ddd08eb665704695da3d2fcabf005ca708"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a5428510d59deabb20903dde54833c9b9e80a32fc8f467a6cbc99a984341b8b6"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3985a4e13a5caa5a4fc1e0c8fc5714fff7dd3c0aeccd9370cbd878979fab658e"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "62c8707daeb0347a0198f6e3a7b958ae3e2ac116f258a73c9a614e14bea63bfb"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e4c828d7b68d90a0b282b8d1f2470b283e308f79962a997f7ad66ee6678bba33"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "73cb64845604827b0cc367ee9aad0e3bae9e0c5c09d341ddb38bb9a5cf80a78d"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "54154d215c10c7b0d1b0f20e7635bee0efa945d00cd5dda15972e86b12ebe536"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9bf1e1e5cc19b5e98510641653d555ee9430b8145a43f2f7029f499782dae8d8"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fe381aa330b2e3c32dd3646e63bc7a4144326cb95db0734bf2faa2c06e63860e"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/12/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0874f2bb93dddfc621990351cc19ecc178c59dca44ce4ab9098c266c598e7207"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bfb88bc49f2470caafd9208d775ad915eb1c701e2dcd4bfd826f68014a038070"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "619e8f5e2049c7a1a44f402b8afe057ef3bcf1e728afe7c9b2e62a012d874f1e"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0e3870d3c51845574b9f73e7e73ea612d38a48a5645719b6da95497f69e0f0d9"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d27a6c97d2fc736b28905e76d30a3ece60ba0f3fcb5e734e34bffe74e73f8238"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bb3857e84f61912ae17ac695f0b87e99550aa2550fb5701f0653a2c5dc090388"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9f322ebf2a56528218685c522eaef3647563d12f5ad98ddef6ef5a8456fe38db"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9661673b364fc82761367a492b4c6856a42d049b6763f29c8ff5fc0588a5f1c4"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cbad4a2c6dc91899ed97e9c7a0c849500b9814c9efa7ddd5a7140e6b531a701a"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bf64dd8c457dc18d837850d56a8a19fba72a47c0f3dcecf95eb2c15f18aea504"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "39499cb25e3b40343d6a08f62af2171ad142929800ae28ac50f040a32d57f9ac"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dc69d710e1da953d6e1f2e272fbc37197bb49bbbb9facc15280b53e887d60f25"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3c55dbaa88b0b3210b5db02110ad1cd5f33ac93095835c360b321f4086b68dc4"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9ffd3e04f73046d9cf2e843ea2ca046165db4e08ddbd8f5e2be8e9bb00906f7f"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6428a6ec1535f586c17b07f5de79bb23f80c6c9ce5234ff362a33e07fa57c81f"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "08d76742d0eb99d0903e90e37a4049c9372eede1b163e2eaab52b42c8faacc89"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5d2dc8cc06a350f7f4333619dc1deee02ffdadba386d1e950c8871f58d35273c"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e21f04339e941140ff2f9c37740c0f1041c048d39b8950783b3941bc8dcb1ebe"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0b82ef670d0fb343a82387ecff8366326c746408fce22cf7a7adfd6c7b32dfac"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "118cb147978d827623f0b535b859daed061fcf1d70aaaeaba4fbc45281081f5f"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "17c4635fa832d932873f5c377176ca32a9942e9472897001d594d8a12043c2a1"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a045210974653b6a6f3367a4d7687f83a4f58c006f097cfb4924f92916483c8a"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d660b979ded97c7e0d30189ce8a664fcc60293cc27b554af6b90472b4413302c"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "77c66f1c2b5bc77c7f7c2f88e213afa9d3923ca2129b6ffd8a11b4de17b1212d"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8a79e84bd0c5d48ff3eaa6adbe1e3c08f04ebd31ab8770dd920b19e408aa0bfe"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6556cdd83f873473e573555d00c095286848af3fb46888083cc290aed21d160c"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a954e90377bde3ea5e4ac2ded3f383e80cde0885ce6e43a48f293b4575850670"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "808a92fcdecc2d23b5323cd9fdd10434e7f0a30802876159f792554411c04e72"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "aad865c7dfa7370bf89464cea2778d6f6936b8919eb2270f3ce86d333dfcb6fb"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5bc7f90681a3d48e7cde819ac5ef37db407b8f4f2a1d5175f3ebed1bc7efdb94"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/11/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "df6debb949d41e0049b3a262648c8712d03b7ed7bc327dff55b6e32c2defd4be"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "00a812dfcef43b6e63dcdce535a94cc4a0592bf6d91941a2d5ffde2ed185a21c"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "45e4677a1887e01d6e1466fbbda5bd115f558342d9408c7c9ba327fad6f32a46"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f1a2bcbe129b80100d8e1d79b01804828cbb58029572cb881bbfccdecb48f05a"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8b25abc868561ee7fa2aea3327f59c3769348e9ef36c212e46960e6dc8da33ba"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "243b088dc10b39d869a2ca014116dbb80996d4e0650837a2ef0cd6e13b9a691a"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f2800f65cd74d3caf7345f42b2440fc85b9789cbbc9ff4c687b3d7d693441e6e"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3560fa3454c5090a887c5a542ca8e3c04957d550135ec7f1c6c3f3dbecf096c9"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "66ca82f048d4bff8122e6dcc09384af5b87cad48e03f226ddb89c1b7283ba33e"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d36f66002f9329960268a79610158c1ffae78b003cee814b9a011a8e1812c1a8"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0998d2fbc407c3816c9644831256b424460660ea22cc538aef5594796a9954b7"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "60cf6fe25d5568efbc78a1c5cad32bd18ce076c66183087f4ce0dd363073f467"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "382ca5993a12a7285129859aa5ae715a75dd9dbcd56397d9e89c0ee1272f7341"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fac8de768d996dda7470c46f5de7f61cfd203b1d69675da281e84eb9e698dc52"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2bb8cd0dfe73b43b29d0de0622a05569dce473b533d38c8b66116d62738a5e41"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a2fa681fccdc5a6eb905a1ddbdcc733380975f04f2881bd1c4aa702a4d58b09f"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "96eed97307520eb37837f2d3162d4d9784cc2f8f26115e30290996f9ef31bd9b"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3fba247279638c76665fddd346ad2dc5a331a8bc6090e41bef9096c308d5bfaf"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "170ffe2be9e1283638fe83a18f4f34b189b63c6d3a969f69fec51e4ef9af80ce"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "159bd76a30174b9e4f2e17e30b34219d2ee4a0961d67cd2f4c09280f60f1cacf"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "97c5f78993cc5c18725af30af4dab0c56e60828f914bcbd8293d8555783152f3"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "46471be49201ec6f042558511ef3e81b4e1d1787e5777f555eab9b30a7183d99"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bf7390cda7570407d05742e15aa4723bc9f26015972ea33f4dae088f8805df5b"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "453e74aa15d450097a50dd1729b13cce87205eebe3ef5a9f5fa8e637bdcb057f"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c750fe816688a7429989627218fef8af30a18d334bcc431d960cce644ea77961"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e4464c4d806b06506df77fcd8976e84404bf38474892b8979c837bc9fb6cffdc"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9b74975367adde14dc92a7ccd9426b44623b3db1f1ab72275145076a2b617eee"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e66d2488c06779a5eac2cb3ea0613d4f8111bb0bef97255a972747b9ee0a70d1"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7e8c8119c098f9530af864118ced19ee0af7bcda3ebe32ac7fa23450d6b4757e"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bfbbea45cc38367ced16319d28b55d161e19da9ebf4fb767ea3d4891d626f2b5"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dc30609ecd9952c9354eafee3ffa68139f323dc460696d72b470dff6943bc0e8"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/10/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "af9dcbfddc5dd165c1820e1d43a923f4ac0fd23ea902aeb6bcc85644b6087650"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "23c754cf3fc7740430288dda9dc26f6bfb06f3dafbaf0e7be491a07090131b3e"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3b829302df04be8f322ab75554efd0d4758252c868dca9aab125fedfac9b4672"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6f004029d959952a22327440d7b8f617709d32591734cd6e955984af30ca5b88"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9cefb9cda34e4b5c2aa9e4ba55955756925dac6bcd9a9bf64124f5298aab9293"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1254b359d9b51216ad02fdeb1844b3f7ca670e3381fe9680ad928d0010957634"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "33b8338e93374963e8a17bd9e2c5bc99898e771f8cebb32d57ba5e47a2d20804"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9434f25804620d09dbbb899d68befb26cfd45030cda8a14a5243d04f95b8a04a"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "16b4896bccff9cf82ecea41e60e58d6571fb5629440fb6b088f335188f0a21e3"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "897795f3a869b0a36951800d4c5fe02ad3b8f62d4eeb37ed4dff351c513fd661"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4b422a4cee7f0c416485482bd59003fa3c3d44dfba21d157b29f5685c5f610e9"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "219d40e4aa913baae4ac2d2fccf27c45d1ce8e33f7bc02a21597dce1d3194ebb"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b0b947448176ac9214287a8a806852d6db6f3e2572017d6aa0dc838a710c03e2"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "243b36775bc04a17ad72fac7b01a6a2496a101011df9ab76eed84200530b5718"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "731a947987bb18d7192d68d7499c204d2d657667fa4c81fef38c8f530e306307"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fc19dcb524483f16a3be87db80b5aa27ff44dde99984779c12f83fde81e58509"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0c51f95881d97a96c18a409a6a984cb6919062e158086b28b0af1644f15ded9e"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ab26f4717d408e559a88c37ce283275fcdf59eaedb9a1e0725bf196f62336a12"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5a7f67127db2b539fb9990e4a17caa3c5a21c7aeb2fd60a62de85ca42526f961"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e6738f5d865b67c8b07511d1f848fdd297da026100dbd9c72f81bd62b319de75"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "07e57711e5541ddda2df354521f5db2a03454d1588016e4d4e2524dd75750e27"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cb59faea50863516c918cf16629f6a88d0335bbb58ad7692f06096fc0be11e28"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4fdf5707efb8c8b03b0ca197b578366b2880e9359fb133c915b8047fcd9b5bf8"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "437bc19283b453a6c673f6638eef62c4014a01056a05764b95d444fd672feda1"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "893c25aa0dd522c4293d8763f3a355d4a0c4ef4ed82e48a2eee627ad939b4719"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c4383cd9004c51e60ecac5ebe8086948a2d5bc0aa1722327d6026620a1e419b0"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6529b495ef0998974aa7412f9ee0acf47758bf36c12b3f91184bb03589999520"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "027c69e23f3401b33d753fbc632787ad4652addc17170b1809714d2524104144"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e1c968405ebe10f3dd68fa0b3c6ca75038924cdbc9680e146c557327468f06c1"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2cc09f50272529e7fd26da172b0986297edab54f6e6258244a9fe3ea6393a645"
+    }
+   ]
+  },
+  {
+   "date": "2025-09-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/09/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "73de33ee52f4a70813736f354eae7fbe455d2839e25485fc9e886dbcfed5f1e1"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d0b4c9b3de92fd80e0278e91f6f90f53884f45eb7395877991cff4303d720e03"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "be8014ada6be5764a2e1bb7cf61bf5b0a5aeabdbdd8bd61a29dfc7d416c925c1"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e27aa2c964d5956e2566bb8a9339706abc34a2433855469826422cf2dab8ec28"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c7ade94416c6e52d09c424e6a0909d2adb3ba5a00b5c090e660197c93363ce36"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3a9e435012140ed728b445ebf922f453441d9496336e5d2b693f49c4fa16a044"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "379ae934afa3c1cf7905359e906563103937421522ffdaf24c5ab69ee8bb6433"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fa720322c8a13e83f916fe780b959fd2f7ea10d4d66a707053c3ad0a9dd17f90"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "207b3dc570ed3bfe1544f69417a8f884a7875cba2b7dd618f834d8de410109db"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d3f0f4c19f4958dd5592393d14374b27ac2fb458b41bb1029de4ed334fad0436"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ed87680435b0bf9593a6ee6f4a24378cbf1d2fb12702157d25150fa57043ed3c"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ad3818b6558a09c1bb6a5585206ad33f230a293aaf2bf02aa295d86882a59b0b"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8e00cc43cd3d8c3bffeef61e39cd34f3b1926b01ee1aba8988047565598129c4"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9c090fa064b4c123d7fffa38e1bb1e3484a9cb2bd7d133639ae83ffa4823b91f"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a0c87f3e43be3d045625a3f09e21607073de02e3a7be9a52a14be4c608638337"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "452d933df3c606a36db3fcf95ae5047ee773478bb6dbd1ae07ef850802b7ee64"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2a5ad896bf30c75267bd37da0416ff8643bab333be462c5a08bdf8329710d605"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "98876db68c92cedf4c0a18fb9a9fed0ed0254e733b2d22d55fec9bc28f8f20be"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6e93248984e436251482b0210e249470bf4cc692cc46d19122127b9d6b087d68"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8d4a3d6289e9bc4340f68d410572004fa9475f23c6b256807c4c9f589d2bc3c6"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2136cfd216defe6b7b6e751185f7e1fcb0781e3fd284929e715dfda80b34d226"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0179e243f42992de81ce23d52fb9080708f2cf63700d031cfe71804b1a7e1266"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "17ff8e3b8c79c78bb0ef42981a2e9cef3c7f307c7ba182099cfcface7764359a"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2b2c904525e48476e67b4f856a7ed702e5f81ae377ad5f1e8a0e9a5c4b632bfb"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "443e2bdfe4c4de0dd5fd8a236cef1100e5de4e6781ff6bc51ec9ce6703719a36"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2d5ca11ac1659a84981878aec4e31fb5fd9b4a264a4be698c1ec04ebfa6fbd33"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "53f5eb2d3e3af724521c6607d24e3679a6765bd4ab4d5e851ded18734bbc98e9"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "55c1e7299f2cf2363f5772c2ca19b757e3542d4c933e55b2917fa0d9ede4478a"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "508113fbc16b82d8addf23200abf4563a4ac0da6b2dabcd923f08bfbe0263aa0"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "49845a5182291ebf409ee0a41e7a4bc1e681b6c01c5c9484752a1603973bc697"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7233cc7606f21ff9400bf98439b44518221fb9dc71604593913808f045d9932f"
+    }
+   ]
+  },
+  {
+   "date": "2025-08-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/08/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2e38ebff96c8206733d55b2d5ebd77d2b322c8be4f7737da5cd979eda7664e36"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ee9ce83645ce6472c8f32fa835724b5d2c30338fc9127533b0596b767076cd2b"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d8039e5f90718c39a870d3fdb06aea40d9d7e621e8be6d1e5fd26b4c9139f014"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8c5653ed7fce3033ac67072531eb7d8504097fd3fb4c1c428e45cf713286a40c"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "878f24d0fb21551a2200cf7164128decb436f005b6deea0e688208daced42624"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "04db8f2173ce69a14ed487ab4b5fc6508d7c04f092a5189278650bcb1be46bfc"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "01eb4fbb026a80e3e6bbb4e64981a0417b54b2afcf1f0c11ed3d616cc4ba6376"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fdaa9865bc9d94ae8508999c9e6f3f6b04aed05669b95f75a3e2b1be7e5a8681"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "65ea9b219c5a6dc86236b16ca6d04cd0fa23b60dfc5b04e9e68eee345d4a8e5c"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "06eac32df7c86cd2fb30d33bf2eac4275d601f6518d1c221ae315f613403d8e1"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9431533c7928575f8093446ab40d266c2c8056e10356b7364c32746b7a87c12e"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7c6c8794b37fd5e8401aba9de6241a6e9c7ff88b4eb3bf4b902c5cbe05b7225c"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "de65f151e717e4e6e241d69d7213559ce31b861d539c83287b3c603c83ecec77"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "76ae222db17b669c52ee989465bfa0468d526ef00655242da1c65a1c8ca842ea"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "73446a57b32bfdcbd02e9865c9d40302bc239575b55c2751a65c795a041ec078"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "53670cca84e3c8d789bc572e468954fe41888fd762c0e38655022a551916ec77"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3d1c4a63c8b32bcc5988104bec7b4b34c9981937e8ee63822bed1d7a5bb18584"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "10d0cbb567cd97fa5b01965063930096e67dab188a5113cf5b5346ee6d336500"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d61f0d6eb2321eef58fbc8bac9e25d9b5fb1c83f345051f3cd6fb61c42f8fc90"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "233d892aa22a9e1d7a000a8d30e3c90d20b4f9637a68c0731ba6947b56a14635"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "803ab546cb4e7b56cf10059cd5708abcec498848e2d26a14bb3e50ca1b90b6e0"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f3f0c6bfb56a74b498f5d4b22918565cc202123f399413e24db305d13655013b"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "56708e68773f7f7078ac31837c2baa66547bcf2f20992f4cf7b46be4003255cd"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2dfbeecc9f0d7292990a8459ffe88403ce6436434931cb768d6d84148379bc0d"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "23cd0e4b4c60de56873f87b6af034d61c8d717fa2560ce5aa9bb95a095e81bc1"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "123977b70d2499a7568b69e6c4a583c2342fae015d723613a277823b78696a1d"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6136b3bc3528dfeb7c04204c6d958eec5353e75ee90351bc65e889d51b2af290"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "23ccba71b4f9beea3b061c7346605708421c07899bc717f6b67a71aeccf13686"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a7da3f9bee5428d304664f9445dd8d5627b6cb850a43e0e03d67aaf955574955"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "26c830fbc153e8a8afb8c51675a6c16fa1c11a039610cd9999da832034254b82"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "32f75697de3e601692b8e9742a9789ee04f9044a54c4f2c712e2511933efbd95"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/07/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d921f8b4e2529d26ac32f9b4d54de8ae0bb4fc03d8111086adb11ac1f49aabc0"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2dae9497fe9ea2ec4d517e249552c7f6d4928ab5304577b211974566e9420a76"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8feade249389a279f1e03cb55f1c11d981721b3091ea2e79fe3b83a60decad03"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "da224c000891a77c8b911c301ee4ecd770daafcfd0750dad55008b9de1974da4"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2d2ec473cdc2eaf0ce5703538668cf75d81e57d6ff86ac532fdc214655a77f17"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f2df864f4fddce3e59100d96de7e5af4a3b4e8d3bb2a6ff1a555b34770cd9fe7"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "08fb7c4c89b99d20056f69ea1ecfa47c544c583b02fdee7c6188ba861bbdaf7b"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d3ef2dceddff2fa8234d595b0fcd93943b0276610ff7adea06f8c7d9839b8626"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "142d3d78ded141acda3b9f421e98d3fca2002db8ac06aa1b758663ca15567292"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d453b2ba5c416b9ff56909b3db9d6aedf0f293af4bc938a3ce8a44b1f79a3b7d"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e888c094a4a870d3c09f9c5dd9bc0b4a0e062cb0f7199b9e3648e5bc7dc70695"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "09bed676525a4523014a8b4c668cc9306f82254745223b2e459f3aa6e4905711"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "76d52225e59c692c86cea23a9f7fa89c73b881255586cc07aa6834ac6f42dcf9"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b1e64dcb13c6d0c3e3304ce2ae753f86f1c96979688aefab3a861f930ae03ad2"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "111e01347f38fbc86da2ef2056cafd28d77e496d169c5eba34013835c4f86564"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "92dfa09f42b688409c63f03c20766d03e5d22a9696df1cd95bd18dda3eda5a3a"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f220c367c8f566a33876582eff2aef76b4e099e796c46d1ad2e7231a1ae436e4"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1e20298122b78a29bb599f10e2af24fba0a881181165c1c688c18b345d006725"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "601982dd37b60058a3277b3e83385312897719da43da4d068dcd3269d80e86fd"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a3600f3bba77ae227613bfad44822c34f3b9d7918ed20a61b63ea72bea229945"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dfa388e2eca89bf78a2103d825c541493d026e5c6fe42833b91582219c2138ed"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "397beb0356a1d400358259712082cce82e051676473cc5e93f4ceb1b41180918"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e47e1477d853d88bddbd050cf1dc546bed4bb2eb6808cc39d34aa4e65291d8db"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8117b32b9293b864b456f57c6847d572a29063a99060bed0d46bf3d4ace7006b"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "22bf0b0eccc04f1227e5a482d828a9435f0c514d737ad988c71fe55d1ca0c27f"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "04b08389a13f41151e1fe7190aedeb9c5b8a090ca4fb96c2997afa95993c877f"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e5208e4ab9334b34bde59189df2edecf014864233a1a3250a53384435ffd5cb7"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "35f464319f99aaa8bf137ebb06878227d66c65a06713994a3ad728c27b1b0dff"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c38c61f21355d0c9bd50f03cc046590e8d37a1e2631009fd1d0901470cc7efbf"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e7d1c9d2638016485e09d99cd51207d62c4f25e48c351d27f28bec56d9329d58"
+    }
+   ]
+  },
+  {
+   "date": "2025-06-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/06/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c9f24be3713f00a140c3226406979ec9e2bf5a255f33dfe9226176ef44925969"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3f6205af419e7b4e5fd0d659cf61483cc516e22ad18738034c068f2dccf01900"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cd7be4f707b2b4f6d9b247982202002ab60de6887d498fa64eb564392ecbba08"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "06597780353ce7c2520a6755bfe45d5ac7837666bbab091e8c7a4c4420c0b4f2"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "06f065fca0c59424a7dc68444b5873d781b3ab0269636087946851326fe4c794"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f63ceff56f3d700d2659aea761c381f0fbd80781bd8532c05ba997cd51af9b1f"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "462fe24dc1b0d2da13fc560d136d71f508351d3ea511c4efbf2f476b94687415"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "005e073bbcc00dc2522be01a5c15ab7319cdceb6f26412dd085f1df16ad39c40"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "96e47052ecf9b1f134acca602ad9bf72e07625b9fc293a182c4741bcbb9370a3"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "42e0df6bba7b242701e1ab876a36f8ce85a5f118c46ae10dd88499b64999a6b5"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0ebdbbcef8744f22c0a3a41374456f716a2206606ea00b78744a8c66fc7d96fc"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7ead98ff86fe9efbe61c8477cb7b34d6a5692fb4e11b4608defe8c576f9020a7"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "74d43dc57cd05d6f075b882a6c937521e8f2d1f3ab5a6b15041e3c257cfb4c3c"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1cd3653a0d415ca84b28c30f898cf48aa1800bbcc556c935fa92950cf511cc1d"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8ae02dd47cf8c276a8f14a18dd0ef4233d9b1cb568c837d70d348a70079ccdfa"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a82066052d778e5fba08be4535726fb5bc2272ab352e046903958c7ab1ab0353"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "295171101c3d41c4b5c8185d2322bd7ceba4dd7c295bb8698e4ff7565d6579c8"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ed60bfa7108d86ec113add4c27a797c242342a2a683f8f22443b90a3633c181f"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4415a76ac10d326a2140fad1aa04ff3dbb2428ebd8fa2aa0edac689d455433ab"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e407e3d15eafd73033a31fd6d4e58ca3cc688545b9ad11e9a055250b88bc567a"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2a7e6710ceff5894941e474bf87cba31b4940294d7409f12a5ba96234fbbe62f"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3f7ea36bccb610dec61586edf3c72c88674d4e39beacab7649d3faef8e0963dc"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2cb4aa439b3cc71d7db6cfa36a12f2c923e4ac3bc7bef102dc5e4e1c5e9b387b"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4fac6a857f967aa11e767277823428f195472dbc5f7eeccf1b503dbc24680900"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8770cc6fc270647e80c4d9012d54db2822e3e707f0fbf56712d084ade918f0ed"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "22746fbb588b955c94b1d97d4e3e4586b92976da8dbfa2e590a0c392eade3c1a"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "63f23253f0450e15eb8e74721973b4fd5a7f29b5eb9065231a157307434b993a"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0c0e871708609ba4f5a6da5429190486c771cc74edac5e5d30f4a6c42ae05d71"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0fda61b8edc06276f71437bee2b452dcea0eb332b4aabd2f88a466ea15719da6"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "05ea495423fdefa2b9751a996ef6b48e049dc0073d245b8f21934b86f4094aa4"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ee6606411d7e78fd5dc08fd63f8f50e24eef9f43f911a7e0e17f1e7f1061941b"
+    }
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/05/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cb71e7849da33e1dd69ba41040e929fec7444e788b0a1d849aca4e821598d620"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9fe3cd21f504f7e1d1b6a13e98a2a265466fcf140d1810852681d3c0e69a86df"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6d8a448a61756c99625e3163b5f4ed8c31a976df1ea618301a44a6c7be15eb7b"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "82b32a711bf1e89c1cba33724b3f2e587513252e2083cebf7455b1480fa7c6de"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ca24a0367c39960747e494309cd651f2ec2e5e5c9504f1a9a3457d9eec4b4b83"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c691a036301a67a8d6126004af7c74443e4363490b23b5da896200a89041392c"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ecd3753daa66721c122ba3d11998064b74b469613d67cab3906bdc42f9c65720"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3304f55cb2df9ed8b3e41af8c38a0a776d9645be98b774d8881fc2430923645e"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8966a4808bb83149eb6df3e20bdce79a17b7fedb32aee96b13a2c890395235d5"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d67e187b08153635d23776281e09e644f268d2d79d7eefd4725fa4fa28ffd611"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ca2d0862263f26c314444ea9a20e473b4a66590ab7d5016dfa8de417e96542b9"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6c152d970026fe401b73bcbc10843434270047c21dd173053fe2531f22667e04"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e9f5f9553139bbd1bab14efc1d9e137390c4bf33ec98caf3ecdc1188cd25e890"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9473200c7f2bdf92172b3321ad4d75802583daaf48086af45e01a319b4938119"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4b1602c33f8e0ef1645376f248536f8db173f8959ec7d6084cabd2219f2f79c6"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "793d064845c8bb4d32761fa4c4dd78c39cd213de55a8b578d84b13050c5cdbb0"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "055462f428aa83b31923c25dfab1ef2599744ad14e0774395c59df1d1bf4b118"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d2c1f73d8ff66271c480e3d95da39382d1ae4aafcc12838fd48796b0522b074c"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f521087325610be496080ee2d16be3b63b66bd108be1def80f16e81badf455aa"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4cd8b55bbd3f993b42ebf1c2313e3fcc7123aa4d155ab052748bef465d645ac5"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "78261c39a77f9fe7abab2c1aa16d7921b101db32ee85cac9606c685f4bbeee30"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "11dd0dd924a814e42d3f6085df56b89f3be1773b0938c1c159ba51e61f234f4a"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2b0eaaef0d48b1f243f993dd74e1b1ca8835e3316503bdd53cd35d4ea315bdf2"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "eb97a0cb1861108f9c02a3c0684b982e67ac0260948aa581d3b95a041dbdb22c"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7603f6c703eefd4d5b84833abf2124ec6b99755a67067fb1aa709b706c2bd33d"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f229e25b988f20841d566fca0f4a560e1e16f7b3f64d7336eaa9f6de50f12e52"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a520f0d9a47979bcff747d062d622b8acca633968b03b40143e4c6ea758a662b"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "161ad69d775ac2eb1764ee09d74cb45595a050f40756a4865669a27a5ed7d6b9"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "28d410ca9020d88f95e4162259032e277dacb3241be6b9e5fc0785f431bb8e5a"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "12ac67f9c9cb82971351b7858011568a2f2090d41772658acca8616c904cd3f2"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/04/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "ab20bbe588a973283c7fa60b4bc570a8395ac223beec2be98ed5d5dbb721347a"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6432d405e96fd6e93bb84c24a2edcacfc32d6e61f9c33ff15fcf12a496df1a75"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d53d2f8ffae61e410b43019ca82e259252c9e6c2152a3af6f1081cf41641f7f6"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "29d81010422219ccaf7157445b04d938201bae60d93549eb2ea9d1ca2e65c4ce"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f9077b968c718005fc16069e2e3ccf91c8ad2572aa5d3c73f72451593eed0907"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3ddc3598789a6ef1fd01cab1c9c58f9bea070f657f2ac9eb91d040f51980d20e"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bbf32369bee98ffb50a5cf3b2b69ae10273eb2d47ca490dd3e37909a73bd28ac"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7b544800bcafcb788e342bf4bbb8d2803fc5f16c24a868637d5cb75a47791656"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4c88624c3f071bf9eea962b4f007bbc400b3f1dff100d65e18d62b388481881e"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "94ee7345245d6509916d73454e0352ec80188d156a42c71ed6ea5a56007349ba"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a80675236ebe210536646cc4c06a67b1867fa45fa028f5c3a2afcd41361d531e"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "313264e6de2f3e6872240c6fb67aac31ec23db73fcb0d707be4191a78c6cf43d"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d0d60d5278ea03367a09d037e47e93d1bc2fc3b70245550c75b1fac0581a190c"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f014b2136af317df336fdff3f01aa26f262b9dc7cee5e8029af16bfc107173ec"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3191023e17d12e567299c68c1da9657b3f891f873a34b9698b1e81c2fa317f5c"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e606a0ed62a8b8b9b3e733ae222c191f535059dd7c4c947134dda3739577f777"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "638966103e4de4c3d9858ee915cfe3c46d70006980b8b54159ad3093a88af093"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e833e5b025407529469530f96f71644549e6ba8b33dbca4236673980f374cb45"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5110ba347e713365747ccca22e8bb0815bd3a5ffc20b42379a82a7647040dea6"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4fed05e6e929f3f8824039ce951c50b6e87ff53f1ec76d7bf6a4a64481bbd0db"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a9d7f7f97e66a7bf57c2d95cc60c063f817871425889cbe572376606b28291d8"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "17821e3fbd15c9347d089716b393487fe0b0a175a4744e7bdbf671159ed23244"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "24565b0a9ada9905cf217a42ad8599d3555cf677dd6452b1e20213957759a708"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "37e8b5bbe262899df57b5567541ac550bbd80e5c133594aea4cabb3f1bb3edac"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "75a13c88daf71186bfc094448fa34a5daeee71c80ffa765c48f1973f5bcd03ac"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "31797857b9f3a5ad00dd8953a06dd3a04439ea6a5d25230cbe134fab315ab082"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8e7cba4ae6aa7fe6b7c9cb4900caebba971ff9685169207890fe0d786509a06d"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bba5f38c1d0601c9f418f955dcdc0c6db7f7930bf474888210b0457c00ad1430"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a63553366d088f2c409839af38ee3b517baa0c27341aabc5e0495ba7c95887a1"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b8040f088fdd1c0e758391804c9056a7dac5f8311d11503477657265bcc2d910"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3b77d8a30d6294fac92015cd324494b09a118562be2714a4a169723c00410419"
+    }
+   ]
+  },
+  {
+   "date": "2025-03-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/03/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "0dcca715463ed4c765127100f17a06fefc610186ce99fc69debd03e78592fe35"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2dab0e4d35560105b345ae710a502c3a6eb538e95248e910cc2a07ae19f7eae7"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b47b8d3fabcc66fd83dceb61ff7206437196b1ad3280a774c57206e3483f914e"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8e147b1dd2390845b4587b450cb1357622be109227be49a7db932fedc9d9c5fe"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5780fa81b234e1e86c3749e832de8afea1f8c6daf93fbb02565c98f0157d6243"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "2dec6a61e9057785f83080a49b48dc7558254b7d7093fd8727df9eb69abb36c8"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "cafc352f3449b5eabae312e8b6ed59e5880f3d81b53671590c35a49cb7e4dd05"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8f3275ae1e924910e73a1fbd75a16fea958ae2261ff7ea0cc616aa63ede2a14a"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e8d9770e44574eeb31677d041fb69161a16c2bfc98cdbcd92d7a246cf0e9795e"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3e48f3883c4eac1da42e8095ea3a27b00c5b19d8e428e27e5f199a00ffd15e3b"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "117ec14f8643f0c6a7136fa1bb6678af7c9fd38186ec688a1987320134277c57"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9f14ba780c9644dee4f3dcfcbfdf700bfe172acee10722b190a85fa98e4f609a"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8ff9a0bc3b370a011c1796d8a8559e9fcdb5e15bfaacd25439440b97bcff81b9"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "289f4600006d598bd02137c3ba198017e036c0af0564f42d0b0fa6dda6b1b99b"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a5fce5f9c6cf2e0916668d0ff80a51f7a537eefb4ce8b345628f2814ef323919"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "32125fc407b3b5f7e7647fc2dba7afebfacbbbbcceb4e1adcd8c9abb532e6dbd"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6f7df166ce6ded28ac3503f7bd002b397efa3d83fd554798c33f7c5d14bf5ace"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "b76fe44c4448c482fca3d8ed92e9461e426890831d4c7c701d4c6b96447a406d"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3aa19c49a1161a9f75ada1e8342edad77dae31a96523808872dee13674b5fa8c"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "a81a8d1d8e8518dba31496440f25eee62569f4333a85872275478c37b9d8d30f"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e464f170a8756abc93c9333ddd9d432d6a231cff04281d7dcbdddb6b1132615d"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8b039206d18bfedce042e3dbc5252c8022b49d27242ec08ab58d9bf497fdab71"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "f932f09824f98ee425d2c580a79f41aef1d466369f2040397adab2a7152af687"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "249a7bdf0df502f6809a4310712c2c270ac9d3021d240f76fb5f6d5068e0bdb5"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1e41d36d4f38b8fdab172f1412ac8d06027bfc7b4233f1f16bd6b97927c26728"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6da4d674627d0d6df69d9eace8464a46bd46f239f8718a135af89ee66634c0f8"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "358dcfc91a24e02becf9901f109e4d99fbf56bd0a65552d78f3826682e1460ed"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "59f61d76bcc21fe82efb37429c3120ed8e59d194d79175879936b80f3c482877"
+    }
+   ]
+  },
+  {
+   "date": "2025-02-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/02/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "fa373ebb3d8588b50e57e52c707fc0be7e429279cbe3c3045fe306abf037223f"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-31",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/31.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "053ab1d81e5e7fdf2a41b28860ebc3f9ad0a7d135f6146fc94e49afb79c3c341"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-30",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/30.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "024ed0faca77b725011d83e8af434bc266a33c3a3331cafacaba7dbbc86124f3"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-29",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/29.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "dbb1563f7b88e4a0b262834e1b5014dfb44dfd2feec2058303a6ffbfb9dabfe5"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-28",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/28.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "83e9bf8eb5459469209e20a94be4296c81f05a5f2ea95b8aaa03a88ae9b3c121"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-27",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/27.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "1878c99c19ae540e5a8fbed7a4f36f005f152a679fbe8ef4881ab030c3869c7b"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-26",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/26.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "76c57b79b6943fff57a76b48070566502805db019d6b0190b7a56b610b21efbd"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-25",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/25.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5e33aa76aae2a4ef71b435ec13eb5b8c8d3150425f70abda602dc2a57aadc377"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-24",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/24.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "13986e865de4dfc0a2b4db989a2330f26d9f1b9d5661798f4d4c8914b50db4c8"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-23",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/23.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "29dac29ece0d7ff7c51a21b12483659d836c956b5b9835025c57c035ed20db0e"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-22",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/22.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "c3225bcbf5fa78c624c9db9d60a7f749bcd56edd71dd89a81d5cdbcb51f136e1"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-21",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/21.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "614fd3ea349492c3ea3c7393764d8d9ec212cf2f58649652e14add8a613811e3"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-20",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/20.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8915275558acbcf0b42c73a4ae3d0f5c69be763aef4f11a77f22889440c701c8"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-19",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/19.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "5bd8bf72e772ac30ce94a7c68dde020d9eda6386ffff753ff9221a58147bf904"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-18",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/18.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4a567f2b18b5583a51f90a26a7a5c0c906cffcee5957d7eac4314bf0de0104d6"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-17",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/17.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3e020e7ad6446be6fcc161dc79ff6b7891e41bae4a3c1f6a58643deff0d15e9b"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-16",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/16.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "55ce5909aa908524fe45f53f4136502181570c13018236a7c3a631cf612ac2c6"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-15",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/15.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "399e706ffc0d730501799705c10e5544f6ab0c632bace201c8a8fb3420ed0f36"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-14",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/14.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "10c8306efc8dc136eb7ca57560115a3915ac6e694fb6cbc0ae4e4a01190465ca"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-13",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/13.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "6ecf6010248be67efd8d061fc445f006ac6ad90e2c411af9a14facd86dc6cb15"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-12",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/12.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "d5134bab8f09e15b44f0eb848b211cfabcefe9dfe957f3e0dfb15c9c029ff1b2"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-11",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/11.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "023bc9bc484734a3e893d52f95175ceb143e418816f41637e76a551a4d662664"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-10",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/10.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "9f92aa2bbc3d68c60905a2731a6c7aeefd461eef18b8f3ddc99379b139a21b02"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-09",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/09.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "627eedec852b24474685176cae0d9dbc2c3f20dc131ed91728bd291ac0a67403"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-08",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/08.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "3cd4a3337f8acd6ba98ad56877c0ce283471afcb61c31ac1d8d68fa6c6df0866"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-07",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/07.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "42cd880d28298582926dbbe10d660d38d600431bc55712f05ec990aa66a20d34"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-06",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/06.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "8f68e71fa1c12e0e1e4bb8286174d18908602beb40cbe6f3afeeb3b303ff41c1"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-05",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/05.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "bab3bb67e44c4138b54d19090fa8edf8a1dd7e6c0968ec99bbe86874eb0f4462"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-04",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/04.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "4642395665c65b619914c1248afbc2de7d92dcef4cb2a90e4378b3e04ffd4df8"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-03",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/03.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "7becc5cc32af3e60eee2beea3340e31243d372ad9c89a6d54367cd18564004a1"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-02",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/02.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "00e759dac13a3570dfb00530b6416d5b736552da21e10d6219ea68e8d0aad7ae"
+    }
+   ]
+  },
+  {
+   "date": "2025-01-01",
+   "status": "retrospective",
+   "versions": [
+    {
+     "file": "2025/01/01.csv",
+     "recorded_at": "2026-12-01T06:10:39Z",
+     "sha256": "e50e8d8901b250584fbe823927794bede971c74cde390c2d7db526b204a65bda"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "code_commit": "036510b0144ef36645885e8e68120063fde794a5",
+  "csv_sha256": "bbd62eb2aa125b86d47ad1308ba23b1c7553d88ec90b58d7fd26b01ba6534806",
+  "data": {
+    "note": "data/scores/history.csv.gz as last written at commit 97f75f2, before the current method; scores copied from the history.csv.gz served at commit 036510b; ranks and scores match the ranking.csv served then (6 decimals)"
+  },
+  "date": "2026-10-31",
+  "n_people": 210,
+  "published_at": "2026-12-01T04:53:44Z",
+  "recorded_at": "2026-12-01T06:10:27Z",
+  "status": "published",
+  "superseded_at": "2026-12-01T05:22:39Z"
+}
