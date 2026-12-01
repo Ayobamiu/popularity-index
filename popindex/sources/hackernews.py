@@ -240,6 +240,19 @@ class HackerNewsSource(SnapshotSource):
         tmp.replace(out)
         return doc
 
+    def evidence(self, day: _date) -> dict | None:
+        """The public item ids counted for each person (committed by the updater)."""
+        snap_end = super().latest_available()
+        f = self.cache / f"{day.isoformat()}.json"
+        if (snap_end is not None and day <= snap_end) or not f.exists():
+            return None
+        d = _json.loads(f.read_text())
+        return {"source": "hackernews", "day": day.isoformat(), "matcher": d["matcher"],
+                "n_items_read": d["n_items"], "item_url": "https://news.ycombinator.com/item?id={id}",
+                "items": d["hits"],
+                "check": "each person's value is the number of item ids listed; open each item "
+                         "to see the name. People not listed had 0."}
+
     def fetch_latest(self, person_ids, start, end):
         snap_end = super().latest_available()
         people = sorted(_load_people()) if person_ids is None else sorted(person_ids)

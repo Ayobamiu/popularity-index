@@ -21,6 +21,17 @@ score file's date but not that it matched the current code. The archive keeps
 the ranking as shown (`archive/2026/10/31.csv`) and its correction
 (`archive/2026/10/31.rev1.csv`).
 
+**Evidence for each day's counts, and what cannot be checked.** From this date each
+live day's counts are committed with the evidence they came from
+(`data/v2/evidence/`): the public file and its sha256 for Wikipedia, GDELT and Common
+Crawl News, the item ids for Hacker News, the reported counts for Mastodon. For
+2026-11 this exists only for days whose local cache still reproduced the committed
+values exactly (Wikipedia 26–28, GDELT and Hacker News 25–29, Common Crawl News 6–29,
+Mastodon 25–30); the other November days have none. The page and METHOD.md now say
+plainly that Bluesky's figure is the count Bluesky's search reports and cannot be
+independently checked (about 13% of the weight), and that the front page's earlier
+"anyone can reproduce the ranking" held for the computation, not for every count.
+
 **Ranking archive started.** One file per published day, with a record of
 when it was written, the code version and the sha256 of every data file used.
 Days 2025-01-01 to 2026-11-28 were computed all at once on this date and are

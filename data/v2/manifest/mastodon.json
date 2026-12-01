@@ -12,124 +12,34 @@
       "n_revised": 0,
       "raw": [
         {
-          "cache": "mastodon/2026-11-07.json",
-          "day": "2026-11-07",
-          "sha256": "0bad9ab3167956574a435a4424c8cbd5a6089fea8bc6f3dbdb9f007cdd2164a5"
-        },
-        {
-          "cache": "mastodon/2026-11-08.json",
-          "day": "2026-11-08",
-          "sha256": "a0493a8c1e67cd07026ca74015180ed64da1fb695dca21cc3b64ba29581196a7"
-        },
-        {
-          "cache": "mastodon/2026-11-09.json",
-          "day": "2026-11-09",
-          "sha256": "0d78798ef65af403c28ff6b79fb44971f72f726299c494668a6ced99a42dce04"
-        },
-        {
-          "cache": "mastodon/2026-11-10.json",
-          "day": "2026-11-10",
-          "sha256": "ae1b48fc174e5bb6868c222a23bfa9daee460cb38122a3dbd443bbca6a4808cf"
-        },
-        {
-          "cache": "mastodon/2026-11-11.json",
-          "day": "2026-11-11",
-          "sha256": "c0e35aa9acce4f2fbf41f4569935b1179d9558132131c948476756c4fb441c37"
-        },
-        {
-          "cache": "mastodon/2026-11-12.json",
-          "day": "2026-11-12",
-          "sha256": "dca6c9873c7cfbf135261428e74d3e9cf1597409aa9705ea0731de207a2fbc3a"
-        },
-        {
-          "cache": "mastodon/2026-11-13.json",
-          "day": "2026-11-13",
-          "sha256": "54165e5b60f151d7cdebe0f18d4201a55f0dad712a12cb3dfbd986e89f2d2889"
-        },
-        {
-          "cache": "mastodon/2026-11-14.json",
-          "day": "2026-11-14",
-          "sha256": "e355d39737fb12ecc0ec95939baaca938a3754918d730be86b1110622a6f98eb"
-        },
-        {
-          "cache": "mastodon/2026-11-15.json",
-          "day": "2026-11-15",
-          "sha256": "b49744b2a83f7cb75e1b4667d6058d76f4dd78917c813d39cac71a05b4dc0112"
-        },
-        {
-          "cache": "mastodon/2026-11-16.json",
-          "day": "2026-11-16",
-          "sha256": "6f6fb8fcdc30a927802eb88c31e0cd3d4e7aee80c1e0bef18fcef3cdadbb5a06"
-        },
-        {
-          "cache": "mastodon/2026-11-17.json",
-          "day": "2026-11-17",
-          "sha256": "46ef2f580bde071adc118cdd1fa92e6d4219fd9b5a7f473fc3b1eaa727c59705"
-        },
-        {
-          "cache": "mastodon/2026-11-18.json",
-          "day": "2026-11-18",
-          "sha256": "fa9580d37f1df782b3322502326d1c1aab852fefafc10c7900c7a252bf7f7194"
-        },
-        {
-          "cache": "mastodon/2026-11-19.json",
-          "day": "2026-11-19",
-          "sha256": "fc04532a76b5a00159a5579dffc75eb63081cd9f79b08d65641a72fe18ad95c1"
-        },
-        {
-          "cache": "mastodon/2026-11-20.json",
-          "day": "2026-11-20",
-          "sha256": "503f9224444163f2f5275fd25be277ae8e423d9403bc49592052ee3f9118660a"
-        },
-        {
-          "cache": "mastodon/2026-11-21.json",
-          "day": "2026-11-21",
-          "sha256": "9ca7a32afe7cb39b0d8c0731c113adba1a39f736f72a1aea3f5434a8782a3c4d"
-        },
-        {
-          "cache": "mastodon/2026-11-22.json",
-          "day": "2026-11-22",
-          "sha256": "70d9eddcb6b0771e0bbe21065feafdcf56041db9bbbb145131c62d14dd8d751b"
-        },
-        {
-          "cache": "mastodon/2026-11-23.json",
-          "day": "2026-11-23",
-          "sha256": "82e67c2eb5ecc8b64dc787592dc789167285ae99af538bbcc5705a160c0b8631"
-        },
-        {
-          "cache": "mastodon/2026-11-24.json",
-          "day": "2026-11-24",
-          "sha256": "d4d9666420d22f4a0679162c2b9a218e7b9030fb3c402f2725d753bd657877c8"
-        },
-        {
-          "cache": "mastodon/2026-11-25.json",
           "day": "2026-11-25",
-          "sha256": "9c856ac907e438f2655988883a4a97bacbbae4ef00e8d78d7b6f219c2bd02da6"
+          "evidence": "evidence/mastodon/2026-11/2026-11-25.json",
+          "sha256": "6a585d83aa6e8d6dcd74e23751c4116b4e012542a66f1ac6c2a2344eaf9bbc1b"
         },
         {
-          "cache": "mastodon/2026-11-26.json",
           "day": "2026-11-26",
-          "sha256": "27cfa2ad59d4193ff59e6d5d4234055cb126793f3a5e643e5f6ca87b16a945bb"
+          "evidence": "evidence/mastodon/2026-11/2026-11-26.json",
+          "sha256": "76cfdde5f8cd534cc958b86581c296c42603275921fdbd3a8a21ca8aef24a239"
         },
         {
-          "cache": "mastodon/2026-11-27.json",
           "day": "2026-11-27",
-          "sha256": "165c732da231ec9ee74e5944fc63307c9524efc228dad2fa395ab2e5bc4d762e"
+          "evidence": "evidence/mastodon/2026-11/2026-11-27.json",
+          "sha256": "a996ee611c0b1380f921aa664cb2d68e14917f8da570348130b0d06a620ab6fa"
         },
         {
-          "cache": "mastodon/2026-11-28.json",
           "day": "2026-11-28",
-          "sha256": "8636e91968da2640f7c78710009694fab5b3d3b38199279c12a15e199cb6f515"
+          "evidence": "evidence/mastodon/2026-11/2026-11-28.json",
+          "sha256": "fc3b188fa58e0b4b68e63e99d71a6206c8bdd06641d15e7040fc3f4a38300fec"
         },
         {
-          "cache": "mastodon/2026-11-29.json",
           "day": "2026-11-29",
-          "sha256": "c039eaa6add135e0580de0d58e8bcc85d69f9f0a96432931517ce74df5c6c6f7"
+          "evidence": "evidence/mastodon/2026-11/2026-11-29.json",
+          "sha256": "12036b7df3613ae9a970e8cedbbf2f4015b29da441ff0d07a60444b9ffc2e2b2"
         },
         {
-          "cache": "mastodon/2026-11-30.json",
           "day": "2026-11-30",
-          "sha256": "4b9cad5cbd8057efbeb3aebf1595f9214d7bf987c1aad3f25222778416fee9b3"
+          "evidence": "evidence/mastodon/2026-11/2026-11-30.json",
+          "sha256": "3c2a4d4afd93b393379bea65f9ed2241bdbae455fa076fbe788db1f34b045935"
         }
       ],
       "retrieved": "2026-12-01",

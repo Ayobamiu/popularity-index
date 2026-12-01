@@ -269,6 +269,57 @@ def _ensure_manifest_entry(
     return manifest
 
 
+def evidence_bytes(doc: dict) -> bytes:
+    return (json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode("utf-8")
+
+
+def write_evidence(source: str, day: date, doc: dict, v2_dir: Path | None = None) -> tuple[str, str]:
+    """Commit one day's provenance evidence; append-only, like vintages.
+
+    ``evidence/<source>/<YYYY-MM>/<day>.json`` the first time; when a later run
+    sees different evidence for the same day (late data in the look-back), it is
+    added as ``<day>.2.json``, ``<day>.3.json``, ... and earlier files are kept.
+    Identical evidence writes nothing. Returns (path relative to v2, sha256).
+    """
+    v2 = _v2(v2_dir)
+    data = evidence_bytes(doc)
+    digest = hashlib.sha256(data).hexdigest()
+    month_dir = v2 / "evidence" / source / day.strftime("%Y-%m")
+    n = 1
+    while True:
+        path = month_dir / (f"{day.isoformat()}.json" if n == 1 else f"{day.isoformat()}.{n}.json")
+        if not path.exists():
+            break
+        if path.read_bytes() == data:
+            return _vintage_rel(v2, path), digest
+        n += 1
+    # A later version is written only when it differs from the newest one.
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+    return _vintage_rel(v2, path), digest
+
+
+def verify_evidence(source: str, v2_dir: Path | None = None) -> list[str]:
+    """Every evidence file a manifest links must exist with the recorded sha256."""
+    v2 = _v2(v2_dir)
+    errors = []
+    seen = set()
+    for entry in load_manifest(source, v2).get("vintages", []):
+        for r in entry.get("raw") or []:
+            rel = r.get("evidence")
+            if not rel or rel in seen:
+                continue
+            seen.add(rel)
+            path = v2 / rel
+            if not path.exists():
+                errors.append(f"{source}: evidence {rel} missing")
+            elif sha256_file(path) != r.get("sha256"):
+                errors.append(f"{source}: evidence {rel} sha256 mismatch")
+    return errors
+
+
 def verify_vintages(source: str, v2_dir: Path | None = None) -> list[str]:
     """Check every committed vintage against the manifest. Returns errors ([] = ok)."""
     v2 = _v2(v2_dir)

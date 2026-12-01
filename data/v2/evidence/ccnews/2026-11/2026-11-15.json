@@ -1,0 +1,68 @@
+{
+ "check": "download each file, compare sha256, and count distinct article URLs of the day naming each person under policy P (popindex/sources/ccnews.py)",
+ "day": "2026-11-15",
+ "files": [
+  {
+   "bytes": null,
+   "html_pages_on_day": 4633,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261114212023-00018.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 21682,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115004400-00019.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20358,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115043702-00020.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20178,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115073906-00021.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 18419,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115100502-00022.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 21118,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115114255-00023.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 21108,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115141115-00024.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20465,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115163521-00025.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 19722,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115190203-00026.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 17487,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261115211938-00027.warc.gz"
+  }
+ ],
+ "html_pages_on_day": 185170,
+ "source": "ccnews"
+}

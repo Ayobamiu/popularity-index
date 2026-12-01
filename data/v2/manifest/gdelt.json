@@ -12,154 +12,29 @@
       "n_revised": 0,
       "raw": [
         {
-          "cache": "gdelt/2026-11-01.json",
-          "day": "2026-11-01",
-          "sha256": "c5bccdfd2f270bb047ce8b9c4e7bed510fb1f05951f82f0df89cb07f0dd5c980"
-        },
-        {
-          "cache": "gdelt/2026-11-02.json",
-          "day": "2026-11-02",
-          "sha256": "ca1933b895eeb4440f247883cfaa4f4aed300c63dac4360ccaf48afe050d9c4f"
-        },
-        {
-          "cache": "gdelt/2026-11-03.json",
-          "day": "2026-11-03",
-          "sha256": "422cf3423c6c80774cc106d726601040cd2d57324fa5888f7ad6cdde462eba0a"
-        },
-        {
-          "cache": "gdelt/2026-11-04.json",
-          "day": "2026-11-04",
-          "sha256": "ba76ce091d16ef43b26ba2f587e8e0e943055f4c89ed454c76a6ddaad8ea1aae"
-        },
-        {
-          "cache": "gdelt/2026-11-05.json",
-          "day": "2026-11-05",
-          "sha256": "e97810823bd32801385c32fb304b342fca45c50453942e899b5a426d0ca64f9a"
-        },
-        {
-          "cache": "gdelt/2026-11-06.json",
-          "day": "2026-11-06",
-          "sha256": "ca5be44554a81a8676549c9c3aa251026a43ceb8cb54113dd2f164b2f04fe16b"
-        },
-        {
-          "cache": "gdelt/2026-11-07.json",
-          "day": "2026-11-07",
-          "sha256": "d931affffc8b10acdf25777bbc4a937f553bc45a419eba0bafeb590d11aaf327"
-        },
-        {
-          "cache": "gdelt/2026-11-08.json",
-          "day": "2026-11-08",
-          "sha256": "4417f3df0cbbdc78d5ed7e856d19310ffcf829f376949b149ad164a4e018bc61"
-        },
-        {
-          "cache": "gdelt/2026-11-09.json",
-          "day": "2026-11-09",
-          "sha256": "03bed0defb6752cfc2dbcc6122612883ad1d6813afc5d8f7fc6a5f6dc6ed1980"
-        },
-        {
-          "cache": "gdelt/2026-11-10.json",
-          "day": "2026-11-10",
-          "sha256": "a609e132130dded15640fa290335c0bdf6cb68345dc0975869613724f850741e"
-        },
-        {
-          "cache": "gdelt/2026-11-11.json",
-          "day": "2026-11-11",
-          "sha256": "16d788374da9d04c51e1554a7786ac7034c67b165026c3fa7e932d8b819a1877"
-        },
-        {
-          "cache": "gdelt/2026-11-12.json",
-          "day": "2026-11-12",
-          "sha256": "27ce00109351fa5f53fca1709e03baac44c8fdbdd11575447608e1e67fa3f298"
-        },
-        {
-          "cache": "gdelt/2026-11-13.json",
-          "day": "2026-11-13",
-          "sha256": "7fb61c1e91dd002adc610b8b80526b7a896f75b71bb87e6439830f6ad7df8090"
-        },
-        {
-          "cache": "gdelt/2026-11-14.json",
-          "day": "2026-11-14",
-          "sha256": "c4f35ed1016e83348d0846c78c5d561d9a35d2f2684cc7c1f4d8d76ecc0f265f"
-        },
-        {
-          "cache": "gdelt/2026-11-15.json",
-          "day": "2026-11-15",
-          "sha256": "9c84991e033995d199935f800e7bfede1f41243efa80a3278e22ec59d4da3e87"
-        },
-        {
-          "cache": "gdelt/2026-11-16.json",
-          "day": "2026-11-16",
-          "sha256": "12b15401c73567875b4c1bbe44b3760f93243f17ffdb69f615c8ae6a1ead1aa1"
-        },
-        {
-          "cache": "gdelt/2026-11-17.json",
-          "day": "2026-11-17",
-          "sha256": "3401900f1c30e132a67a0affa665b43b4f4dcd236092e0096f7fed4ffa864d17"
-        },
-        {
-          "cache": "gdelt/2026-11-18.json",
-          "day": "2026-11-18",
-          "sha256": "aa3e7658b20a6ea4be60d7ef0e98356484dd3a4c08683d1b09090e4d4c30bec1"
-        },
-        {
-          "cache": "gdelt/2026-11-19.json",
-          "day": "2026-11-19",
-          "sha256": "d21ec172ea9c41d252fa7332f5dd27b41179b3a04fa8f0872d7e6d82f943adf7"
-        },
-        {
-          "cache": "gdelt/2026-11-20.json",
-          "day": "2026-11-20",
-          "sha256": "17fb042db6d7118d7990cc4076f0abe1622bfe35b3257b8670f9a92248f90fea"
-        },
-        {
-          "cache": "gdelt/2026-11-21.json",
-          "day": "2026-11-21",
-          "sha256": "d9d97fe6ef2dfc8dddd8ab1c244fc342fba7d84d30ee4e16c5ecfdd4cb4ad124"
-        },
-        {
-          "cache": "gdelt/2026-11-22.json",
-          "day": "2026-11-22",
-          "sha256": "8f110ae1107e4c1ce1f8cbd71f6a2fee4b7217cd6c06c7034917cdc6fe19cd58"
-        },
-        {
-          "cache": "gdelt/2026-11-23.json",
-          "day": "2026-11-23",
-          "sha256": "ebdefa143eed9988522d32285fc5150f1ccd66b97a16c48fb4b74b68cb6efeec"
-        },
-        {
-          "cache": "gdelt/2026-11-24.json",
-          "day": "2026-11-24",
-          "sha256": "831a25ada316f495e80a8f4d60434bdaeb8a53d99ad1f12c6d99cba9e4169bf8"
-        },
-        {
-          "cache": "gdelt/2026-11-25.json",
           "day": "2026-11-25",
-          "sha256": "f13b334807c194c6350d422c83f133e077c1fdcaf27f2fced65891fc07027494"
+          "evidence": "evidence/gdelt/2026-11/2026-11-25.json",
+          "sha256": "a9d1cfa8995154a690dee620f5f5c19b5cdaee9414f424dff8fdb53c58fb599f"
         },
         {
-          "cache": "gdelt/2026-11-26.json",
           "day": "2026-11-26",
-          "sha256": "5fe04408729947934dce48285068ad1f2137932782c352e4ffdb3df8bae965f4"
+          "evidence": "evidence/gdelt/2026-11/2026-11-26.json",
+          "sha256": "38f0e3ab9408f969894ea60b9fe0162bcc9988e73340770ca2d039554dbdfa74"
         },
         {
-          "cache": "gdelt/2026-11-27.json",
           "day": "2026-11-27",
-          "sha256": "f25757df4d872f1e35b288cae60c0815074614d4e8535f281a68ef67d83d1121"
+          "evidence": "evidence/gdelt/2026-11/2026-11-27.json",
+          "sha256": "3bf5c154cc3f6d2be9cf9e11f532da9510624c25567975c3e29a3b7fd50b43af"
         },
         {
-          "cache": "gdelt/2026-11-28.json",
           "day": "2026-11-28",
-          "sha256": "2b7362617a435defc436beb1c7be3c2cad52f1af872157a27e30f8691611064a"
+          "evidence": "evidence/gdelt/2026-11/2026-11-28.json",
+          "sha256": "3d4c1b2239d3e6894704d87c559593a71bb7abb26521dab7fcaa4a36d912431c"
         },
         {
-          "cache": "gdelt/2026-11-29.json",
           "day": "2026-11-29",
-          "sha256": "345ca48a76ea4531cf8c2094bfe4687caeb8f30d57ffab47e0f62c863f3b5b00"
-        },
-        {
-          "cache": "gdelt/2026-11-30.json",
-          "day": "2026-11-30",
-          "sha256": "3588e170c128125020f81093cc7e7b4562705ea0ebf3a8c01e32bf764a7dfb04"
+          "evidence": "evidence/gdelt/2026-11/2026-11-29.json",
+          "sha256": "18cd8ea5d62cc43dba485b28ee6849d77a9602abbcdfae65c8b152f390851cba"
         }
       ],
       "retrieved": "2026-12-01",

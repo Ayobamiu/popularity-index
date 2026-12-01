@@ -239,6 +239,19 @@ a platform, not just multiplication.
 
 **Daily fetch (since 2026-12-01).** New days come from each source's own daily output where one exists: the Wikimedia pageview-complete dump, the GDELT GKG daily file, every Hacker News item of the day, and Common Crawl News WARC files. Each is read once and everyone is counted in one pass, so the cost of a day does not depend on how many people are ranked. Bluesky still uses one search per person per day, the recipe its committed history was built with. The definitions of the values are unchanged; parity checks against the committed data and each platform's API, the per-source budgets, and the one known difference (Wikimedia revised 2026-10-15 after the snapshot was pulled) are in [docs/daily-update.md](docs/daily-update.md#daily-fetch-routes-and-budgets).
 
+**What can be checked, per source (evidence since 2026-12-01).** Every live day's counts are committed with the evidence they were counted from, in `data/v2/evidence/<source>/<YYYY-MM>/<day>.json`, linked by sha256 from `data/v2/manifest/<source>.json` (`raw`); a file is never rewritten, and a later different version is added beside it. What that evidence lets an outsider check differs by source, and we state it plainly:
+
+| Source | Evidence committed | How far it can be checked |
+|---|---|---|
+| `wikipedia` | URL, size and sha256 of the Wikimedia dump file read | Fully: the dump is public and permanent; download it, compare the sha256, recount |
+| `gdelt` | URL, size and sha256 of the GDELT day file read | Fully, the same way |
+| `ccnews` | URLs of the Common Crawl WARC files read (size and sha256 for files read since 2026-12-01) | Fully: the files are public and permanent; rescan them |
+| `hackernews` | The id of every item counted, per person | Fully: each item is public at `news.ycombinator.com/item?id=…` |
+| `mastodon` | The count mastodon.social reported per hashtag | Only while the day is in the tag's ~7-day history; after that our saved copy is the only record |
+| `bluesky` | Nothing beyond the count | **Not independently checkable.** The value is the number of posts Bluesky's search reports for the name; Bluesky does not give a list of those posts that anyone could recount, so the figure rests on Bluesky's word. It carries 2/15 (about 13%) of a day's weight when all six sources report, and 1/4 on days before November 2026, when four did. Whether to replace this route or drop Bluesky is an open owner decision |
+
+Live days fetched before evidence was recorded have it only where the local cache that produced them still reproduced the committed values exactly (`scripts/backfill_evidence.py`); the rest of 2026-11 has none. Days up to 2026-10-31 come from the committed per-person snapshots, not from evidence files.
+
 Each source is one plugin module in `popindex/sources/` (auto-registered; the scoring above never
 names a platform). Every plugin uses one uniform rule for everyone and stores counts only.
 

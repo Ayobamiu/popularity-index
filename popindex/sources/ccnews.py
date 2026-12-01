@@ -435,6 +435,19 @@ def summary_path(cache_dir: Path, path: str) -> Path:
     return Path(cache_dir) / f"{start.year:04d}" / f"{start.month:02d}" / f"{name}.json"
 
 
+class _HashingReader:
+    """Pass-through stream that records the size and sha256 of the bytes read (the .warc.gz)."""
+
+    def __init__(self, f: BinaryIO):
+        self.f, self.h, self.n = f, hashlib.sha256(), 0
+
+    def read(self, size: int = -1) -> bytes:
+        b = self.f.read(size)
+        self.h.update(b)
+        self.n += len(b)
+        return b
+
+
 def scan_file(path: str, cache_dir: Path, matcher: Matcher,
               opener: Callable[[str], BinaryIO] = _open, attempts: int = 3) -> dict:
     """Cached per-file summary; streams and scans the WARC only when no summary exists."""
@@ -444,14 +457,18 @@ def scan_file(path: str, cache_dir: Path, matcher: Matcher,
     for attempt in range(attempts):
         try:
             with opener(BASE + path) as resp:
-                with gzip.GzipFile(fileobj=resp) as raw:
+                tee = _HashingReader(resp)
+                with gzip.GzipFile(fileobj=tee) as raw:
                     summary = scan(io.BufferedReader(raw, 1 << 20), matcher)
+                while tee.read(1 << 20):  # hash any bytes after the last gzip member
+                    pass
             break
         except (OSError, EOFError, ValueError):  # dropped stream / corrupt member: rescan
             if attempt == attempts - 1:
                 raise
             time.sleep(10 * (attempt + 1))
-    summary = {"file": path, "retrieved": datetime.now(timezone.utc).date().isoformat(), **summary}
+    summary = {"file": path, "retrieved": datetime.now(timezone.utc).date().isoformat(),
+               "bytes": tee.n, "sha256": tee.h.hexdigest(), **summary}
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(summary, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
@@ -552,6 +569,42 @@ class CCNewsSource(SnapshotSource):
         snap = super().latest_available()
         live = self._today() - timedelta(days=self.lag_days)
         return max(d for d in (snap, live) if d is not None)
+
+    def evidence(self, day: date) -> dict | None:
+        """The public WARC files the day's counts were read from (committed by the updater).
+
+        Built from the per-file summaries already cached. ``bytes`` and
+        ``sha256`` are recorded for files scanned since 2026-12-01 (null before).
+        """
+        snap_end = super().latest_available()
+        if snap_end is not None and day <= snap_end:
+            return None
+        found: dict[str, Path] = {}
+        prev = day - timedelta(days=1)
+        for y, m in sorted({(prev.year, prev.month), (day.year, day.month)}):
+            for f in (self.cache_dir / f"{y:04d}" / f"{m:02d}").glob("CC-NEWS-*.json"):
+                found[f"crawl-data/CC-NEWS/{y:04d}/{m:02d}/{f.stem}.warc.gz"] = f
+        # The updater asks only for days that produced values, so the day was complete
+        # and every file it needs was scanned: the last one starting before it plus all
+        # starting on it (files_for_day without the completeness test).
+        start = datetime(day.year, day.month, day.day, tzinfo=timezone.utc)
+        ordered = sorted(found, key=file_start)
+        before = [p for p in ordered if file_start(p) < start]
+        on = [p for p in ordered if start <= file_start(p) < start + timedelta(days=1)]
+        files = before[-1:] + on
+        if not on:
+            return None
+        out, html = [], 0
+        for p in files:
+            s = json.loads(found[p].read_text(encoding="utf-8"))
+            slot = s["days"].get(day.isoformat()) or {}
+            html += slot.get("html", 0)
+            out.append({"url": BASE + s.get("file", p), "bytes": s.get("bytes"),
+                        "sha256": s.get("sha256"), "html_pages_on_day": slot.get("html", 0)})
+        return {"source": "ccnews", "day": day.isoformat(), "files": out,
+                "html_pages_on_day": html,
+                "check": "download each file, compare sha256, and count distinct article URLs "
+                         "of the day naming each person under policy P (popindex/sources/ccnews.py)"}
 
     def fetch_latest(self, person_ids, start: date, end: date) -> list[Observation]:
         snap_end = super().latest_available()

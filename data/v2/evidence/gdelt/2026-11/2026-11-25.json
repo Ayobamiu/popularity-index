@@ -1,0 +1,21 @@
+{
+ "check": "download the file, compare sha256, count articles naming each person under policy P (popindex/sources/gdelt_gkg.py)",
+ "day": "2026-11-25",
+ "file": {
+  "bytes": 31573923,
+  "sha256": "9070459e6a603060f45b69a5fa29136f0b17299266b1b4ccb09b66a818322fa7",
+  "url": "https://data.gdeltproject.org/gkg/20261125.gkg.csv.zip"
+ },
+ "matcher": {
+  "aliases_sha256": "ef8736cd1929a0bc2e571af2f7efcb5b6a8fcf1d531937e1d08cc1349f0489ca",
+  "context_fields": [
+   "PERSONS",
+   "ORGANIZATIONS"
+  ],
+  "matcher": "P-whole-entry-v1",
+  "parameters_sha256": "08f55cd3a0a03ad2fc90eb2cdf3697a7423215e6dcf4bf64ac67c011cf495f37",
+  "policy": "P"
+ },
+ "n_rows": 79601,
+ "source": "gdelt"
+}

@@ -228,6 +228,28 @@ def _fetch_day(
     return values, n_duplicates
 
 
+def _write_evidence(source, days: list[date], v2: Path) -> list[dict]:
+    """Commit each fetched day's provenance evidence (docs/daily-update.md "Evidence").
+
+    A source exposes ``evidence(day) -> dict | None`` built from what its fetch
+    already kept: the public file it read (URL, bytes, sha256) or the public
+    item ids it counted. None (snapshot day, or a source whose count cannot be
+    checked, such as Bluesky search) records nothing. Returns the manifest's
+    ``raw`` entries: {day, evidence (path under data/v2), sha256}.
+    """
+    get = getattr(source, "evidence", None)
+    if get is None:
+        return []
+    out = []
+    for day in days:  # days that produced values (a gap day has nothing to evidence)
+        doc = get(day)
+        if doc is None:
+            continue
+        rel, digest = storage.write_evidence(source.name, day, doc, v2)
+        out.append({"day": day.isoformat(), "evidence": rel, "sha256": digest})
+    return out
+
+
 def _seed_if_empty(source, v2: Path, today: date) -> Path | None:
     """Seed v2 from the source's v1 snapshot when no vintage exists yet."""
     name = source.name
@@ -906,16 +928,8 @@ def run(
                         continue
                     rows.append(storage.VintageRow(pid, iso, "", "", "missing"))
                     queued_missing.add(key)
-        raw = [
-            {
-                "day": day.isoformat(),
-                "cache": _rel(_cache_path(cache, name, day), cache),
-                "sha256": hashlib.sha256(
-                    _cache_path(cache, name, day).read_bytes()
-                ).hexdigest(),
-            }
-            for day in fetched_days
-        ]
+        valued = {d for _, d in fetched}
+        raw = _write_evidence(src, [d for d in fetched_days if d.isoformat() in valued], v2)
         vintage = storage.write_vintage(name, today, rows, raw, v2_dir=v2) if rows else None
         if vintage is not None or seeded is not None:
             storage.rebuild_derived(name, v2, derived, policy)

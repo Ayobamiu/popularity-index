@@ -1,0 +1,80 @@
+{
+ "check": "download each file, compare sha256, and count distinct article URLs of the day naming each person under policy P (popindex/sources/ccnews.py)",
+ "day": "2026-11-06",
+ "files": [
+  {
+   "bytes": null,
+   "html_pages_on_day": 20305,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261105233614-00115.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 24116,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106024415-00116.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 22323,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106053044-00117.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 22452,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106073421-00118.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 22221,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106092638-00119.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20307,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106111047-00120.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 19932,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106124957-00121.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20437,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106141734-00122.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20801,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106154738-00123.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 20741,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106173254-00124.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 21318,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106192612-00125.warc.gz"
+  },
+  {
+   "bytes": null,
+   "html_pages_on_day": 19092,
+   "sha256": null,
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/11/CC-NEWS-20261106214038-00126.warc.gz"
+  }
+ ],
+ "html_pages_on_day": 254045,
+ "source": "ccnews"
+}

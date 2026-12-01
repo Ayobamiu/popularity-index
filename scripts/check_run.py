@@ -11,6 +11,7 @@ Reads only local caches and data; makes no network calls.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -27,6 +28,36 @@ BUDGETS = {
     "hackernews": ("hackernews-extract", 1, {"requests": 120, "seconds": 300}),
     "bluesky": ("bluesky-live", 1, {"requests": 1_000, "seconds": 1_200}),
 }
+
+
+# Sources whose daily evidence is committed (data/v2/evidence/<source>/), with lag days.
+# Bluesky is absent on purpose: its value is the count Bluesky search reports, with
+# nothing behind it that could be committed or checked (METHOD.md "Sources").
+EVIDENCE = {"wikipedia": 1, "gdelt": 1, "hackernews": 1, "ccnews": 2, "mastodon": 1}
+V2 = ROOT / "data" / "v2"
+
+
+def evidence_problems(today: date) -> list[str]:
+    """Every linked evidence file exists with its sha256; each source's newest is fresh."""
+    problems = []
+    for src, lag in EVIDENCE.items():
+        manifest = json.loads((V2 / "manifest" / f"{src}.json").read_text())
+        n = 0
+        for entry in manifest.get("vintages", []):
+            for r in entry.get("raw") or []:
+                path = V2 / r["evidence"]
+                n += 1
+                if not path.exists():
+                    problems.append(f"{src}: evidence {r['evidence']} missing")
+                elif hashlib.sha256(path.read_bytes()).hexdigest() != r["sha256"]:
+                    problems.append(f"{src}: evidence {r['evidence']} changed since it was linked")
+        days = sorted(f.name[:10] for f in (V2 / "evidence" / src).rglob("????-??-??*.json"))
+        if not days:
+            problems.append(f"{src}: no evidence committed yet")
+        elif (today - date.fromisoformat(days[-1])).days > lag + 2:
+            problems.append(f"{src}: newest evidence {days[-1]} is more than {lag + 2} days old")
+        print(f"evidence    {src:11} newest {days[-1] if days else '-'}  linked {n}")
+    return problems
 
 
 def newest(dirname: str) -> tuple[date, dict] | None:
@@ -65,6 +96,7 @@ def main() -> int:
         print(f"ccnews      newest file {newest_cc}")
         if (today - newest_cc).days > 4:
             problems.append(f"ccnews: newest scanned file {newest_cc} is more than 4 days old")
+    problems += evidence_problems(today)
     print(f"published   {pub}")
     for p in problems:
         print("BUDGET/FRESHNESS FAIL:", p)

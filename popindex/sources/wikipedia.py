@@ -193,6 +193,20 @@ class WikipediaSource(SnapshotSource):
         self._prune_dumps()
         return payload
 
+    def evidence(self, day: date) -> dict | None:
+        """The public file the day's counts were read from (committed by the updater)."""
+        snap_end = super().latest_available()
+        f = self.cache / EXTRACT_DIR / f"{day.isoformat()}.json"
+        if (snap_end is not None and day <= snap_end) or not f.exists():
+            return None
+        d = json.loads(f.read_text())
+        return {"source": "wikipedia", "day": day.isoformat(),
+                "file": {"url": d["url"], "bytes": d["bytes"], "sha256": d["sha256"]},
+                "titles_file": "data/v2/wikipedia_titles.csv.gz",
+                "titles_digest": d["titles_digest"], "n_titles": d["n_titles"],
+                "check": "download the file, compare sha256, and sum the views of each "
+                         "person's titles listed in titles_file"}
+
     def _prune_dumps(self) -> None:
         cutoff = self._today() - timedelta(days=KEEP_DUMP_DAYS)
         for f in (self.cache / "wikipedia-dumps").glob("pageviews-*-user.bz2"):

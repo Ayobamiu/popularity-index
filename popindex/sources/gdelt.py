@@ -94,6 +94,19 @@ class GdeltSource(SnapshotSource):
         part.replace(out)
         return doc
 
+    def evidence(self, day: date) -> dict | None:
+        """The public file the day's counts were read from (committed by the updater)."""
+        snap_end = super().latest_available()
+        f = self.cache / EXTRACT_DIR / f"{day.isoformat()}.json"
+        if (snap_end is not None and day <= snap_end) or not f.exists():
+            return None
+        d = json.loads(f.read_text())
+        return {"source": "gdelt", "day": day.isoformat(),
+                "file": {"url": d["url"], "bytes": d["bytes"], "sha256": d["sha256"]},
+                "n_rows": d["n_rows"], "matcher": d["stamp"],
+                "check": "download the file, compare sha256, count articles naming each person "
+                         "under policy P (popindex/sources/gdelt_gkg.py)"}
+
     def fetch_latest(self, person_ids, start: date, end: date) -> list[Observation]:
         snap_end = super().latest_available()
         people = person_ids

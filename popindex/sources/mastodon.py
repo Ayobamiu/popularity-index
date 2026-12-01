@@ -231,6 +231,36 @@ class MastodonSource(SnapshotSource):
         live = self._today() - timedelta(days=1)
         return max(d for d in (snap, live) if d is not None)
 
+    def evidence(self, day: date) -> dict | None:
+        """What mastodon.social reported for the day, per hashtag (committed by the updater).
+
+        A count the server reports, like Bluesky's: it can be re-requested only while
+        the day is in the tag's ~7-day history, so this file is the lasting record.
+        Hashtags not listed were reported as 0 accounts.
+        """
+        snap_end = super().latest_available()
+        today = self._today()
+        day_dir = self.cache_dir / today.isoformat()
+        in_window = today - timedelta(days=HISTORY_DAYS) <= day < today
+        if (snap_end is not None and day <= snap_end) or not in_window or not day_dir.is_dir():
+            return None
+        midnight = str(int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp()))
+        tags: dict[str, dict] = {}
+        n = 0
+        for f in sorted(day_dir.glob("*.json")):
+            payload = json.loads(f.read_text(encoding="utf-8"))
+            n += 1
+            for item in (payload.get("response") or {}).get("history") or []:
+                if str(item.get("day")) == midnight and int(item.get("uses", 0)):
+                    tags[f.stem] = {"request": payload["request"],
+                                    "accounts": int(item["accounts"]), "uses": int(item["uses"])}
+        if n == 0:
+            return None
+        return {"source": "mastodon", "day": day.isoformat(), "matcher": MATCHER_ID,
+                "n_tags_requested": n, "tags": tags,
+                "check": "server-reported counts; re-request a tag within ~7 days of the day to "
+                         "compare. Policy P sets ambiguous one-word names to 0."}
+
     def fetch_latest(self, person_ids, start: date, end: date) -> list[Observation]:
         today = self._today()
         oldest_live = today - timedelta(days=HISTORY_DAYS - 1)

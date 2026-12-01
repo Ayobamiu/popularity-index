@@ -281,6 +281,29 @@ or truncate `logs/update.log` occasionally; keep the machine's Python
 environment (`uv run` handles it) and repo path stable, since the plist and
 crontab point at absolute paths.
 
+## Evidence
+
+Each run commits, for every live day it fetched that produced values, the evidence the
+counts came from: `data/v2/evidence/<source>/<YYYY-MM>/<day>.json` (built by the source's
+`evidence(day)` from caches the fetch already keeps; no extra requests). The vintage's
+manifest entry links each file by sha256 in `raw`. Files are append-only: identical
+evidence writes nothing, different evidence for the same day (late data in the look-back)
+is added as `<day>.2.json`, and so on.
+
+| Source | Evidence | Size per day (210 people) |
+|---|---|---|
+| wikipedia | dump URL, bytes, sha256, title-set digest | <1 KB |
+| gdelt | GKG file URL, bytes, sha256, matcher stamp | <1 KB |
+| ccnews | WARC URLs (+ bytes, sha256 when scanned since 2026-12-01), HTML pages per file | ~4 KB |
+| hackernews | item ids counted, per person | ~1 KB |
+| mastodon | per-hashtag `accounts`/`uses` the server reported (non-zero only) | ~3 KB |
+| bluesky | none: the search count has nothing behind it to commit (METHOD.md "Sources") | - |
+
+Total about 10 KB a day. The CC-News per-article list is not committed (about 0.4 MB a day,
+growing with people): it is reproducible by rescanning the listed public WARC files.
+`scripts/check_run.py` fails when a linked file is missing or its sha256 differs, or when a
+source's newest evidence is older than its lag + 2 days.
+
 ## Ranking archive
 
 `python -m popindex.archive` (run by `scripts/daily.sh` after the update)
