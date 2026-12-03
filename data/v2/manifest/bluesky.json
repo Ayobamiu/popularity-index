@@ -179,6 +179,20 @@
       "retrieved": "2026-12-01",
       "rows": 140490,
       "sha256": "02aac3a1c9064d2c3b9419183e561bf1230bb028b562a0c7b7a4e78632422cee"
+    },
+    {
+      "days": [
+        "2026-12-01",
+        "2026-12-02"
+      ],
+      "file": "vintages/bluesky/2026-12/2026-12-03.csv.gz",
+      "n_missing": 0,
+      "n_new": 420,
+      "n_revised": 0,
+      "raw": [],
+      "retrieved": "2026-12-03",
+      "rows": 420,
+      "sha256": "0871b7ad9ca9208faa81415f4853d5bff416e4515fd4639775f2f5fed894dd5a"
     }
   ]
 }

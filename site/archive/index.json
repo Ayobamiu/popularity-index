@@ -1,6 +1,28 @@
 {
  "days": [
   {
+   "date": "2026-12-01",
+   "status": "published",
+   "versions": [
+    {
+     "file": "2026/12/01.csv",
+     "recorded_at": "2026-12-03T01:38:23Z",
+     "sha256": "9825a961309c43756302d8a25792db84236fb0b70ec9a86e29bbeaab49e065be"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "status": "published",
+   "versions": [
+    {
+     "file": "2026/11/30.csv",
+     "recorded_at": "2026-12-03T01:38:23Z",
+     "sha256": "210fb06bced2d5bbe4489ab593826f84f82c9c688ad8e1e6ee485ad9ba4758c5"
+    }
+   ]
+  },
+  {
    "date": "2026-11-29",
    "status": "published",
    "versions": [
