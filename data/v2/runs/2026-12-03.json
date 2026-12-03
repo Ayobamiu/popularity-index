@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "finished_at": "2026-12-03T01:38:22.849122+00:00",
+  "finished_at": "2026-12-03T02:10:55.103700+00:00",
   "offline": false,
   "scores": {
     "date": "2026-12-01",
@@ -19,11 +19,11 @@
       "largest_revision": null,
       "n_duplicates": 0,
       "n_missing": 0,
-      "n_new": 420,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-26",
         "2026-11-27",
@@ -33,7 +33,7 @@
         "2026-12-01",
         "2026-12-02"
       ],
-      "vintage": "vintages/bluesky/2026-12/2026-12-03.csv.gz"
+      "vintage": null
     },
     "ccnews": {
       "due": "2026-12-01",
@@ -42,11 +42,11 @@
       "largest_revision": null,
       "n_duplicates": 0,
       "n_missing": 0,
-      "n_new": 420,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-25",
         "2026-11-26",
@@ -56,7 +56,7 @@
         "2026-11-30",
         "2026-12-01"
       ],
-      "vintage": "vintages/ccnews/2026-12/2026-12-03.csv.gz"
+      "vintage": null
     },
     "gdelt": {
       "due": "2026-12-02",
@@ -84,12 +84,12 @@
       "lag": 1,
       "largest_revision": null,
       "n_duplicates": 0,
-      "n_missing": 210,
-      "n_new": 420,
+      "n_missing": 0,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-26",
         "2026-11-27",
@@ -99,26 +99,20 @@
         "2026-12-01",
         "2026-12-02"
       ],
-      "vintage": "vintages/gdelt/2026-12/2026-12-03.csv.gz"
+      "vintage": null
     },
     "hackernews": {
       "due": "2026-12-02",
       "gaps": [],
       "lag": 1,
-      "largest_revision": {
-        "date": "2026-11-30",
-        "person_id": "Q305177",
-        "prev_value": "22.0",
-        "rel_change": 0.045454545454545456,
-        "value": "23.0"
-      },
+      "largest_revision": null,
       "n_duplicates": 0,
       "n_missing": 0,
-      "n_new": 420,
-      "n_revised": 1,
+      "n_new": 0,
+      "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-26",
         "2026-11-27",
@@ -128,7 +122,7 @@
         "2026-12-01",
         "2026-12-02"
       ],
-      "vintage": "vintages/hackernews/2026-12/2026-12-03.csv.gz"
+      "vintage": null
     },
     "mastodon": {
       "due": "2026-12-02",
@@ -156,11 +150,11 @@
       "largest_revision": null,
       "n_duplicates": 0,
       "n_missing": 0,
-      "n_new": 420,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-07",
         "2026-11-08",
@@ -188,7 +182,7 @@
         "2026-12-01",
         "2026-12-02"
       ],
-      "vintage": "vintages/mastodon/2026-12/2026-12-03.csv.gz"
+      "vintage": null
     },
     "wikipedia": {
       "due": "2026-12-02",
@@ -198,12 +192,12 @@
       "lag": 1,
       "largest_revision": null,
       "n_duplicates": 0,
-      "n_missing": 210,
-      "n_new": 420,
+      "n_missing": 0,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-26",
         "2026-11-27",
@@ -213,10 +207,10 @@
         "2026-12-01",
         "2026-12-02"
       ],
-      "vintage": "vintages/wikipedia/2026-12/2026-12-03.csv.gz"
+      "vintage": null
     }
   },
-  "started_at": "2026-12-03T01:01:44.139456+00:00",
+  "started_at": "2026-12-03T01:50:31.389959+00:00",
   "w1": {
     "comparability": "C",
     "date": "2026-12-03",
