@@ -1,0 +1,13 @@
+{
+ "check": "download the file, compare sha256, and sum the views of each person's titles listed in titles_file",
+ "day": "2026-12-03",
+ "file": {
+  "bytes": 530957672,
+  "sha256": "58d7cb77f9c3a427d698c4cd91202d9f2f9d369581d930d17f3e9fe8e0aa28f6",
+  "url": "https://dumps.wikimedia.org/other/pageview_complete/2026/2026-12/pageviews-20261203-user.bz2"
+ },
+ "n_titles": 10374,
+ "source": "wikipedia",
+ "titles_digest": "bc458f2bd6bb5531",
+ "titles_file": "data/v2/wikipedia_titles.csv.gz"
+}

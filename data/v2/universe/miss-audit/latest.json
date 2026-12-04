@@ -1,23 +1,31 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "min_articles": 5,
-  "n_open": 176,
+  "n_open": 424,
   "n_resolved": 0,
   "open": [
     {
       "first_seen": "2026-12-01",
-      "key": "los angeles",
-      "last_seen": "2026-12-03",
-      "name": "los angeles",
-      "peak_count": "105",
+      "key": "jensen huang",
+      "last_seen": "2026-12-04",
+      "name": "jensen huang",
+      "peak_count": "168",
       "source": "gdelt-persons"
     },
     {
       "first_seen": "2026-12-01",
-      "key": "jensen huang",
-      "last_seen": "2026-12-03",
-      "name": "jensen huang",
-      "peak_count": "43",
+      "key": "los angeles",
+      "last_seen": "2026-12-04",
+      "name": "los angeles",
+      "peak_count": "158",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
+      "key": "las vegas",
+      "last_seen": "2026-12-04",
+      "name": "las vegas",
+      "peak_count": "82",
       "source": "gdelt-persons"
     },
     {
@@ -26,6 +34,54 @@
       "last_seen": "2026-12-03",
       "name": "robert f kennedy",
       "peak_count": "37",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "robbie whelan",
+      "last_seen": "2026-12-04",
+      "name": "robbie whelan",
+      "peak_count": "36",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
+      "key": "lok sabha",
+      "last_seen": "2026-12-04",
+      "name": "lok sabha",
+      "peak_count": "34",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jimmy pitaro",
+      "last_seen": "2026-12-04",
+      "name": "jimmy pitaro",
+      "peak_count": "34",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "taylor hunnicutt",
+      "last_seen": "2026-12-04",
+      "name": "taylor hunnicutt",
+      "peak_count": "30",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "matthias camenzind",
+      "last_seen": "2026-12-04",
+      "name": "matthias camenzind",
+      "peak_count": "30",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "wikimedia commons",
+      "last_seen": "2026-12-04",
+      "name": "wikimedia commons",
+      "peak_count": "28",
       "source": "gdelt-persons"
     },
     {
@@ -62,6 +118,14 @@
     },
     {
       "first_seen": "2026-12-01",
+      "key": "tim teter",
+      "last_seen": "2026-12-04",
+      "name": "tim teter",
+      "peak_count": "26",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
       "key": "thomas markle jr",
       "last_seen": "2026-12-01",
       "name": "thomas markle jr",
@@ -73,6 +137,46 @@
       "key": "jared maag",
       "last_seen": "2026-12-01",
       "name": "jared maag",
+      "peak_count": "24",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "gainbridge fieldhouse",
+      "last_seen": "2026-12-04",
+      "name": "gainbridge fieldhouse",
+      "peak_count": "24",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "gabriella rose",
+      "last_seen": "2026-12-04",
+      "name": "gabriella rose",
+      "peak_count": "24",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "joybeth taylor",
+      "last_seen": "2026-12-04",
+      "name": "joybeth taylor",
+      "peak_count": "24",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "luke dick",
+      "last_seen": "2026-12-04",
+      "name": "luke dick",
+      "peak_count": "24",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "rahul gandhi",
+      "last_seen": "2026-12-04",
+      "name": "rahul gandhi",
       "peak_count": "24",
       "source": "gdelt-persons"
     },
@@ -93,10 +197,42 @@
       "source": "gdelt-persons"
     },
     {
-      "first_seen": "2026-12-01",
-      "key": "las vegas",
-      "last_seen": "2026-12-03",
-      "name": "las vegas",
+      "first_seen": "2026-12-04",
+      "key": "john f kennedy",
+      "last_seen": "2026-12-04",
+      "name": "john f kennedy",
+      "peak_count": "22",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "fareshare sussex surrey",
+      "last_seen": "2026-12-04",
+      "name": "fareshare sussex surrey",
+      "peak_count": "22",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "dan slatter",
+      "last_seen": "2026-12-04",
+      "name": "dan slatter",
+      "peak_count": "22",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "julia cole",
+      "last_seen": "2026-12-04",
+      "name": "julia cole",
+      "peak_count": "21",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "dwight eisenhower",
+      "last_seen": "2026-12-04",
+      "name": "dwight eisenhower",
       "peak_count": "21",
       "source": "gdelt-persons"
     },
@@ -109,10 +245,98 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-03",
+      "key": "justin bieber",
+      "last_seen": "2026-12-04",
+      "name": "justin bieber",
+      "peak_count": "20",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "daniel weiner",
+      "last_seen": "2026-12-04",
+      "name": "daniel weiner",
+      "peak_count": "20",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "darren indyke",
+      "last_seen": "2026-12-04",
+      "name": "darren indyke",
+      "peak_count": "20",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "corina machado",
+      "last_seen": "2026-12-04",
+      "name": "corina machado",
+      "peak_count": "19",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "johann wadephul",
+      "last_seen": "2026-12-04",
+      "name": "johann wadephul",
+      "peak_count": "19",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
+      "key": "dua lipa",
+      "last_seen": "2026-12-04",
+      "name": "dua lipa",
+      "peak_count": "18",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-01",
       "key": "robert f kennedy jr",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
       "name": "robert f kennedy jr",
+      "peak_count": "18",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "cortez masto",
+      "last_seen": "2026-12-04",
+      "name": "cortez masto",
+      "peak_count": "18",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "edmundo gonz",
+      "last_seen": "2026-12-04",
+      "name": "edmundo gonz",
+      "peak_count": "18",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "lana nusseibeh",
+      "last_seen": "2026-12-04",
+      "name": "lana nusseibeh",
+      "peak_count": "18",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kwong kau",
+      "last_seen": "2026-12-04",
+      "name": "kwong kau",
+      "peak_count": "18",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "irene kim kee",
+      "last_seen": "2026-12-04",
+      "name": "irene kim kee",
       "peak_count": "18",
       "source": "gdelt-persons"
     },
@@ -127,7 +351,7 @@
     {
       "first_seen": "2026-12-01",
       "key": "instagram wearepauserewind",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
       "name": "instagram wearepauserewind",
       "peak_count": "17",
       "source": "gdelt-persons"
@@ -149,6 +373,14 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-04",
+      "key": "delcy rodr",
+      "last_seen": "2026-12-04",
+      "name": "delcy rodr",
+      "peak_count": "17",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-01",
       "key": "caroline bryan",
       "last_seen": "2026-12-01",
@@ -165,10 +397,90 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-04",
+      "key": "ferome jason brown",
+      "last_seen": "2026-12-04",
+      "name": "ferome jason brown",
+      "peak_count": "16",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "rajya sabha",
+      "last_seen": "2026-12-04",
+      "name": "rajya sabha",
+      "peak_count": "16",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "anthony kwong",
+      "last_seen": "2026-12-04",
+      "name": "anthony kwong",
+      "peak_count": "16",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
+      "key": "abu dhabi",
+      "last_seen": "2026-12-04",
+      "name": "abu dhabi",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-03",
+      "key": "george w bush",
+      "last_seen": "2026-12-04",
+      "name": "george w bush",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
+      "key": "indian ocean",
+      "last_seen": "2026-12-04",
+      "name": "indian ocean",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-01",
       "key": "pacific ocean",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
       "name": "pacific ocean",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "lady liberty",
+      "last_seen": "2026-12-04",
+      "name": "lady liberty",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "abby choi",
+      "last_seen": "2026-12-04",
+      "name": "abby choi",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "tanya chutkan",
+      "last_seen": "2026-12-04",
+      "name": "tanya chutkan",
+      "peak_count": "15",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "nicolas sansone",
+      "last_seen": "2026-12-04",
+      "name": "nicolas sansone",
       "peak_count": "15",
       "source": "gdelt-persons"
     },
@@ -177,6 +489,46 @@
       "key": "anthony mattivi",
       "last_seen": "2026-12-03",
       "name": "anthony mattivi",
+      "peak_count": "14",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "joe loui",
+      "last_seen": "2026-12-04",
+      "name": "joe loui",
+      "peak_count": "14",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kristin batalucco",
+      "last_seen": "2026-12-04",
+      "name": "kristin batalucco",
+      "peak_count": "14",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "benny blanco",
+      "last_seen": "2026-12-04",
+      "name": "benny blanco",
+      "peak_count": "14",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "mulaa joans",
+      "last_seen": "2026-12-04",
+      "name": "mulaa joans",
+      "peak_count": "14",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "dermot henry",
+      "last_seen": "2026-12-04",
+      "name": "dermot henry",
       "peak_count": "14",
       "source": "gdelt-persons"
     },
@@ -202,6 +554,70 @@
       "last_seen": "2026-12-01",
       "name": "kade auberon",
       "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "moneyball superscore",
+      "last_seen": "2026-12-04",
+      "name": "moneyball superscore",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "laura gallacher",
+      "last_seen": "2026-12-04",
+      "name": "laura gallacher",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "allison robbert",
+      "last_seen": "2026-12-04",
+      "name": "allison robbert",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ja morant",
+      "last_seen": "2026-12-04",
+      "name": "ja morant",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "navi pillay",
+      "last_seen": "2026-12-04",
+      "name": "navi pillay",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "watne frydnes",
+      "last_seen": "2026-12-04",
+      "name": "watne frydnes",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "maria corina machado",
+      "last_seen": "2026-12-04",
+      "name": "maria corina machado",
+      "peak_count": "13",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-01",
+      "key": "abdul el-sayed",
+      "last_seen": "2026-12-04",
+      "name": "abdul el-sayed",
+      "peak_count": "12",
       "source": "gdelt-persons"
     },
     {
@@ -233,6 +649,70 @@
       "key": "troy nehl",
       "last_seen": "2026-12-01",
       "name": "troy nehl",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "thomas kamei",
+      "last_seen": "2026-12-04",
+      "name": "thomas kamei",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "santa clara",
+      "last_seen": "2026-12-04",
+      "name": "santa clara",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "september jonathan brady",
+      "last_seen": "2026-12-04",
+      "name": "september jonathan brady",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "justice michael obryan",
+      "last_seen": "2026-12-04",
+      "name": "justice michael obryan",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jrue holiday",
+      "last_seen": "2026-12-04",
+      "name": "jrue holiday",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "george h w bush",
+      "last_seen": "2026-12-04",
+      "name": "george h w bush",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "edmundo gonzalez",
+      "last_seen": "2026-12-04",
+      "name": "edmundo gonzalez",
+      "peak_count": "12",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "mariana gonz",
+      "last_seen": "2026-12-04",
+      "name": "mariana gonz",
       "peak_count": "12",
       "source": "gdelt-persons"
     },
@@ -277,11 +757,123 @@
       "source": "gdelt-persons"
     },
     {
-      "first_seen": "2026-12-01",
-      "key": "abdul el-sayed",
-      "last_seen": "2026-12-03",
-      "name": "abdul el-sayed",
-      "peak_count": "10",
+      "first_seen": "2026-12-04",
+      "key": "dayan hill",
+      "last_seen": "2026-12-04",
+      "name": "dayan hill",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "patrik rosenquist",
+      "last_seen": "2026-12-04",
+      "name": "patrik rosenquist",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "emilie dayan hill",
+      "last_seen": "2026-12-04",
+      "name": "emilie dayan hill",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "tom gayner",
+      "last_seen": "2026-12-04",
+      "name": "tom gayner",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "patrice webb",
+      "last_seen": "2026-12-04",
+      "name": "patrice webb",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "holt davenport",
+      "last_seen": "2026-12-04",
+      "name": "holt davenport",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "rebecca s gratz",
+      "last_seen": "2026-12-04",
+      "name": "rebecca s gratz",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "charles schumer",
+      "last_seen": "2026-12-04",
+      "name": "charles schumer",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "damian lillard",
+      "last_seen": "2026-12-04",
+      "name": "damian lillard",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "arseny gritsyuk",
+      "last_seen": "2026-12-04",
+      "name": "arseny gritsyuk",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bam adebayo",
+      "last_seen": "2026-12-04",
+      "name": "bam adebayo",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "simon holmstrom",
+      "last_seen": "2026-12-04",
+      "name": "simon holmstrom",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ryan oreilly",
+      "last_seen": "2026-12-04",
+      "name": "ryan oreilly",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "esfandyar batmanghelidj",
+      "last_seen": "2026-12-04",
+      "name": "esfandyar batmanghelidj",
+      "peak_count": "11",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "theodore chuang",
+      "last_seen": "2026-12-04",
+      "name": "theodore chuang",
+      "peak_count": "11",
       "source": "gdelt-persons"
     },
     {
@@ -301,6 +893,14 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-03",
+      "key": "el nino",
+      "last_seen": "2026-12-04",
+      "name": "el nino",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-01",
       "key": "heidi overton",
       "last_seen": "2026-12-01",
@@ -310,9 +910,129 @@
     },
     {
       "first_seen": "2026-12-01",
-      "key": "tim teter",
-      "last_seen": "2026-12-01",
-      "name": "tim teter",
+      "key": "seattle seahawks",
+      "last_seen": "2026-12-04",
+      "name": "seattle seahawks",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "dolly parton parton",
+      "last_seen": "2026-12-04",
+      "name": "dolly parton parton",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "simon schuster",
+      "last_seen": "2026-12-04",
+      "name": "simon schuster",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "notre dame",
+      "last_seen": "2026-12-04",
+      "name": "notre dame",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "martin luther king jr",
+      "last_seen": "2026-12-04",
+      "name": "martin luther king jr",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "blackstone plaza",
+      "last_seen": "2026-12-04",
+      "name": "blackstone plaza",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "myrka barcenas",
+      "last_seen": "2026-12-04",
+      "name": "myrka barcenas",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "justice bennathan",
+      "last_seen": "2026-12-04",
+      "name": "justice bennathan",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "john osullivan",
+      "last_seen": "2026-12-04",
+      "name": "john osullivan",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "antonio guterres",
+      "last_seen": "2026-12-04",
+      "name": "antonio guterres",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "giannis antetokounmpo",
+      "last_seen": "2026-12-04",
+      "name": "giannis antetokounmpo",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "a hong kong",
+      "last_seen": "2026-12-04",
+      "name": "a hong kong",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jeremy lauzon",
+      "last_seen": "2026-12-04",
+      "name": "jeremy lauzon",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "raphael lavoie",
+      "last_seen": "2026-12-04",
+      "name": "raphael lavoie",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "shelley broderick",
+      "last_seen": "2026-12-04",
+      "name": "shelley broderick",
+      "peak_count": "10",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "payvand ahdout",
+      "last_seen": "2026-12-04",
+      "name": "payvand ahdout",
       "peak_count": "10",
       "source": "gdelt-persons"
     },
@@ -350,14 +1070,6 @@
     },
     {
       "first_seen": "2026-12-03",
-      "key": "el nino",
-      "last_seen": "2026-12-03",
-      "name": "el nino",
-      "peak_count": "9",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-03",
       "key": "kim cobb",
       "last_seen": "2026-12-03",
       "name": "kim cobb",
@@ -390,14 +1102,6 @@
     },
     {
       "first_seen": "2026-12-01",
-      "key": "seattle seahawks",
-      "last_seen": "2026-12-01",
-      "name": "seattle seahawks",
-      "peak_count": "9",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-01",
       "key": "tristan tate tristan tate",
       "last_seen": "2026-12-01",
       "name": "tristan tate tristan tate",
@@ -413,6 +1117,198 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-04",
+      "key": "matthew cole",
+      "last_seen": "2026-12-04",
+      "name": "matthew cole",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "a christmas carol",
+      "last_seen": "2026-12-04",
+      "name": "a christmas carol",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ed tarnowski",
+      "last_seen": "2026-12-04",
+      "name": "ed tarnowski",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bharatiya nyaya sanhita",
+      "last_seen": "2026-12-04",
+      "name": "bharatiya nyaya sanhita",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jacob bourne",
+      "last_seen": "2026-12-04",
+      "name": "jacob bourne",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "danny lee holland",
+      "last_seen": "2026-12-04",
+      "name": "danny lee holland",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "boies schiller flexner",
+      "last_seen": "2026-12-04",
+      "name": "boies schiller flexner",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "sandy abrams",
+      "last_seen": "2026-12-04",
+      "name": "sandy abrams",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "viksit bharat",
+      "last_seen": "2026-12-04",
+      "name": "viksit bharat",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bollywood hungama",
+      "last_seen": "2026-12-04",
+      "name": "bollywood hungama",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "alexis lafreniere",
+      "last_seen": "2026-12-04",
+      "name": "alexis lafreniere",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "davion mitchell",
+      "last_seen": "2026-12-04",
+      "name": "davion mitchell",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "lal pathlabs",
+      "last_seen": "2026-12-04",
+      "name": "lal pathlabs",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jacob markstrom",
+      "last_seen": "2026-12-04",
+      "name": "jacob markstrom",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "james harden",
+      "last_seen": "2026-12-04",
+      "name": "james harden",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kadoorie hill",
+      "last_seen": "2026-12-04",
+      "name": "kadoorie hill",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "amanda bardwell",
+      "last_seen": "2026-12-04",
+      "name": "amanda bardwell",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "maison margiela",
+      "last_seen": "2026-12-04",
+      "name": "maison margiela",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "sarah dwyer",
+      "last_seen": "2026-12-04",
+      "name": "sarah dwyer",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "craig mcevoy",
+      "last_seen": "2026-12-04",
+      "name": "craig mcevoy",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "matt audish",
+      "last_seen": "2026-12-04",
+      "name": "matt audish",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "wales claire waxman",
+      "last_seen": "2026-12-04",
+      "name": "wales claire waxman",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "chloe haynes",
+      "last_seen": "2026-12-04",
+      "name": "chloe haynes",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kelly boorman",
+      "last_seen": "2026-12-04",
+      "name": "kelly boorman",
+      "peak_count": "9",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-03",
       "key": "adam smith-connor",
       "last_seen": "2026-12-03",
@@ -423,7 +1319,7 @@
     {
       "first_seen": "2026-12-01",
       "key": "cleveland browns",
-      "last_seen": "2026-12-01",
+      "last_seen": "2026-12-04",
       "name": "cleveland browns",
       "peak_count": "8",
       "source": "gdelt-persons"
@@ -441,14 +1337,6 @@
       "key": "gabriel bravo",
       "last_seen": "2026-12-03",
       "name": "gabriel bravo",
-      "peak_count": "8",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-03",
-      "key": "george w bush",
-      "last_seen": "2026-12-03",
-      "name": "george w bush",
       "peak_count": "8",
       "source": "gdelt-persons"
     },
@@ -510,17 +1398,17 @@
     },
     {
       "first_seen": "2026-12-03",
-      "key": "livia tossici",
-      "last_seen": "2026-12-03",
-      "name": "livia tossici",
+      "key": "kirsty wigglesworth",
+      "last_seen": "2026-12-04",
+      "name": "kirsty wigglesworth",
       "peak_count": "8",
       "source": "gdelt-persons"
     },
     {
-      "first_seen": "2026-12-01",
-      "key": "lok sabha",
-      "last_seen": "2026-12-01",
-      "name": "lok sabha",
+      "first_seen": "2026-12-03",
+      "key": "livia tossici",
+      "last_seen": "2026-12-03",
+      "name": "livia tossici",
       "peak_count": "8",
       "source": "gdelt-persons"
     },
@@ -589,6 +1477,14 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-01",
+      "key": "santa barbara",
+      "last_seen": "2026-12-04",
+      "name": "santa barbara",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-03",
       "key": "sylvie leroy-beaulieu",
       "last_seen": "2026-12-03",
@@ -621,6 +1517,310 @@
       "source": "gdelt-persons"
     },
     {
+      "first_seen": "2026-12-04",
+      "key": "derek dixon",
+      "last_seen": "2026-12-04",
+      "name": "derek dixon",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "anna houlahan",
+      "last_seen": "2026-12-04",
+      "name": "anna houlahan",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bloomberg screentime",
+      "last_seen": "2026-12-04",
+      "name": "bloomberg screentime",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "anita wu",
+      "last_seen": "2026-12-04",
+      "name": "anita wu",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "teena white",
+      "last_seen": "2026-12-04",
+      "name": "teena white",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "marikay decrow",
+      "last_seen": "2026-12-04",
+      "name": "marikay decrow",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "aaron thomas nemelka",
+      "last_seen": "2026-12-04",
+      "name": "aaron thomas nemelka",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "robert downey jr",
+      "last_seen": "2026-12-04",
+      "name": "robert downey jr",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "angie wong",
+      "last_seen": "2026-12-04",
+      "name": "angie wong",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "lamkey jr",
+      "last_seen": "2026-12-04",
+      "name": "lamkey jr",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "patricia montague",
+      "last_seen": "2026-12-04",
+      "name": "patricia montague",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "amanda beaver",
+      "last_seen": "2026-12-04",
+      "name": "amanda beaver",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "libby carter",
+      "last_seen": "2026-12-04",
+      "name": "libby carter",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jim whaley",
+      "last_seen": "2026-12-04",
+      "name": "jim whaley",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "alex ryvchin",
+      "last_seen": "2026-12-04",
+      "name": "alex ryvchin",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "justin sullivan getty",
+      "last_seen": "2026-12-04",
+      "name": "justin sullivan getty",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "prince harry",
+      "last_seen": "2026-12-04",
+      "name": "prince harry",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "erika ryan",
+      "last_seen": "2026-12-04",
+      "name": "erika ryan",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "valentina rodr",
+      "last_seen": "2026-12-04",
+      "name": "valentina rodr",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "oliver dearden",
+      "last_seen": "2026-12-04",
+      "name": "oliver dearden",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jeffrey pierre",
+      "last_seen": "2026-12-04",
+      "name": "jeffrey pierre",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "belle glade",
+      "last_seen": "2026-12-04",
+      "name": "belle glade",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "tony deangelo",
+      "last_seen": "2026-12-04",
+      "name": "tony deangelo",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ming pao",
+      "last_seen": "2026-12-04",
+      "name": "ming pao",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "mikhail akinchenko",
+      "last_seen": "2026-12-04",
+      "name": "mikhail akinchenko",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "anupam kumar pandey",
+      "last_seen": "2026-12-04",
+      "name": "anupam kumar pandey",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "logan oconnor",
+      "last_seen": "2026-12-04",
+      "name": "logan oconnor",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "coire glas",
+      "last_seen": "2026-12-04",
+      "name": "coire glas",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "devin levi",
+      "last_seen": "2026-12-04",
+      "name": "devin levi",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "huw edwards yui mok",
+      "last_seen": "2026-12-04",
+      "name": "huw edwards yui mok",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "huw edwards huw edwards",
+      "last_seen": "2026-12-04",
+      "name": "huw edwards huw edwards",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "abu ishaq",
+      "last_seen": "2026-12-04",
+      "name": "abu ishaq",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "hussein al-lami",
+      "last_seen": "2026-12-04",
+      "name": "hussein al-lami",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "hussein tiktok",
+      "last_seen": "2026-12-04",
+      "name": "hussein tiktok",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "mohammad al-lami",
+      "last_seen": "2026-12-04",
+      "name": "mohammad al-lami",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "shia islam",
+      "last_seen": "2026-12-04",
+      "name": "shia islam",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "sallama lafta",
+      "last_seen": "2026-12-04",
+      "name": "sallama lafta",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "qasem lafta",
+      "last_seen": "2026-12-04",
+      "name": "qasem lafta",
+      "peak_count": "8",
+      "source": "gdelt-persons"
+    },
+    {
       "first_seen": "2026-12-01",
       "key": "ben rodgers",
       "last_seen": "2026-12-01",
@@ -631,7 +1831,7 @@
     {
       "first_seen": "2026-12-03",
       "key": "bysarah falson",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
       "name": "bysarah falson",
       "peak_count": "7",
       "source": "gdelt-persons"
@@ -641,14 +1841,6 @@
       "key": "emma mcintyre getty",
       "last_seen": "2026-12-01",
       "name": "emma mcintyre getty",
-      "peak_count": "7",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-01",
-      "key": "indian ocean",
-      "last_seen": "2026-12-01",
-      "name": "indian ocean",
       "peak_count": "7",
       "source": "gdelt-persons"
     },
@@ -711,7 +1903,7 @@
     {
       "first_seen": "2026-12-03",
       "key": "sarah falson",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
       "name": "sarah falson",
       "peak_count": "7",
       "source": "gdelt-persons"
@@ -734,18 +1926,202 @@
     },
     {
       "first_seen": "2026-12-01",
-      "key": "zhang kaiwei",
-      "last_seen": "2026-12-01",
-      "name": "zhang kaiwei",
+      "key": "van hollen",
+      "last_seen": "2026-12-04",
+      "name": "van hollen",
       "peak_count": "7",
       "source": "gdelt-persons"
     },
     {
       "first_seen": "2026-12-01",
-      "key": "abu dhabi",
-      "last_seen": "2026-12-01",
-      "name": "abu dhabi",
-      "peak_count": "6",
+      "key": "zhang kaiwei",
+      "last_seen": "2026-12-04",
+      "name": "zhang kaiwei",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jonathan delshad",
+      "last_seen": "2026-12-04",
+      "name": "jonathan delshad",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "perry los angeles",
+      "last_seen": "2026-12-04",
+      "name": "perry los angeles",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "wade rousse",
+      "last_seen": "2026-12-04",
+      "name": "wade rousse",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "michele reiner",
+      "last_seen": "2026-12-04",
+      "name": "michele reiner",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jodi pais montgomery",
+      "last_seen": "2026-12-04",
+      "name": "jodi pais montgomery",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "richard shotwell invision",
+      "last_seen": "2026-12-04",
+      "name": "richard shotwell invision",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "sergeant justin decrow",
+      "last_seen": "2026-12-04",
+      "name": "sergeant justin decrow",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "karleen minney",
+      "last_seen": "2026-12-04",
+      "name": "karleen minney",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "russ ferguson",
+      "last_seen": "2026-12-04",
+      "name": "russ ferguson",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "johnathan porter",
+      "last_seen": "2026-12-04",
+      "name": "johnathan porter",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "alisa gourley",
+      "last_seen": "2026-12-04",
+      "name": "alisa gourley",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "phillip kim",
+      "last_seen": "2026-12-04",
+      "name": "phillip kim",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "laurence rosen",
+      "last_seen": "2026-12-04",
+      "name": "laurence rosen",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "michael learmonth",
+      "last_seen": "2026-12-04",
+      "name": "michael learmonth",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "salman khan maatrubhumi",
+      "last_seen": "2026-12-04",
+      "name": "salman khan maatrubhumi",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "chris tam",
+      "last_seen": "2026-12-04",
+      "name": "chris tam",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "donovan mitchell",
+      "last_seen": "2026-12-04",
+      "name": "donovan mitchell",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "amit gudka",
+      "last_seen": "2026-12-04",
+      "name": "amit gudka",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ahmed tinubu",
+      "last_seen": "2026-12-04",
+      "name": "ahmed tinubu",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "anand pansare",
+      "last_seen": "2026-12-04",
+      "name": "anand pansare",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "prashant pansare",
+      "last_seen": "2026-12-04",
+      "name": "prashant pansare",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bob lindsey",
+      "last_seen": "2026-12-04",
+      "name": "bob lindsey",
+      "peak_count": "7",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "caroline adair",
+      "last_seen": "2026-12-04",
+      "name": "caroline adair",
+      "peak_count": "7",
       "source": "gdelt-persons"
     },
     {
@@ -869,14 +2245,6 @@
       "source": "gdelt-persons"
     },
     {
-      "first_seen": "2026-12-03",
-      "key": "kirsty wigglesworth",
-      "last_seen": "2026-12-03",
-      "name": "kirsty wigglesworth",
-      "peak_count": "6",
-      "source": "gdelt-persons"
-    },
-    {
       "first_seen": "2026-12-01",
       "key": "mark pestrella",
       "last_seen": "2026-12-01",
@@ -969,6 +2337,150 @@
       "key": "tridaya hutan lestari",
       "last_seen": "2026-12-01",
       "name": "tridaya hutan lestari",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "joe kennedy jr",
+      "last_seen": "2026-12-04",
+      "name": "joe kennedy jr",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "gary ramage",
+      "last_seen": "2026-12-04",
+      "name": "gary ramage",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "maureen mckee",
+      "last_seen": "2026-12-04",
+      "name": "maureen mckee",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "marina neil",
+      "last_seen": "2026-12-04",
+      "name": "marina neil",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "danny holland",
+      "last_seen": "2026-12-04",
+      "name": "danny holland",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "dawson hoaglin",
+      "last_seen": "2026-12-04",
+      "name": "dawson hoaglin",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "daniel holland",
+      "last_seen": "2026-12-04",
+      "name": "daniel holland",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jeremiah holland",
+      "last_seen": "2026-12-04",
+      "name": "jeremiah holland",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "safia oakley",
+      "last_seen": "2026-12-04",
+      "name": "safia oakley",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "gina cass-gottlieb",
+      "last_seen": "2026-12-04",
+      "name": "gina cass-gottlieb",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bob mason jared harris",
+      "last_seen": "2026-12-04",
+      "name": "bob mason jared harris",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "charlie neibergall",
+      "last_seen": "2026-12-04",
+      "name": "charlie neibergall",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "brad penner",
+      "last_seen": "2026-12-04",
+      "name": "brad penner",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kieran donahue",
+      "last_seen": "2026-12-04",
+      "name": "kieran donahue",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "dylan cline",
+      "last_seen": "2026-12-04",
+      "name": "dylan cline",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bart shteinman",
+      "last_seen": "2026-12-04",
+      "name": "bart shteinman",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kris kiser",
+      "last_seen": "2026-12-04",
+      "name": "kris kiser",
+      "peak_count": "6",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ouriel ohayon",
+      "last_seen": "2026-12-04",
+      "name": "ouriel ohayon",
       "peak_count": "6",
       "source": "gdelt-persons"
     },
@@ -1118,14 +2630,6 @@
     },
     {
       "first_seen": "2026-12-01",
-      "key": "dua lipa",
-      "last_seen": "2026-12-01",
-      "name": "dua lipa",
-      "peak_count": "5",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-01",
       "key": "gareth gardner",
       "last_seen": "2026-12-01",
       "name": "gareth gardner",
@@ -1245,14 +2749,6 @@
       "source": "gdelt-persons"
     },
     {
-      "first_seen": "2026-12-03",
-      "key": "justin bieber",
-      "last_seen": "2026-12-03",
-      "name": "justin bieber",
-      "peak_count": "5",
-      "source": "gdelt-persons"
-    },
-    {
       "first_seen": "2026-12-01",
       "key": "kade auberon gosling",
       "last_seen": "2026-12-01",
@@ -1350,14 +2846,6 @@
     },
     {
       "first_seen": "2026-12-01",
-      "key": "santa barbara",
-      "last_seen": "2026-12-01",
-      "name": "santa barbara",
-      "peak_count": "5",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-01",
       "key": "seth mckee",
       "last_seen": "2026-12-01",
       "name": "seth mckee",
@@ -1377,14 +2865,6 @@
       "key": "thomas tsunetomi noguchi",
       "last_seen": "2026-12-01",
       "name": "thomas tsunetomi noguchi",
-      "peak_count": "5",
-      "source": "gdelt-persons"
-    },
-    {
-      "first_seen": "2026-12-01",
-      "key": "van hollen",
-      "last_seen": "2026-12-01",
-      "name": "van hollen",
       "peak_count": "5",
       "source": "gdelt-persons"
     },
@@ -1409,6 +2889,510 @@
       "key": "yazan al homsi",
       "last_seen": "2026-12-01",
       "name": "yazan al homsi",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kristy campbell",
+      "last_seen": "2026-12-04",
+      "name": "kristy campbell",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "sherman oaks notre dame",
+      "last_seen": "2026-12-04",
+      "name": "sherman oaks notre dame",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kelvin morton",
+      "last_seen": "2026-12-04",
+      "name": "kelvin morton",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "brad wood penticton",
+      "last_seen": "2026-12-04",
+      "name": "brad wood penticton",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "trevor miyahara kamloops",
+      "last_seen": "2026-12-04",
+      "name": "trevor miyahara kamloops",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kevin geistlinger vernon",
+      "last_seen": "2026-12-04",
+      "name": "kevin geistlinger vernon",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "tim tams",
+      "last_seen": "2026-12-04",
+      "name": "tim tams",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "mark diaz",
+      "last_seen": "2026-12-04",
+      "name": "mark diaz",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "silverado duramax",
+      "last_seen": "2026-12-04",
+      "name": "silverado duramax",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "mahliah murray",
+      "last_seen": "2026-12-04",
+      "name": "mahliah murray",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "daniel alexander holland",
+      "last_seen": "2026-12-04",
+      "name": "daniel alexander holland",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jeremiah everett holland",
+      "last_seen": "2026-12-04",
+      "name": "jeremiah everett holland",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "a charlie brown christmas",
+      "last_seen": "2026-12-04",
+      "name": "a charlie brown christmas",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "george massey",
+      "last_seen": "2026-12-04",
+      "name": "george massey",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "donde plowman",
+      "last_seen": "2026-12-04",
+      "name": "donde plowman",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "pablo martinez monsivais",
+      "last_seen": "2026-12-04",
+      "name": "pablo martinez monsivais",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "allison robbert nvidia",
+      "last_seen": "2026-12-04",
+      "name": "allison robbert nvidia",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "joe myles",
+      "last_seen": "2026-12-04",
+      "name": "joe myles",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "elizabeth doidge",
+      "last_seen": "2026-12-04",
+      "name": "elizabeth doidge",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bryce treehouse",
+      "last_seen": "2026-12-04",
+      "name": "bryce treehouse",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "terica carter",
+      "last_seen": "2026-12-04",
+      "name": "terica carter",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "bertha bert mitchell",
+      "last_seen": "2026-12-04",
+      "name": "bertha bert mitchell",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kimberly douglas",
+      "last_seen": "2026-12-04",
+      "name": "kimberly douglas",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "lawrence grandpre",
+      "last_seen": "2026-12-04",
+      "name": "lawrence grandpre",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "santa claus david",
+      "last_seen": "2026-12-04",
+      "name": "santa claus david",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "walker ashton cressman",
+      "last_seen": "2026-12-04",
+      "name": "walker ashton cressman",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "brian witte",
+      "last_seen": "2026-12-04",
+      "name": "brian witte",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "tyler kaufman",
+      "last_seen": "2026-12-04",
+      "name": "tyler kaufman",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "thomas mathesius",
+      "last_seen": "2026-12-04",
+      "name": "thomas mathesius",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "aman nasser",
+      "last_seen": "2026-12-04",
+      "name": "aman nasser",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "alicia keys",
+      "last_seen": "2026-12-04",
+      "name": "alicia keys",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "chandni chowk",
+      "last_seen": "2026-12-04",
+      "name": "chandni chowk",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kevin buckland",
+      "last_seen": "2026-12-04",
+      "name": "kevin buckland",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "misa bharti",
+      "last_seen": "2026-12-04",
+      "name": "misa bharti",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "rashtriya janata dal",
+      "last_seen": "2026-12-04",
+      "name": "rashtriya janata dal",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "norman ornstein",
+      "last_seen": "2026-12-04",
+      "name": "norman ornstein",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "robert kennedy jr",
+      "last_seen": "2026-12-04",
+      "name": "robert kennedy jr",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "peter oreilly",
+      "last_seen": "2026-12-04",
+      "name": "peter oreilly",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "kathryn schloessman",
+      "last_seen": "2026-12-04",
+      "name": "kathryn schloessman",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "libby kovalcik",
+      "last_seen": "2026-12-04",
+      "name": "libby kovalcik",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "michael sevill",
+      "last_seen": "2026-12-04",
+      "name": "michael sevill",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "judi sanzo",
+      "last_seen": "2026-12-04",
+      "name": "judi sanzo",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "eric sivill",
+      "last_seen": "2026-12-04",
+      "name": "eric sivill",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "ferdinand marcos jr",
+      "last_seen": "2026-12-04",
+      "name": "ferdinand marcos jr",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "sama mirzaagha",
+      "last_seen": "2026-12-04",
+      "name": "sama mirzaagha",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "chrysovalandis tassakos",
+      "last_seen": "2026-12-04",
+      "name": "chrysovalandis tassakos",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "velichka lyutakova",
+      "last_seen": "2026-12-04",
+      "name": "velichka lyutakova",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "cassandra tanner",
+      "last_seen": "2026-12-04",
+      "name": "cassandra tanner",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "suzan fraser",
+      "last_seen": "2026-12-04",
+      "name": "suzan fraser",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "jeff rosenthal",
+      "last_seen": "2026-12-04",
+      "name": "jeff rosenthal",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "anagan babu",
+      "last_seen": "2026-12-04",
+      "name": "anagan babu",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "aakash venkatraman",
+      "last_seen": "2026-12-04",
+      "name": "aakash venkatraman",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "akali dal",
+      "last_seen": "2026-12-04",
+      "name": "akali dal",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "edith mwangi",
+      "last_seen": "2026-12-04",
+      "name": "edith mwangi",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "veronica jalomo",
+      "last_seen": "2026-12-04",
+      "name": "veronica jalomo",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "nick levendofsky",
+      "last_seen": "2026-12-04",
+      "name": "nick levendofsky",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "manases carpio",
+      "last_seen": "2026-12-04",
+      "name": "manases carpio",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "amir-hussein radjy",
+      "last_seen": "2026-12-04",
+      "name": "amir-hussein radjy",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "rosh hashana",
+      "last_seen": "2026-12-04",
+      "name": "rosh hashana",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "shoshana mckinney",
+      "last_seen": "2026-12-04",
+      "name": "shoshana mckinney",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "tsafi lev",
+      "last_seen": "2026-12-04",
+      "name": "tsafi lev",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "limor zimskind",
+      "last_seen": "2026-12-04",
+      "name": "limor zimskind",
+      "peak_count": "5",
+      "source": "gdelt-persons"
+    },
+    {
+      "first_seen": "2026-12-04",
+      "key": "emanu el",
+      "last_seen": "2026-12-04",
+      "name": "emanu el",
       "peak_count": "5",
       "source": "gdelt-persons"
     }
