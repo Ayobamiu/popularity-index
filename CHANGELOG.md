@@ -5,6 +5,23 @@ is kept, unchanged, in [`site/archive/`](site/archive/) (served at
 <https://ayobamiu.github.io/popularity-index/archive/>); a correction is added
 next to the original, never written over it.
 
+## 2026-12-06
+
+**Scores are one day fresher.** Common Crawl News was the only source waiting
+two days after a day ended; the ranking is published only once every source
+has the day, so the whole index ran two days behind. It now waits one day,
+like the other sources (a day is still used only once Common Crawl has
+published a file that starts after it). From 2026-12-06 each morning's run
+publishes the previous day. No scores changed.
+
+**The page shows when it was updated and when the next update is due.** The
+page and a new `status.json` give the day scored, when it was updated, when
+the next update should be done by, and whether every source reported that
+day. The top 20 now show scores to 2 decimals and movement in rank (vs
+yesterday, vs 30 days ago) instead of 4-decimal score changes, which were
+mostly day-to-day noise. The downloads keep full precision. The long method
+paragraph moved to the method page.
+
 ## 2026-12-01
 
 **Error: the first public ranking (2026-10-31) used outdated scores.** From

@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Popularity Index — method</title>
+<style>
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:0 auto;padding:1rem;color:#111;background:#fff}
+h1{font-size:1.35rem;margin:.5rem 0}h2{font-size:1.05rem;margin:2rem 0 .5rem}
+table{border-collapse:collapse;width:100%}th,td{padding:.3rem .5rem;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid #999}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{border:1px solid #999;padding:.5rem .75rem}.muted{color:#555;font-size:.9rem}ul{padding-left:1.2rem}
+</style>
 </head>
 <body>
 <p><a href="index.html">&larr; ranking</a></p>
-<p><b>Method, in one paragraph</b></p>
+<h1>Method</h1>
+<p>Most fame rankings rely on editors choosing who counts, or on a single platform's numbers that money and bots can inflate. The Popularity Index takes neither shortcut. No person votes on or adjusts the score: it is built only from public, free records of what people actually do &mdash; what they read, what is written about someone in the news, and what they post about them. On each platform, a person scores only by where they stand against everyone else, so extra fake views can't lift the person at the top any higher. Each kind of attention (reading, news coverage, social posts) gets an equal share fixed in advance, and platforms of the same kind split that share, so adding a platform or copying one can't buy influence. The weights are set by rule and never tuned to fit any outside benchmark. Deliberate attacks were run against the method and fixed, and each one is documented. All the data and code are public, so anyone can recompute the ranking from the stored counts, and check most of those counts against the public records they came from.</p>
+<h2>In one paragraph</h2>
 <p>Each day, each platform ranks the people it sees from least to most attention. Only the order matters, so extra fake views cannot push the top person any higher. If a person beats 90 of 100 people on a platform, they score about 0.9 there. A person a platform does not show scores 0 there. Each platform&#x27;s numbers belong to one kind of attention, such as views or written mentions. Each kind counts equally; platforms of one kind split its share, so adding platforms never adds weight. A person&#x27;s day score blends these shares. A month scores as the average of its days (absent days count zero). A country&#x27;s ranking uses the same recipe on attention counted from that place.</p>
-<p>Sources in use: bluesky, ccnews, gdelt, hackernews, mastodon, wikipedia. All are free public APIs; no keys, no paid data.</p>
+<p>Sources in use: Bluesky, Common Crawl News, GDELT, Hacker News, Mastodon (mastodon.social), Wikipedia. All are free public data; no keys, no paid data.</p>
 <p>Full method with every step, the proofs of the properties above, and the known limits: <a href="https://github.com/Ayobamiu/popularity-index/blob/main/METHOD.md">METHOD.md</a>.<br>
 Every method change and who decided it: <a href="https://github.com/Ayobamiu/popularity-index/tree/main/decisions">decisions/</a>.<br>
 Reproduce it: <code>git clone https://github.com/Ayobamiu/popularity-index &amp;&amp; cd popularity-index &amp;&amp; uv run python -m popindex update</code></p>

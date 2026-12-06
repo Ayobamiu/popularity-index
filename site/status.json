@@ -1,0 +1,14 @@
+{
+  "scores_for": "2026-12-04",
+  "updated_at": "2026-12-06T02:52:03.869301+00:00",
+  "next_update_expected_by": "2026-12-06T14:00:00+00:00",
+  "next_scores_for": "2026-12-05",
+  "sources_reported": {
+    "bluesky": true,
+    "ccnews": true,
+    "gdelt": true,
+    "hackernews": true,
+    "mastodon": true,
+    "wikipedia": true
+  }
+}

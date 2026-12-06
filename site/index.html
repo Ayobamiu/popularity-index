@@ -4,40 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Popularity Index — 2026-12-04</title>
+<style>
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:0 auto;padding:1rem;color:#111;background:#fff}
+h1{font-size:1.35rem;margin:.5rem 0}h2{font-size:1.05rem;margin:2rem 0 .5rem}
+table{border-collapse:collapse;width:100%}th,td{padding:.3rem .5rem;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid #999}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{border:1px solid #999;padding:.5rem .75rem}.muted{color:#555;font-size:.9rem}ul{padding-left:1.2rem}
+</style>
 </head>
 <body>
-<p><b>The Popularity Index ranks people by the attention the world actually gives them: no editors, no votes, and no single platform&#x27;s numbers that money or bots can inflate.</b></p>
-<p>Ranking for 2026-12-04 &middot; 6 sources (bluesky, ccnews, gdelt, hackernews, mastodon, wikipedia) &middot; 210 people ranked &middot; updated daily</p>
-<pre>  #  person                score       day     month
-  1  Jensen Huang         0.9934   +0.0009   +0.2072
-  2  Donald Trump         0.9826   -0.0025   -0.0107
-  3  Warren Buffett       0.9744   -0.0063   +0.1145
-  4  Elon Musk            0.9722   -0.0009   -0.0017
-  5  Bill Gates           0.9171   +0.0588   +0.0492
-  6  Taylor Swift         0.9000   -0.0024   +0.0238
-  7  Vladimir Putin       0.8855   -0.0017   +0.0356
-  8  Jeff Bezos           0.8626   +0.0452   +0.0262
-  9  Pedro Pascal         0.8613   +0.0164   +0.0355
- 10  Benjamin Netanyahu   0.8442   +0.0022   +0.0165
- 11  Tiger Woods          0.8392   +0.0047   +0.1819
- 12  Max Verstappen       0.8365   -0.0175   +0.0166
- 13  Cristiano Ronaldo    0.8284   +0.0755   +0.0452
- 14  Lewis Hamilton       0.8234   +0.0976   +0.0358
- 15  Emma Watson          0.8215   +0.2479   +0.0389
- 16  Joe Biden            0.8095   +0.0284   +0.0079
- 17  LeBron James         0.8003   -0.0133   +0.0156
- 18  Paul McCartney       0.7984   +0.0013   -0.0175
- 19  Dolly Parton         0.7981   +0.0433   -0.0049
- 20  Sam Altman           0.7964   +0.0021   -0.0216</pre>
-<p>score: 0 to 1, higher means more attention that day. day / month: change since the day before / since the previous 30 days.</p>
-<p><a href="ranking.csv">full ranking (csv)</a> &middot; <a href="history.csv.gz">daily history (csv.gz)</a> &middot; <a href="latest.json">latest.json</a> &middot; <a href="archive/">past rankings by date</a> &middot; <a href="method.html">method</a> &middot; <a href="https://github.com/Ayobamiu/popularity-index/blob/main/CHANGELOG.md">changelog</a> &middot; <a href="https://github.com/Ayobamiu/popularity-index">code</a></p>
-<hr>
-<p>Most fame rankings rely on editors choosing who counts, or on a single platform's numbers that money and bots can inflate. The Popularity Index takes neither shortcut. No person votes on or adjusts the score: it is built only from public, free records of what people actually do &mdash; what they read, what is written about someone in the news, and what they post about them. On each platform, a person scores only by where they stand against everyone else, so extra fake views can't lift the person at the top any higher. Each kind of attention (reading, news coverage, social posts) gets an equal share fixed in advance, and platforms of the same kind split that share, so adding a platform or copying one can't buy influence. The weights are set by rule and never tuned to fit any outside benchmark. Deliberate attacks were run against the method and fixed, and each one is documented. All the data and code are public, so anyone can recompute the ranking from the stored counts, and check most of those counts against the public records they came from.</p>
-<pre>checked against outside sources (never used to compute the score):
-  YouGov survey rank correlation  0.59   (our own target: 0.60, not met)
-  major news events detected      36 / 41
-  checked over 2025-01-01 .. 2026-10-31, 169 people with survey data</pre>
-<p>Checking the counts: for Wikipedia, GDELT and Common Crawl News, each day records the public file it was counted from and its sha256; for Hacker News, the id of every item counted (<a href="https://github.com/Ayobamiu/popularity-index/tree/main/data/v2/evidence">evidence</a>). Mastodon's figure is the count mastodon.social reports; it can be re-requested for about a week, then our saved copy is the only record. <b>Bluesky's figure is the count Bluesky's search reports and cannot be independently checked</b>; it carries about 13% of the weight.</p>
-<p>known limits: <a href="https://github.com/Ayobamiu/popularity-index/blob/main/METHOD.md#known-limits-see-redteamreportmd">METHOD.md</a> &middot; attacks and fixes: <a href="https://github.com/Ayobamiu/popularity-index/blob/main/redteam/REPORT.md">redteam/REPORT.md</a></p>
+<h1>Popularity Index</h1>
+<p>The Popularity Index ranks people by the attention the world actually gives them: no editors, no votes, and no single platform&#x27;s numbers that money or bots can inflate.</p>
+<p class=status>Scores for <b>Fri 4 December 2026</b> &middot; updated Sun 6 Dec 2026, 02:52 UTC &middot; next update expected by Sun 6 Dec 2026, 14:00 UTC (scores for Sat 5 December 2026) &middot; all 6 sources reported</p>
+<h2>Top 20 of 210 people</h2>
+<table><thead><tr><th class=n>#</th><th>Person</th><th class=n>Score</th><th class=n>vs yesterday</th><th class=n>vs 30 days ago</th></tr></thead>
+<tbody>
+<tr><td class=n>1</td><td>Jensen Huang</td><td class=n>0.99</td><td class=n>&ndash;</td><td class=n>&#9650;&thinsp;43</td></tr>
+<tr><td class=n>2</td><td>Donald Trump</td><td class=n>0.98</td><td class=n>&ndash;</td><td class=n>&#9660;&thinsp;1</td></tr>
+<tr><td class=n>3</td><td>Warren Buffett</td><td class=n>0.97</td><td class=n>&ndash;</td><td class=n>&#9650;&thinsp;52</td></tr>
+<tr><td class=n>4</td><td>Elon Musk</td><td class=n>0.97</td><td class=n>&ndash;</td><td class=n>&#9660;&thinsp;2</td></tr>
+<tr><td class=n>5</td><td>Bill Gates</td><td class=n>0.92</td><td class=n>&#9650;&thinsp;2</td><td class=n>&#9650;&thinsp;45</td></tr>
+<tr><td class=n>6</td><td>Taylor Swift</td><td class=n>0.90</td><td class=n>&#9660;&thinsp;1</td><td class=n>&#9650;&thinsp;4</td></tr>
+<tr><td class=n>7</td><td>Vladimir Putin</td><td class=n>0.89</td><td class=n>&#9660;&thinsp;1</td><td class=n>&#9650;&thinsp;1</td></tr>
+<tr><td class=n>8</td><td>Jeff Bezos</td><td class=n>0.86</td><td class=n>&#9650;&thinsp;4</td><td class=n>&#9650;&thinsp;4</td></tr>
+<tr><td class=n>9</td><td>Pedro Pascal</td><td class=n>0.86</td><td class=n>&ndash;</td><td class=n>&#9650;&thinsp;5</td></tr>
+<tr><td class=n>10</td><td>Benjamin Netanyahu</td><td class=n>0.84</td><td class=n>&ndash;</td><td class=n>&#9660;&thinsp;3</td></tr>
+<tr><td class=n>11</td><td>Tiger Woods</td><td class=n>0.84</td><td class=n>&ndash;</td><td class=n>&#9650;&thinsp;153</td></tr>
+<tr><td class=n>12</td><td>Max Verstappen</td><td class=n>0.84</td><td class=n>&#9660;&thinsp;4</td><td class=n>&#9650;&thinsp;7</td></tr>
+<tr><td class=n>13</td><td>Cristiano Ronaldo</td><td class=n>0.83</td><td class=n>&#9650;&thinsp;19</td><td class=n>&#9650;&thinsp;35</td></tr>
+<tr><td class=n>14</td><td>Lewis Hamilton</td><td class=n>0.82</td><td class=n>&#9650;&thinsp;23</td><td class=n>&#9650;&thinsp;24</td></tr>
+<tr><td class=n>15</td><td>Emma Watson</td><td class=n>0.82</td><td class=n>&#9650;&thinsp;63</td><td class=n>&#9650;&thinsp;42</td></tr>
+<tr><td class=n>16</td><td>Joe Biden</td><td class=n>0.81</td><td class=n>&#9650;&thinsp;5</td><td class=n>&#9660;&thinsp;10</td></tr>
+<tr><td class=n>17</td><td>LeBron James</td><td class=n>0.80</td><td class=n>&#9660;&thinsp;4</td><td class=n>&#9660;&thinsp;2</td></tr>
+<tr><td class=n>18</td><td>Paul McCartney</td><td class=n>0.80</td><td class=n>&#9660;&thinsp;3</td><td class=n>&#9650;&thinsp;33</td></tr>
+<tr><td class=n>19</td><td>Dolly Parton</td><td class=n>0.80</td><td class=n>&#9650;&thinsp;12</td><td class=n>&#9660;&thinsp;1</td></tr>
+<tr><td class=n>20</td><td>Sam Altman</td><td class=n>0.80</td><td class=n>&#9660;&thinsp;4</td><td class=n>&#9660;&thinsp;17</td></tr>
+</tbody></table>
+<p class=muted>Score: 0 to 1, how much attention a person got that day compared with everyone else ranked.
+Neighbouring scores a few hundredths apart can swap places from one day to the next.</p>
+<h2>How well it matches the real world</h2>
+<ul><li>Agrees with YouGov's survey rankings at <b>0.59</b> (rank correlation; our own target is 0.60, not yet met).</li><li>Picked up <b>36 of 41</b> major news events.</li></ul><p class=muted>Checked over 2025-01-01 to 2026-10-31 for the 169 people YouGov covers. Neither benchmark is used to compute or tune the score.</p>
+<h2>How it works</h2>
+<ul><li>Built only from public counts of what people read, what the news writes, and what people post. Nobody votes on or adjusts a score.</li>
+<li>On each platform only a person's position against everyone else counts, so fake views can't push the top person higher.</li>
+<li>Weights are fixed by rule in advance and never tuned to match a benchmark. Known attacks were tried, fixed and written up.</li></ul>
+<p><a href="method.html">Full method</a></p>
+<h2>Sources</h2>
+<table><thead><tr><th>Source</th><th>Kind of attention</th><th>Can you check the counts?</th></tr></thead>
+<tbody>
+<tr><td>Wikipedia</td><td>reading (page views)</td><td>Yes: the public pageview file and its sha256 are recorded each day.</td></tr>
+<tr><td>Common Crawl News</td><td>news articles</td><td>Yes: the public archive files and their sha256 are recorded each day.</td></tr>
+<tr><td>GDELT</td><td>news articles</td><td>Yes: the public file and its sha256 are recorded each day.</td></tr>
+<tr><td>Bluesky</td><td>social posts</td><td><b>No.</b> It is the count Bluesky's search reports and cannot be independently checked. It carries about 13% of the weight.</td></tr>
+<tr><td>Hacker News</td><td>social posts</td><td>Yes: the id of every item counted is recorded.</td></tr>
+<tr><td>Mastodon (mastodon.social)</td><td>social posts</td><td>Partly: it is the count the server reports. It can be re-requested for about a week; after that our saved copy is the only record.</td></tr>
+</tbody></table><p class=muted>Each kind of attention is a third of the score; sources of the same kind split their third. Day-by-day evidence: <a href="https://github.com/Ayobamiu/popularity-index/tree/main/data/v2/evidence">data/v2/evidence</a>.</p>
+<h2>Data and code</h2>
+<p>Data: <a href="ranking.csv">full ranking (CSV)</a> &middot; <a href="history.csv.gz">daily history (CSV.gz)</a> &middot; <a href="latest.json">latest.json</a> &middot; <a href="status.json">status.json</a> &middot; <a href="archive/">past rankings by date</a></p>
+<p>Method: <a href="method.html">method</a> &middot; <a href="https://github.com/Ayobamiu/popularity-index/blob/main/CHANGELOG.md">changelog</a> &middot; <a href="https://github.com/Ayobamiu/popularity-index">code</a> &middot; <a href="https://github.com/Ayobamiu/popularity-index/blob/main/METHOD.md#known-limits-see-redteamreportmd">known limits</a> &middot; <a href="https://github.com/Ayobamiu/popularity-index/blob/main/redteam/REPORT.md">attacks and fixes</a></p>
 </body>
 </html>
