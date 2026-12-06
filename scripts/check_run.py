@@ -23,7 +23,7 @@ MAX_STALE_DAYS = 1
 
 # source: (cache dir, lag days, {metric: max})
 BUDGETS = {
-    "wikipedia": ("wikipedia-extract", 1, {"bytes": 700_000_000, "scan_seconds": 180}),
+    "wikipedia": ("wikipedia-extract", 1, {"bytes": 700_000_000, "scan_seconds": 450}),
     "gdelt": ("gdelt-extract", 1, {"bytes": 60_000_000, "scan_seconds": 60}),
     "hackernews": ("hackernews-extract", 1, {"requests": 120, "seconds": 300}),
     "bluesky": ("bluesky-live", 1, {"requests": 1_000, "seconds": 1_200}),

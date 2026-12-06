@@ -55,7 +55,7 @@ grow with the number of people ranked (measured: `reports/scale-test.json`).
 
 | Source | Raw material read per day | Measured cost (2026-11-28) | Budget (fails the run) | Lag |
 |---|---|---|---|---|
-| wikipedia | Wikimedia *pageview complete* user dump, every article in every language (`dumps.wikimedia.org/other/pageview_complete/`) | 530 MB, 1 request, 42 s scan (flat from 10k to 140k titles) | 700 MB, 180 s scan | 1 |
+| wikipedia | Wikimedia *pageview complete* user dump, every article in every language (`dumps.wikimedia.org/other/pageview_complete/`) | 530 MB, 1 request, 42 s scan (flat from 10k to 140k titles); 172-221 s in the scheduled job, which macOS runs as a low-priority background task (measured 2026-12-03..05) | 700 MB, 450 s scan | 1 |
 | gdelt | GDELT 1.0 GKG daily file, every article (`data.gdeltproject.org/gkg/`) | 17-19 MB, 1 request, <1 s parse | 60 MB, 60 s | 1 |
 | hackernews | Every story and comment of the day, one Algolia listing per UTC hour | 24 requests, ~27 s (match: 0.3 s at 210 people, 0.5 s at 20,210) | 120 requests, 300 s | 1 |
 | bluesky | `searchPosts` per person per day (the snapshot recipe) | 222 requests, 50 s at 210 people (grows with people) | 1,000 requests, 1,200 s | 1 |
