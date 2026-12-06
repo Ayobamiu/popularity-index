@@ -50,7 +50,7 @@ PEOPLE = {"Q1": "Taylor Swift", "Q2": "Beyoncé", "Q3": "Ye"}
 
 def test_registered():
     src = registry()["ccnews"]
-    assert src is ccnews.SOURCE and src.name == "ccnews" and src.lag_days == 2
+    assert src is ccnews.SOURCE and src.name == "ccnews" and src.lag_days == 1
 
 
 def test_name_rule_is_uniform_whole_phrase():

@@ -559,7 +559,7 @@ class CCNewsSource(SnapshotSource):
 
     def __init__(self, cache_dir: Path | None = None, opener: Callable[[str], BinaryIO] = _open,
                  today: Callable[[], date] | None = None, **kw):
-        super().__init__("ccnews", lag_days=2, **kw)
+        super().__init__("ccnews", lag_days=1, **kw)
         self.cache_dir = Path(cache_dir) if cache_dir is not None else Path(
             os.environ.get("POPINDEX_CCNEWS_CACHE") or DEFAULT_CACHE)
         self._opener = opener
