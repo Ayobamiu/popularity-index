@@ -400,3 +400,30 @@ def test_cli_update_end_to_end_with_no_human_input(tmp_path, monkeypatch, capsys
     assert main(["update", "--sources", "no-such-source"]) == 2
     assert "unknown source" in capsys.readouterr().out
     assert main(["update", "--date", "not-a-date"]) == 2
+
+
+def test_empty_same_day_fetch_is_retried_not_reused(tmp_path):
+    """A run just after UTC midnight finds nothing for yesterday (not published yet).
+
+    A later run the same UTC day must fetch again instead of reusing that empty
+    answer (2026-12-06: a 02:31 UTC rerun hid Dec 5 from the 12:30 UTC run).
+    A non-empty same-day answer is still reused without a request.
+    """
+    day, today = date(2026, 12, 5), date(2026, 12, 6)
+    net = tmp_path / "net"
+    transport = FixtureTransport(net)
+    src = FakeSource("wikipedia", transport)
+    cache = tmp_path / "cache"
+
+    values, _ = update._fetch_day(src, day, cache, today, offline=False)
+    assert values == {}  # not published yet
+
+    (net / "wikipedia").mkdir(parents=True)
+    (net / "wikipedia" / "2026-12-05.json").write_text(json.dumps({"values": {"Q1": 7}}))
+    values, _ = update._fetch_day(src, day, cache, today, offline=False)
+    assert values == {"Q1": 7.0}
+    assert len(transport.calls) == 2
+
+    values, _ = update._fetch_day(src, day, cache, today, offline=False)
+    assert values == {"Q1": 7.0}
+    assert len(transport.calls) == 2  # served from the same-day cache

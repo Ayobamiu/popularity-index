@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".popindex-cache"
-MAX_STALE_DAYS = 4
+MAX_STALE_DAYS = 1
 
 # source: (cache dir, lag days, {metric: max})
 BUDGETS = {
@@ -33,7 +33,7 @@ BUDGETS = {
 # Sources whose daily evidence is committed (data/v2/evidence/<source>/), with lag days.
 # Bluesky is absent on purpose: its value is the count Bluesky search reports, with
 # nothing behind it that could be committed or checked (METHOD.md "Sources").
-EVIDENCE = {"wikipedia": 1, "gdelt": 1, "hackernews": 1, "ccnews": 2, "mastodon": 1}
+EVIDENCE = {"wikipedia": 1, "gdelt": 1, "hackernews": 1, "ccnews": 1, "mastodon": 1}
 V2 = ROOT / "data" / "v2"
 
 

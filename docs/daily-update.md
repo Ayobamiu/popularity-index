@@ -59,11 +59,11 @@ grow with the number of people ranked (measured: `reports/scale-test.json`).
 | gdelt | GDELT 1.0 GKG daily file, every article (`data.gdeltproject.org/gkg/`) | 17-19 MB, 1 request, <1 s parse | 60 MB, 60 s | 1 |
 | hackernews | Every story and comment of the day, one Algolia listing per UTC hour | 24 requests, ~27 s (match: 0.3 s at 210 people, 0.5 s at 20,210) | 120 requests, 300 s | 1 |
 | bluesky | `searchPosts` per person per day (the snapshot recipe) | 222 requests, 50 s at 210 people (grows with people) | 1,000 requests, 1,200 s | 1 |
-| ccnews | Common Crawl News WARC files, ~10 GB/day; files scanned in parallel processes (`POPINDEX_CCNEWS_WORKERS`, default min(6, cores-2); the scheduled job sets 2 and runs at low priority: launchd `Nice 15`, `ProcessType Background`, `LowPriorityIO`) | network-bound | newest file at most 4 days old | 2 |
+| ccnews | Common Crawl News WARC files, ~10 GB/day; files scanned in parallel processes (`POPINDEX_CCNEWS_WORKERS`, default min(6, cores-2); the scheduled job sets 2 and runs at low priority: launchd `Nice 15`, `ProcessType Background`, `LowPriorityIO`) | network-bound | newest file at most 4 days old | 1 |
 | mastodon | mastodon.social tag history (unchanged) | | | 1 |
 
 `scripts/check_run.py` checks the newest extract of each source against these
-budgets and the published day against a 4-day staleness limit;
+budgets and the published day against a 1-day staleness limit (the page promises yesterday's scores each morning);
 `scripts/daily.sh` runs it after every update and fails with a macOS
 notification when any check fails.
 

@@ -199,8 +199,11 @@ def _fetch_day(
     name = source.name
     path = _cache_path(cache_dir, name, day)
     payload = _read_cache(path, day) if path.exists() else None
+    # Reuse a same-day fetch only if it found something: an empty answer usually
+    # means the source had not published the day yet (e.g. a run just after UTC
+    # midnight), and caching it would hide the day from every later run that day.
     if payload is not None and (
-        payload.get("retrieved") == today.isoformat() or offline
+        (payload.get("retrieved") == today.isoformat() and payload.get("values")) or offline
     ):
         return {pid: float(v) for pid, v in payload["values"].items()}, 0
     if offline:
