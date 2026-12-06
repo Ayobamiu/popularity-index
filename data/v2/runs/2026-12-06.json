@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-06",
+  "finished_at": "2026-12-06T02:52:03.869301+00:00",
+  "offline": false,
+  "scores": {
+    "date": "2026-12-04",
+    "history": "history.csv.gz",
+    "latest": "latest.json",
+    "window": [
+      "2025-01-01",
+      "2026-12-05"
+    ]
+  },
+  "sources": {
+    "bluesky": {
+      "due": "2026-12-05",
+      "gaps": [],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "updated",
+      "targets": [
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "vintage": "vintages/bluesky/2026-12/2026-12-06.csv.gz"
+    },
+    "ccnews": {
+      "due": "2026-12-05",
+      "gaps": [
+        "2026-12-05"
+      ],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 210,
+      "n_new": 210,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "updated",
+      "targets": [
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "vintage": "vintages/ccnews/2026-12/2026-12-06.csv.gz"
+    },
+    "gdelt": {
+      "due": "2026-12-05",
+      "gaps": [
+        "2025-06-14",
+        "2025-06-15",
+        "2025-06-16",
+        "2025-06-17",
+        "2025-06-18",
+        "2025-06-19",
+        "2025-06-20",
+        "2025-06-21",
+        "2025-06-22",
+        "2025-06-23",
+        "2025-06-24",
+        "2025-06-25",
+        "2025-06-26",
+        "2025-06-27",
+        "2025-06-28",
+        "2025-06-29",
+        "2025-06-30",
+        "2025-07-01",
+        "2026-12-05"
+      ],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 210,
+      "n_new": 0,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "updated",
+      "targets": [
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "vintage": "vintages/gdelt/2026-12/2026-12-06.csv.gz"
+    },
+    "hackernews": {
+      "due": "2026-12-05",
+      "gaps": [],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "updated",
+      "targets": [
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "vintage": "vintages/hackernews/2026-12/2026-12-06.csv.gz"
+    },
+    "mastodon": {
+      "due": "2026-12-05",
+      "gaps": [
+        "2026-11-07",
+        "2026-11-08",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-14",
+        "2026-11-15",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24"
+      ],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "updated",
+      "targets": [
+        "2026-11-07",
+        "2026-11-08",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-14",
+        "2026-11-15",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "vintage": "vintages/mastodon/2026-12/2026-12-06.csv.gz"
+    },
+    "wikipedia": {
+      "due": "2026-12-05",
+      "gaps": [
+        "2026-12-05"
+      ],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 210,
+      "n_new": 0,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "updated",
+      "targets": [
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "vintage": "vintages/wikipedia/2026-12/2026-12-06.csv.gz"
+    }
+  },
+  "started_at": "2026-12-06T02:31:29.661941+00:00",
+  "w1": {
+    "comparability": "C",
+    "date": "2026-12-06",
+    "entry_rule": "D",
+    "miss_audit": {
+      "n_open": 585,
+      "n_resolved": 0
+    },
+    "n_admitted": 0,
+    "n_members": 4859718,
+    "n_seeded": 0,
+    "n_shortlist": 210,
+    "n_snapshot_new": 0,
+    "n_snapshot_rows": 4859718,
+    "n_surfaced_today": 0,
+    "n_via_snapshot": 4859718,
+    "params": {
+      "shortlist_surfaced_days": 30,
+      "snapshot_refresh_days": 7,
+      "stratified_sample_size": 500,
+      "top_n_per_source": 500,
+      "yesterday_top_k": 100
+    },
+    "pool_refresh": "quarterly",
+    "pool_refreshed": false,
+    "pool_rule": "A",
+    "pool_version": "2026-Q4",
+    "population": {
+      "count": 4861405,
+      "date": "2026-12-06",
+      "rule": "wikidata-human-with-wikipedia",
+      "source": "sparql-snapshot"
+    },
+    "scoring_unchanged": true,
+    "snapshot": {
+      "admitted_via": "sparql-snapshot",
+      "date": "2026-12-06",
+      "n_new": 0,
+      "n_rows": 4859718,
+      "retrieved": "2026-12-01",
+      "rule": "wikidata-human-with-wikipedia",
+      "source": "cache"
+    }
+  }
+}

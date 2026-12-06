@@ -199,6 +199,51 @@
       "retrieved": "2026-12-05",
       "rows": 210,
       "sha256": "11a8a298c9abca036c70f37597ba961ee16e737390f8bbb46ca3162bc694f2e9"
+    },
+    {
+      "days": [
+        "2026-12-05",
+        "2026-12-05"
+      ],
+      "file": "vintages/gdelt/2026-12/2026-12-06.csv.gz",
+      "n_missing": 210,
+      "n_new": 0,
+      "n_revised": 0,
+      "raw": [
+        {
+          "day": "2026-11-29",
+          "evidence": "evidence/gdelt/2026-11/2026-11-29.json",
+          "sha256": "18cd8ea5d62cc43dba485b28ee6849d77a9602abbcdfae65c8b152f390851cba"
+        },
+        {
+          "day": "2026-11-30",
+          "evidence": "evidence/gdelt/2026-11/2026-11-30.json",
+          "sha256": "74318d7f70030c7902c6868fd6fe9be5efe0fd1fc8a3af9ed304d35dbd23bbd9"
+        },
+        {
+          "day": "2026-12-01",
+          "evidence": "evidence/gdelt/2026-12/2026-12-01.json",
+          "sha256": "91a9c1cd81f1ef0e9c1001761fc10c054ed28a93443867db9f464e61764534cc"
+        },
+        {
+          "day": "2026-12-02",
+          "evidence": "evidence/gdelt/2026-12/2026-12-02.json",
+          "sha256": "8cdfae7a9d8baaa429d9d24cda12490fd2e5045e2693bbe1bc18987782cc2d82"
+        },
+        {
+          "day": "2026-12-03",
+          "evidence": "evidence/gdelt/2026-12/2026-12-03.json",
+          "sha256": "afec55e689ce9def914f6e5c309dfa34c21dc82076a807d4a10b07b5b825b936"
+        },
+        {
+          "day": "2026-12-04",
+          "evidence": "evidence/gdelt/2026-12/2026-12-04.json",
+          "sha256": "d406ebdc9abaa5da1a9a222a01f7da4f776b697f5cd0e7cafe78273a563275c1"
+        }
+      ],
+      "retrieved": "2026-12-06",
+      "rows": 210,
+      "sha256": "896b95222e65c77ba8bedd719247a98919eaf5b96a2661a3b4fee7c8fd806580"
     }
   ]
 }
