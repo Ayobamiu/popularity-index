@@ -1,6 +1,6 @@
 # W1 miss audit: high attention without a Wikipedia article
 
-Date: 2026-12-06
+Date: 2026-12-07
 
 Entry rule D requires a Wikipedia article in any language. This audit
 lists platform signals (today: GDELT person-name strings) that clear a
@@ -8,32 +8,35 @@ minimum attention bar (5 articles in the day's
 sample) but do not yet match anyone in the open universe, and records
 how many days it took when they later entered.
 
-- Open misses: **585**
+- Open misses: **732**
 - Resolved (now in universe): **0**
 
 ## Open (highest peak first)
 
 | name | first_seen | last_seen | peak_count | source |
 |---|---|---|---:|---|
-| jensen huang | 2026-12-01 | 2026-12-05 | 168 | gdelt-persons |
-| los angeles | 2026-12-01 | 2026-12-06 | 158 | gdelt-persons |
-| las vegas | 2026-12-01 | 2026-12-05 | 82 | gdelt-persons |
+| jensen huang | 2026-12-01 | 2026-12-07 | 168 | gdelt-persons |
+| los angeles | 2026-12-01 | 2026-12-07 | 158 | gdelt-persons |
+| las vegas | 2026-12-01 | 2026-12-07 | 82 | gdelt-persons |
 | robert f kennedy | 2026-12-01 | 2026-12-03 | 37 | gdelt-persons |
+| sarah huckabee sanders | 2026-12-07 | 2026-12-07 | 37 | gdelt-persons |
 | robbie whelan | 2026-12-04 | 2026-12-04 | 36 | gdelt-persons |
 | jimmy pitaro | 2026-12-04 | 2026-12-04 | 34 | gdelt-persons |
-| lok sabha | 2026-12-01 | 2026-12-05 | 34 | gdelt-persons |
+| lok sabha | 2026-12-01 | 2026-12-07 | 34 | gdelt-persons |
 | bruno rodr | 2026-12-05 | 2026-12-05 | 31 | gdelt-persons |
 | craig mcevoy | 2026-12-04 | 2026-12-05 | 30 | gdelt-persons |
 | matthias camenzind | 2026-12-04 | 2026-12-05 | 30 | gdelt-persons |
 | taylor hunnicutt | 2026-12-04 | 2026-12-04 | 30 | gdelt-persons |
-| olivia rodrigo | 2026-12-05 | 2026-12-06 | 28 | gdelt-persons |
+| olivia rodrigo | 2026-12-05 | 2026-12-07 | 28 | gdelt-persons |
 | wikimedia commons | 2026-12-04 | 2026-12-05 | 28 | gdelt-persons |
+| abu dhabi | 2026-12-01 | 2026-12-07 | 27 | gdelt-persons |
 | rebecca williams ruppert | 2026-12-03 | 2026-12-03 | 27 | gdelt-persons |
 | beatriz nogueira | 2026-12-01 | 2026-12-01 | 26 | gdelt-persons |
 | christina blake | 2026-12-03 | 2026-12-03 | 26 | gdelt-persons |
 | sherri stewart | 2026-12-03 | 2026-12-03 | 26 | gdelt-persons |
 | tim teter | 2026-12-01 | 2026-12-04 | 26 | gdelt-persons |
 | thomas markle jr | 2026-12-01 | 2026-12-01 | 25 | gdelt-persons |
+| whatsapp linkedin | 2026-12-07 | 2026-12-07 | 25 | gdelt-persons |
 | david leyton | 2026-12-05 | 2026-12-05 | 24 | gdelt-persons |
 | gabriella rose | 2026-12-04 | 2026-12-04 | 24 | gdelt-persons |
 | gainbridge fieldhouse | 2026-12-04 | 2026-12-04 | 24 | gdelt-persons |
@@ -41,7 +44,7 @@ how many days it took when they later entered.
 | joybeth taylor | 2026-12-04 | 2026-12-04 | 24 | gdelt-persons |
 | luke dick | 2026-12-04 | 2026-12-04 | 24 | gdelt-persons |
 | nikia lakia carstarphen | 2026-12-05 | 2026-12-05 | 24 | gdelt-persons |
-| rahul gandhi | 2026-12-04 | 2026-12-05 | 24 | gdelt-persons |
+| rahul gandhi | 2026-12-04 | 2026-12-07 | 24 | gdelt-persons |
 | trevor alward | 2026-12-05 | 2026-12-05 | 24 | gdelt-persons |
 | william renye | 2026-12-05 | 2026-12-05 | 24 | gdelt-persons |
 | jesse salame | 2026-12-05 | 2026-12-05 | 23 | gdelt-persons |
@@ -52,52 +55,69 @@ how many days it took when they later entered.
 | ryan kriegshauser | 2026-12-01 | 2026-12-01 | 22 | gdelt-persons |
 | dwight eisenhower | 2026-12-04 | 2026-12-04 | 21 | gdelt-persons |
 | julia cole | 2026-12-04 | 2026-12-04 | 21 | gdelt-persons |
+| thomas begay | 2026-12-07 | 2026-12-07 | 21 | gdelt-persons |
 | daniel weiner | 2026-12-04 | 2026-12-04 | 20 | gdelt-persons |
 | darren indyke | 2026-12-04 | 2026-12-04 | 20 | gdelt-persons |
 | google deepmind | 2026-12-01 | 2026-12-05 | 20 | gdelt-persons |
 | justin bieber | 2026-12-03 | 2026-12-04 | 20 | gdelt-persons |
+| gugu mbatha | 2026-12-07 | 2026-12-07 | 20 | gdelt-persons |
 | corina machado | 2026-12-04 | 2026-12-04 | 19 | gdelt-persons |
 | fleetwood mac | 2026-12-05 | 2026-12-05 | 19 | gdelt-persons |
 | johann wadephul | 2026-12-04 | 2026-12-04 | 19 | gdelt-persons |
+| jane hoppe | 2026-12-07 | 2026-12-07 | 19 | gdelt-persons |
+| simon kenny | 2026-12-07 | 2026-12-07 | 19 | gdelt-persons |
 | cortez masto | 2026-12-04 | 2026-12-04 | 18 | gdelt-persons |
 | dua lipa | 2026-12-01 | 2026-12-04 | 18 | gdelt-persons |
 | edmundo gonz | 2026-12-04 | 2026-12-04 | 18 | gdelt-persons |
 | irene kim kee | 2026-12-04 | 2026-12-04 | 18 | gdelt-persons |
 | kwong kau | 2026-12-04 | 2026-12-04 | 18 | gdelt-persons |
 | lana nusseibeh | 2026-12-04 | 2026-12-04 | 18 | gdelt-persons |
-| notre dame | 2026-12-04 | 2026-12-05 | 18 | gdelt-persons |
+| notre dame | 2026-12-04 | 2026-12-07 | 18 | gdelt-persons |
 | phil stewart | 2026-12-06 | 2026-12-06 | 18 | gdelt-persons |
 | robert f kennedy jr | 2026-12-01 | 2026-12-04 | 18 | gdelt-persons |
 | september jonathan brady | 2026-12-04 | 2026-12-05 | 18 | gdelt-persons |
 | theodore chuang | 2026-12-04 | 2026-12-05 | 18 | gdelt-persons |
+| volodymyr zelensky | 2026-12-07 | 2026-12-07 | 18 | gdelt-persons |
+| freeman johnson | 2026-12-07 | 2026-12-07 | 18 | gdelt-persons |
 | delcy rodr | 2026-12-04 | 2026-12-04 | 17 | gdelt-persons |
 | hood tony gutierrez | 2026-12-01 | 2026-12-01 | 17 | gdelt-persons |
 | instagram wearepauserewind | 2026-12-01 | 2026-12-05 | 17 | gdelt-persons |
 | jose luis magana | 2026-12-01 | 2026-12-01 | 17 | gdelt-persons |
 | stephen clayman | 2026-12-01 | 2026-12-01 | 17 | gdelt-persons |
+| bennett beyachad | 2026-12-07 | 2026-12-07 | 17 | gdelt-persons |
+| franklin d roosevelt | 2026-12-07 | 2026-12-07 | 17 | gdelt-persons |
+| nathan emerson | 2026-12-07 | 2026-12-07 | 17 | gdelt-persons |
+| andrew asaam | 2026-12-07 | 2026-12-07 | 17 | gdelt-persons |
 | anthony kwong | 2026-12-04 | 2026-12-04 | 16 | gdelt-persons |
 | caroline bryan | 2026-12-01 | 2026-12-01 | 16 | gdelt-persons |
 | ferome jason brown | 2026-12-04 | 2026-12-04 | 16 | gdelt-persons |
 | george jone | 2026-12-01 | 2026-12-01 | 16 | gdelt-persons |
-| liang jie cai | 2026-12-05 | 2026-12-06 | 16 | gdelt-persons |
+| liang jie cai | 2026-12-05 | 2026-12-07 | 16 | gdelt-persons |
 | rajya sabha | 2026-12-04 | 2026-12-04 | 16 | gdelt-persons |
 | santa clara | 2026-12-04 | 2026-12-05 | 16 | gdelt-persons |
+| bruno mars | 2026-12-07 | 2026-12-07 | 16 | gdelt-persons |
+| ron begay | 2026-12-07 | 2026-12-07 | 16 | gdelt-persons |
 | abby choi | 2026-12-04 | 2026-12-04 | 15 | gdelt-persons |
-| abu dhabi | 2026-12-01 | 2026-12-05 | 15 | gdelt-persons |
 | aneisha beveridge | 2026-12-05 | 2026-12-05 | 15 | gdelt-persons |
 | george w bush | 2026-12-03 | 2026-12-05 | 15 | gdelt-persons |
-| indian ocean | 2026-12-01 | 2026-12-04 | 15 | gdelt-persons |
+| indian ocean | 2026-12-01 | 2026-12-07 | 15 | gdelt-persons |
 | jess rose | 2026-12-05 | 2026-12-05 | 15 | gdelt-persons |
 | lady liberty | 2026-12-04 | 2026-12-04 | 15 | gdelt-persons |
 | nicolas sansone | 2026-12-04 | 2026-12-04 | 15 | gdelt-persons |
-| pacific ocean | 2026-12-01 | 2026-12-05 | 15 | gdelt-persons |
+| pacific ocean | 2026-12-01 | 2026-12-07 | 15 | gdelt-persons |
+| sabrina carpenter | 2026-12-05 | 2026-12-07 | 15 | gdelt-persons |
 | tanya chutkan | 2026-12-04 | 2026-12-04 | 15 | gdelt-persons |
+| emily gibbs | 2026-12-07 | 2026-12-07 | 15 | gdelt-persons |
+| alex prichard | 2026-12-07 | 2026-12-07 | 15 | gdelt-persons |
+| ralph j sturkey | 2026-12-07 | 2026-12-07 | 15 | gdelt-persons |
 | anthony mattivi | 2026-12-01 | 2026-12-03 | 14 | gdelt-persons |
 | benny blanco | 2026-12-04 | 2026-12-04 | 14 | gdelt-persons |
 | dermot henry | 2026-12-04 | 2026-12-04 | 14 | gdelt-persons |
 | joe loui | 2026-12-04 | 2026-12-04 | 14 | gdelt-persons |
 | kristin batalucco | 2026-12-04 | 2026-12-04 | 14 | gdelt-persons |
 | mulaa joans | 2026-12-04 | 2026-12-04 | 14 | gdelt-persons |
+| paul vi hall | 2026-12-07 | 2026-12-07 | 14 | gdelt-persons |
+| giles hurley | 2026-12-07 | 2026-12-07 | 14 | gdelt-persons |
 | allison robbert | 2026-12-04 | 2026-12-04 | 13 | gdelt-persons |
 | aston martin | 2026-12-01 | 2026-12-01 | 13 | gdelt-persons |
 | doug chaffee | 2026-12-01 | 2026-12-01 | 13 | gdelt-persons |
@@ -107,16 +127,20 @@ how many days it took when they later entered.
 | maria corina machado | 2026-12-04 | 2026-12-04 | 13 | gdelt-persons |
 | moneyball superscore | 2026-12-04 | 2026-12-05 | 13 | gdelt-persons |
 | navi pillay | 2026-12-04 | 2026-12-04 | 13 | gdelt-persons |
+| netanyahu likud | 2026-12-01 | 2026-12-07 | 13 | gdelt-persons |
 | watne frydnes | 2026-12-04 | 2026-12-04 | 13 | gdelt-persons |
+| ella fitzgerald christmas | 2026-12-07 | 2026-12-07 | 13 | gdelt-persons |
+| sussex duke | 2026-12-07 | 2026-12-07 | 13 | gdelt-persons |
 | abdul el-sayed | 2026-12-01 | 2026-12-06 | 12 | gdelt-persons |
 | alyssa schukar | 2026-12-01 | 2026-12-01 | 12 | gdelt-persons |
 | david fournier | 2026-12-03 | 2026-12-05 | 12 | gdelt-persons |
+| don toliver | 2026-12-05 | 2026-12-07 | 12 | gdelt-persons |
 | edmundo gonzalez | 2026-12-04 | 2026-12-04 | 12 | gdelt-persons |
 | eric ostermeier | 2026-12-01 | 2026-12-01 | 12 | gdelt-persons |
 | farnoush amiri | 2026-12-05 | 2026-12-05 | 12 | gdelt-persons |
 | george h w bush | 2026-12-04 | 2026-12-04 | 12 | gdelt-persons |
 | indrajit sharma | 2026-12-05 | 2026-12-05 | 12 | gdelt-persons |
-| jacky jie cai liang | 2026-12-05 | 2026-12-05 | 12 | gdelt-persons |
+| jacky jie cai liang | 2026-12-05 | 2026-12-07 | 12 | gdelt-persons |
 | jrue holiday | 2026-12-04 | 2026-12-04 | 12 | gdelt-persons |
 | justice michael obryan | 2026-12-04 | 2026-12-04 | 12 | gdelt-persons |
 | mariana gonz | 2026-12-04 | 2026-12-04 | 12 | gdelt-persons |
@@ -125,6 +149,7 @@ how many days it took when they later entered.
 | abu ali | 2026-12-01 | 2026-12-01 | 11 | gdelt-persons |
 | arseny gritsyuk | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
 | bam adebayo | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
+| bharatiya nyaya sanhita | 2026-12-04 | 2026-12-07 | 11 | gdelt-persons |
 | charles schumer | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
 | damian lillard | 2026-12-04 | 2026-12-05 | 11 | gdelt-persons |
 | dayan hill | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
@@ -146,13 +171,18 @@ how many days it took when they later entered.
 | ryan oreilly | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
 | simon holmstrom | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
 | tom gayner | 2026-12-04 | 2026-12-04 | 11 | gdelt-persons |
+| dan rogers | 2026-12-07 | 2026-12-07 | 11 | gdelt-persons |
+| justice hilliard | 2026-12-07 | 2026-12-07 | 11 | gdelt-persons |
+| jasmine beverley | 2026-12-07 | 2026-12-07 | 11 | gdelt-persons |
+| tristan essex | 2026-12-07 | 2026-12-07 | 11 | gdelt-persons |
+| jessie stockdale | 2026-12-07 | 2026-12-07 | 11 | gdelt-persons |
 | a hong kong | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
 | anna arceneaux | 2026-12-01 | 2026-12-01 | 10 | gdelt-persons |
 | antonio guterres | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
 | blackstone plaza | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
 | desmond freeman | 2026-12-01 | 2026-12-01 | 10 | gdelt-persons |
 | dolly parton parton | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
-| el nino | 2026-12-03 | 2026-12-05 | 10 | gdelt-persons |
+| el nino | 2026-12-03 | 2026-12-07 | 10 | gdelt-persons |
 | emmanuel gazmey | 2026-12-05 | 2026-12-05 | 10 | gdelt-persons |
 | giannis antetokounmpo | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
 | heidi overton | 2026-12-01 | 2026-12-01 | 10 | gdelt-persons |
@@ -172,15 +202,21 @@ how many days it took when they later entered.
 | shelley broderick | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
 | simon schuster | 2026-12-04 | 2026-12-04 | 10 | gdelt-persons |
 | underwood instagram | 2026-12-05 | 2026-12-05 | 10 | gdelt-persons |
+| jack pruett jr | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
+| norma jean bowman | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
+| jael pruett salter | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
+| eddie fulton | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
+| jack pruett | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
+| ross d franklin | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
+| michael porter jr | 2026-12-07 | 2026-12-07 | 10 | gdelt-persons |
 | a christmas carol | 2026-12-04 | 2026-12-05 | 9 | gdelt-persons |
 | adelle thomas | 2026-12-03 | 2026-12-03 | 9 | gdelt-persons |
 | alexis lafreniere | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
-| amanda bardwell | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
+| amanda bardwell | 2026-12-04 | 2026-12-07 | 9 | gdelt-persons |
 | andrew dessler | 2026-12-03 | 2026-12-03 | 9 | gdelt-persons |
 | andrew tate andrew tate | 2026-12-01 | 2026-12-01 | 9 | gdelt-persons |
 | arturo holmes getty | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | ashley wahler | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
-| bharatiya nyaya sanhita | 2026-12-04 | 2026-12-05 | 9 | gdelt-persons |
 | boies schiller flexner | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | bollywood hungama | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | carolyn kaster | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
@@ -188,18 +224,20 @@ how many days it took when they later entered.
 | chloe haynes | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | choi jae-yong | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | chris mcmillan | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
+| cleveland browns | 2026-12-01 | 2026-12-07 | 9 | gdelt-persons |
 | danny lee holland | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | davion mitchell | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | dezi freeman | 2026-12-01 | 2026-12-01 | 9 | gdelt-persons |
-| don toliver | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
+| donovan mitchell | 2026-12-04 | 2026-12-07 | 9 | gdelt-persons |
 | eamon joyce | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | ed tarnowski | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | erica ross | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | helen ryan cornelius | 2026-12-06 | 2026-12-06 | 9 | gdelt-persons |
 | jacob bourne | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | jacob markstrom | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
-| james harden | 2026-12-04 | 2026-12-06 | 9 | gdelt-persons |
-| joe raedle getty | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
+| jalen brunson | 2026-12-01 | 2026-12-07 | 9 | gdelt-persons |
+| james harden | 2026-12-04 | 2026-12-07 | 9 | gdelt-persons |
+| joe raedle getty | 2026-12-05 | 2026-12-07 | 9 | gdelt-persons |
 | joseph f bianco | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | julia demaree nikhinson | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | kadoorie hill | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
@@ -212,6 +250,7 @@ how many days it took when they later entered.
 | matt audish | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | matthew cole | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | michael ferraris | 2026-12-01 | 2026-12-01 | 9 | gdelt-persons |
+| michael penix jr | 2026-12-05 | 2026-12-07 | 9 | gdelt-persons |
 | myrna perez | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | radek sikorski | 2026-12-05 | 2026-12-05 | 9 | gdelt-persons |
 | samantha burgess | 2026-12-03 | 2026-12-03 | 9 | gdelt-persons |
@@ -223,6 +262,18 @@ how many days it took when they later entered.
 | viksit bharat | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | wales claire waxman | 2026-12-04 | 2026-12-04 | 9 | gdelt-persons |
 | zeke hausfather | 2026-12-03 | 2026-12-03 | 9 | gdelt-persons |
+| sdn bhd | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| nadia yannopoulos | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| byemily gibbs | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| evan stroeve | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| lee morley | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| kimi antonelli | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| phillip davies | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| corey hannett | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| laker walker kessler | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| luka doncic | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| shai gilgeous-alexander | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
+| glen ross | 2026-12-07 | 2026-12-07 | 9 | gdelt-persons |
 | aaron thomas nemelka | 2026-12-04 | 2026-12-06 | 8 | gdelt-persons |
 | abu ishaq | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | adam smith-connor | 2026-12-03 | 2026-12-03 | 8 | gdelt-persons |
@@ -235,7 +286,6 @@ how many days it took when they later entered.
 | belle glade | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | bloomberg screentime | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | charles ridley | 2026-12-06 | 2026-12-06 | 8 | gdelt-persons |
-| cleveland browns | 2026-12-01 | 2026-12-04 | 8 | gdelt-persons |
 | coire glas | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | david bocarresa | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
 | derek dixon | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
@@ -256,12 +306,13 @@ how many days it took when they later entered.
 | jeff thielman | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
 | jeffrey pierre | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | jim whaley | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
-| jimmy wu | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
+| jimmy wu | 2026-12-05 | 2026-12-07 | 8 | gdelt-persons |
 | jinny howe | 2026-12-03 | 2026-12-03 | 8 | gdelt-persons |
 | joaquin castro | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
 | joe gorga | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
 | joey payton | 2026-12-06 | 2026-12-06 | 8 | gdelt-persons |
 | johan rockstrom | 2026-12-03 | 2026-12-03 | 8 | gdelt-persons |
+| john dramani mahama | 2026-12-03 | 2026-12-07 | 8 | gdelt-persons |
 | joost breeksema | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
 | joseph v cuffari | 2026-12-03 | 2026-12-03 | 8 | gdelt-persons |
 | josh mclaglen | 2026-12-01 | 2026-12-01 | 8 | gdelt-persons |
@@ -309,11 +360,26 @@ how many days it took when they later entered.
 | teena white | 2026-12-04 | 2026-12-05 | 8 | gdelt-persons |
 | teixeira amado | 2026-12-05 | 2026-12-05 | 8 | gdelt-persons |
 | toby mcdell | 2026-12-03 | 2026-12-03 | 8 | gdelt-persons |
-| todd monken | 2026-12-01 | 2026-12-01 | 8 | gdelt-persons |
+| todd monken | 2026-12-01 | 2026-12-07 | 8 | gdelt-persons |
 | tony deangelo | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | transunion cyberscout | 2026-12-01 | 2026-12-01 | 8 | gdelt-persons |
 | valentina rodr | 2026-12-04 | 2026-12-04 | 8 | gdelt-persons |
 | zayed al nayhan | 2026-12-06 | 2026-12-06 | 8 | gdelt-persons |
+| trent curtin | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| yisrael beiteinu | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| los angele | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| eisenkot yashar | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| harriet hernando | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| david dee delgado | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| asia pacific | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| geraldine jackson | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| sheldon pearce | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| landry shamet | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| jaime jaquez jr | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| terrence shannon jr | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| martin whyte | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| heidi connor | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
+| isabel infantes | 2026-12-07 | 2026-12-07 | 8 | gdelt-persons |
 | a clay walker | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
 | ahmed tinubu | 2026-12-04 | 2026-12-05 | 7 | gdelt-persons |
 | alisa gourley | 2026-12-04 | 2026-12-04 | 7 | gdelt-persons |
@@ -336,13 +402,11 @@ how many days it took when they later entered.
 | cody froggatt | 2026-12-06 | 2026-12-06 | 7 | gdelt-persons |
 | dermot ogorman | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
 | diana fox carney | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
-| donovan mitchell | 2026-12-04 | 2026-12-06 | 7 | gdelt-persons |
 | dwight d eisenhower | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
 | emma mcintyre getty | 2026-12-01 | 2026-12-01 | 7 | gdelt-persons |
 | gary dimmock | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
 | gavin barrett | 2026-12-06 | 2026-12-06 | 7 | gdelt-persons |
 | glenn schreiber | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
-| jalen brunson | 2026-12-01 | 2026-12-05 | 7 | gdelt-persons |
 | jeff spicer getty | 2026-12-01 | 2026-12-01 | 7 | gdelt-persons |
 | jimmy barne | 2026-12-01 | 2026-12-01 | 7 | gdelt-persons |
 | jimmy barnes | 2026-12-01 | 2026-12-01 | 7 | gdelt-persons |
@@ -380,10 +444,57 @@ how many days it took when they later entered.
 | stephen a smith | 2026-12-01 | 2026-12-01 | 7 | gdelt-persons |
 | stephen coates | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
 | tim baines | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
-| van hollen | 2026-12-01 | 2026-12-04 | 7 | gdelt-persons |
+| van hollen | 2026-12-01 | 2026-12-07 | 7 | gdelt-persons |
 | wade rousse | 2026-12-04 | 2026-12-04 | 7 | gdelt-persons |
 | zachary keller | 2026-12-05 | 2026-12-05 | 7 | gdelt-persons |
 | zhang kaiwei | 2026-12-01 | 2026-12-04 | 7 | gdelt-persons |
+| denise flores-wendt | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| ofer kenig | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| audric estime | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| justice michael wheelahan | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| bon jovi | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| paulette thompson | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| kathleen zannino mangione | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| justice david boddice | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| deandre hunter | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| jabari smith jr | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| nikola jokic | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| alperen sengun | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| russell westbrook | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| darius acuff jr | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| lawrence matthews | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| tom huizenga | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| corpo preto | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| lars gotrich | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| dino dsantiago | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| robin hilton | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| suraya mohamed | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| criolo amaro e dino | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| dora levite | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| jacob ganz | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| portuguesa brasileira | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| otis hart | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| erik hall | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| noah caldwell | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| elle mannion | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| felix contreras | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| rodney carmichael | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| thisis isaiah rashad | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| anamaria sayre | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| mclorin salvant | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| rincon sapi | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| daoud tyler-ameen | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| backwoodz studioz | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| cindy duke | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| campbell bailey | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| brianna hoge | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| bella lightcap | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| eric lee getty | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| stephanie mullins | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| andrew yeager | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| steven austad | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| assemblymember clyde vanel | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
+| cary coglianese | 2026-12-07 | 2026-12-07 | 7 | gdelt-persons |
 | allahu akbar | 2026-12-05 | 2026-12-05 | 6 | gdelt-persons |
 | amanda hurowitz | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
 | amy sussman getty | 2026-12-03 | 2026-12-03 | 6 | gdelt-persons |
@@ -392,7 +503,7 @@ how many days it took when they later entered.
 | bob mason jared harris | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
 | bobbi rebell | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
 | brad penner | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
-| brian moody | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
+| brian moody | 2026-12-01 | 2026-12-07 | 6 | gdelt-persons |
 | charlie neibergall | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
 | claire ratt | 2026-12-05 | 2026-12-05 | 6 | gdelt-persons |
 | daniel holland | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
@@ -419,7 +530,6 @@ how many days it took when they later entered.
 | jeremiah holland | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
 | jkoby williams | 2026-12-05 | 2026-12-05 | 6 | gdelt-persons |
 | joe kennedy jr | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
-| john dramani mahama | 2026-12-03 | 2026-12-06 | 6 | gdelt-persons |
 | john g baker | 2026-12-06 | 2026-12-06 | 6 | gdelt-persons |
 | joseph e levi | 2026-12-05 | 2026-12-05 | 6 | gdelt-persons |
 | josh willis | 2026-12-03 | 2026-12-03 | 6 | gdelt-persons |
@@ -444,6 +554,7 @@ how many days it took when they later entered.
 | ouriel ohayon | 2026-12-04 | 2026-12-04 | 6 | gdelt-persons |
 | paul ogrady | 2026-12-03 | 2026-12-03 | 6 | gdelt-persons |
 | phil klotzbach | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
+| rashtriya janata dal | 2026-12-04 | 2026-12-07 | 6 | gdelt-persons |
 | roby fierriadi | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
 | rone acroline | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
 | ryan herriot | 2026-12-05 | 2026-12-05 | 6 | gdelt-persons |
@@ -452,6 +563,19 @@ how many days it took when they later entered.
 | tanjung redeb hutani | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
 | tridaya hutan lestari | 2026-12-01 | 2026-12-01 | 6 | gdelt-persons |
 | zak hussein | 2026-12-05 | 2026-12-05 | 6 | gdelt-persons |
+| bambi photp | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| elizabeth habermann | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| ezra acayan getty | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| andrew harnik getty | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| katherine mcmahon | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| stevie johnson | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| prime minister | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| venice biennale | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| edward j weiler | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| ahn young-joon | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| ira h hayes | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| dewan rakyat | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
+| andrei gemeneanu | 2026-12-07 | 2026-12-07 | 6 | gdelt-persons |
 | a charlie brown christmas | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | aakash venkatraman | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | aaron rai kumar | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
@@ -553,13 +677,11 @@ how many days it took when they later entered.
 | massie ritsch | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
 | matt baugher | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
 | michael jackson billie jean | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
-| michael penix jr | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
 | michael sevill | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | mike evans achilles | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
-| misa bharti | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
+| misa bharti | 2026-12-04 | 2026-12-07 | 5 | gdelt-persons |
 | mohsen rezaei | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
 | ned lazarus | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
-| netanyahu likud | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
 | nick levendofsky | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | nickolay mladenov | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
 | nicolas maduro | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
@@ -570,11 +692,9 @@ how many days it took when they later entered.
 | peter oreilly | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | queen victoria | 2026-12-03 | 2026-12-03 | 5 | gdelt-persons |
 | rabiu musa kwankwaso | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
-| rashtriya janata dal | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | ricardo larrondo mendoza | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
 | robert kennedy jr | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | rosh hashana | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
-| sabrina carpenter | 2026-12-05 | 2026-12-05 | 5 | gdelt-persons |
 | sama mirzaagha | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | santa claus david | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | seth mckee | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
@@ -600,6 +720,33 @@ how many days it took when they later entered.
 | walker ashton cressman | 2026-12-04 | 2026-12-04 | 5 | gdelt-persons |
 | willie cain | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
 | yazan al homsi | 2026-12-01 | 2026-12-01 | 5 | gdelt-persons |
+| deandra bartley | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| ryan szakacs | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| chuck mack | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| david rumbens | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| kelechi anwu | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| oluwakemi agunbiade | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| kehinde oyewumi | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| andrew nwankwo | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| jamier jones | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| leroy blyden jr | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| juan jos | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| rashika kumar | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| andrew paull | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| justice keogh | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| justice andrew keogh | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| jakub dobes | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| anjali verma | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| james ross julian smith | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| david kwabena mensah | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| lauren loquasto | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| jeffrey willis | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| sergeant michael preshaw | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| mark pleszczynski | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| james edward kelly | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| azis kurmala | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| brittney kelley | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
+| byron cryer | 2026-12-07 | 2026-12-07 | 5 | gdelt-persons |
 
 ## Recently resolved
 

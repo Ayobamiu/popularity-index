@@ -1,1475 +1,1475 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "rows": [
     {
-      "day_change": -0.0015797788309634964,
-      "month_change": 0.2176698262243285,
+      "day_change": -0.0025276461295419272,
+      "month_change": 0.21722353870458122,
       "person": "Jensen Huang",
       "person_id": "Q305177",
-      "score": 0.991785150078989
+      "score": 0.9892575039494471
     },
     {
-      "day_change": 0.004423380726698234,
-      "month_change": -0.011434965771458638,
-      "person": "Donald Trump",
-      "person_id": "Q22686",
-      "score": 0.9870458135860979
-    },
-    {
-      "day_change": 0.0015797788309637184,
-      "month_change": -0.002723802001053266,
+      "day_change": -0.007898894154818481,
+      "month_change": -0.003804634017904096,
       "person": "Elon Musk",
       "person_id": "Q317521",
-      "score": 0.9737756714060032
+      "score": 0.9658767772511847
     },
     {
-      "day_change": -0.0018957345971565287,
-      "month_change": 0.12988678251711416,
+      "day_change": -0.010742496050552885,
+      "month_change": 0.14441021590310688,
       "person": "Warren Buffett",
       "person_id": "Q47213",
-      "score": 0.9725118483412322
+      "score": 0.9617693522906793
     },
     {
-      "day_change": -0.01563981042654028,
-      "month_change": 0.051053185887309116,
-      "person": "Bill Gates",
-      "person_id": "Q5284",
-      "score": 0.9014218009478674
+      "day_change": -0.06856240126382307,
+      "month_change": -0.014165350184307535,
+      "person": "Donald Trump",
+      "person_id": "Q22686",
+      "score": 0.9184834123222748
     },
     {
-      "day_change": -0.014375987361769371,
-      "month_change": 0.024888098999473418,
-      "person": "Taylor Swift",
-      "person_id": "Q26876",
-      "score": 0.8856240126382307
-    },
-    {
-      "day_change": -0.020063191153238513,
-      "month_change": 0.03298578199052127,
-      "person": "Vladimir Putin",
-      "person_id": "Q7747",
-      "score": 0.8654028436018958
-    },
-    {
-      "day_change": -0.018957345971563955,
-      "month_change": 0.04696945760926796,
-      "person": "Pedro Pascal",
-      "person_id": "Q14752155",
-      "score": 0.8423380726698262
-    },
-    {
-      "day_change": 0.040442338072669726,
-      "month_change": 0.016467877830437128,
-      "person": "LeBron James",
-      "person_id": "Q36159",
-      "score": 0.8407582938388625
-    },
-    {
-      "day_change": 0.0011058451816745585,
-      "month_change": 0.017684307530279164,
-      "person": "Max Verstappen",
-      "person_id": "Q2239218",
-      "score": 0.8375987361769353
-    },
-    {
-      "day_change": 0.0067930489731435895,
-      "month_change": 0.03529620853080573,
-      "person": "Lewis Hamilton",
-      "person_id": "Q9673",
-      "score": 0.8301737756714059
-    },
-    {
-      "day_change": -0.005845181674565381,
-      "month_change": 0.03910610847814644,
-      "person": "Cristiano Ronaldo",
-      "person_id": "Q11571",
-      "score": 0.8225908372827805
-    },
-    {
-      "day_change": -0.018957345971563844,
-      "month_change": 0.19156924697209066,
-      "person": "Tiger Woods",
-      "person_id": "Q10993",
-      "score": 0.8202211690363349
-    },
-    {
-      "day_change": 0.019431279620853115,
-      "month_change": -0.026128225381779946,
-      "person": "Sam Altman",
-      "person_id": "Q7407093",
-      "score": 0.8157977883096367
-    },
-    {
-      "day_change": -0.03791469194312802,
-      "month_change": 0.00983807266982617,
+      "day_change": 0.09889415481832542,
+      "month_change": 0.008857293312269587,
       "person": "Benjamin Netanyahu",
       "person_id": "Q43723",
-      "score": 0.8063191153238547
+      "score": 0.9052132701421801
     },
     {
-      "day_change": 0.005529225908372792,
-      "month_change": -0.011947077409162787,
-      "person": "Paul McCartney",
-      "person_id": "Q2599",
-      "score": 0.8039494470774091
+      "day_change": 0.0606635071090047,
+      "month_change": 0.022328857293312354,
+      "person": "Max Verstappen",
+      "person_id": "Q2239218",
+      "score": 0.89826224328594
     },
     {
-      "day_change": 0.12575039494470786,
-      "month_change": -0.09925355450236961,
-      "person": "Stephen King",
-      "person_id": "Q39829",
-      "score": 0.8011058451816746
+      "day_change": -0.009794628751974899,
+      "month_change": 0.05553054239073196,
+      "person": "Bill Gates",
+      "person_id": "Q5284",
+      "score": 0.8916271721958925
     },
     {
-      "day_change": -0.023696682464454888,
-      "month_change": 0.05599789362822538,
-      "person": "Emma Watson",
-      "person_id": "Q39476",
-      "score": 0.7977883096366509
+      "day_change": 0.019273301737756654,
+      "month_change": 0.031270405476566565,
+      "person": "Vladimir Putin",
+      "person_id": "Q7747",
+      "score": 0.8846761453396524
     },
     {
-      "day_change": -0.06887835703001588,
-      "month_change": 0.02192206424433918,
-      "person": "Jeff Bezos",
-      "person_id": "Q312556",
-      "score": 0.7936808846761453
+      "day_change": 0.0535545023696683,
+      "month_change": 0.031176935229067948,
+      "person": "Lewis Hamilton",
+      "person_id": "Q9673",
+      "score": 0.8837282780410742
     },
     {
-      "day_change": 0.01579778830963663,
-      "month_change": 0.040878093733543786,
-      "person": "Narendra Modi",
-      "person_id": "Q1058",
-      "score": 0.7889415481832543
+      "day_change": -0.019273301737756765,
+      "month_change": 0.023168773038441226,
+      "person": "Taylor Swift",
+      "person_id": "Q26876",
+      "score": 0.8663507109004739
     },
     {
-      "day_change": -0.03191153238546596,
-      "month_change": 0.0026211163770405443,
-      "person": "Joe Biden",
-      "person_id": "Q6279",
-      "score": 0.777567140600316
-    },
-    {
-      "day_change": 0.018483412322274906,
-      "month_change": 0.016369141653501784,
+      "day_change": 0.079778830963665,
+      "month_change": 0.017033965244865557,
       "person": "Giorgia Meloni",
       "person_id": "Q451791",
-      "score": 0.7764612954186414
+      "score": 0.8562401263823064
     },
     {
-      "day_change": -0.0033175355450236754,
-      "month_change": -0.07436150605581893,
-      "person": "Barack Obama",
-      "person_id": "Q76",
-      "score": 0.7731437598736177
+      "day_change": -0.006003159557661952,
+      "month_change": 0.0625631911532385,
+      "person": "Pedro Pascal",
+      "person_id": "Q14752155",
+      "score": 0.8363349131121642
+    },
+    {
+      "day_change": 0.04028436018957349,
+      "month_change": -0.004478672985782084,
+      "person": "Dolly Parton",
+      "person_id": "Q180453",
+      "score": 0.7898894154818326
+    },
+    {
+      "day_change": -0.0012638230647709081,
+      "month_change": 0.04821353343865187,
+      "person": "Narendra Modi",
+      "person_id": "Q1058",
+      "score": 0.7876777251184834
+    },
+    {
+      "day_change": -0.016587677725118488,
+      "month_change": -0.004590573986308688,
+      "person": "Paul McCartney",
+      "person_id": "Q2599",
+      "score": 0.7873617693522906
+    },
+    {
+      "day_change": 0.006635071090047351,
+      "month_change": -0.0030042127435492283,
+      "person": "Joe Biden",
+      "person_id": "Q6279",
+      "score": 0.7842022116903633
+    },
+    {
+      "day_change": -0.03933649289099517,
+      "month_change": 0.1927409162717219,
+      "person": "Tiger Woods",
+      "person_id": "Q10993",
+      "score": 0.7808846761453397
+    },
+    {
+      "day_change": -0.05181674565560834,
+      "month_change": -0.02979331226961568,
+      "person": "Sam Altman",
+      "person_id": "Q7407093",
+      "score": 0.7639810426540283
+    },
+    {
+      "day_change": -0.08483412322274875,
+      "month_change": 0.01121511321748292,
+      "person": "LeBron James",
+      "person_id": "Q36159",
+      "score": 0.7559241706161137
+    },
+    {
+      "day_change": 0.032701421800947816,
+      "month_change": 0.057314375987361776,
+      "person": "Idris Elba",
+      "person_id": "Q342604",
+      "score": 0.7486571879936809
+    },
+    {
+      "day_change": -0.05165876777251199,
+      "month_change": 0.06684044233807274,
+      "person": "Emma Watson",
+      "person_id": "Q39476",
+      "score": 0.7461295418641389
     },
     {
       "day_change": 0.03870458135860977,
-      "month_change": -0.08214454976303309,
-      "person": "Nicole Kidman",
-      "person_id": "Q37459",
-      "score": 0.7695102685624012
-    },
-    {
-      "day_change": 0.1644549763033175,
-      "month_change": -0.02206292785676678,
-      "person": "Tom Hanks",
-      "person_id": "Q2263",
-      "score": 0.7658767772511847
-    },
-    {
-      "day_change": 0.0067930489731438115,
-      "month_change": 0.03867956819378615,
-      "person": "Javier Milei",
-      "person_id": "Q52395487",
-      "score": 0.7507109004739336
-    },
-    {
-      "day_change": -0.048499210110584556,
-      "month_change": -0.0009281200631912068,
-      "person": "Dolly Parton",
-      "person_id": "Q180453",
-      "score": 0.7496050552922591
-    },
-    {
-      "day_change": 0.08483412322274875,
-      "month_change": 0.004533965244865712,
-      "person": "Erling Haaland",
-      "person_id": "Q28967995",
-      "score": 0.7334913112164296
-    },
-    {
-      "day_change": 0.08325434439178514,
-      "month_change": -0.02818325434439173,
-      "person": "Volodymyr Zelenskyy",
-      "person_id": "Q3874799",
-      "score": 0.731911532385466
-    },
-    {
-      "day_change": 0.003949447077409185,
-      "month_change": 0.05339652448657184,
-      "person": "Zendaya",
-      "person_id": "Q189489",
-      "score": 0.7301737756714061
-    },
-    {
-      "day_change": 0.0720379146919431,
-      "month_change": 0.027879146919431275,
-      "person": "Kim Jong-un",
-      "person_id": "Q56226",
-      "score": 0.7252764612954186
-    },
-    {
-      "day_change": 0.1031595576619273,
-      "month_change": -0.004447077409162836,
-      "person": "Nelson Mandela",
-      "person_id": "Q8023",
-      "score": 0.7252764612954186
-    },
-    {
-      "day_change": -0.011532385466034856,
-      "month_change": -0.014673512374934083,
-      "person": "Harry Styles",
-      "person_id": "Q3626966",
-      "score": 0.7199052132701421
-    },
-    {
-      "day_change": -0.07867298578199045,
-      "month_change": 0.0515047393364928,
-      "person": "Idris Elba",
-      "person_id": "Q342604",
-      "score": 0.715955766192733
-    },
-    {
-      "day_change": 0.020063191153238402,
-      "month_change": 0.0003975776724590707,
-      "person": "Elton John",
-      "person_id": "Q2808",
-      "score": 0.7080568720379146
-    },
-    {
-      "day_change": 0.033175355450236976,
-      "month_change": -0.11547393364928915,
-      "person": "Luiz In\u00e1cio Lula da Silva",
-      "person_id": "Q37181",
-      "score": 0.707740916271722
-    },
-    {
-      "day_change": 0.03917851500789893,
-      "month_change": -0.0256055818852029,
-      "person": "Steve Jobs",
-      "person_id": "Q19837",
-      "score": 0.7075829383886256
-    },
-    {
-      "day_change": 0.23507109004739324,
-      "month_change": 0.016935229067930435,
+      "month_change": 0.030926803580831996,
       "person": "Oprah Winfrey",
       "person_id": "Q55800",
-      "score": 0.7044233807266982
+      "score": 0.743127962085308
     },
     {
-      "day_change": 0.042654028436018954,
-      "month_change": 0.0005884676145337941,
-      "person": "Keanu Reeves",
-      "person_id": "Q43416",
-      "score": 0.6968404423380726
-    },
-    {
-      "day_change": -0.0363349131121643,
-      "month_change": -0.011864139020537179,
+      "day_change": 0.0535545023696683,
+      "month_change": -0.01256055818852031,
       "person": "Lionel Messi",
       "person_id": "Q615",
-      "score": 0.6868878357030016
+      "score": 0.7404423380726699
     },
     {
-      "day_change": -0.02243285939968398,
-      "month_change": 0.00350842548709851,
+      "day_change": 0.005529225908372903,
+      "month_change": 0.00654291732490786,
+      "person": "Erling Haaland",
+      "person_id": "Q28967995",
+      "score": 0.7390205371248025
+    },
+    {
+      "day_change": 0.11342812006319114,
+      "month_change": 0.06644681411269082,
+      "person": "Tom Brady",
+      "person_id": "Q313381",
+      "score": 0.7360189573459716
+    },
+    {
+      "day_change": -0.03902053712480258,
+      "month_change": -0.07642180094786732,
+      "person": "Barack Obama",
+      "person_id": "Q76",
+      "score": 0.7341232227488151
+    },
+    {
+      "day_change": 0.0031595576619272148,
+      "month_change": 0.05862427593470243,
+      "person": "Zendaya",
+      "person_id": "Q189489",
+      "score": 0.7333333333333333
+    },
+    {
+      "day_change": 0.02401263823064781,
+      "month_change": -0.0018733543970510524,
+      "person": "Elton John",
+      "person_id": "Q2808",
+      "score": 0.7320695102685624
+    },
+    {
+      "day_change": -0.03775671406003156,
+      "month_change": -0.07674433912585565,
+      "person": "Nicole Kidman",
+      "person_id": "Q37459",
+      "score": 0.7317535545023697
+    },
+    {
+      "day_change": 0.07014218009478679,
+      "month_change": -0.03390731964191673,
+      "person": "Kylian Mbapp\u00e9",
+      "person_id": "Q21621995",
+      "score": 0.7270142180094787
+    },
+    {
+      "day_change": -0.0963665086887836,
+      "month_change": 0.031176935229067837,
+      "person": "Cristiano Ronaldo",
+      "person_id": "Q11571",
+      "score": 0.7262243285939969
+    },
+    {
+      "day_change": -0.07756714060031589,
+      "month_change": 0.01677593470247496,
+      "person": "Jeff Bezos",
+      "person_id": "Q312556",
+      "score": 0.7161137440758294
+    },
+    {
+      "day_change": -0.0009478672985782088,
+      "month_change": -0.11752369668246443,
+      "person": "Luiz In\u00e1cio Lula da Silva",
+      "person_id": "Q37181",
+      "score": 0.7067930489731438
+    },
+    {
+      "day_change": -0.06082148499210105,
+      "month_change": -0.016666666666666607,
+      "person": "Tom Hanks",
+      "person_id": "Q2263",
+      "score": 0.7050552922590837
+    },
+    {
+      "day_change": -0.04597156398104263,
+      "month_change": 0.03093206951026861,
+      "person": "Javier Milei",
+      "person_id": "Q52395487",
+      "score": 0.704739336492891
+    },
+    {
+      "day_change": 0.04565560821484993,
+      "month_change": 0.018429436545550293,
+      "person": "Justin Bieber",
+      "person_id": "Q34086",
+      "score": 0.7020537124802527
+    },
+    {
+      "day_change": -0.09968404423380728,
+      "month_change": -0.09677066877303842,
+      "person": "Stephen King",
+      "person_id": "Q39829",
+      "score": 0.7014218009478673
+    },
+    {
+      "day_change": 0.018009478672985746,
+      "month_change": -0.020570036861505936,
+      "person": "Kanye West",
+      "person_id": "Q15935",
+      "score": 0.6996840442338073
+    },
+    {
+      "day_change": -0.034597156398104234,
+      "month_change": -0.0382056345444971,
+      "person": "Volodymyr Zelenskyy",
+      "person_id": "Q3874799",
+      "score": 0.6973143759873618
+    },
+    {
+      "day_change": 0.028120063191153344,
+      "month_change": 0.009612954186413836,
+      "person": "Michael Jordan",
+      "person_id": "Q41421",
+      "score": 0.6928909952606636
+    },
+    {
+      "day_change": 0.048025276461295396,
+      "month_change": 0.07915218536071611,
+      "person": "Neymar",
+      "person_id": "Q142794",
+      "score": 0.6878357030015798
+    },
+    {
+      "day_change": -0.02259083728278044,
+      "month_change": -0.02374144286466562,
+      "person": "Steve Jobs",
+      "person_id": "Q19837",
+      "score": 0.6849921011058452
+    },
+    {
+      "day_change": 0.0,
+      "month_change": 0.00653238546603474,
       "person": "Leonardo DiCaprio",
       "person_id": "Q38111",
       "score": 0.6848341232227488
     },
     {
-      "day_change": 0.021958925750395042,
-      "month_change": -0.013195102685624072,
-      "person": "Kanye West",
-      "person_id": "Q15935",
-      "score": 0.6816745655608215
-    },
-    {
-      "day_change": 0.08578199052132707,
-      "month_change": 0.08939836756187469,
-      "person": "Daniel Craig",
-      "person_id": "Q4547",
-      "score": 0.6802527646129543
-    },
-    {
-      "day_change": -0.049131121642969955,
-      "month_change": 0.10464849921011055,
-      "person": "Xi Jinping",
-      "person_id": "Q15031",
-      "score": 0.6767772511848341
-    },
-    {
-      "day_change": -0.027646129541864184,
-      "month_change": 0.05319773565034214,
-      "person": "Emmanuel Macron",
-      "person_id": "Q3052772",
-      "score": 0.6707740916271722
-    },
-    {
-      "day_change": -0.07030015797788303,
-      "month_change": -0.1074881516587678,
-      "person": "C\u00e9line Dion",
-      "person_id": "Q5105",
-      "score": 0.6684044233807267
-    },
-    {
-      "day_change": -0.011690363349130983,
-      "month_change": 0.06892969984202202,
-      "person": "Claudia Sheinbaum",
-      "person_id": "Q5771800",
-      "score": 0.6658767772511849
-    },
-    {
-      "day_change": -0.048973143759873716,
-      "month_change": 0.01798446550816224,
-      "person": "Michael Jordan",
-      "person_id": "Q41421",
-      "score": 0.6647709320695102
-    },
-    {
-      "day_change": 0.0895734597156399,
-      "month_change": -0.03488941548183255,
-      "person": "Kylian Mbapp\u00e9",
-      "person_id": "Q21621995",
-      "score": 0.656872037914692
-    },
-    {
-      "day_change": -0.06508688783570304,
-      "month_change": 0.010031595576619257,
-      "person": "Dua Lipa",
-      "person_id": "Q21914464",
-      "score": 0.656872037914692
-    },
-    {
-      "day_change": -0.04565560821484993,
-      "month_change": 0.01689573459715632,
-      "person": "Justin Bieber",
-      "person_id": "Q34086",
-      "score": 0.6563981042654028
-    },
-    {
-      "day_change": -0.04407582938388632,
-      "month_change": 0.012702738283307036,
-      "person": "Ryan Reynolds",
-      "person_id": "Q192682",
-      "score": 0.6540284360189573
-    },
-    {
-      "day_change": 0.07440758293838856,
-      "month_change": 0.04683912585571348,
-      "person": "Shakira",
-      "person_id": "Q34424",
-      "score": 0.6492890995260663
-    },
-    {
-      "day_change": 0.027804107424960645,
-      "month_change": 0.030027646129541896,
-      "person": "Hugh Jackman",
-      "person_id": "Q129591",
-      "score": 0.6450236966824645
-    },
-    {
-      "day_change": 0.0600315955766193,
-      "month_change": 0.014568193786203332,
-      "person": "Pen\u00e9lope Cruz",
-      "person_id": "Q39666",
-      "score": 0.6432859399684044
-    },
-    {
-      "day_change": -0.04454976303317526,
-      "month_change": 0.0804397051079514,
-      "person": "Neymar",
-      "person_id": "Q142794",
-      "score": 0.6398104265402844
-    },
-    {
-      "day_change": 0.07740916271721965,
-      "month_change": 0.044273301737756676,
-      "person": "Javier Bardem",
-      "person_id": "Q134895",
-      "score": 0.6391785150078989
-    },
-    {
-      "day_change": -0.09620853080568714,
-      "month_change": -0.11015007898894147,
+      "day_change": 0.042022116903633444,
+      "month_change": -0.11063322801474462,
       "person": "Mark Zuckerberg",
       "person_id": "Q36215",
-      "score": 0.6377567140600316
+      "score": 0.6797788309636651
     },
     {
-      "day_change": 0.01516587677725123,
-      "month_change": -0.0017101105845181985,
-      "person": "Billie Eilish",
-      "person_id": "Q29564107",
-      "score": 0.6347551342812007
-    },
-    {
-      "day_change": -0.04518167456556077,
-      "month_change": 0.06659426013691405,
-      "person": "Tom Brady",
-      "person_id": "Q313381",
-      "score": 0.6225908372827804
-    },
-    {
-      "day_change": 0.0037914691943128354,
-      "month_change": -0.007365718799368093,
-      "person": "Beyonc\u00e9",
-      "person_id": "Q36153",
-      "score": 0.6203791469194313
-    },
-    {
-      "day_change": 0.05213270142180093,
-      "month_change": -0.028692733017377625,
-      "person": "Snoop Dogg",
-      "person_id": "Q6096",
-      "score": 0.6203791469194313
-    },
-    {
-      "day_change": 0.02306477093206949,
-      "month_change": 0.008906003159557585,
-      "person": "Benedict Cumberbatch",
-      "person_id": "Q244674",
-      "score": 0.6195892575039494
-    },
-    {
-      "day_change": -0.1025276461295418,
-      "month_change": -0.01825566087414421,
-      "person": "Charles III",
-      "person_id": "Q43274",
-      "score": 0.6169036334913113
-    },
-    {
-      "day_change": -0.01595576619273298,
-      "month_change": 0.04105186940494998,
-      "person": "David Beckham",
-      "person_id": "Q10520",
-      "score": 0.6154818325434439
-    },
-    {
-      "day_change": 0.013270142180094813,
-      "month_change": 0.03546603475513421,
-      "person": "Pope Francis",
-      "person_id": "Q450675",
-      "score": 0.6086887835703002
-    },
-    {
-      "day_change": 0.018957345971563955,
-      "month_change": -0.029730121116376962,
+      "day_change": 0.07298578199052141,
+      "month_change": -0.02751316482359134,
       "person": "Meryl Streep",
       "person_id": "Q873",
-      "score": 0.6041074249605055
+      "score": 0.6770932069510269
     },
     {
-      "day_change": 0.017061611374407648,
-      "month_change": -0.03125724065297519,
-      "person": "Shohei Ohtani",
-      "person_id": "Q4391858",
-      "score": 0.6033175355450238
-    },
-    {
-      "day_change": -0.009478672985781866,
-      "month_change": 0.019221958925750404,
-      "person": "Angela Merkel",
-      "person_id": "Q567",
-      "score": 0.6033175355450238
-    },
-    {
-      "day_change": -0.03712480252764605,
-      "month_change": 0.07660874144286473,
-      "person": "Bad Bunny",
-      "person_id": "Q44333953",
-      "score": 0.6014218009478673
-    },
-    {
-      "day_change": -0.08625592417061612,
-      "month_change": 0.06033833596629801,
-      "person": "Rihanna",
-      "person_id": "Q36844",
-      "score": 0.587519747235387
-    },
-    {
-      "day_change": 0.02306477093206949,
-      "month_change": -0.0585294892048448,
-      "person": "Drake",
-      "person_id": "Q33240",
-      "score": 0.5864139020537125
-    },
-    {
-      "day_change": -0.0037914691943128354,
-      "month_change": -0.10929436545550286,
-      "person": "Kamala Harris",
-      "person_id": "Q10853588",
-      "score": 0.5862559241706161
-    },
-    {
-      "day_change": 0.012638230647709303,
-      "month_change": -0.022324907846234865,
-      "person": "Mick Jagger",
-      "person_id": "Q128121",
-      "score": 0.5846761453396525
-    },
-    {
-      "day_change": 0.11816745655608213,
-      "month_change": 0.07917851500789891,
-      "person": "Ninja",
-      "person_id": "Q50825725",
-      "score": 0.5835703001579778
-    },
-    {
-      "day_change": 0.015797788309636518,
-      "month_change": 0.09747367035281723,
-      "person": "Virat Kohli",
-      "person_id": "Q213854",
-      "score": 0.5834123222748815
-    },
-    {
-      "day_change": 0.014218009478673022,
-      "month_change": 0.011387572406529656,
-      "person": "Pel\u00e9",
-      "person_id": "Q12897",
-      "score": 0.5816745655608215
-    },
-    {
-      "day_change": -0.06872037914691942,
-      "month_change": 0.09448920484465506,
-      "person": "Shah Rukh Khan",
-      "person_id": "Q9535",
-      "score": 0.5796208530805688
-    },
-    {
-      "day_change": 0.0006319115323855096,
-      "month_change": -0.040055292259083664,
-      "person": "Ed Sheeran",
-      "person_id": "Q47447",
-      "score": 0.5778830963665087
-    },
-    {
-      "day_change": -0.008056872037914609,
-      "month_change": -0.027023433385992668,
-      "person": "Bruce Springsteen",
-      "person_id": "Q1225",
-      "score": 0.5774091627172196
-    },
-    {
-      "day_change": 0.04723538704581365,
-      "month_change": 0.03578725645076358,
-      "person": "Adele",
-      "person_id": "Q23215",
-      "score": 0.5714060031595577
-    },
-    {
-      "day_change": -0.003001579778830976,
-      "month_change": 0.057600052659294354,
-      "person": "Tim Cook",
-      "person_id": "Q265852",
-      "score": 0.5671406003159557
-    },
-    {
-      "day_change": 0.029383886255924252,
-      "month_change": -0.045680621379673436,
-      "person": "Leo XIV",
-      "person_id": "Q6109517",
-      "score": 0.5609794628751975
-    },
-    {
-      "day_change": -0.08657187993680893,
-      "month_change": 0.12886124275934707,
-      "person": "Gordon Ramsay",
-      "person_id": "Q15280",
-      "score": 0.5532385466034755
-    },
-    {
-      "day_change": 0.04644549763033179,
-      "month_change": -0.00842417061611378,
-      "person": "The Weeknd",
-      "person_id": "Q2121062",
-      "score": 0.5527646129541864
-    },
-    {
-      "day_change": -0.003001579778830976,
-      "month_change": -0.01521721958925737,
-      "person": "Charlize Theron",
-      "person_id": "Q80046",
-      "score": 0.5421800947867299
-    },
-    {
-      "day_change": -0.06003159557661919,
-      "month_change": 0.04375065824117963,
-      "person": "Amitabh Bachchan",
-      "person_id": "Q9570",
-      "score": 0.5401263823064771
-    },
-    {
-      "day_change": -0.06113744075829386,
-      "month_change": 0.15553449183780932,
-      "person": "Bono",
-      "person_id": "Q834621",
-      "score": 0.536176935229068
-    },
-    {
-      "day_change": -0.027488151658767834,
-      "month_change": -0.059710373880989986,
-      "person": "Keir Starmer",
-      "person_id": "Q6383803",
-      "score": 0.5360189573459715
-    },
-    {
-      "day_change": 0.03949447077409157,
-      "month_change": -0.01184965771458657,
-      "person": "Boris Johnson",
-      "person_id": "Q180589",
-      "score": 0.5352290679304896
-    },
-    {
-      "day_change": 0.04976303317535552,
-      "month_change": -0.005437072143233301,
-      "person": "Salma Hayek",
-      "person_id": "Q125106",
-      "score": 0.5322274881516588
-    },
-    {
-      "day_change": -0.0050552922590837435,
-      "month_change": -0.06700236966824641,
-      "person": "Caitlin Clark",
-      "person_id": "Q106298476",
-      "score": 0.5315955766192733
-    },
-    {
-      "day_change": -0.021484992101105882,
-      "month_change": -0.008844128488678216,
-      "person": "MrBeast",
-      "person_id": "Q57618112",
-      "score": 0.5290679304897314
-    },
-    {
-      "day_change": 0.03886255924170612,
-      "month_change": 0.06445234333859928,
-      "person": "Justin Trudeau",
-      "person_id": "Q3099714",
-      "score": 0.5278041074249604
+      "day_change": -0.0428120063191153,
+      "month_change": -0.010111901000526502,
+      "person": "Harry Styles",
+      "person_id": "Q3626966",
+      "score": 0.6770932069510268
     },
     {
       "day_change": 0.01642969984202214,
-      "month_change": 0.07682727751448132,
-      "person": "Priyanka Chopra",
-      "person_id": "Q158957",
-      "score": 0.5260663507109005
+      "month_change": 0.013325434439178552,
+      "person": "Ryan Reynolds",
+      "person_id": "Q192682",
+      "score": 0.6704581358609795
     },
     {
-      "day_change": -0.11105845181674567,
-      "month_change": 0.08623354397051075,
-      "person": "Luka Don\u010di\u0107",
-      "person_id": "Q19844712",
-      "score": 0.5257503949447078
-    },
-    {
-      "day_change": 0.03996840442338079,
-      "month_change": -0.08048183254344399,
-      "person": "Lisa",
-      "person_id": "Q26707663",
-      "score": 0.5244865718799369
-    },
-    {
-      "day_change": -0.0769352290679306,
-      "month_change": 0.053679568193786276,
-      "person": "Jimmy Fallon",
-      "person_id": "Q335680",
-      "score": 0.5203791469194312
-    },
-    {
-      "day_change": 0.06492890995260664,
-      "month_change": 0.06416535018430752,
-      "person": "Roger Federer",
-      "person_id": "Q1426",
-      "score": 0.517693522906793
-    },
-    {
-      "day_change": -0.056872037914691975,
-      "month_change": 0.1378515007898894,
-      "person": "Michelle Yeoh",
-      "person_id": "Q214289",
-      "score": 0.5151658767772511
-    },
-    {
-      "day_change": 0.06935229067930487,
-      "month_change": -0.02099131121642983,
-      "person": "Russell Crowe",
-      "person_id": "Q129817",
-      "score": 0.5115323854660347
-    },
-    {
-      "day_change": 0.0012638230647710191,
-      "month_change": 0.05014481305950502,
-      "person": "Recep Tayyip Erdo\u011fan",
-      "person_id": "Q39259",
-      "score": 0.5080568720379147
-    },
-    {
-      "day_change": 0.023064770932069545,
-      "month_change": 0.03970247498683516,
-      "person": "Mohamed Salah",
-      "person_id": "Q1354960",
-      "score": 0.5078988941548184
-    },
-    {
-      "day_change": -0.1635071090047393,
-      "month_change": 0.07410610847814636,
-      "person": "Giannis Antetokounmpo",
-      "person_id": "Q8991894",
-      "score": 0.5078988941548184
-    },
-    {
-      "day_change": 0.013586097946287568,
-      "month_change": 0.04845576619273301,
-      "person": "Rosal\u00eda",
-      "person_id": "Q28843759",
-      "score": 0.5058451816745656
-    },
-    {
-      "day_change": 0.06666666666666671,
-      "month_change": -0.006284886782517152,
-      "person": "Sundar Pichai",
-      "person_id": "Q3503829",
-      "score": 0.503001579778831
-    },
-    {
-      "day_change": -0.04360189573459716,
-      "month_change": -0.05064507635597687,
-      "person": "Antonio Banderas",
-      "person_id": "Q41548",
-      "score": 0.5025276461295418
-    },
-    {
-      "day_change": -0.0007898894154818592,
-      "month_change": -0.005422590837282915,
-      "person": "Kylie Minogue",
-      "person_id": "Q11998",
-      "score": 0.49178515007898893
-    },
-    {
-      "day_change": 0.15118483412322264,
-      "month_change": 0.06652711953659818,
-      "person": "Rafael Nadal",
-      "person_id": "Q10132",
-      "score": 0.48720379146919424
-    },
-    {
-      "day_change": -0.005371248025276498,
-      "month_change": -0.024765666140073694,
-      "person": "Jackie Chan",
-      "person_id": "Q36970",
-      "score": 0.4854660347551342
-    },
-    {
-      "day_change": 0.005529225908372848,
-      "month_change": -0.053243812532911994,
-      "person": "David Attenborough",
-      "person_id": "Q183337",
-      "score": 0.46872037914691944
-    },
-    {
-      "day_change": -0.021327014218009366,
-      "month_change": -0.02317272248551866,
-      "person": "Michael Schumacher",
-      "person_id": "Q9671",
-      "score": 0.46714060031595583
-    },
-    {
-      "day_change": 0.07898894154818326,
-      "month_change": -0.09110321221695628,
-      "person": "Novak Djokovic",
-      "person_id": "Q5812",
-      "score": 0.4655608214849921
-    },
-    {
-      "day_change": 0.029541864139020546,
-      "month_change": 0.018218799368088456,
-      "person": "Jung Kook",
-      "person_id": "Q22338877",
-      "score": 0.46461295418641396
-    },
-    {
-      "day_change": 0.013112164296998297,
-      "month_change": 0.007955502896261235,
-      "person": "Bj\u00f6rk",
-      "person_id": "Q42455",
-      "score": 0.4616113744075829
+      "day_change": 0.08925750394944709,
+      "month_change": 0.08689836756187452,
+      "person": "Shah Rukh Khan",
+      "person_id": "Q9535",
+      "score": 0.6688783570300159
     },
     {
       "day_change": 0.0028436018957346265,
-      "month_change": 0.003080568720379151,
-      "person": "Andrea Bocelli",
-      "person_id": "Q42402",
-      "score": 0.46050552922590837
+      "month_change": 0.051149289099525985,
+      "person": "Shakira",
+      "person_id": "Q34424",
+      "score": 0.6521327014218009
     },
     {
-      "day_change": -0.003949447077409074,
-      "month_change": -0.054701158504476044,
-      "person": "Mukesh Ambani",
-      "person_id": "Q298547",
-      "score": 0.45892575039494476
+      "day_change": 0.09810426540284367,
+      "month_change": 0.1203593996840443,
+      "person": "Gordon Ramsay",
+      "person_id": "Q15280",
+      "score": 0.6513428120063192
     },
     {
-      "day_change": 0.024960505529225963,
-      "month_change": 0.041860189573459716,
-      "person": "Psy",
-      "person_id": "Q20150",
-      "score": 0.45829383886255926
+      "day_change": 0.12890995260663507,
+      "month_change": 0.14901132174828857,
+      "person": "Michelle Yeoh",
+      "person_id": "Q214289",
+      "score": 0.6440758293838862
     },
     {
-      "day_change": 0.11737756714060027,
-      "month_change": 0.034129805160610815,
-      "person": "Julio Iglesias",
-      "person_id": "Q122003",
-      "score": 0.4548183254344392
+      "day_change": -0.027488151658767834,
+      "month_change": 0.051770668773038375,
+      "person": "Emmanuel Macron",
+      "person_id": "Q3052772",
+      "score": 0.6432859399684043
     },
     {
-      "day_change": -0.04676145339652443,
-      "month_change": -0.009618220115850507,
-      "person": "J. K. Rowling",
-      "person_id": "Q34660",
-      "score": 0.4548183254344392
+      "day_change": -0.08467614533965229,
+      "month_change": -0.0045813586097945835,
+      "person": "Nelson Mandela",
+      "person_id": "Q8023",
+      "score": 0.6406003159557663
     },
     {
-      "day_change": 0.05039494470774092,
-      "month_change": -0.06400210637177467,
-      "person": "Chiwetel Ejiofor",
-      "person_id": "Q317343",
-      "score": 0.4500789889415482
+      "day_change": -0.036650868878357,
+      "month_change": 0.10313586097946281,
+      "person": "Xi Jinping",
+      "person_id": "Q15031",
+      "score": 0.6401263823064771
     },
     {
-      "day_change": -0.07740916271721965,
-      "month_change": -0.03474065297525014,
-      "person": "Jake Paul",
-      "person_id": "Q25714026",
-      "score": 0.44628751974723535
+      "day_change": 0.017535545023696697,
+      "month_change": -0.02651790416008426,
+      "person": "Snoop Dogg",
+      "person_id": "Q6096",
+      "score": 0.637914691943128
     },
     {
-      "day_change": -0.04328593996840446,
-      "month_change": 0.07391653501843076,
-      "person": "Satya Nadella",
-      "person_id": "Q7426870",
-      "score": 0.446129541864139
+      "day_change": -0.02353870458135865,
+      "month_change": 0.007107688256977274,
+      "person": "Dua Lipa",
+      "person_id": "Q21914464",
+      "score": 0.6333333333333333
     },
     {
-      "day_change": 0.024486571879936803,
-      "month_change": 0.045880726698262264,
-      "person": "Conor McGregor",
-      "person_id": "Q5162259",
-      "score": 0.4453396524486572
+      "day_change": -0.04881516587677737,
+      "month_change": 0.0809347024749868,
+      "person": "Daniel Craig",
+      "person_id": "Q4547",
+      "score": 0.6314375987361769
     },
     {
-      "day_change": -0.06824644549763031,
-      "month_change": -0.027373617693522867,
-      "person": "Cate Blanchett",
-      "person_id": "Q80966",
-      "score": 0.4431279620853081
+      "day_change": -0.07519747235387042,
+      "month_change": -0.011641653501842986,
+      "person": "Keanu Reeves",
+      "person_id": "Q43416",
+      "score": 0.6216429699842022
     },
     {
-      "day_change": -0.08736176935229067,
-      "month_change": 0.02496313849394416,
-      "person": "Serena Williams",
-      "person_id": "Q11459",
-      "score": 0.44044233807266986
+      "day_change": 0.1086887835703001,
+      "month_change": -0.022222222222222254,
+      "person": "Russell Crowe",
+      "person_id": "Q129817",
+      "score": 0.6202211690363348
     },
     {
-      "day_change": -0.0183254344391785,
-      "month_change": -0.05119668246445497,
-      "person": "Prince Harry, Duke of Sussex",
-      "person_id": "Q152316",
-      "score": 0.4380726698262244
+      "day_change": 0.0028436018957346265,
+      "month_change": 0.045417324907846224,
+      "person": "David Beckham",
+      "person_id": "Q10520",
+      "score": 0.6183254344391785
     },
     {
-      "day_change": -0.0030015797788309206,
-      "month_change": -0.03049631384939444,
-      "person": "Maya Angelou",
-      "person_id": "Q19526",
-      "score": 0.43759873617693523
+      "day_change": 0.013586097946287512,
+      "month_change": -0.02295418641390201,
+      "person": "Shohei Ohtani",
+      "person_id": "Q4391858",
+      "score": 0.6169036334913113
     },
     {
-      "day_change": 0.03507109004739334,
-      "month_change": -0.021719325961032154,
+      "day_change": -0.049131121642969955,
+      "month_change": 0.0659939441811479,
+      "person": "Claudia Sheinbaum",
+      "person_id": "Q5771800",
+      "score": 0.6167456556082149
+    },
+    {
+      "day_change": 0.03601895734597149,
+      "month_change": -0.02640073723012104,
+      "person": "Bruce Springsteen",
+      "person_id": "Q1225",
+      "score": 0.6134281200631911
+    },
+    {
+      "day_change": -0.021327014218009532,
+      "month_change": -0.004088994207477548,
+      "person": "Billie Eilish",
+      "person_id": "Q29564107",
+      "score": 0.6134281200631911
+    },
+    {
+      "day_change": 0.02954186413902049,
+      "month_change": -0.0421169036334913,
+      "person": "Ed Sheeran",
+      "person_id": "Q47447",
+      "score": 0.6074249605055292
+    },
+    {
+      "day_change": 0.014060031595576561,
+      "month_change": 0.05631779884149557,
+      "person": "Rihanna",
+      "person_id": "Q36844",
+      "score": 0.6015797788309636
+    },
+    {
+      "day_change": 0.0902053712480253,
+      "month_change": 0.03882174828857288,
+      "person": "Mohamed Salah",
+      "person_id": "Q1354960",
+      "score": 0.5981042654028437
+    },
+    {
+      "day_change": 0.05387045813586089,
+      "month_change": -0.015408109531332204,
+      "person": "Charlize Theron",
+      "person_id": "Q80046",
+      "score": 0.5960505529225908
+    },
+    {
+      "day_change": 0.034755134281200584,
+      "month_change": -0.05574381253291205,
+      "person": "Leo XIV",
+      "person_id": "Q6109517",
+      "score": 0.5957345971563981
+    },
+    {
+      "day_change": 0.009478672985781866,
+      "month_change": 0.014795945234333807,
+      "person": "Pel\u00e9",
+      "person_id": "Q12897",
+      "score": 0.5911532385466034
+    },
+    {
+      "day_change": 0.001737756714059957,
+      "month_change": -0.11670484465508157,
+      "person": "Kamala Harris",
+      "person_id": "Q10853588",
+      "score": 0.5879936808846761
+    },
+    {
+      "day_change": 0.05387045813586111,
+      "month_change": -0.06719589257503944,
+      "person": "Caitlin Clark",
+      "person_id": "Q106298476",
+      "score": 0.5854660347551344
+    },
+    {
+      "day_change": -0.03728278041074251,
+      "month_change": -0.015791205897840888,
+      "person": "Beyonc\u00e9",
+      "person_id": "Q36153",
+      "score": 0.5830963665086888
+    },
+    {
+      "day_change": 0.057187993680884674,
+      "month_change": 0.07698788836229598,
+      "person": "Luka Don\u010di\u0107",
+      "person_id": "Q19844712",
+      "score": 0.5829383886255924
+    },
+    {
+      "day_change": -0.056872037914691975,
+      "month_change": 0.048407056345445065,
+      "person": "Javier Bardem",
+      "person_id": "Q134895",
+      "score": 0.5823064770932069
+    },
+    {
+      "day_change": 0.0535545023696683,
+      "month_change": 0.07810558188520272,
+      "person": "Priyanka Chopra",
+      "person_id": "Q158957",
+      "score": 0.5796208530805688
+    },
+    {
+      "day_change": -0.03823064770932072,
+      "month_change": -0.01865718799368088,
+      "person": "Charles III",
+      "person_id": "Q43274",
+      "score": 0.5786729857819906
+    },
+    {
+      "day_change": -0.00853080568720388,
+      "month_change": -0.02361769352290677,
+      "person": "Mick Jagger",
+      "person_id": "Q128121",
+      "score": 0.5761453396524486
+    },
+    {
+      "day_change": -0.00789889415481837,
+      "month_change": 0.08900868878357027,
+      "person": "Virat Kohli",
+      "person_id": "Q213854",
+      "score": 0.5755134281200631
+    },
+    {
+      "day_change": -0.026856240126382325,
+      "month_change": 0.08013296471827286,
+      "person": "Bad Bunny",
+      "person_id": "Q44333953",
+      "score": 0.574565560821485
+    },
+    {
+      "day_change": 0.14123222748815167,
+      "month_change": -0.00791600842548712,
       "person": "Sophia Loren",
       "person_id": "Q43252",
-      "score": 0.42843601895734595
+      "score": 0.5696682464454976
     },
     {
-      "day_change": -0.04012638230647708,
-      "month_change": 0.10869536598209589,
-      "person": "Zinedine Zidane",
-      "person_id": "Q1835",
-      "score": 0.42053712480252764
+      "day_change": -0.07614533965244874,
+      "month_change": 0.025050026329647257,
+      "person": "Hugh Jackman",
+      "person_id": "Q129591",
+      "score": 0.5688783570300158
     },
     {
-      "day_change": 0.011848341232227444,
-      "month_change": 0.0017509215376513843,
-      "person": "Isabel Allende",
-      "person_id": "Q83566",
-      "score": 0.41516587677725114
+      "day_change": -0.05150078988941553,
+      "month_change": 0.01556740389678779,
+      "person": "Benedict Cumberbatch",
+      "person_id": "Q244674",
+      "score": 0.5680884676145339
     },
     {
-      "day_change": -0.15860979462875197,
-      "month_change": 0.009727488151658747,
-      "person": "Bernard Arnault",
-      "person_id": "Q32055",
-      "score": 0.41311216429699843
+      "day_change": 0.05766192733017372,
+      "month_change": 0.060741179568193804,
+      "person": "Giannis Antetokounmpo",
+      "person_id": "Q8991894",
+      "score": 0.5655608214849921
     },
     {
-      "day_change": -0.06398104265402843,
-      "month_change": 0.10557003686150607,
-      "person": "Karol G",
-      "person_id": "Q22001324",
-      "score": 0.41011058451816745
+      "day_change": 0.028278041074249693,
+      "month_change": -0.057236703528172894,
+      "person": "Keir Starmer",
+      "person_id": "Q6383803",
+      "score": 0.5642969984202212
     },
     {
-      "day_change": -0.04928909952606636,
-      "month_change": 0.020131648235913624,
-      "person": "IShowSpeed",
-      "person_id": "Q114834007",
-      "score": 0.4080568720379147
+      "day_change": -0.048499210110584556,
+      "month_change": 0.03007372301211164,
+      "person": "Pope Francis",
+      "person_id": "Q450675",
+      "score": 0.5601895734597157
     },
     {
-      "day_change": 0.09699842022116906,
-      "month_change": -0.028097682991047868,
-      "person": "Dan Brown",
-      "person_id": "Q7345",
-      "score": 0.3889415481832544
+      "day_change": 0.017693522906793047,
+      "month_change": 0.03488546603475512,
+      "person": "Amitabh Bachchan",
+      "person_id": "Q9570",
+      "score": 0.5578199052132702
     },
     {
-      "day_change": 0.08420221169036335,
-      "month_change": -0.05343733543970508,
-      "person": "Haruki Murakami",
-      "person_id": "Q134798",
-      "score": 0.38657187993680886
+      "day_change": -0.16887835703001564,
+      "month_change": 0.02458925750394947,
+      "person": "Kim Jong-un",
+      "person_id": "Q56226",
+      "score": 0.5563981042654029
     },
     {
-      "day_change": -0.10110584518167459,
-      "month_change": 0.1289454976303317,
-      "person": "Sachin Tendulkar",
-      "person_id": "Q9488",
-      "score": 0.3805687203791469
+      "day_change": 0.024012638230647698,
+      "month_change": -0.0060795155344919305,
+      "person": "MrBeast",
+      "person_id": "Q57618112",
+      "score": 0.5530805687203791
     },
     {
-      "day_change": -0.023696682464455,
-      "month_change": 0.0011571879936808638,
-      "person": "Aliko Dangote",
-      "person_id": "Q1394965",
-      "score": 0.38041074249605056
+      "day_change": -0.051026856240126484,
+      "month_change": 0.022761979989468106,
+      "person": "Angela Merkel",
+      "person_id": "Q567",
+      "score": 0.5522906793048973
     },
     {
-      "day_change": 0.04075829383886259,
-      "month_change": -0.03260268562401264,
-      "person": "Hayao Miyazaki",
-      "person_id": "Q55400",
-      "score": 0.37440758293838866
+      "day_change": -0.034755134281200695,
+      "month_change": -0.04973538704581354,
+      "person": "Drake",
+      "person_id": "Q33240",
+      "score": 0.5516587677725118
     },
     {
-      "day_change": 0.0037914691943128354,
-      "month_change": -0.05476698262243285,
-      "person": "Toni Morrison",
-      "person_id": "Q72334",
-      "score": 0.37424960505529226
+      "day_change": 0.04423380726698256,
+      "month_change": 0.04845576619273295,
+      "person": "Rosal\u00eda",
+      "person_id": "Q28843759",
+      "score": 0.5500789889415482
     },
     {
-      "day_change": 0.00379146919431278,
-      "month_change": -0.17171537651395463,
-      "person": "Taika Waititi",
-      "person_id": "Q2388576",
-      "score": 0.3729857819905213
+      "day_change": -0.09462875197472354,
+      "month_change": 0.01333596629805156,
+      "person": "Pen\u00e9lope Cruz",
+      "person_id": "Q39666",
+      "score": 0.5486571879936809
     },
     {
-      "day_change": 0.05513428120063191,
-      "month_change": -0.06467087941021588,
-      "person": "Guillermo del Toro",
-      "person_id": "Q219124",
-      "score": 0.37109004739336493
-    },
-    {
-      "day_change": -0.08120063191153237,
-      "month_change": -0.07503949447077413,
-      "person": "Mother Teresa",
-      "person_id": "Q30547",
-      "score": 0.3706161137440758
-    },
-    {
-      "day_change": 0.028593996840442282,
-      "month_change": -0.0021484992101106215,
-      "person": "Salman Rushdie",
-      "person_id": "Q44306",
-      "score": 0.3704581358609794
-    },
-    {
-      "day_change": -0.034281200631911535,
-      "month_change": -0.04754476040021066,
-      "person": "Mads Mikkelsen",
-      "person_id": "Q294647",
-      "score": 0.36872037914691946
-    },
-    {
-      "day_change": -0.012164296998420254,
-      "month_change": 0.042835703001579795,
-      "person": "Wayne Gretzky",
-      "person_id": "Q209518",
-      "score": 0.3669826224328594
-    },
-    {
-      "day_change": -0.023538704581358594,
-      "month_change": 0.009365455502896303,
-      "person": "Lorde",
-      "person_id": "Q13476175",
-      "score": 0.36540284360189573
-    },
-    {
-      "day_change": -0.140126382306477,
-      "month_change": -0.0440824117956819,
+      "day_change": 0.18120063191153235,
+      "month_change": -0.03528436018957348,
       "person": "Shania Twain",
       "person_id": "Q131433",
-      "score": 0.3636650868878357
+      "score": 0.5448657187993681
     },
     {
-      "day_change": 0.031437598736176964,
-      "month_change": -0.039269352290679294,
-      "person": "Marion Cotillard",
-      "person_id": "Q8927",
-      "score": 0.3622432859399684
+      "day_change": 0.020221169036334863,
+      "month_change": -0.07247893628225377,
+      "person": "Lisa",
+      "person_id": "Q26707663",
+      "score": 0.5447077409162717
     },
     {
-      "day_change": 0.024170616113744048,
-      "month_change": -0.020880726698262242,
-      "person": "Trevor Noah",
-      "person_id": "Q7839350",
-      "score": 0.35308056872037913
+      "day_change": -0.02922590837282779,
+      "month_change": 0.03132964718272774,
+      "person": "Adele",
+      "person_id": "Q23215",
+      "score": 0.5421800947867299
     },
     {
-      "day_change": 0.020695102685624023,
-      "month_change": -0.08730647709320699,
-      "person": "Alicia Vikander",
-      "person_id": "Q439314",
-      "score": 0.35276461295418643
+      "day_change": 0.08072669826224338,
+      "month_change": -0.008149025803054266,
+      "person": "J. K. Rowling",
+      "person_id": "Q34660",
+      "score": 0.5355450236966826
     },
     {
-      "day_change": 0.1597156398104265,
-      "month_change": -0.01383096366508696,
-      "person": "Steve Wozniak",
-      "person_id": "Q483382",
-      "score": 0.3507109004739336
+      "day_change": 0.10963665086887836,
+      "month_change": 0.10707477619799904,
+      "person": "Zinedine Zidane",
+      "person_id": "Q1835",
+      "score": 0.530173775671406
     },
     {
-      "day_change": -0.016587677725118488,
-      "month_change": 0.20659952606635068,
-      "person": "G\u00e9rard Depardieu",
-      "person_id": "Q106508",
-      "score": 0.3494470774091627
+      "day_change": 0.002211690363349228,
+      "month_change": 0.05920747761979994,
+      "person": "Justin Trudeau",
+      "person_id": "Q3099714",
+      "score": 0.5300157977883097
     },
     {
-      "day_change": 0.0056872037914691975,
-      "month_change": -0.009439178515007973,
-      "person": "Gabriel Garc\u00eda M\u00e1rquez",
-      "person_id": "Q5878",
-      "score": 0.3462875197472354
-    },
-    {
-      "day_change": -0.020379146919431324,
-      "month_change": -0.09364665613480777,
-      "person": "Ellen DeGeneres",
-      "person_id": "Q483325",
-      "score": 0.3406003159557662
-    },
-    {
-      "day_change": 0.04123222748815164,
-      "month_change": -0.05072801474460242,
-      "person": "Neil Gaiman",
-      "person_id": "Q210059",
-      "score": 0.3380726698262243
-    },
-    {
-      "day_change": -0.08230647709320693,
-      "month_change": -0.01060558188520272,
-      "person": "Tim Berners-Lee",
-      "person_id": "Q80",
-      "score": 0.3306477093206951
-    },
-    {
-      "day_change": 0.07014218009478673,
-      "month_change": -0.005487098472880425,
-      "person": "Lupita Nyong'o",
-      "person_id": "Q3840847",
-      "score": 0.32701421800947866
-    },
-    {
-      "day_change": -0.019431279620853115,
-      "month_change": -0.03478278041074251,
-      "person": "Luciano Pavarotti",
-      "person_id": "Q37615",
-      "score": 0.3259083728278041
-    },
-    {
-      "day_change": -0.027804107424960478,
-      "month_change": -0.04643496577145867,
-      "person": "Addison Rae",
-      "person_id": "Q83739405",
-      "score": 0.323696682464455
-    },
-    {
-      "day_change": 0.0872037914691943,
-      "month_change": -0.01069905213270142,
-      "person": "Gael Garc\u00eda Bernal",
-      "person_id": "Q179576",
-      "score": 0.31690363349131123
-    },
-    {
-      "day_change": -0.14233807266982623,
-      "month_change": -0.009333859926277,
-      "person": "Greta Thunberg",
-      "person_id": "Q56434717",
-      "score": 0.31295418641390205
+      "day_change": 0.031121642969984264,
+      "month_change": -0.0259899947340706,
+      "person": "Jackie Chan",
+      "person_id": "Q36970",
+      "score": 0.5165876777251185
     },
     {
       "day_change": -0.019589257503949464,
-      "month_change": -0.14137835703001578,
-      "person": "Avicii",
-      "person_id": "Q505476",
-      "score": 0.31074249605055293
+      "month_change": 0.14466561348077944,
+      "person": "Bono",
+      "person_id": "Q834621",
+      "score": 0.5165876777251185
     },
     {
-      "day_change": 0.03396524486571878,
-      "month_change": -0.042265666140073765,
-      "person": "Richard Branson",
-      "person_id": "Q194419",
-      "score": 0.3093206951026856
+      "day_change": -0.025276461295418606,
+      "month_change": -0.008726961558715107,
+      "person": "Boris Johnson",
+      "person_id": "Q180589",
+      "score": 0.509952606635071
     },
     {
-      "day_change": 0.020379146919431268,
-      "month_change": 0.02006582411795682,
-      "person": "Enya",
-      "person_id": "Q38257",
-      "score": 0.30679304897314374
+      "day_change": 0.03949447077409163,
+      "month_change": -0.046028172722485494,
+      "person": "David Attenborough",
+      "person_id": "Q183337",
+      "score": 0.5082148499210111
     },
     {
-      "day_change": 0.014218009478673022,
-      "month_change": -0.008039757767245859,
-      "person": "Margaret Atwood",
-      "person_id": "Q183492",
-      "score": 0.30647709320695105
+      "day_change": 0.04707740916271719,
+      "month_change": 0.0027198525539757212,
+      "person": "Andrea Bocelli",
+      "person_id": "Q42402",
+      "score": 0.5075829383886256
     },
     {
-      "day_change": 0.018957345971563955,
-      "month_change": -0.005635860979462948,
-      "person": "Juliette Binoche",
-      "person_id": "Q106275",
-      "score": 0.3061611374407583
+      "day_change": -0.011532385466034745,
+      "month_change": 0.06820826750921538,
+      "person": "Roger Federer",
+      "person_id": "Q1426",
+      "score": 0.5061611374407583
     },
     {
-      "day_change": 0.023222748815165895,
-      "month_change": -0.0600658241179568,
-      "person": "Markiplier",
-      "person_id": "Q16729001",
-      "score": 0.3039494470774092
+      "day_change": -0.04834123222748821,
+      "month_change": -0.023450500263296425,
+      "person": "The Weeknd",
+      "person_id": "Q2121062",
+      "score": 0.5044233807266982
     },
     {
-      "day_change": -0.07993680884676152,
-      "month_change": -0.0060887309110057575,
+      "day_change": -0.16872037914691945,
+      "month_change": -0.1080963665086887,
+      "person": "C\u00e9line Dion",
+      "person_id": "Q5105",
+      "score": 0.49968404423380725
+    },
+    {
+      "day_change": 0.1846761453396525,
+      "month_change": -0.00341890468667716,
+      "person": "Greta Thunberg",
+      "person_id": "Q56434717",
+      "score": 0.49763033175355453
+    },
+    {
+      "day_change": -0.0902053712480253,
+      "month_change": 0.07974328593996838,
+      "person": "Ninja",
+      "person_id": "Q50825725",
+      "score": 0.49336492890995254
+    },
+    {
+      "day_change": -0.016745655608214893,
+      "month_change": 0.04364139020537128,
+      "person": "Recep Tayyip Erdo\u011fan",
+      "person_id": "Q39259",
+      "score": 0.4913112164296998
+    },
+    {
+      "day_change": 0.034913112164297044,
+      "month_change": -0.05349657714586625,
+      "person": "Chiwetel Ejiofor",
+      "person_id": "Q317343",
+      "score": 0.48499210110584523
+    },
+    {
+      "day_change": -0.09273301737756706,
+      "month_change": 0.06277909426013684,
+      "person": "Tim Cook",
+      "person_id": "Q265852",
+      "score": 0.47440758293838864
+    },
+    {
+      "day_change": 0.09036334913112165,
+      "month_change": -0.029780147446024197,
+      "person": "Hayao Miyazaki",
+      "person_id": "Q55400",
+      "score": 0.4647709320695103
+    },
+    {
+      "day_change": 0.0189573459715639,
+      "month_change": -0.029011321748288577,
+      "person": "Cate Blanchett",
+      "person_id": "Q80966",
+      "score": 0.462085308056872
+    },
+    {
+      "day_change": -0.006951026856240106,
+      "month_change": -0.08544760400210627,
+      "person": "Novak Djokovic",
+      "person_id": "Q5812",
+      "score": 0.458609794628752
+    },
+    {
+      "day_change": 0.020379146919431212,
+      "month_change": -0.05397709320695104,
+      "person": "Prince Harry, Duke of Sussex",
+      "person_id": "Q152316",
+      "score": 0.4584518167456556
+    },
+    {
+      "day_change": -0.06382306477093203,
+      "month_change": 0.04847946287519733,
+      "person": "Jimmy Fallon",
+      "person_id": "Q335680",
+      "score": 0.4565560821484992
+    },
+    {
+      "day_change": -0.04691943127962078,
+      "month_change": -0.049948657187993684,
+      "person": "Antonio Banderas",
+      "person_id": "Q41548",
+      "score": 0.45560821484992103
+    },
+    {
+      "day_change": 0.006319115323854652,
+      "month_change": 0.08436150605581894,
+      "person": "Satya Nadella",
+      "person_id": "Q7426870",
+      "score": 0.45244865718799365
+    },
+    {
+      "day_change": 0.041074249605055346,
+      "month_change": 0.09967877830437077,
+      "person": "Karol G",
+      "person_id": "Q22001324",
+      "score": 0.4511848341232228
+    },
+    {
+      "day_change": 0.006003159557661841,
+      "month_change": 0.028174038967877846,
+      "person": "Serena Williams",
+      "person_id": "Q11459",
+      "score": 0.4464454976303317
+    },
+    {
+      "day_change": 0.14028436018957346,
+      "month_change": 0.008863875724065329,
       "person": "Usain Bolt",
       "person_id": "Q1189",
-      "score": 0.30331753554502366
+      "score": 0.44360189573459713
     },
     {
-      "day_change": -0.05181674565560823,
-      "month_change": -0.036197998946814136,
-      "person": "Manny Pacquiao",
-      "person_id": "Q486359",
-      "score": 0.30157977883096365
+      "day_change": -0.013586097946287568,
+      "month_change": 0.04215244865718798,
+      "person": "Julio Iglesias",
+      "person_id": "Q122003",
+      "score": 0.4412322274881516
     },
     {
-      "day_change": 0.024960505529225907,
-      "month_change": -0.005342285413375447,
-      "person": "Burna Boy",
-      "person_id": "Q17305712",
-      "score": 0.3009478672985782
+      "day_change": -0.025908372827804227,
+      "month_change": -0.02642048446550821,
+      "person": "Michael Schumacher",
+      "person_id": "Q9671",
+      "score": 0.4412322274881516
     },
     {
-      "day_change": 0.08009478672985779,
-      "month_change": -0.013143759873617683,
-      "person": "Naomi Osaka",
-      "person_id": "Q17466583",
-      "score": 0.2985781990521327
+      "day_change": -0.05086887835703002,
+      "month_change": -0.017748815165876786,
+      "person": "Kylie Minogue",
+      "person_id": "Q11998",
+      "score": 0.4409162717219589
     },
     {
-      "day_change": -0.15750394944707746,
-      "month_change": -0.05230384412848865,
+      "day_change": -0.020063191153238513,
+      "month_change": 0.04329383886255922,
+      "person": "Psy",
+      "person_id": "Q20150",
+      "score": 0.43823064770932074
+    },
+    {
+      "day_change": -0.0304897314375987,
+      "month_change": 0.009723538704581314,
+      "person": "Bj\u00f6rk",
+      "person_id": "Q42455",
+      "score": 0.4311216429699842
+    },
+    {
+      "day_change": -0.014691943127962126,
+      "month_change": 0.04682332806740391,
+      "person": "Conor McGregor",
+      "person_id": "Q5162259",
+      "score": 0.43064770932069507
+    },
+    {
+      "day_change": 0.08593996840442342,
+      "month_change": -0.10507767245918909,
+      "person": "Ellen DeGeneres",
+      "person_id": "Q483325",
+      "score": 0.4265402843601896
+    },
+    {
+      "day_change": 0.0477093206951027,
+      "month_change": -0.06431542917324906,
+      "person": "Mother Teresa",
+      "person_id": "Q30547",
+      "score": 0.4183254344391785
+    },
+    {
+      "day_change": -0.11516587677725115,
+      "month_change": -0.018649289099526123,
+      "person": "Salma Hayek",
+      "person_id": "Q125106",
+      "score": 0.4170616113744076
+    },
+    {
+      "day_change": -0.02116903633491307,
+      "month_change": -0.02434834123222751,
+      "person": "Maya Angelou",
+      "person_id": "Q19526",
+      "score": 0.41642969984202216
+    },
+    {
+      "day_change": 0.03175355450236961,
+      "month_change": 0.005988678251711399,
+      "person": "Aliko Dangote",
+      "person_id": "Q1394965",
+      "score": 0.41216429699842017
+    },
+    {
+      "day_change": -0.09115323854660351,
+      "month_change": -0.008896787783043703,
+      "person": "Sundar Pichai",
+      "person_id": "Q3503829",
+      "score": 0.41184834123222747
+    },
+    {
+      "day_change": 0.03665086887835706,
+      "month_change": -0.04182727751448134,
+      "person": "Toni Morrison",
+      "person_id": "Q72334",
+      "score": 0.4109004739336493
+    },
+    {
+      "day_change": -0.050394944707740974,
+      "month_change": -0.05801342812006316,
+      "person": "Mukesh Ambani",
+      "person_id": "Q298547",
+      "score": 0.4085308056872038
+    },
+    {
+      "day_change": 0.07740916271721959,
+      "month_change": -0.030479199578725635,
+      "person": "Luciano Pavarotti",
+      "person_id": "Q37615",
+      "score": 0.4033175355450237
+    },
+    {
+      "day_change": 0.03080568720379151,
+      "month_change": 0.03810163243812531,
+      "person": "Wayne Gretzky",
+      "person_id": "Q209518",
+      "score": 0.3977883096366509
+    },
+    {
+      "day_change": -0.0703001579778832,
+      "month_change": 0.01974328593996838,
+      "person": "Jung Kook",
+      "person_id": "Q22338877",
+      "score": 0.39431279620853077
+    },
+    {
+      "day_change": 0.017851500789889452,
+      "month_change": -0.17360584518167455,
+      "person": "Taika Waititi",
+      "person_id": "Q2388576",
+      "score": 0.39083728278041074
+    },
+    {
+      "day_change": 0.1380726698262243,
+      "month_change": 0.05158636124275931,
+      "person": "J Balvin",
+      "person_id": "Q966845",
+      "score": 0.390521327014218
+    },
+    {
+      "day_change": 0.10695102685624014,
+      "month_change": -0.05576882569773561,
+      "person": "Logan Paul",
+      "person_id": "Q24451685",
+      "score": 0.38293838862559243
+    },
+    {
+      "day_change": 0.02669826224328592,
+      "month_change": -0.02102948920484471,
+      "person": "Trevor Noah",
+      "person_id": "Q7839350",
+      "score": 0.37977883096366505
+    },
+    {
+      "day_change": 0.06982622432859398,
+      "month_change": -0.0023143759873617276,
+      "person": "Margaret Atwood",
+      "person_id": "Q183492",
+      "score": 0.376303317535545
+    },
+    {
+      "day_change": 0.009478672985781977,
+      "month_change": 0.01233017377567136,
+      "person": "Lorde",
+      "person_id": "Q13476175",
+      "score": 0.3748815165876777
+    },
+    {
+      "day_change": -0.11358609794628743,
+      "month_change": 0.05786071616640337,
+      "person": "Rafael Nadal",
+      "person_id": "Q10132",
+      "score": 0.3736176935229068
+    },
+    {
+      "day_change": -0.08088467614533962,
+      "month_change": -0.03998815165876779,
+      "person": "Jake Paul",
+      "person_id": "Q25714026",
+      "score": 0.36540284360189573
+    },
+    {
+      "day_change": -0.024012638230647698,
+      "month_change": 0.12448130595050022,
+      "person": "Sachin Tendulkar",
+      "person_id": "Q9488",
+      "score": 0.3565560821484992
+    },
+    {
+      "day_change": 0.028593996840442337,
+      "month_change": -0.008591363875724067,
+      "person": "Lupita Nyong'o",
+      "person_id": "Q3840847",
+      "score": 0.355608214849921
+    },
+    {
+      "day_change": 0.048499210110584556,
+      "month_change": 0.017564507635597693,
+      "person": "Enya",
+      "person_id": "Q38257",
+      "score": 0.3552922590837283
+    },
+    {
+      "day_change": -0.06382306477093208,
+      "month_change": 0.02005265929436545,
+      "person": "Bernard Arnault",
+      "person_id": "Q32055",
+      "score": 0.34928909952606635
+    },
+    {
+      "day_change": 0.05213270142180093,
+      "month_change": -0.050899157451290145,
       "person": "Malala Yousafzai",
       "person_id": "Q32732",
-      "score": 0.2962085308056872
+      "score": 0.34834123222748814
     },
     {
-      "day_change": 0.03823064770932072,
-      "month_change": -0.02201421800947867,
-      "person": "Billy Graham",
-      "person_id": "Q213550",
-      "score": 0.29320695102685623
+      "day_change": -0.0015797788309636074,
+      "month_change": 0.21260926803580832,
+      "person": "G\u00e9rard Depardieu",
+      "person_id": "Q106508",
+      "score": 0.3478672985781991
     },
     {
       "day_change": 0.007109004739336511,
-      "month_change": -0.04986440231700895,
-      "person": "Simone Biles",
-      "person_id": "Q7520267",
-      "score": 0.29320695102685623
+      "month_change": -0.04673907319641918,
+      "person": "Neil Gaiman",
+      "person_id": "Q210059",
+      "score": 0.3451816745655608
     },
     {
-      "day_change": 0.04707740916271727,
-      "month_change": -0.09287124802527646,
-      "person": "Omar Sy",
-      "person_id": "Q357387",
-      "score": 0.2902053712480253
+      "day_change": -0.027962085308056883,
+      "month_change": -0.06724065297525011,
+      "person": "Guillermo del Toro",
+      "person_id": "Q219124",
+      "score": 0.34312796208530805
     },
     {
-      "day_change": -0.023696682464455,
-      "month_change": -0.08609531332280151,
-      "person": "Shinz\u014d Abe",
-      "person_id": "Q132345",
-      "score": 0.28799368088467614
-    },
-    {
-      "day_change": -0.015165876777251175,
-      "month_change": -0.09717351237493416,
+      "day_change": 0.05781990521327013,
+      "month_change": -0.0928699315429174,
       "person": "Linus Torvalds",
       "person_id": "Q34253",
-      "score": 0.28372827804107426
+      "score": 0.3415481832543444
     },
     {
-      "day_change": 0.027014218009478674,
-      "month_change": 0.05093865192206423,
-      "person": "Dirk Nowitzki",
-      "person_id": "Q44068",
-      "score": 0.28372827804107426
+      "day_change": -0.021484992101105826,
+      "month_change": -0.03989731437598737,
+      "person": "Marion Cotillard",
+      "person_id": "Q8927",
+      "score": 0.3407582938388626
     },
     {
-      "day_change": -0.02180094786729858,
-      "month_change": -0.05630726698262245,
-      "person": "Logan Paul",
-      "person_id": "Q24451685",
-      "score": 0.2759873617693523
+      "day_change": -0.030173775671405945,
+      "month_change": -0.001079515534491815,
+      "person": "Salman Rushdie",
+      "person_id": "Q44306",
+      "score": 0.3402843601895735
     },
     {
-      "day_change": -0.0298578199052133,
-      "month_change": -0.030373880989994773,
-      "person": "Ichiro Suzuki",
-      "person_id": "Q600",
-      "score": 0.2672985781990521
+      "day_change": -0.03143759873617702,
+      "month_change": -0.05090837282780408,
+      "person": "Mads Mikkelsen",
+      "person_id": "Q294647",
+      "score": 0.33728278041074244
     },
     {
-      "day_change": 0.004897314375987394,
-      "month_change": 0.030185624012638246,
-      "person": "Wizkid",
-      "person_id": "Q16233663",
-      "score": 0.2666666666666667
+      "day_change": -0.07109004739336494,
+      "month_change": 0.023486045286993162,
+      "person": "IShowSpeed",
+      "person_id": "Q114834007",
+      "score": 0.33696682464454975
     },
     {
-      "day_change": 0.038704581358609796,
-      "month_change": -0.04012506582411801,
+      "day_change": 0.038862559241706174,
+      "month_change": -0.029948657187993666,
+      "person": "Billy Graham",
+      "person_id": "Q213550",
+      "score": 0.3320695102685624
+    },
+    {
+      "day_change": -0.029383886255924196,
+      "month_change": -0.08701421800947867,
+      "person": "Alicia Vikander",
+      "person_id": "Q439314",
+      "score": 0.32338072669826223
+    },
+    {
+      "day_change": 0.08499210110584515,
+      "month_change": 0.05374539231174308,
+      "person": "Kai Cenat",
+      "person_id": "Q113818347",
+      "score": 0.31943127962085305
+    },
+    {
+      "day_change": 0.004423380726698289,
+      "month_change": -0.03868483412322277,
+      "person": "Richard Branson",
+      "person_id": "Q194419",
+      "score": 0.3137440758293839
+    },
+    {
+      "day_change": -0.07519747235387048,
+      "month_change": -0.037597419694576084,
+      "person": "Dan Brown",
+      "person_id": "Q7345",
+      "score": 0.3137440758293839
+    },
+    {
+      "day_change": 0.042496050552922604,
+      "month_change": -0.042611901000526586,
       "person": "Ken Watanabe",
       "person_id": "Q211553",
-      "score": 0.265086887835703
+      "score": 0.3075829383886256
     },
     {
-      "day_change": 0.031279620853080586,
-      "month_change": -0.02574512901527115,
-      "person": "KSI",
-      "person_id": "Q16235544",
-      "score": 0.2624012638230648
+      "day_change": -0.008688783570300174,
+      "month_change": -0.1378317535545024,
+      "person": "Avicii",
+      "person_id": "Q505476",
+      "score": 0.30205371248025276
     },
     {
-      "day_change": -0.03206951026856242,
-      "month_change": -0.06403370194839386,
-      "person": "Tenzin Gyatso",
-      "person_id": "Q17293",
-      "score": 0.2593996840442338
+      "day_change": 0.006003159557661897,
+      "month_change": -0.09556082148499206,
+      "person": "Omar Sy",
+      "person_id": "Q357387",
+      "score": 0.2962085308056872
     },
     {
-      "day_change": -0.11090047393364927,
-      "month_change": 0.05124144286466559,
-      "person": "J Balvin",
-      "person_id": "Q966845",
-      "score": 0.2524486571879937
+      "day_change": -0.03285939968404422,
+      "month_change": -0.044886782517114254,
+      "person": "Addison Rae",
+      "person_id": "Q83739405",
+      "score": 0.29083728278041077
     },
     {
-      "day_change": -0.0015797788309636907,
-      "month_change": 0.004898630858346464,
-      "person": "Paulo Coelho",
-      "person_id": "Q12881",
-      "score": 0.24502369668246446
+      "day_change": 0.004897314375987338,
+      "month_change": 0.05082280147446028,
+      "person": "Dirk Nowitzki",
+      "person_id": "Q44068",
+      "score": 0.2886255924170616
     },
     {
-      "day_change": 0.07788309636650867,
-      "month_change": -0.058125329120589736,
+      "day_change": -0.016271721958925733,
+      "month_change": -0.0053291205897840754,
+      "person": "Burna Boy",
+      "person_id": "Q17305712",
+      "score": 0.28467614533965246
+    },
+    {
+      "day_change": -0.009636650868878327,
+      "month_change": -0.05014481305950497,
+      "person": "Simone Biles",
+      "person_id": "Q7520267",
+      "score": 0.2835703001579779
+    },
+    {
+      "day_change": -0.10458135860979462,
+      "month_change": -0.055624012638230635,
+      "person": "Haruki Murakami",
+      "person_id": "Q134798",
+      "score": 0.28199052132701424
+    },
+    {
+      "day_change": 0.05229067930489731,
+      "month_change": -0.048765139547130104,
+      "person": "Jet Li",
+      "person_id": "Q159577",
+      "score": 0.27756714060031595
+    },
+    {
+      "day_change": 0.032069510268562446,
+      "month_change": -0.04769220642443392,
       "person": "Desmond Tutu",
       "person_id": "Q43033",
-      "score": 0.2442338072669826
+      "score": 0.27630331753554505
     },
     {
-      "day_change": 0.03475513428120061,
-      "month_change": 0.015703001579778803,
+      "day_change": -0.07045813586097943,
+      "month_change": -0.006095313322801499,
+      "person": "Gabriel Garc\u00eda M\u00e1rquez",
+      "person_id": "Q5878",
+      "score": 0.27582938388625594
+    },
+    {
+      "day_change": 0.10489731437598732,
+      "month_change": -0.03857293312269616,
+      "person": "Mo Farah",
+      "person_id": "Q1671",
+      "score": 0.27361769352290677
+    },
+    {
+      "day_change": -0.1440758293838862,
+      "month_change": -0.005268562401263777,
+      "person": "Isabel Allende",
+      "person_id": "Q83566",
+      "score": 0.27109004739336495
+    },
+    {
+      "day_change": -0.04755134281200635,
+      "month_change": -0.008050289626119006,
+      "person": "Gael Garc\u00eda Bernal",
+      "person_id": "Q179576",
+      "score": 0.2693522906793049
+    },
+    {
+      "day_change": -0.06382306477093208,
+      "month_change": -0.006425750394944751,
+      "person": "Tim Berners-Lee",
+      "person_id": "Q80",
+      "score": 0.266824644549763
+    },
+    {
+      "day_change": -0.04123222748815164,
+      "month_change": -0.005523959978936288,
+      "person": "Juliette Binoche",
+      "person_id": "Q106275",
+      "score": 0.26492890995260665
+    },
+    {
+      "day_change": 0.0020537124802527673,
+      "month_change": -0.023338599262769877,
+      "person": "KSI",
+      "person_id": "Q16235544",
+      "score": 0.26445497630331755
+    },
+    {
+      "day_change": -0.004423380726698289,
+      "month_change": 0.030221169036334927,
+      "person": "Wizkid",
+      "person_id": "Q16233663",
+      "score": 0.26224328593996843
+    },
+    {
+      "day_change": -0.08941548183254344,
+      "month_change": -0.016212480252764616,
+      "person": "Steve Wozniak",
+      "person_id": "Q483382",
+      "score": 0.26129541864139016
+    },
+    {
+      "day_change": 0.024486571879936803,
+      "month_change": -0.0579739336492891,
+      "person": "Stromae",
+      "person_id": "Q313453",
+      "score": 0.25924170616113745
+    },
+    {
+      "day_change": -0.0018957345971564177,
+      "month_change": -0.06676408636124281,
+      "person": "Tenzin Gyatso",
+      "person_id": "Q17293",
+      "score": 0.2575039494470774
+    },
+    {
+      "day_change": -0.03112164296998421,
+      "month_change": -0.0795932069510269,
+      "person": "Shinz\u014d Abe",
+      "person_id": "Q132345",
+      "score": 0.25687203791469193
+    },
+    {
+      "day_change": 0.005845181674565575,
+      "month_change": 0.016265139547130075,
       "person": "Bong Joon-ho",
       "person_id": "Q495980",
+      "score": 0.24913112164297
+    },
+    {
+      "day_change": 0.0009478672985781811,
+      "month_change": 0.003965244865718809,
+      "person": "Paulo Coelho",
+      "person_id": "Q12881",
+      "score": 0.24597156398104264
+    },
+    {
+      "day_change": 0.06524486571879934,
+      "month_change": -0.048437335439705076,
+      "person": "Jacinda Ardern",
+      "person_id": "Q3606816",
+      "score": 0.24597156398104264
+    },
+    {
+      "day_change": 0.03270142180094787,
+      "month_change": 0.006754870984728795,
+      "person": "A. R. Rahman",
+      "person_id": "Q108560",
       "score": 0.24328593996840442
     },
     {
-      "day_change": 0.04296998420221168,
-      "month_change": -0.041230911005792514,
-      "person": "Yao Ming",
-      "person_id": "Q58590",
-      "score": 0.239652448657188
-    },
-    {
-      "day_change": 0.05655608214849919,
-      "month_change": -0.019411532385466057,
-      "person": "Chimamanda Ngozi Adichie",
-      "person_id": "Q230141",
-      "score": 0.23491311216429697
-    },
-    {
-      "day_change": 0.030647709320695105,
-      "month_change": -0.055430489731437604,
-      "person": "Stromae",
-      "person_id": "Q313453",
-      "score": 0.23475513428120065
-    },
-    {
-      "day_change": -0.12353870458135863,
-      "month_change": 0.04689573459715635,
-      "person": "Kai Cenat",
-      "person_id": "Q113818347",
-      "score": 0.2344391785150079
-    },
-    {
-      "day_change": -0.010584518167456564,
-      "month_change": -0.04924565560821484,
-      "person": "Jet Li",
-      "person_id": "Q159577",
-      "score": 0.22527646129541865
-    },
-    {
-      "day_change": -0.0022116903633491725,
-      "month_change": -0.02916008425487096,
-      "person": "PewDiePie",
-      "person_id": "Q13423853",
-      "score": 0.22464454976303316
-    },
-    {
-      "day_change": -0.008846761453396551,
-      "month_change": 0.007544760400210682,
-      "person": "Jack Ma",
-      "person_id": "Q1137062",
-      "score": 0.22195892575039494
-    },
-    {
-      "day_change": -0.03001579778830965,
-      "month_change": 0.012544760400210658,
-      "person": "A. R. Rahman",
-      "person_id": "Q108560",
-      "score": 0.21058451816745655
-    },
-    {
-      "day_change": 0.02938388625592417,
-      "month_change": -0.02995523959978938,
-      "person": "Roberto Benigni",
-      "person_id": "Q23301",
-      "score": 0.19826224328593997
-    },
-    {
-      "day_change": -0.04218009478672988,
-      "month_change": -0.08213138493944183,
-      "person": "Eliud Kipchoge",
-      "person_id": "Q9124",
-      "score": 0.18688783570300158
-    },
-    {
-      "day_change": -0.013428120063191162,
-      "month_change": -0.015106635071090058,
-      "person": "Joel Osteen",
-      "person_id": "Q468048",
-      "score": 0.1854660347551343
-    },
-    {
-      "day_change": -0.08846761453396523,
-      "month_change": -0.03702606635071093,
-      "person": "Jacinda Ardern",
-      "person_id": "Q3606816",
-      "score": 0.1807266982622433
-    },
-    {
-      "day_change": -0.022274881516587658,
-      "month_change": -0.04067008952080045,
+      "day_change": 0.06192733017377566,
+      "month_change": -0.0372617166929963,
       "person": "Charli D'Amelio",
       "person_id": "Q83648587",
+      "score": 0.23981042654028437
+    },
+    {
+      "day_change": -0.06508688783570299,
+      "month_change": -0.030234333859926243,
+      "person": "Manny Pacquiao",
+      "person_id": "Q486359",
+      "score": 0.23649289099526066
+    },
+    {
+      "day_change": -0.06761453396524489,
+      "month_change": -0.055088204318062106,
+      "person": "Markiplier",
+      "person_id": "Q16729001",
+      "score": 0.23633491311216429
+    },
+    {
+      "day_change": -0.03412322274881513,
+      "month_change": -0.03134807793575567,
+      "person": "Ichiro Suzuki",
+      "person_id": "Q600",
+      "score": 0.233175355450237
+    },
+    {
+      "day_change": 0.04296998420221165,
+      "month_change": -0.012336756187467102,
+      "person": "Joel Osteen",
+      "person_id": "Q468048",
+      "score": 0.22843601895734594
+    },
+    {
+      "day_change": -0.0786729857819905,
+      "month_change": -0.022035281727224854,
+      "person": "Naomi Osaka",
+      "person_id": "Q17466583",
+      "score": 0.21990521327014217
+    },
+    {
+      "day_change": -0.02448657187993683,
+      "month_change": -0.04003949447077407,
+      "person": "Yao Ming",
+      "person_id": "Q58590",
+      "score": 0.21516587677725116
+    },
+    {
+      "day_change": -0.024960505529225907,
+      "month_change": -0.015633228014744593,
+      "person": "Chimamanda Ngozi Adichie",
+      "person_id": "Q230141",
+      "score": 0.20995260663507107
+    },
+    {
+      "day_change": -0.021800947867298553,
+      "month_change": -0.027937072143233266,
+      "person": "PewDiePie",
+      "person_id": "Q13423853",
+      "score": 0.2028436018957346
+    },
+    {
+      "day_change": 0.017377567140600292,
+      "month_change": -0.029464191679831497,
+      "person": "Masayoshi Son",
+      "person_id": "Q717038",
+      "score": 0.1933649289099526
+    },
+    {
+      "day_change": -0.03364928909952605,
+      "month_change": 0.003779620853080534,
+      "person": "Jack Ma",
+      "person_id": "Q1137062",
+      "score": 0.1883096366508689
+    },
+    {
+      "day_change": -0.020379146919431268,
+      "month_change": -0.028834913112164295,
+      "person": "Roberto Benigni",
+      "person_id": "Q23301",
       "score": 0.1778830963665087
     },
     {
-      "day_change": -0.08199052132701418,
-      "month_change": -0.02015139547130068,
-      "person": "Masayoshi Son",
-      "person_id": "Q717038",
-      "score": 0.1759873617693523
+      "day_change": -0.01279620853080568,
+      "month_change": -0.08325039494470773,
+      "person": "Eliud Kipchoge",
+      "person_id": "Q9124",
+      "score": 0.1740916271721959
     },
     {
-      "day_change": -0.038072669826224315,
-      "month_change": -0.03982359136387573,
-      "person": "Mo Farah",
-      "person_id": "Q1671",
-      "score": 0.16872037914691945
-    },
-    {
-      "day_change": 0.012796208530805708,
-      "month_change": -0.04392969984202211,
-      "person": "Bella Poarch",
-      "person_id": "Q104064843",
-      "score": 0.16556082148499213
-    },
-    {
-      "day_change": 0.0014218009478673133,
-      "month_change": -0.02686808846761457,
-      "person": "Lilly Singh",
-      "person_id": "Q17403226",
-      "score": 0.16492890995260664
-    },
-    {
-      "day_change": 0.014691943127962098,
-      "month_change": -0.005146129541864136,
+      "day_change": -0.0009478672985782088,
+      "month_change": -0.012555292259083722,
       "person": "Khaby Lame",
       "person_id": "Q106839925",
-      "score": 0.1636650868878357
+      "score": 0.1627172195892575
     },
     {
-      "day_change": 0.016587677725118488,
-      "month_change": -0.030358083201685093,
+      "day_change": -0.0022116903633491447,
+      "month_change": -0.025052659294365454,
+      "person": "Lilly Singh",
+      "person_id": "Q17403226",
+      "score": 0.1627172195892575
+    },
+    {
+      "day_change": 0.00379146919431278,
+      "month_change": -0.029378620326487637,
       "person": "Casey Neistat",
       "person_id": "Q5048547",
-      "score": 0.1579778830963665
+      "score": 0.1617693522906793
     },
     {
-      "day_change": -0.04107424960505526,
-      "month_change": -0.02422985781990522,
+      "day_change": -0.0047393364928910164,
+      "month_change": -0.04314507635597681,
+      "person": "Bella Poarch",
+      "person_id": "Q104064843",
+      "score": 0.1608214849921011
+    },
+    {
+      "day_change": 0.00568720379146917,
+      "month_change": -0.026941811479726158,
       "person": "Emma Chamberlain",
       "person_id": "Q63349606",
-      "score": 0.15418641390205373
+      "score": 0.1598736176935229
     },
     {
-      "day_change": 0.015323854660347552,
-      "month_change": -0.004826224328593975,
+      "day_change": 0.0056872037914691975,
+      "month_change": -0.006292785676671964,
       "person": "Zach King",
       "person_id": "Q15734051",
-      "score": 0.14944707740916272
+      "score": 0.1551342812006319
     }
   ],
   "sources": [
@@ -1482,6 +1482,6 @@
   ],
   "window": [
     "2025-01-01",
-    "2026-12-05"
+    "2026-12-06"
   ]
 }
