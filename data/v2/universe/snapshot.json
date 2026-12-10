@@ -4,5 +4,5 @@
   "n_rows": 944191,
   "retrieved": "2026-12-10",
   "rule": "wikidata-human-with-wikipedia",
-  "source": "sparql"
+  "source": "cache"
 }

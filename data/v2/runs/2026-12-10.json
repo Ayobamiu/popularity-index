@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "finished_at": "2026-12-10T02:33:45.282078+00:00",
+  "finished_at": "2026-12-10T13:25:39.049465+00:00",
   "offline": false,
   "scores": {
     "date": "2026-12-08",
@@ -13,6 +13,29 @@
   },
   "sources": {
     "bluesky": {
+      "due": "2026-12-09",
+      "gaps": [],
+      "lag": 1,
+      "largest_revision": null,
+      "n_duplicates": 0,
+      "n_missing": 0,
+      "n_new": 0,
+      "n_revised": 0,
+      "no_data": false,
+      "seeded": false,
+      "status": "noop",
+      "targets": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "vintage": null
+    },
+    "ccnews": {
       "due": "2026-12-09",
       "gaps": [],
       "lag": 1,
@@ -33,32 +56,7 @@
         "2026-12-08",
         "2026-12-09"
       ],
-      "vintage": "vintages/bluesky/2026-12/2026-12-10.csv.gz"
-    },
-    "ccnews": {
-      "due": "2026-12-09",
-      "gaps": [
-        "2026-12-09"
-      ],
-      "lag": 1,
-      "largest_revision": null,
-      "n_duplicates": 0,
-      "n_missing": 210,
-      "n_new": 210,
-      "n_revised": 0,
-      "no_data": false,
-      "seeded": false,
-      "status": "updated",
-      "targets": [
-        "2026-12-03",
-        "2026-12-04",
-        "2026-12-05",
-        "2026-12-06",
-        "2026-12-07",
-        "2026-12-08",
-        "2026-12-09"
-      ],
-      "vintage": "vintages/ccnews/2026-12/2026-12-10.csv.gz"
+      "vintage": "vintages/ccnews/2026-12/2026-12-10.2.csv.gz"
     },
     "gdelt": {
       "due": "2026-12-09",
@@ -80,13 +78,12 @@
         "2025-06-28",
         "2025-06-29",
         "2025-06-30",
-        "2025-07-01",
-        "2026-12-09"
+        "2025-07-01"
       ],
       "lag": 1,
       "largest_revision": null,
       "n_duplicates": 0,
-      "n_missing": 210,
+      "n_missing": 0,
       "n_new": 210,
       "n_revised": 0,
       "no_data": false,
@@ -101,7 +98,7 @@
         "2026-12-08",
         "2026-12-09"
       ],
-      "vintage": "vintages/gdelt/2026-12/2026-12-10.csv.gz"
+      "vintage": "vintages/gdelt/2026-12/2026-12-10.2.csv.gz"
     },
     "hackernews": {
       "due": "2026-12-09",
@@ -110,11 +107,11 @@
       "largest_revision": null,
       "n_duplicates": 0,
       "n_missing": 0,
-      "n_new": 420,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-12-03",
         "2026-12-04",
@@ -124,7 +121,7 @@
         "2026-12-08",
         "2026-12-09"
       ],
-      "vintage": "vintages/hackernews/2026-12/2026-12-10.csv.gz"
+      "vintage": null
     },
     "mastodon": {
       "due": "2026-12-09",
@@ -152,11 +149,11 @@
       "largest_revision": null,
       "n_duplicates": 0,
       "n_missing": 0,
-      "n_new": 420,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-11-10",
         "2026-11-11",
@@ -181,7 +178,7 @@
         "2026-12-08",
         "2026-12-09"
       ],
-      "vintage": "vintages/mastodon/2026-12/2026-12-10.csv.gz"
+      "vintage": null
     },
     "wikipedia": {
       "due": "2026-12-09",
@@ -191,12 +188,12 @@
       "lag": 1,
       "largest_revision": null,
       "n_duplicates": 0,
-      "n_missing": 210,
-      "n_new": 210,
+      "n_missing": 0,
+      "n_new": 0,
       "n_revised": 0,
       "no_data": false,
       "seeded": false,
-      "status": "updated",
+      "status": "noop",
       "targets": [
         "2026-12-03",
         "2026-12-04",
@@ -206,10 +203,10 @@
         "2026-12-08",
         "2026-12-09"
       ],
-      "vintage": "vintages/wikipedia/2026-12/2026-12-10.csv.gz"
+      "vintage": null
     }
   },
-  "started_at": "2026-12-10T02:15:37.862369+00:00",
+  "started_at": "2026-12-10T12:30:06.837694+00:00",
   "w1": {
     "comparability": "C",
     "date": "2026-12-10",
@@ -222,7 +219,7 @@
     "n_members": 4860101,
     "n_seeded": 0,
     "n_shortlist": 210,
-    "n_snapshot_new": 383,
+    "n_snapshot_new": 0,
     "n_snapshot_rows": 944191,
     "n_surfaced_today": 0,
     "n_via_snapshot": 4860101,
@@ -247,11 +244,11 @@
     "snapshot": {
       "admitted_via": "sparql-snapshot",
       "date": "2026-12-10",
-      "n_new": 383,
+      "n_new": 0,
       "n_rows": 944191,
       "retrieved": "2026-12-10",
       "rule": "wikidata-human-with-wikipedia",
-      "source": "sparql"
+      "source": "cache"
     }
   }
 }
