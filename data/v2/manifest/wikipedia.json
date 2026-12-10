@@ -384,6 +384,51 @@
       "retrieved": "2026-12-08",
       "rows": 210,
       "sha256": "c78a3e1babe8fee578ee4168b18cb472695af93683145caea042041bd206e6b6"
+    },
+    {
+      "days": [
+        "2026-12-08",
+        "2026-12-09"
+      ],
+      "file": "vintages/wikipedia/2026-12/2026-12-10.csv.gz",
+      "n_missing": 210,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [
+        {
+          "day": "2026-12-03",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-03.json",
+          "sha256": "afdffbdd3f1a216ab1f557a4e743d7d3e241ef08b4639ab638fb6bd2023af720"
+        },
+        {
+          "day": "2026-12-04",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-04.json",
+          "sha256": "31f640b6ce7d45dbefbbec635ce32bc58c691e5171a243b542c1b7e402f569eb"
+        },
+        {
+          "day": "2026-12-05",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-05.json",
+          "sha256": "809a75148231e1d7cf8635f324c8b351ea4dc4862ee86188571140295d28c3a6"
+        },
+        {
+          "day": "2026-12-06",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-06.json",
+          "sha256": "a80765e07f3903b8de683203ad1de25348ba84b787747f09d28c9ff4084ab1be"
+        },
+        {
+          "day": "2026-12-07",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-07.json",
+          "sha256": "e7b88848a8fea46596f26255e53bf8e10ab3b754e14e4c998b21de67f3eeb406"
+        },
+        {
+          "day": "2026-12-08",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-08.json",
+          "sha256": "f991a6098e8f4a79999fed432802550b0c59c18d0741bab0b962f1f4183a07f7"
+        }
+      ],
+      "retrieved": "2026-12-10",
+      "rows": 420,
+      "sha256": "16fe72f94176330c7da008a868c41c4ec4b8e5bddad2d19983116531c62ed6e6"
     }
   ]
 }

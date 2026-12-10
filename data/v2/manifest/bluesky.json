@@ -263,6 +263,34 @@
       "retrieved": "2026-12-08",
       "rows": 210,
       "sha256": "bf29076c43bdc5b7bf9e4cfbd01376d79cd35d4b425e53bdae6a3184cc9acbd1"
+    },
+    {
+      "days": [
+        "2026-12-08",
+        "2026-12-08"
+      ],
+      "file": "vintages/bluesky/2026-12/2026-12-09.csv.gz",
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [],
+      "retrieved": "2026-12-09",
+      "rows": 210,
+      "sha256": "0b1ce28068ffc46b22563442be6036143188fec4d9892d592cce3c8418322751"
+    },
+    {
+      "days": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "file": "vintages/bluesky/2026-12/2026-12-10.csv.gz",
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [],
+      "retrieved": "2026-12-10",
+      "rows": 210,
+      "sha256": "03dd033be2dba68b5dfb5351b272de707df16cf35e86a80192583738a260efba"
     }
   ]
 }
