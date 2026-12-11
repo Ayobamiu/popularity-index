@@ -239,6 +239,50 @@ def test_per_source_lag_and_coverage_cap(tmp_path):
     assert report["sources"]["demo-b"]["status"] == "noop"
 
 
+def test_one_source_fetch_failure_does_not_sink_the_run(tmp_path):
+    """A network error in one source keeps its fetched days, stores nothing for
+    the failed day (no missing marker: retried next run), and lets the others
+    update and the scores recompute."""
+    v2 = tmp_path / "v2"
+    _seed("demo-a", date(2026, 10, 25), date(2026, 10, 31), v2)
+    _seed("demo-b", date(2026, 10, 25), date(2026, 10, 31), v2)
+    d = _dirs(tmp_path)
+
+    class _FailsOn(FixtureTransport):
+        def __init__(self, bad_day):
+            super().__init__()
+            self.bad_day = bad_day
+
+        def get(self, url):
+            if url.endswith(f"/{self.bad_day}.json"):
+                raise TimeoutError("The read operation timed out")
+            return super().get(url)
+
+    sources = {
+        "demo-a": FakeSource("demo-a", FixtureTransport(), lag_days=1),
+        "demo-b": FakeSource("demo-b", _FailsOn("2026-11-02"), lag_days=1),
+    }
+    report = update.run(date(2026, 11, 3), sources=sources, **d)
+    assert report["sources"]["demo-a"]["status"] == "updated"
+    assert _max_stored_day("demo-a", v2) == "2026-11-02"
+    b = report["sources"]["demo-b"]
+    assert b["status"] == "fetch-failed"
+    assert b["error"].startswith("2026-11-02: TimeoutError")
+    assert _max_stored_day("demo-b", v2) == "2026-11-01"  # day before the failure kept
+    rows = storage.fold_vintages("demo-b", v2, policy="latest")
+    assert not any(day == "2026-11-02" for _, day in rows)  # not marked missing
+    latest = json.loads((tmp_path / "scores" / "latest.json").read_text())
+    assert latest["date"] == "2026-11-01"  # headline waits for demo-b (W5 Q4 (a))
+
+    # Next run the network is back: the failed day is fetched and the headline moves.
+    sources["demo-b"] = FakeSource("demo-b", FixtureTransport(), lag_days=1)
+    report = update.run(date(2026, 11, 3), sources=sources, **d)
+    assert report["sources"]["demo-b"]["status"] == "updated"
+    assert _max_stored_day("demo-b", v2) == "2026-11-02"
+    latest = json.loads((tmp_path / "scores" / "latest.json").read_text())
+    assert latest["date"] == "2026-11-02"
+
+
 def test_gap_day_is_missing_not_zero_then_backfills(tmp_path):
     fixture_copy = tmp_path / "fixtures"
     shutil.copytree(FIXTURES, fixture_copy)

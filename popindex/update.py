@@ -875,8 +875,19 @@ def run(
         fetched_days: list[date] = []
         n_duplicates = 0
         skipped_offline = False
+        fetch_error: str | None = None
         for day in targets:
-            values, dup = _fetch_day(src, day, cache, today, offline)
+            # One source's network failure (a stalled download, a host the local
+            # network blocks) must not sink the run: keep the days fetched so far,
+            # leave this day unrecorded so the next run retries it, and let the
+            # other sources and the scoring go ahead. The headline still waits
+            # for every active source (W5 Q4 (a)); check_run alerts on the failure.
+            try:
+                values, dup = _fetch_day(src, day, cache, today, offline)
+            except Exception as exc:  # noqa: BLE001 - reported, never silent
+                fetch_error = f"{day.isoformat()}: {type(exc).__name__}: {exc}"
+                print(f"{name}: fetch failed on {fetch_error}", flush=True)
+                break
             if values is None:
                 skipped_offline = True
                 break
@@ -939,7 +950,8 @@ def run(
         new_files = sorted(set(storage.list_vintages(name, v2)) - vintages_before)
         entry.update(
             {
-                "status": "updated" if new_files else "noop",
+                "status": "fetch-failed" if fetch_error else ("updated" if new_files else "noop"),
+                **({"error": fetch_error} if fetch_error else {}),
                 "n_new": sum(1 for r in rows if r.status == "new"),
                 "n_revised": sum(1 for r in rows if r.status == "revised"),
                 "n_missing": sum(1 for r in rows if r.status == "missing"),

@@ -97,6 +97,12 @@ def main() -> int:
         if (today - newest_cc).days > 4:
             problems.append(f"ccnews: newest scanned file {newest_cc} is more than 4 days old")
     problems += evidence_problems(today)
+    # The updater keeps going when one source's fetch fails; surface it here.
+    run = V2 / "runs" / f"{today.isoformat()}.json"
+    if run.exists():
+        for src, entry in sorted(json.loads(run.read_text())["sources"].items()):
+            if entry.get("status") == "fetch-failed":
+                problems.append(f"{src}: fetch failed ({entry.get('error')})")
     print(f"published   {pub}")
     for p in problems:
         print("BUDGET/FRESHNESS FAIL:", p)
