@@ -1,6 +1,6 @@
 key,name,first_seen,last_seen,peak_count,source
 a charlie brown christmas,a charlie brown christmas,2026-12-04,2026-12-11,5,gdelt-persons
-a christmas carol,a christmas carol,2026-12-04,2026-12-11,9,gdelt-persons
+a christmas carol,a christmas carol,2026-12-04,2026-12-12,9,gdelt-persons
 a clay walker,a clay walker,2026-12-05,2026-12-05,7,gdelt-persons
 a hong kong,a hong kong,2026-12-04,2026-12-04,10,gdelt-persons
 a kingfisher christmas,a kingfisher christmas,2026-12-11,2026-12-11,7,gdelt-persons
@@ -21,7 +21,8 @@ abigail bradshaw,abigail bradshaw,2026-12-11,2026-12-11,7,gdelt-persons
 abigail ogle,abigail ogle,2026-12-05,2026-12-05,5,gdelt-persons
 abraham l pomerantz,abraham l pomerantz,2026-12-08,2026-12-08,12,gdelt-persons
 abu ali,abu ali,2026-12-01,2026-12-01,11,gdelt-persons
-abu dhabi,abu dhabi,2026-12-01,2026-12-11,88,gdelt-persons
+abu dhabi,abu dhabi,2026-12-01,2026-12-12,88,gdelt-persons
+abu dhabi crown,abu dhabi crown,2026-12-12,2026-12-12,11,gdelt-persons
 abu ishaq,abu ishaq,2026-12-04,2026-12-04,8,gdelt-persons
 achary kalki krishnan,achary kalki krishnan,2026-12-11,2026-12-11,9,gdelt-persons
 adam beeson,adam beeson,2026-12-11,2026-12-11,8,gdelt-persons
@@ -35,11 +36,13 @@ adrian brewer,adrian brewer,2026-12-06,2026-12-06,5,gdelt-persons
 adrian collette,adrian collette,2026-12-11,2026-12-11,6,gdelt-persons
 adrian dennis,adrian dennis,2026-12-11,2026-12-11,8,gdelt-persons
 adrian james basham,adrian james basham,2026-12-10,2026-12-10,5,gdelt-persons
-afra al dhaheri,afra al dhaheri,2026-12-11,2026-12-11,6,gdelt-persons
+afra al dhaheri,afra al dhaheri,2026-12-11,2026-12-12,11,gdelt-persons
+ahmed quereshi,ahmed quereshi,2026-12-12,2026-12-12,22,gdelt-persons
 ahmed tinubu,ahmed tinubu,2026-12-04,2026-12-11,9,gdelt-persons
 ahn young-joon,ahn young-joon,2026-12-07,2026-12-07,6,gdelt-persons
 aidan cook,aidan cook,2026-12-08,2026-12-08,8,gdelt-persons
 airelles palladio,airelles palladio,2026-12-10,2026-12-10,6,gdelt-persons
+aisha hussein,aisha hussein,2026-12-12,2026-12-12,9,gdelt-persons
 ajay bagga,ajay bagga,2026-12-11,2026-12-11,7,gdelt-persons
 ajeet khurana,ajeet khurana,2026-12-11,2026-12-11,6,gdelt-persons
 akali dal,akali dal,2026-12-04,2026-12-04,5,gdelt-persons
@@ -48,11 +51,13 @@ al homsi,al homsi,2026-12-01,2026-12-01,5,gdelt-persons
 al horford,al horford,2026-12-11,2026-12-11,5,gdelt-persons
 al yankovic,al yankovic,2026-12-11,2026-12-11,30,gdelt-persons
 alamy pa gadi eisenkot,alamy pa gadi eisenkot,2026-12-11,2026-12-11,12,gdelt-persons
+alan karr,alan karr,2026-12-12,2026-12-12,6,gdelt-persons
 albert zheng,albert zheng,2026-12-11,2026-12-11,6,gdelt-persons
 alex lloyd hunter,alex lloyd hunter,2026-12-08,2026-12-08,7,gdelt-persons
 alex prichard,alex prichard,2026-12-07,2026-12-07,15,gdelt-persons
 alex ryvchin,alex ryvchin,2026-12-04,2026-12-04,8,gdelt-persons
 alex serian,alex serian,2026-12-03,2026-12-03,5,gdelt-persons
+alex warrenbrought,alex warrenbrought,2026-12-12,2026-12-12,25,gdelt-persons
 alexi j rosenfeld getty,alexi j rosenfeld getty,2026-12-01,2026-12-01,5,gdelt-persons
 alexis lafreniere,alexis lafreniere,2026-12-04,2026-12-04,9,gdelt-persons
 alexis wilkerson,alexis wilkerson,2026-12-11,2026-12-11,11,gdelt-persons
@@ -67,12 +72,14 @@ allahu akbar,allahu akbar,2026-12-05,2026-12-05,6,gdelt-persons
 allen iverson,allen iverson,2026-12-11,2026-12-11,6,gdelt-persons
 allen sills,allen sills,2026-12-05,2026-12-05,5,gdelt-persons
 allie hayes,allie hayes,2026-12-11,2026-12-11,5,gdelt-persons
+allira dryden,allira dryden,2026-12-12,2026-12-12,6,gdelt-persons
 allison robbert,allison robbert,2026-12-04,2026-12-04,13,gdelt-persons
 allison robbert nvidia,allison robbert nvidia,2026-12-04,2026-12-04,5,gdelt-persons
 alonzo lunsford,alonzo lunsford,2026-12-05,2026-12-06,7,gdelt-persons
 alonzo lunsford jr,alonzo lunsford jr,2026-12-06,2026-12-06,7,gdelt-persons
 alperen sengun,alperen sengun,2026-12-07,2026-12-07,7,gdelt-persons
 altaf qadri altaf qadri,altaf qadri altaf qadri,2026-12-11,2026-12-11,6,gdelt-persons
+alyssa gracecaught,alyssa gracecaught,2026-12-12,2026-12-12,9,gdelt-persons
 alyssa pagan stsc,alyssa pagan stsc,2026-12-08,2026-12-08,16,gdelt-persons
 alyssa schukar,alyssa schukar,2026-12-01,2026-12-01,12,gdelt-persons
 aman nasser,aman nasser,2026-12-04,2026-12-04,5,gdelt-persons
@@ -89,6 +96,7 @@ amy dufrane,amy dufrane,2026-12-11,2026-12-11,6,gdelt-persons
 amy sussman getty,amy sussman getty,2026-12-03,2026-12-11,6,gdelt-persons
 anagan babu,anagan babu,2026-12-04,2026-12-04,5,gdelt-persons
 anamaria sayre,anamaria sayre,2026-12-07,2026-12-07,7,gdelt-persons
+anand nandkumar,anand nandkumar,2026-12-12,2026-12-12,10,gdelt-persons
 anand pansare,anand pansare,2026-12-04,2026-12-04,7,gdelt-persons
 anantara quy nhon,anantara quy nhon,2026-12-10,2026-12-10,6,gdelt-persons
 andre hollandsays,andre hollandsays,2026-12-11,2026-12-11,12,gdelt-persons
@@ -101,11 +109,12 @@ andrew atchison,andrew atchison,2026-12-05,2026-12-05,5,gdelt-persons
 andrew benge redferns,andrew benge redferns,2026-12-11,2026-12-11,7,gdelt-persons
 andrew dessler,andrew dessler,2026-12-03,2026-12-03,9,gdelt-persons
 andrew forrest fortescue,andrew forrest fortescue,2026-12-03,2026-12-03,5,gdelt-persons
-andrew harnik getty,andrew harnik getty,2026-12-07,2026-12-07,6,gdelt-persons
+andrew harnik getty,andrew harnik getty,2026-12-07,2026-12-12,11,gdelt-persons
 andrew limbong,andrew limbong,2026-12-08,2026-12-08,8,gdelt-persons
 andrew nwankwo,andrew nwankwo,2026-12-07,2026-12-07,5,gdelt-persons
 andrew paull,andrew paull,2026-12-07,2026-12-07,5,gdelt-persons
 andrew tate andrew tate,andrew tate andrew tate,2026-12-01,2026-12-01,9,gdelt-persons
+andrew truelove,andrew truelove,2026-12-12,2026-12-12,18,gdelt-persons
 andrew yeager,andrew yeager,2026-12-07,2026-12-07,7,gdelt-persons
 andrey pyshny,andrey pyshny,2026-12-11,2026-12-11,8,gdelt-persons
 andy borregales,andy borregales,2026-12-11,2026-12-11,5,gdelt-persons
@@ -122,8 +131,9 @@ anna houlahan,anna houlahan,2026-12-04,2026-12-05,8,gdelt-persons
 anna jo bratton,anna jo bratton,2026-12-05,2026-12-05,7,gdelt-persons
 anne oconnor,anne oconnor,2026-12-08,2026-12-08,34,gdelt-persons
 annie haworth,annie haworth,2026-12-11,2026-12-11,5,gdelt-persons
+anshul sharma,anshul sharma,2026-12-12,2026-12-12,8,gdelt-persons
 anthony buckner,anthony buckner,2026-12-03,2026-12-03,6,gdelt-persons
-anthony desposito,anthony desposito,2026-12-11,2026-12-11,6,gdelt-persons
+anthony desposito,anthony desposito,2026-12-11,2026-12-12,9,gdelt-persons
 anthony goodyer,anthony goodyer,2026-12-01,2026-12-01,5,gdelt-persons
 anthony holmes jr,anthony holmes jr,2026-12-05,2026-12-05,5,gdelt-persons
 anthony kwong,anthony kwong,2026-12-04,2026-12-04,16,gdelt-persons
@@ -146,20 +156,21 @@ assemblymember clyde vanel,assemblymember clyde vanel,2026-12-07,2026-12-07,7,gd
 aston martin,aston martin,2026-12-01,2026-12-01,13,gdelt-persons
 aston villa,aston villa,2026-12-11,2026-12-11,6,gdelt-persons
 astro vastu,astro vastu,2026-12-11,2026-12-11,9,gdelt-persons
-atlantic ocean,atlantic ocean,2026-12-11,2026-12-11,5,gdelt-persons
+atlantic ocean,atlantic ocean,2026-12-11,2026-12-12,5,gdelt-persons
 audric estime,audric estime,2026-12-07,2026-12-07,7,gdelt-persons
+aurelia vanderhoff,aurelia vanderhoff,2026-12-12,2026-12-12,7,gdelt-persons
 ava schrobilgen,ava schrobilgen,2026-12-11,2026-12-11,8,gdelt-persons
 avery seligman,avery seligman,2026-12-11,2026-12-11,5,gdelt-persons
 avinash upadhyay,avinash upadhyay,2026-12-11,2026-12-11,6,gdelt-persons
 axel rudakubana,axel rudakubana,2026-12-08,2026-12-08,42,gdelt-persons
 axelle bauer-griffin filmmagic,axelle bauer-griffin filmmagic,2026-12-08,2026-12-08,5,gdelt-persons
 aya diab,aya diab,2026-12-11,2026-12-11,5,gdelt-persons
-aya mokhalalaty,aya mokhalalaty,2026-12-11,2026-12-11,6,gdelt-persons
+aya mokhalalaty,aya mokhalalaty,2026-12-11,2026-12-12,11,gdelt-persons
 azis kurmala,azis kurmala,2026-12-07,2026-12-07,5,gdelt-persons
 bab el-mandeb strait,bab el-mandeb strait,2026-12-11,2026-12-11,5,gdelt-persons
 backwoodz studioz,backwoodz studioz,2026-12-07,2026-12-07,7,gdelt-persons
 balfour beatty,balfour beatty,2026-12-11,2026-12-11,24,gdelt-persons
-balpreet singh,balpreet singh,2026-12-11,2026-12-11,6,gdelt-persons
+balpreet singh,balpreet singh,2026-12-11,2026-12-12,6,gdelt-persons
 baltic sea,baltic sea,2026-12-11,2026-12-11,8,gdelt-persons
 bam adebayo,bam adebayo,2026-12-04,2026-12-04,11,gdelt-persons
 bambi photp,bambi photp,2026-12-07,2026-12-07,6,gdelt-persons
@@ -180,7 +191,7 @@ ben ihle,ben ihle,2026-12-08,2026-12-08,11,gdelt-persons
 ben isitt,ben isitt,2026-12-11,2026-12-11,5,gdelt-persons
 ben pobjie,ben pobjie,2026-12-08,2026-12-08,5,gdelt-persons
 ben pobjie allen unwin,ben pobjie allen unwin,2026-12-08,2026-12-08,5,gdelt-persons
-ben ray luj,ben ray luj,2026-12-03,2026-12-03,5,gdelt-persons
+ben ray luj,ben ray luj,2026-12-03,2026-12-12,6,gdelt-persons
 ben rodgers,ben rodgers,2026-12-01,2026-12-01,7,gdelt-persons
 ben stansall,ben stansall,2026-12-11,2026-12-11,8,gdelt-persons
 benjamin netanyahu ohad zwigenberg,benjamin netanyahu ohad zwigenberg,2026-12-11,2026-12-11,19,gdelt-persons
@@ -197,8 +208,10 @@ betsy brantner smith,betsy brantner smith,2026-12-11,2026-12-11,7,gdelt-persons
 betty anne,betty anne,2026-12-11,2026-12-11,5,gdelt-persons
 betty boop,betty boop,2026-12-11,2026-12-11,15,gdelt-persons
 betty feng,betty feng,2026-12-08,2026-12-08,10,gdelt-persons
+bhagavad gita,bhagavad gita,2026-12-12,2026-12-12,9,gdelt-persons
 bharatiya nagarik suraksha sanhita,bharatiya nagarik suraksha sanhita,2026-12-11,2026-12-11,14,gdelt-persons
 bharatiya nyaya sanhita,bharatiya nyaya sanhita,2026-12-04,2026-12-11,26,gdelt-persons
+bishop nehru,bishop nehru,2026-12-12,2026-12-12,6,gdelt-persons
 bitcoin etfs,bitcoin etfs,2026-12-11,2026-12-11,10,gdelt-persons
 blackstone plaza,blackstone plaza,2026-12-04,2026-12-04,10,gdelt-persons
 bloomberg screentime,bloomberg screentime,2026-12-04,2026-12-04,8,gdelt-persons
@@ -208,46 +221,56 @@ bobbi rebell,bobbi rebell,2026-12-01,2026-12-01,6,gdelt-persons
 boden kapke,boden kapke,2026-12-11,2026-12-11,5,gdelt-persons
 bohdan kalyniuk,bohdan kalyniuk,2026-12-11,2026-12-11,51,gdelt-persons
 boies schiller flexner,boies schiller flexner,2026-12-04,2026-12-04,9,gdelt-persons
-bollywood hungama,bollywood hungama,2026-12-04,2026-12-04,9,gdelt-persons
+bollywood hungama,bollywood hungama,2026-12-04,2026-12-12,9,gdelt-persons
 bon jovi,bon jovi,2026-12-07,2026-12-07,7,gdelt-persons
 bonnie milligan trish,bonnie milligan trish,2026-12-11,2026-12-11,7,gdelt-persons
 boulder hill,boulder hill,2026-12-08,2026-12-08,6,gdelt-persons
+boyd stevens,boyd stevens,2026-12-12,2026-12-12,5,gdelt-persons
 brad penner,brad penner,2026-12-04,2026-12-04,6,gdelt-persons
 brad wood penticton,brad wood penticton,2026-12-04,2026-12-04,5,gdelt-persons
-brandin podziemski,brandin podziemski,2026-12-11,2026-12-11,7,gdelt-persons
+brandin podziemski,brandin podziemski,2026-12-11,2026-12-12,7,gdelt-persons
 brandon cwalina,brandon cwalina,2026-12-11,2026-12-11,5,gdelt-persons
 brandon ehrhart,brandon ehrhart,2026-12-08,2026-12-08,8,gdelt-persons
 brandon halley,brandon halley,2026-12-10,2026-12-10,7,gdelt-persons
 brandon sun,brandon sun,2026-12-08,2026-12-11,7,gdelt-persons
+bratislav gasic,bratislav gasic,2026-12-12,2026-12-12,12,gdelt-persons
 braydon abbott,braydon abbott,2026-12-08,2026-12-08,11,gdelt-persons
 brett steigh,brett steigh,2026-12-11,2026-12-11,10,gdelt-persons
 brian k vaughan,brian k vaughan,2026-12-10,2026-12-10,6,gdelt-persons
 brian laundrie,brian laundrie,2026-12-10,2026-12-10,6,gdelt-persons
 brian moody,brian moody,2026-12-01,2026-12-07,6,gdelt-persons
+brian slodysko,brian slodysko,2026-12-12,2026-12-12,5,gdelt-persons
+brian wiechert,brian wiechert,2026-12-12,2026-12-12,10,gdelt-persons
 brian witte,brian witte,2026-12-04,2026-12-04,5,gdelt-persons
 brianna hoge,brianna hoge,2026-12-07,2026-12-07,7,gdelt-persons
+britney spear,britney spear,2026-12-12,2026-12-12,9,gdelt-persons
 brittany peterson,brittany peterson,2026-12-11,2026-12-11,5,gdelt-persons
 brittenee johnson,brittenee johnson,2026-12-11,2026-12-11,8,gdelt-persons
 brittney kelley,brittney kelley,2026-12-07,2026-12-07,5,gdelt-persons
 brooke goff,brooke goff,2026-12-10,2026-12-10,22,gdelt-persons
 bruce garrioch,bruce garrioch,2026-12-05,2026-12-05,7,gdelt-persons
 bruce mcclary,bruce mcclary,2026-12-10,2026-12-10,5,gdelt-persons
+bruno mar,bruno mar,2026-12-12,2026-12-12,9,gdelt-persons
 bruno mars,bruno mars,2026-12-07,2026-12-07,16,gdelt-persons
 bruno rodr,bruno rodr,2026-12-05,2026-12-05,31,gdelt-persons
+bryan holden chan,bryan holden chan,2026-12-12,2026-12-12,10,gdelt-persons
 bryce treehouse,bryce treehouse,2026-12-04,2026-12-04,5,gdelt-persons
 burnham makerfield,burnham makerfield,2026-12-08,2026-12-08,5,gdelt-persons
 byemily gibbs,byemily gibbs,2026-12-07,2026-12-07,9,gdelt-persons
+bylouise goldsbury,bylouise goldsbury,2026-12-12,2026-12-12,5,gdelt-persons
 byron cryer,byron cryer,2026-12-07,2026-12-07,5,gdelt-persons
 byruth lewis,byruth lewis,2026-12-01,2026-12-01,5,gdelt-persons
 bysarah falson,bysarah falson,2026-12-03,2026-12-11,15,gdelt-persons
 cadbury biscoff,cadbury biscoff,2026-12-11,2026-12-11,6,gdelt-persons
 cade cunningham,cade cunningham,2026-12-05,2026-12-05,5,gdelt-persons
+caden adamonis,caden adamonis,2026-12-12,2026-12-12,10,gdelt-persons
 caffe ritazza,caffe ritazza,2026-12-08,2026-12-08,15,gdelt-persons
 cain beckett,cain beckett,2026-12-11,2026-12-11,8,gdelt-persons
 camilla parker bowles,camilla parker bowles,2026-12-10,2026-12-10,11,gdelt-persons
 camille crockett,camille crockett,2026-12-11,2026-12-11,8,gdelt-persons
 camille ross,camille ross,2026-12-10,2026-12-10,6,gdelt-persons
 campbell bailey,campbell bailey,2026-12-07,2026-12-07,7,gdelt-persons
+canelo alvarez,canelo alvarez,2026-12-12,2026-12-12,38,gdelt-persons
 canterbury rowan williams,canterbury rowan williams,2026-12-11,2026-12-11,19,gdelt-persons
 canucks canucks,canucks canucks,2026-12-08,2026-12-08,6,gdelt-persons
 cara alexander,cara alexander,2026-12-05,2026-12-05,7,gdelt-persons
@@ -269,11 +292,12 @@ catherine lhamon,catherine lhamon,2026-12-11,2026-12-11,7,gdelt-persons
 catherine ohara,catherine ohara,2026-12-11,2026-12-11,10,gdelt-persons
 catriel guerreiro,catriel guerreiro,2026-12-11,2026-12-11,8,gdelt-persons
 cecil b demille,cecil b demille,2026-12-05,2026-12-05,7,gdelt-persons
-celine dion,celine dion,2026-12-11,2026-12-11,10,gdelt-persons
+celine dion,celine dion,2026-12-11,2026-12-12,11,gdelt-persons
 centeno morales,centeno morales,2026-12-05,2026-12-05,7,gdelt-persons
 chae myeong-seong,chae myeong-seong,2026-12-05,2026-12-05,9,gdelt-persons
 chai pani,chai pani,2026-12-11,2026-12-11,9,gdelt-persons
 chandni chowk,chandni chowk,2026-12-04,2026-12-04,5,gdelt-persons
+chang chun-ko,chang chun-ko,2026-12-12,2026-12-12,7,gdelt-persons
 charles c foti jr,charles c foti jr,2026-12-05,2026-12-05,7,gdelt-persons
 charles ridley,charles ridley,2026-12-06,2026-12-06,8,gdelt-persons
 charles schumer,charles schumer,2026-12-04,2026-12-04,11,gdelt-persons
@@ -281,6 +305,7 @@ charlie neibergall,charlie neibergall,2026-12-04,2026-12-04,6,gdelt-persons
 charlotte ann charlie smith,charlotte ann charlie smith,2026-12-10,2026-12-10,5,gdelt-persons
 chenlin cai,chenlin cai,2026-12-11,2026-12-11,6,gdelt-persons
 chenot espace,chenot espace,2026-12-10,2026-12-10,6,gdelt-persons
+chhatrapati sambhajinagar,chhatrapati sambhajinagar,2026-12-12,2026-12-12,5,gdelt-persons
 chloe haynes,chloe haynes,2026-12-04,2026-12-04,9,gdelt-persons
 choi jae-yong,choi jae-yong,2026-12-05,2026-12-05,9,gdelt-persons
 chris ayers,chris ayers,2026-12-11,2026-12-11,9,gdelt-persons
@@ -292,7 +317,7 @@ christiaan beek,christiaan beek,2026-12-08,2026-12-08,5,gdelt-persons
 christian coffey,christian coffey,2026-12-11,2026-12-11,8,gdelt-persons
 christina blake,christina blake,2026-12-03,2026-12-03,26,gdelt-persons
 christina lassen,christina lassen,2026-12-08,2026-12-08,12,gdelt-persons
-christina macpherson,christina macpherson,2026-12-05,2026-12-05,7,gdelt-persons
+christina macpherson,christina macpherson,2026-12-05,2026-12-12,7,gdelt-persons
 christina stambolian,christina stambolian,2026-12-10,2026-12-11,17,gdelt-persons
 christine dickinson,christine dickinson,2026-12-11,2026-12-11,9,gdelt-persons
 christine hersey,christine hersey,2026-12-11,2026-12-11,6,gdelt-persons
@@ -305,6 +330,7 @@ chrysovalandis tassakos,chrysovalandis tassakos,2026-12-04,2026-12-08,6,gdelt-pe
 chuck mack,chuck mack,2026-12-07,2026-12-07,5,gdelt-persons
 ciaran bowling,ciaran bowling,2026-12-08,2026-12-08,7,gdelt-persons
 cindy duke,cindy duke,2026-12-07,2026-12-07,7,gdelt-persons
+clair harris,clair harris,2026-12-12,2026-12-12,5,gdelt-persons
 claire ratt,claire ratt,2026-12-05,2026-12-05,6,gdelt-persons
 cleveland browns,cleveland browns,2026-12-01,2026-12-11,18,gdelt-persons
 clifford hobbs,clifford hobbs,2026-12-05,2026-12-05,5,gdelt-persons
@@ -315,9 +341,11 @@ colin marrs,colin marrs,2026-12-11,2026-12-11,6,gdelt-persons
 collin binkley,collin binkley,2026-12-05,2026-12-05,5,gdelt-persons
 conan obrien,conan obrien,2026-12-08,2026-12-11,12,gdelt-persons
 coningsby joe giddens,coningsby joe giddens,2026-12-11,2026-12-11,12,gdelt-persons
+connie digolis,connie digolis,2026-12-12,2026-12-12,5,gdelt-persons
 conor osullivan,conor osullivan,2026-12-11,2026-12-11,8,gdelt-persons
 cooper katz mckim,cooper katz mckim,2026-12-11,2026-12-11,5,gdelt-persons
 corey hannett,corey hannett,2026-12-07,2026-12-07,9,gdelt-persons
+corey saylor,corey saylor,2026-12-12,2026-12-12,19,gdelt-persons
 corina machado,corina machado,2026-12-04,2026-12-04,19,gdelt-persons
 corpo preto,corpo preto,2026-12-07,2026-12-07,7,gdelt-persons
 cortez masto,cortez masto,2026-12-04,2026-12-04,18,gdelt-persons
@@ -328,6 +356,7 @@ craig mcevoy,craig mcevoy,2026-12-04,2026-12-05,30,gdelt-persons
 criolo amaro e dino,criolo amaro e dino,2026-12-07,2026-12-07,7,gdelt-persons
 cynthia chappell,cynthia chappell,2026-12-11,2026-12-11,15,gdelt-persons
 cynthia osterman,cynthia osterman,2026-12-11,2026-12-11,5,gdelt-persons
+d c jeanine pirro,d c jeanine pirro,2026-12-12,2026-12-12,7,gdelt-persons
 d john sauer,d john sauer,2026-12-11,2026-12-11,6,gdelt-persons
 dacia johnson,dacia johnson,2026-12-08,2026-12-08,6,gdelt-persons
 dadang trisasongko,dadang trisasongko,2026-12-11,2026-12-11,12,gdelt-persons
@@ -336,7 +365,7 @@ dame julie walters,dame julie walters,2026-12-08,2026-12-08,28,gdelt-persons
 dame malorie,dame malorie,2026-12-08,2026-12-08,27,gdelt-persons
 dame malorie blackman,dame malorie blackman,2026-12-08,2026-12-08,28,gdelt-persons
 dame melanie dawes,dame melanie dawes,2026-12-08,2026-12-08,11,gdelt-persons
-damian lillard,damian lillard,2026-12-04,2026-12-05,11,gdelt-persons
+damian lillard,damian lillard,2026-12-04,2026-12-12,11,gdelt-persons
 damien madigan,damien madigan,2026-12-11,2026-12-11,6,gdelt-persons
 dan bashakov,dan bashakov,2026-12-11,2026-12-11,26,gdelt-persons
 dan cho,dan cho,2026-12-08,2026-12-08,6,gdelt-persons
@@ -364,6 +393,7 @@ darren howe,darren howe,2026-12-08,2026-12-10,5,gdelt-persons
 darren indyke,darren indyke,2026-12-04,2026-12-04,20,gdelt-persons
 darryl kerrigan,darryl kerrigan,2026-12-08,2026-12-08,5,gdelt-persons
 dave carrol,dave carrol,2026-12-08,2026-12-08,7,gdelt-persons
+david alston,david alston,2026-12-12,2026-12-12,24,gdelt-persons
 david attenborough john sibley,david attenborough john sibley,2026-12-08,2026-12-08,14,gdelt-persons
 david bocarresa,david bocarresa,2026-12-05,2026-12-05,8,gdelt-persons
 david dee delgado,david dee delgado,2026-12-07,2026-12-07,8,gdelt-persons
@@ -374,23 +404,26 @@ david kwabena mensah,david kwabena mensah,2026-12-07,2026-12-07,5,gdelt-persons
 david leyton,david leyton,2026-12-05,2026-12-05,24,gdelt-persons
 david mizejewski,david mizejewski,2026-12-11,2026-12-11,5,gdelt-persons
 david rumbens,david rumbens,2026-12-07,2026-12-07,5,gdelt-persons
+david ryder getty,david ryder getty,2026-12-12,2026-12-12,6,gdelt-persons
 davion mitchell,davion mitchell,2026-12-04,2026-12-04,9,gdelt-persons
 davy beck,davy beck,2026-12-08,2026-12-10,19,gdelt-persons
 dawson hoaglin,dawson hoaglin,2026-12-04,2026-12-04,6,gdelt-persons
 dayak basap,dayak basap,2026-12-01,2026-12-01,6,gdelt-persons
 dayan hill,dayan hill,2026-12-04,2026-12-04,11,gdelt-persons
 dayna ferguson,dayna ferguson,2026-12-05,2026-12-05,5,gdelt-persons
-deaaron fox,deaaron fox,2026-12-05,2026-12-05,5,gdelt-persons
+deaaron fox,deaaron fox,2026-12-05,2026-12-12,12,gdelt-persons
 deandra bartley,deandra bartley,2026-12-07,2026-12-07,5,gdelt-persons
 deandre hunter,deandre hunter,2026-12-07,2026-12-07,7,gdelt-persons
 debra arnold,debra arnold,2026-12-08,2026-12-08,13,gdelt-persons
 debra billups arnold,debra billups arnold,2026-12-08,2026-12-08,13,gdelt-persons
+deepa bharath,deepa bharath,2026-12-12,2026-12-12,5,gdelt-persons
 delaney hall,delaney hall,2026-12-11,2026-12-11,6,gdelt-persons
 delcy rodr,delcy rodr,2026-12-04,2026-12-04,17,gdelt-persons
 denise flores-wendt,denise flores-wendt,2026-12-07,2026-12-07,7,gdelt-persons
 denise jackson,denise jackson,2026-12-10,2026-12-10,5,gdelt-persons
 denise mcnair,denise mcnair,2026-12-11,2026-12-11,12,gdelt-persons
 dennis davern,dennis davern,2026-12-01,2026-12-01,5,gdelt-persons
+denver nikola jokic,denver nikola jokic,2026-12-12,2026-12-12,5,gdelt-persons
 derek dixon,derek dixon,2026-12-04,2026-12-04,8,gdelt-persons
 derek pullan,derek pullan,2026-12-08,2026-12-08,5,gdelt-persons
 dermot dann,dermot dann,2026-12-10,2026-12-10,5,gdelt-persons
@@ -406,33 +439,38 @@ diego daniel machado,diego daniel machado,2026-12-08,2026-12-08,20,gdelt-persons
 dino dsantiago,dino dsantiago,2026-12-07,2026-12-07,7,gdelt-persons
 disney christopher willard,disney christopher willard,2026-12-10,2026-12-10,7,gdelt-persons
 disney eric mccandless,disney eric mccandless,2026-12-10,2026-12-10,7,gdelt-persons
+dja dja wurrung,dja dja wurrung,2026-12-12,2026-12-12,6,gdelt-persons
+djaran murray-jackson,djaran murray-jackson,2026-12-12,2026-12-12,6,gdelt-persons
+djordje kostic,djordje kostic,2026-12-12,2026-12-12,10,gdelt-persons
 dolly parton parton,dolly parton parton,2026-12-04,2026-12-04,10,gdelt-persons
 dominic bedford,dominic bedford,2026-12-08,2026-12-08,13,gdelt-persons
 dominic benford,dominic benford,2026-12-08,2026-12-08,11,gdelt-persons
 don mclean don mclean,don mclean don mclean,2026-12-11,2026-12-11,9,gdelt-persons
 don toliver,don toliver,2026-12-05,2026-12-08,18,gdelt-persons
 donald k sherman,donald k sherman,2026-12-10,2026-12-10,7,gdelt-persons
-donald sherman,donald sherman,2026-12-11,2026-12-11,9,gdelt-persons
+donald sherman,donald sherman,2026-12-11,2026-12-12,9,gdelt-persons
 donde plowman,donde plowman,2026-12-04,2026-12-04,5,gdelt-persons
 donna ockenden jacob king,donna ockenden jacob king,2026-12-10,2026-12-10,19,gdelt-persons
 donna waddle,donna waddle,2026-12-06,2026-12-06,5,gdelt-persons
-donovan mitchell,donovan mitchell,2026-12-04,2026-12-07,9,gdelt-persons
+donovan mitchell,donovan mitchell,2026-12-04,2026-12-12,9,gdelt-persons
 dora levite,dora levite,2026-12-07,2026-12-07,7,gdelt-persons
 doralee rhodes,doralee rhodes,2026-12-01,2026-12-01,6,gdelt-persons
 doug chaffee,doug chaffee,2026-12-01,2026-12-01,13,gdelt-persons
 doug peters,doug peters,2026-12-03,2026-12-03,6,gdelt-persons
 douglas stewart carter,douglas stewart carter,2026-12-08,2026-12-08,6,gdelt-persons
 drake janice,drake janice,2026-12-01,2026-12-01,5,gdelt-persons
+draymond green,draymond green,2026-12-12,2026-12-12,5,gdelt-persons
 dua lipa,dua lipa,2026-12-01,2026-12-11,18,gdelt-persons
 dua lipa wembley,dua lipa wembley,2026-12-11,2026-12-11,8,gdelt-persons
 duane sparkman,duane sparkman,2026-12-11,2026-12-11,6,gdelt-persons
-dumile daniel thompson,dumile daniel thompson,2026-12-11,2026-12-11,5,gdelt-persons
+dumile daniel thompson,dumile daniel thompson,2026-12-11,2026-12-12,6,gdelt-persons
 dwight d eisenhower,dwight d eisenhower,2026-12-05,2026-12-05,7,gdelt-persons
 dwight eisenhower,dwight eisenhower,2026-12-04,2026-12-04,21,gdelt-persons
 dwyane wade,dwyane wade,2026-12-11,2026-12-11,40,gdelt-persons
 dylan cline,dylan cline,2026-12-04,2026-12-04,6,gdelt-persons
+e vishnu vardhan reddy,e vishnu vardhan reddy,2026-12-12,2026-12-12,9,gdelt-persons
 eamon joyce,eamon joyce,2026-12-05,2026-12-05,9,gdelt-persons
-eaton zveare,eaton zveare,2026-12-11,2026-12-11,14,gdelt-persons
+eaton zveare,eaton zveare,2026-12-11,2026-12-12,14,gdelt-persons
 ebrahim obaid al zaabi,ebrahim obaid al zaabi,2026-12-08,2026-12-08,6,gdelt-persons
 ed korsinsky,ed korsinsky,2026-12-05,2026-12-11,9,gdelt-persons
 ed stierli,ed stierli,2026-12-08,2026-12-08,10,gdelt-persons
@@ -447,7 +485,8 @@ edward j weiler,edward j weiler,2026-12-07,2026-12-07,6,gdelt-persons
 edward schimmel,edward schimmel,2026-12-03,2026-12-05,11,gdelt-persons
 edward scissorhands,edward scissorhands,2026-12-10,2026-12-10,7,gdelt-persons
 eisenkot yashar,eisenkot yashar,2026-12-07,2026-12-11,8,gdelt-persons
-el nino,el nino,2026-12-03,2026-12-11,11,gdelt-persons
+el nino,el nino,2026-12-03,2026-12-12,11,gdelt-persons
+el prat,el prat,2026-12-12,2026-12-12,5,gdelt-persons
 eleanora fagan,eleanora fagan,2026-12-05,2026-12-05,11,gdelt-persons
 eli murphy,eli murphy,2026-12-11,2026-12-11,5,gdelt-persons
 eli nir,eli nir,2026-12-05,2026-12-05,8,gdelt-persons
@@ -473,7 +512,7 @@ emmanuel igunza,emmanuel igunza,2026-12-11,2026-12-11,5,gdelt-persons
 emmanuel wilson,emmanuel wilson,2026-12-08,2026-12-08,5,gdelt-persons
 emory palitsky,emory palitsky,2026-12-05,2026-12-05,8,gdelt-persons
 endfield hypergryph,endfield hypergryph,2026-12-11,2026-12-11,11,gdelt-persons
-eric lee getty,eric lee getty,2026-12-07,2026-12-07,7,gdelt-persons
+eric lee getty,eric lee getty,2026-12-07,2026-12-12,11,gdelt-persons
 eric ostermeier,eric ostermeier,2026-12-01,2026-12-01,12,gdelt-persons
 eric redlin,eric redlin,2026-12-11,2026-12-11,11,gdelt-persons
 eric sivill,eric sivill,2026-12-04,2026-12-04,5,gdelt-persons
@@ -482,15 +521,22 @@ erik hall,erik hall,2026-12-07,2026-12-07,7,gdelt-persons
 erika ryan,erika ryan,2026-12-04,2026-12-04,8,gdelt-persons
 esfandyar batmanghelidj,esfandyar batmanghelidj,2026-12-04,2026-12-04,11,gdelt-persons
 ethan miller,ethan miller,2026-12-11,2026-12-11,6,gdelt-persons
+ethel caterham,ethel caterham,2026-12-12,2026-12-12,23,gdelt-persons
 ethereum etfs,ethereum etfs,2026-12-11,2026-12-11,7,gdelt-persons
 eva olesen,eva olesen,2026-12-08,2026-12-08,5,gdelt-persons
 evan paul,evan paul,2026-12-05,2026-12-05,6,gdelt-persons
 evan stroeve,evan stroeve,2026-12-07,2026-12-07,9,gdelt-persons
 everness hotta,everness hotta,2026-12-11,2026-12-11,11,gdelt-persons
+ezequiel garces,ezequiel garces,2026-12-12,2026-12-12,5,gdelt-persons
 ezra acayan getty,ezra acayan getty,2026-12-07,2026-12-07,6,gdelt-persons
+falun gong,falun gong,2026-12-12,2026-12-12,8,gdelt-persons
 famer daniel alfredsson,famer daniel alfredsson,2026-12-11,2026-12-11,10,gdelt-persons
+famer john randle,famer john randle,2026-12-12,2026-12-12,5,gdelt-persons
+famer tracy austin,famer tracy austin,2026-12-12,2026-12-12,5,gdelt-persons
+faraz khalid,faraz khalid,2026-12-12,2026-12-12,9,gdelt-persons
 fareshare sussex surrey,fareshare sussex surrey,2026-12-04,2026-12-04,22,gdelt-persons
 farnoush amiri,farnoush amiri,2026-12-05,2026-12-05,12,gdelt-persons
+farra wang,farra wang,2026-12-12,2026-12-12,6,gdelt-persons
 feda yawari,feda yawari,2026-12-08,2026-12-08,8,gdelt-persons
 felicia marquand,felicia marquand,2026-12-06,2026-12-06,8,gdelt-persons
 felix contreras,felix contreras,2026-12-07,2026-12-07,7,gdelt-persons
@@ -500,7 +546,7 @@ fergal farragher,fergal farragher,2026-12-08,2026-12-08,10,gdelt-persons
 ferome jason brown,ferome jason brown,2026-12-04,2026-12-04,16,gdelt-persons
 flavia bottura,flavia bottura,2026-12-10,2026-12-10,6,gdelt-persons
 fleetwood mac,fleetwood mac,2026-12-05,2026-12-05,19,gdelt-persons
-florence pan,florence pan,2026-12-11,2026-12-11,19,gdelt-persons
+florence pan,florence pan,2026-12-11,2026-12-12,19,gdelt-persons
 fox locke,fox locke,2026-12-11,2026-12-11,11,gdelt-persons
 franklin d roosevelt,franklin d roosevelt,2026-12-07,2026-12-08,17,gdelt-persons
 fraser mckevitt,fraser mckevitt,2026-12-08,2026-12-08,12,gdelt-persons
@@ -516,16 +562,18 @@ gabrielle bashir,gabrielle bashir,2026-12-11,2026-12-11,8,gdelt-persons
 gabrielle colleran,gabrielle colleran,2026-12-08,2026-12-08,31,gdelt-persons
 gabrielle corbett,gabrielle corbett,2026-12-11,2026-12-11,5,gdelt-persons
 gabrielle holmes,gabrielle holmes,2026-12-11,2026-12-11,5,gdelt-persons
+gaby raila,gaby raila,2026-12-12,2026-12-12,7,gdelt-persons
 gadi eisenkot yashar,gadi eisenkot yashar,2026-12-11,2026-12-11,5,gdelt-persons
 gadi eizenkot,gadi eizenkot,2026-12-11,2026-12-11,16,gdelt-persons
 gainbridge fieldhouse,gainbridge fieldhouse,2026-12-04,2026-12-08,24,gdelt-persons
 gannon ken van,gannon ken van,2026-12-11,2026-12-11,5,gdelt-persons
 gareth gardner,gareth gardner,2026-12-01,2026-12-01,5,gdelt-persons
-garry odom,garry odom,2026-12-11,2026-12-11,9,gdelt-persons
+garry odom,garry odom,2026-12-11,2026-12-12,9,gdelt-persons
 gary dimmock,gary dimmock,2026-12-05,2026-12-05,7,gdelt-persons
 gary gershoff getty,gary gershoff getty,2026-12-11,2026-12-11,6,gdelt-persons
 gary grube,gary grube,2026-12-11,2026-12-11,6,gdelt-persons
 gary ramage,gary ramage,2026-12-04,2026-12-04,6,gdelt-persons
+gary staab,gary staab,2026-12-12,2026-12-12,6,gdelt-persons
 gavin adcock,gavin adcock,2026-12-08,2026-12-08,20,gdelt-persons
 gavin barrett,gavin barrett,2026-12-06,2026-12-06,7,gdelt-persons
 gbenga ajilore,gbenga ajilore,2026-12-11,2026-12-11,10,gdelt-persons
@@ -533,17 +581,21 @@ gen sirchenko,gen sirchenko,2026-12-11,2026-12-11,26,gdelt-persons
 gen xers,gen xers,2026-12-08,2026-12-08,5,gdelt-persons
 geoff mulvihill,geoff mulvihill,2026-12-11,2026-12-11,11,gdelt-persons
 george clanton electroni,george clanton electroni,2026-12-11,2026-12-11,8,gdelt-persons
+george gordy,george gordy,2026-12-12,2026-12-12,8,gdelt-persons
 george h w bush,george h w bush,2026-12-04,2026-12-04,12,gdelt-persons
 george jone,george jone,2026-12-01,2026-12-01,16,gdelt-persons
+george kelesis,george kelesis,2026-12-12,2026-12-12,8,gdelt-persons
 george massey,george massey,2026-12-04,2026-12-04,5,gdelt-persons
 george r r martin,george r r martin,2026-12-11,2026-12-11,5,gdelt-persons
 george smiley,george smiley,2026-12-11,2026-12-11,5,gdelt-persons
-george w bush,george w bush,2026-12-03,2026-12-11,15,gdelt-persons
+george w bush,george w bush,2026-12-03,2026-12-12,15,gdelt-persons
+george zoley,george zoley,2026-12-12,2026-12-12,7,gdelt-persons
 georgina sebar,georgina sebar,2026-12-08,2026-12-08,11,gdelt-persons
 gerald herbert,gerald herbert,2026-12-11,2026-12-11,8,gdelt-persons
 geraldine jackson,geraldine jackson,2026-12-07,2026-12-07,8,gdelt-persons
-gianni infantino,gianni infantino,2026-12-11,2026-12-11,5,gdelt-persons
-giannis antetokounmpo,giannis antetokounmpo,2026-12-04,2026-12-11,10,gdelt-persons
+ghada abdelkader,ghada abdelkader,2026-12-12,2026-12-12,9,gdelt-persons
+gianni infantino,gianni infantino,2026-12-11,2026-12-12,7,gdelt-persons
+giannis antetokounmpo,giannis antetokounmpo,2026-12-04,2026-12-12,10,gdelt-persons
 gideon saar,gideon saar,2026-12-11,2026-12-11,11,gdelt-persons
 gijsbert hanekroot redferns,gijsbert hanekroot redferns,2026-12-11,2026-12-11,6,gdelt-persons
 gilbert substack,gilbert substack,2026-12-11,2026-12-11,12,gdelt-persons
@@ -559,11 +611,12 @@ gordon balmer,gordon balmer,2026-12-11,2026-12-11,22,gdelt-persons
 greg casar d-texas,greg casar d-texas,2026-12-03,2026-12-03,5,gdelt-persons
 greg menard,greg menard,2026-12-01,2026-12-01,5,gdelt-persons
 greg wyner,greg wyner,2026-12-10,2026-12-10,13,gdelt-persons
+gregory buschy,gregory buschy,2026-12-12,2026-12-12,6,gdelt-persons
 gregory sisk,gregory sisk,2026-12-11,2026-12-11,5,gdelt-persons
-guggenheim abu dhabi,guggenheim abu dhabi,2026-12-11,2026-12-11,17,gdelt-persons
+guggenheim abu dhabi,guggenheim abu dhabi,2026-12-11,2026-12-12,17,gdelt-persons
 gugu mbatha,gugu mbatha,2026-12-07,2026-12-11,39,gdelt-persons
 gurukula kangri vishwavidyalaya,gurukula kangri vishwavidyalaya,2026-12-11,2026-12-11,9,gdelt-persons
-gypsy king,gypsy king,2026-12-11,2026-12-11,33,gdelt-persons
+gypsy king,gypsy king,2026-12-11,2026-12-12,48,gdelt-persons
 gypsy rose blanchard,gypsy rose blanchard,2026-12-10,2026-12-10,22,gdelt-persons
 hamad al,hamad al,2026-12-05,2026-12-05,6,gdelt-persons
 hamad al khalifa,hamad al khalifa,2026-12-08,2026-12-08,9,gdelt-persons
@@ -571,8 +624,10 @@ hamid abu obeid,hamid abu obeid,2026-12-01,2026-12-01,11,gdelt-persons
 han guan,han guan,2026-12-01,2026-12-01,5,gdelt-persons
 hania ahmed,hania ahmed,2026-12-08,2026-12-08,5,gdelt-persons
 hank williams jr,hank williams jr,2026-12-03,2026-12-03,5,gdelt-persons
+hannah fingerhut,hannah fingerhut,2026-12-12,2026-12-12,9,gdelt-persons
+hannah schoenbaum,hannah schoenbaum,2026-12-12,2026-12-12,5,gdelt-persons
 hans nordjordet,hans nordjordet,2026-12-11,2026-12-11,17,gdelt-persons
-hargreaves lansdown,hargreaves lansdown,2026-12-10,2026-12-10,10,gdelt-persons
+hargreaves lansdown,hargreaves lansdown,2026-12-10,2026-12-12,10,gdelt-persons
 harriet hernando,harriet hernando,2026-12-07,2026-12-07,8,gdelt-persons
 harrison jack schmitt,harrison jack schmitt,2026-12-11,2026-12-11,10,gdelt-persons
 harry shum jr,harry shum jr,2026-12-10,2026-12-10,7,gdelt-persons
@@ -580,6 +635,7 @@ hasta jes,hasta jes,2026-12-11,2026-12-11,8,gdelt-persons
 hayden panettiere,hayden panettiere,2026-12-11,2026-12-11,13,gdelt-persons
 haywood talcove,haywood talcove,2026-12-11,2026-12-11,5,gdelt-persons
 hazel detsiny,hazel detsiny,2026-12-11,2026-12-11,8,gdelt-persons
+heather korbulic,heather korbulic,2026-12-12,2026-12-12,6,gdelt-persons
 heather ryan cornelius,heather ryan cornelius,2026-12-06,2026-12-06,8,gdelt-persons
 heidi connor,heidi connor,2026-12-07,2026-12-07,8,gdelt-persons
 heidi liddle,heidi liddle,2026-12-08,2026-12-08,19,gdelt-persons
@@ -592,7 +648,9 @@ herald sun,herald sun,2026-12-08,2026-12-11,6,gdelt-persons
 hernandez mejia,hernandez mejia,2026-12-05,2026-12-05,6,gdelt-persons
 hilda sirec,hilda sirec,2026-12-08,2026-12-08,18,gdelt-persons
 hillary clinton,hillary clinton,2026-12-08,2026-12-10,7,gdelt-persons
+himanshu tambe,himanshu tambe,2026-12-12,2026-12-12,10,gdelt-persons
 himesh patel eurylochus,himesh patel eurylochus,2026-12-11,2026-12-11,8,gdelt-persons
+hinkle fieldhouse,hinkle fieldhouse,2026-12-12,2026-12-12,12,gdelt-persons
 hisako nishihara,hisako nishihara,2026-12-01,2026-12-01,5,gdelt-persons
 holland america,holland america,2026-12-10,2026-12-10,10,gdelt-persons
 hollywood reporterinterview,hollywood reporterinterview,2026-12-08,2026-12-08,19,gdelt-persons
@@ -601,6 +659,7 @@ homewards newport,homewards newport,2026-12-11,2026-12-11,8,gdelt-persons
 homewards william,homewards william,2026-12-11,2026-12-11,8,gdelt-persons
 hood tony gutierrez,hood tony gutierrez,2026-12-01,2026-12-01,17,gdelt-persons
 howard buffett,howard buffett,2026-12-05,2026-12-05,6,gdelt-persons
+howard foster,howard foster,2026-12-12,2026-12-12,52,gdelt-persons
 hua momona,hua momona,2026-12-11,2026-12-11,6,gdelt-persons
 hubspot hubspot,hubspot hubspot,2026-12-11,2026-12-11,17,gdelt-persons
 hudson williams,hudson williams,2026-12-11,2026-12-11,6,gdelt-persons
@@ -614,7 +673,7 @@ ilya rozanov storrie,ilya rozanov storrie,2026-12-11,2026-12-11,6,gdelt-persons
 ilynea lydia mironoff,ilynea lydia mironoff,2026-12-08,2026-12-08,28,gdelt-persons
 indian ocean,indian ocean,2026-12-01,2026-12-11,20,gdelt-persons
 indrajit sharma,indrajit sharma,2026-12-05,2026-12-05,12,gdelt-persons
-instagram wearepauserewind,instagram wearepauserewind,2026-12-01,2026-12-11,21,gdelt-persons
+instagram wearepauserewind,instagram wearepauserewind,2026-12-01,2026-12-12,21,gdelt-persons
 ira h hayes,ira h hayes,2026-12-07,2026-12-07,6,gdelt-persons
 ira mehlman,ira mehlman,2026-12-08,2026-12-08,7,gdelt-persons
 irene kim kee,irene kim kee,2026-12-04,2026-12-04,18,gdelt-persons
@@ -631,7 +690,7 @@ ivar lovaas,ivar lovaas,2026-12-11,2026-12-11,6,gdelt-persons
 iwo jima,iwo jima,2026-12-11,2026-12-11,5,gdelt-persons
 j scott applewhite,j scott applewhite,2026-12-10,2026-12-10,8,gdelt-persons
 j vikash kumar,j vikash kumar,2026-12-11,2026-12-11,8,gdelt-persons
-ja morant,ja morant,2026-12-04,2026-12-05,13,gdelt-persons
+ja morant,ja morant,2026-12-04,2026-12-12,13,gdelt-persons
 jabari smith jr,jabari smith jr,2026-12-07,2026-12-07,7,gdelt-persons
 jack cousens,jack cousens,2026-12-11,2026-12-11,10,gdelt-persons
 jack harlow,jack harlow,2026-12-11,2026-12-11,5,gdelt-persons
@@ -639,7 +698,7 @@ jack hawkins jacob king,jack hawkins jacob king,2026-12-10,2026-12-10,19,gdelt-p
 jack pruett,jack pruett,2026-12-07,2026-12-07,10,gdelt-persons
 jack pruett jr,jack pruett jr,2026-12-07,2026-12-07,10,gdelt-persons
 jacky jie cai liang,jacky jie cai liang,2026-12-05,2026-12-11,16,gdelt-persons
-jacky liang,jacky liang,2026-12-08,2026-12-11,36,gdelt-persons
+jacky liang,jacky liang,2026-12-08,2026-12-12,36,gdelt-persons
 jacob a robbins,jacob a robbins,2026-12-10,2026-12-10,5,gdelt-persons
 jacob bourne,jacob bourne,2026-12-04,2026-12-04,9,gdelt-persons
 jacob bryan,jacob bryan,2026-12-05,2026-12-05,10,gdelt-persons
@@ -660,7 +719,7 @@ james cheung unsplash,james cheung unsplash,2026-12-11,2026-12-11,9,gdelt-person
 james cody bryant,james cody bryant,2026-12-08,2026-12-08,8,gdelt-persons
 james edward kelly,james edward kelly,2026-12-07,2026-12-07,5,gdelt-persons
 james filby,james filby,2026-12-08,2026-12-08,20,gdelt-persons
-james harden,james harden,2026-12-04,2026-12-07,9,gdelt-persons
+james harden,james harden,2026-12-04,2026-12-12,9,gdelt-persons
 james hendrix,james hendrix,2026-12-11,2026-12-11,14,gdelt-persons
 james jamie gottschling,james jamie gottschling,2026-12-11,2026-12-11,11,gdelt-persons
 james ross julian smith,james ross julian smith,2026-12-07,2026-12-07,5,gdelt-persons
@@ -680,11 +739,14 @@ jasmine beverley,jasmine beverley,2026-12-07,2026-12-07,11,gdelt-persons
 jason crowe jr,jason crowe jr,2026-12-11,2026-12-11,6,gdelt-persons
 jason hodge,jason hodge,2026-12-08,2026-12-08,11,gdelt-persons
 jason kempin getty,jason kempin getty,2026-12-11,2026-12-11,7,gdelt-persons
+jason knauf,jason knauf,2026-12-12,2026-12-12,7,gdelt-persons
 jason koleba,jason koleba,2026-12-11,2026-12-11,6,gdelt-persons
 jason lange,jason lange,2026-12-11,2026-12-11,8,gdelt-persons
 jason myer,jason myer,2026-12-08,2026-12-08,5,gdelt-persons
+jason reyes,jason reyes,2026-12-12,2026-12-12,8,gdelt-persons
 jay vladimir guerrero jr,jay vladimir guerrero jr,2026-12-11,2026-12-11,15,gdelt-persons
-jayson tatum,jayson tatum,2026-12-11,2026-12-11,6,gdelt-persons
+jaylani hussein,jaylani hussein,2026-12-12,2026-12-12,17,gdelt-persons
+jayson tatum,jayson tatum,2026-12-11,2026-12-12,9,gdelt-persons
 jedu lee,jedu lee,2026-12-11,2026-12-11,9,gdelt-persons
 jeff hood,jeff hood,2026-12-06,2026-12-06,6,gdelt-persons
 jeff ostrowski,jeff ostrowski,2026-12-05,2026-12-05,6,gdelt-persons
@@ -696,6 +758,7 @@ jeff vacirca,jeff vacirca,2026-12-01,2026-12-01,5,gdelt-persons
 jeffrey bennett,jeffrey bennett,2026-12-11,2026-12-11,5,gdelt-persons
 jeffrey collins,jeffrey collins,2026-12-05,2026-12-06,6,gdelt-persons
 jeffrey housenbold,jeffrey housenbold,2026-12-11,2026-12-11,6,gdelt-persons
+jeffrey norman,jeffrey norman,2026-12-12,2026-12-12,105,gdelt-persons
 jeffrey pierre,jeffrey pierre,2026-12-04,2026-12-04,8,gdelt-persons
 jeffrey willis,jeffrey willis,2026-12-07,2026-12-07,5,gdelt-persons
 jelena kaplan,jelena kaplan,2026-12-10,2026-12-10,6,gdelt-persons
@@ -706,7 +769,7 @@ jennifer kearney,jennifer kearney,2026-12-08,2026-12-08,33,gdelt-persons
 jennifer locetta,jennifer locetta,2026-12-08,2026-12-08,12,gdelt-persons
 jenniffer gomez-cruz,jenniffer gomez-cruz,2026-12-11,2026-12-11,7,gdelt-persons
 jenny thamer,jenny thamer,2026-12-11,2026-12-11,6,gdelt-persons
-jensen huang,jensen huang,2026-12-01,2026-12-11,168,gdelt-persons
+jensen huang,jensen huang,2026-12-01,2026-12-12,168,gdelt-persons
 jeremiah everett holland,jeremiah everett holland,2026-12-04,2026-12-04,5,gdelt-persons
 jeremiah holland,jeremiah holland,2026-12-04,2026-12-04,6,gdelt-persons
 jeremy lauzon,jeremy lauzon,2026-12-04,2026-12-04,10,gdelt-persons
@@ -723,7 +786,7 @@ jessica lancini,jessica lancini,2026-12-08,2026-12-08,17,gdelt-persons
 jessica montgomery-criddle,jessica montgomery-criddle,2026-12-08,2026-12-08,9,gdelt-persons
 jessica riedl,jessica riedl,2026-12-11,2026-12-11,10,gdelt-persons
 jessie stockdale,jessie stockdale,2026-12-07,2026-12-07,11,gdelt-persons
-jie cai jacky liang,jie cai jacky liang,2026-12-08,2026-12-11,34,gdelt-persons
+jie cai jacky liang,jie cai jacky liang,2026-12-08,2026-12-12,34,gdelt-persons
 jie cai liang,jie cai liang,2026-12-05,2026-12-08,6,gdelt-persons
 jiles p richardson,jiles p richardson,2026-12-11,2026-12-11,21,gdelt-persons
 jiles perry richardson jr,jiles perry richardson jr,2026-12-11,2026-12-11,10,gdelt-persons
@@ -760,6 +823,7 @@ joel hollier,joel hollier,2026-12-11,2026-12-11,7,gdelt-persons
 joey payton,joey payton,2026-12-06,2026-12-06,8,gdelt-persons
 johan rockstrom,johan rockstrom,2026-12-03,2026-12-03,8,gdelt-persons
 johann wadephul,johann wadephul,2026-12-04,2026-12-04,19,gdelt-persons
+johanna kandel,johanna kandel,2026-12-12,2026-12-12,7,gdelt-persons
 john dramani mahama,john dramani mahama,2026-12-03,2026-12-08,11,gdelt-persons
 john dudycha,john dudycha,2026-12-11,2026-12-11,6,gdelt-persons
 john f kennedy,john f kennedy,2026-12-04,2026-12-11,25,gdelt-persons
@@ -781,21 +845,24 @@ jose luis magana,jose luis magana,2026-12-01,2026-12-11,17,gdelt-persons
 joseph depasquale stsc,joseph depasquale stsc,2026-12-08,2026-12-08,16,gdelt-persons
 joseph e levi,joseph e levi,2026-12-05,2026-12-11,10,gdelt-persons
 joseph f bianco,joseph f bianco,2026-12-05,2026-12-05,9,gdelt-persons
+joseph h rainey,joseph h rainey,2026-12-12,2026-12-12,5,gdelt-persons
 joseph oldham,joseph oldham,2026-12-11,2026-12-11,5,gdelt-persons
 joseph v cuffari,joseph v cuffari,2026-12-03,2026-12-03,8,gdelt-persons
 josh mclaglen,josh mclaglen,2026-12-01,2026-12-01,8,gdelt-persons
 josh sosland,josh sosland,2026-12-08,2026-12-08,10,gdelt-persons
 josh willis,josh willis,2026-12-03,2026-12-03,6,gdelt-persons
+joshua coleman,joshua coleman,2026-12-12,2026-12-12,22,gdelt-persons
 joshua horn,joshua horn,2026-12-11,2026-12-11,14,gdelt-persons
 joshua jenkins,joshua jenkins,2026-12-11,2026-12-11,12,gdelt-persons
 joybeth taylor,joybeth taylor,2026-12-04,2026-12-04,24,gdelt-persons
-jrue holiday,jrue holiday,2026-12-04,2026-12-04,12,gdelt-persons
+jrue holiday,jrue holiday,2026-12-04,2026-12-12,12,gdelt-persons
 juan jos,juan jos,2026-12-07,2026-12-07,5,gdelt-persons
 judi sanzo,judi sanzo,2026-12-04,2026-12-04,5,gdelt-persons
 judith negron,judith negron,2026-12-05,2026-12-05,10,gdelt-persons
 jules evans,jules evans,2026-12-05,2026-12-05,8,gdelt-persons
 julia cole,julia cole,2026-12-04,2026-12-04,21,gdelt-persons
 julia demaree nikhinson,julia demaree nikhinson,2026-12-05,2026-12-10,9,gdelt-persons
+julia drummond,julia drummond,2026-12-12,2026-12-12,25,gdelt-persons
 julia sarah,julia sarah,2026-12-11,2026-12-11,6,gdelt-persons
 julian daly,julian daly,2026-12-05,2026-12-05,6,gdelt-persons
 julian zehetmayr,julian zehetmayr,2026-12-11,2026-12-11,7,gdelt-persons
@@ -808,6 +875,7 @@ justice bennathan,justice bennathan,2026-12-04,2026-12-04,10,gdelt-persons
 justice brett kavanaugh,justice brett kavanaugh,2026-12-08,2026-12-11,6,gdelt-persons
 justice byking bandai namco,justice byking bandai namco,2026-12-11,2026-12-11,11,gdelt-persons
 justice david boddice,justice david boddice,2026-12-07,2026-12-07,7,gdelt-persons
+justice gregory carro,justice gregory carro,2026-12-12,2026-12-12,5,gdelt-persons
 justice hilliard,justice hilliard,2026-12-07,2026-12-07,11,gdelt-persons
 justice holroyde,justice holroyde,2026-12-03,2026-12-03,5,gdelt-persons
 justice john roberts,justice john roberts,2026-12-10,2026-12-11,6,gdelt-persons
@@ -821,21 +889,25 @@ justice nicholas owens,justice nicholas owens,2026-12-11,2026-12-11,5,gdelt-pers
 justice paul mcguire,justice paul mcguire,2026-12-08,2026-12-08,11,gdelt-persons
 justice samuel alito,justice samuel alito,2026-12-11,2026-12-11,5,gdelt-persons
 justice sonia sotomayor,justice sonia sotomayor,2026-12-03,2026-12-11,6,gdelt-persons
-justin bieber,justin bieber,2026-12-03,2026-12-11,20,gdelt-persons
+justin bieber,justin bieber,2026-12-03,2026-12-12,20,gdelt-persons
 justin k thompson,justin k thompson,2026-12-08,2026-12-08,11,gdelt-persons
-justin sullivan getty,justin sullivan getty,2026-12-04,2026-12-11,11,gdelt-persons
-justin timberlake,justin timberlake,2026-12-11,2026-12-11,38,gdelt-persons
+justin sullivan getty,justin sullivan getty,2026-12-04,2026-12-12,11,gdelt-persons
+justin timberlake,justin timberlake,2026-12-11,2026-12-12,38,gdelt-persons
+jusuf nurkic,jusuf nurkic,2026-12-12,2026-12-12,5,gdelt-persons
 jyotish shastri,jyotish shastri,2026-12-11,2026-12-11,9,gdelt-persons
 jyotish visharad jyotish vachaspati,jyotish visharad jyotish vachaspati,2026-12-11,2026-12-11,9,gdelt-persons
 kade auberon,kade auberon,2026-12-01,2026-12-01,13,gdelt-persons
 kade auberon gosling,kade auberon gosling,2026-12-01,2026-12-01,5,gdelt-persons
 kadoorie hill,kadoorie hill,2026-12-04,2026-12-04,9,gdelt-persons
 kai mcphee,kai mcphee,2026-12-11,2026-12-11,6,gdelt-persons
+kaiden fitterer,kaiden fitterer,2026-12-12,2026-12-12,21,gdelt-persons
 kaitlyn huamani,kaitlyn huamani,2026-12-11,2026-12-11,6,gdelt-persons
 kalina dmitriew,kalina dmitriew,2026-12-01,2026-12-01,6,gdelt-persons
 kamaldeep thindal,kamaldeep thindal,2026-12-01,2026-12-01,5,gdelt-persons
 kaoem telapak,kaoem telapak,2026-12-01,2026-12-01,6,gdelt-persons
+karen friedman,karen friedman,2026-12-12,2026-12-12,20,gdelt-persons
 karen houghton,karen houghton,2026-12-11,2026-12-11,36,gdelt-persons
+karl fontenot,karl fontenot,2026-12-12,2026-12-12,5,gdelt-persons
 karleen minney,karleen minney,2026-12-04,2026-12-08,13,gdelt-persons
 karrie crouse,karrie crouse,2026-12-10,2026-12-10,13,gdelt-persons
 karthigai deepam,karthigai deepam,2026-12-08,2026-12-08,5,gdelt-persons
@@ -869,7 +941,7 @@ kevin schulman,kevin schulman,2026-12-10,2026-12-10,6,gdelt-persons
 kevin webster,kevin webster,2026-12-11,2026-12-11,5,gdelt-persons
 kevin wolf,kevin wolf,2026-12-10,2026-12-10,5,gdelt-persons
 khalid lateef,khalid lateef,2026-12-11,2026-12-11,5,gdelt-persons
-khan younis,khan younis,2026-12-11,2026-12-11,8,gdelt-persons
+khan younis,khan younis,2026-12-11,2026-12-12,10,gdelt-persons
 khloe kardashian,khloe kardashian,2026-12-11,2026-12-11,35,gdelt-persons
 kieran culkin benji,kieran culkin benji,2026-12-11,2026-12-11,7,gdelt-persons
 kieran donahue,kieran donahue,2026-12-04,2026-12-04,6,gdelt-persons
@@ -883,8 +955,8 @@ kimberly sustad,kimberly sustad,2026-12-11,2026-12-11,14,gdelt-persons
 kimi antonelli,kimi antonelli,2026-12-07,2026-12-07,9,gdelt-persons
 king herod,king herod,2026-12-10,2026-12-10,5,gdelt-persons
 king lynn,king lynn,2026-12-11,2026-12-11,5,gdelt-persons
-king malachi ezekiel dumile,king malachi ezekiel dumile,2026-12-11,2026-12-11,5,gdelt-persons
-king tankred thyssen,king tankred thyssen,2026-12-11,2026-12-11,7,gdelt-persons
+king malachi ezekiel dumile,king malachi ezekiel dumile,2026-12-11,2026-12-12,6,gdelt-persons
+king tankred thyssen,king tankred thyssen,2026-12-11,2026-12-12,7,gdelt-persons
 king tutankhamun,king tutankhamun,2026-12-10,2026-12-10,6,gdelt-persons
 kiran kaur,kiran kaur,2026-12-08,2026-12-08,11,gdelt-persons
 kiran paramaguru,kiran paramaguru,2026-12-08,2026-12-08,5,gdelt-persons
@@ -897,6 +969,7 @@ komal kumar,komal kumar,2026-12-05,2026-12-05,11,gdelt-persons
 kou tanaka,kou tanaka,2026-12-11,2026-12-11,33,gdelt-persons
 kris kiser,kris kiser,2026-12-04,2026-12-04,6,gdelt-persons
 kris mayes,kris mayes,2026-12-08,2026-12-11,18,gdelt-persons
+krishna maha,krishna maha,2026-12-12,2026-12-12,8,gdelt-persons
 kristin batalucco,kristin batalucco,2026-12-04,2026-12-04,14,gdelt-persons
 kristin woelfel,kristin woelfel,2026-12-11,2026-12-11,7,gdelt-persons
 kristy bedolla,kristy bedolla,2026-12-11,2026-12-11,6,gdelt-persons
@@ -907,7 +980,7 @@ kwong kau,kwong kau,2026-12-04,2026-12-04,18,gdelt-persons
 kyiv evgeniy maloletka,kyiv evgeniy maloletka,2026-12-11,2026-12-11,31,gdelt-persons
 kyle k moore,kyle k moore,2026-12-10,2026-12-10,5,gdelt-persons
 kylian mbappe,kylian mbappe,2026-12-10,2026-12-10,5,gdelt-persons
-lady gaga,lady gaga,2026-12-05,2026-12-11,29,gdelt-persons
+lady gaga,lady gaga,2026-12-05,2026-12-12,29,gdelt-persons
 lady liberty,lady liberty,2026-12-04,2026-12-04,15,gdelt-persons
 laker walker kessler,laker walker kessler,2026-12-07,2026-12-07,9,gdelt-persons
 lal pathlabs,lal pathlabs,2026-12-04,2026-12-04,9,gdelt-persons
@@ -923,10 +996,11 @@ larry marzinzik,larry marzinzik,2026-12-08,2026-12-08,6,gdelt-persons
 larry mullen jr,larry mullen jr,2026-12-03,2026-12-03,5,gdelt-persons
 lars gotrich,lars gotrich,2026-12-07,2026-12-07,7,gdelt-persons
 las culturistas,las culturistas,2026-12-11,2026-12-11,17,gdelt-persons
-las vegas,las vegas,2026-12-01,2026-12-11,99,gdelt-persons
+las vegas,las vegas,2026-12-01,2026-12-12,99,gdelt-persons
 latin grammys,latin grammys,2026-12-11,2026-12-11,8,gdelt-persons
 laura gallacher,laura gallacher,2026-12-04,2026-12-05,13,gdelt-persons
 laura holland,laura holland,2026-12-08,2026-12-08,6,gdelt-persons
+laura turbay,laura turbay,2026-12-12,2026-12-12,5,gdelt-persons
 laura ungar,laura ungar,2026-12-08,2026-12-08,8,gdelt-persons
 laura zam,laura zam,2026-12-05,2026-12-05,8,gdelt-persons
 lauren caulfield,lauren caulfield,2026-12-10,2026-12-10,19,gdelt-persons
@@ -952,9 +1026,9 @@ leslie bruce,leslie bruce,2026-12-11,2026-12-11,6,gdelt-persons
 lessie benningfield randle,lessie benningfield randle,2026-12-11,2026-12-11,5,gdelt-persons
 levi korsinsky,levi korsinsky,2026-12-05,2026-12-11,10,gdelt-persons
 lewis kahn,lewis kahn,2026-12-05,2026-12-05,7,gdelt-persons
-lexi hamel,lexi hamel,2026-12-11,2026-12-11,7,gdelt-persons
+lexi hamel,lexi hamel,2026-12-11,2026-12-12,7,gdelt-persons
 liang jie cai,liang jie cai,2026-12-05,2026-12-11,28,gdelt-persons
-liang jiecai,liang jiecai,2026-12-10,2026-12-11,9,gdelt-persons
+liang jiecai,liang jiecai,2026-12-10,2026-12-12,20,gdelt-persons
 libby carter,libby carter,2026-12-04,2026-12-04,8,gdelt-persons
 libby kovalcik,libby kovalcik,2026-12-04,2026-12-04,5,gdelt-persons
 liberty sanger,liberty sanger,2026-12-08,2026-12-08,9,gdelt-persons
@@ -972,18 +1046,20 @@ livia tossici,livia tossici,2026-12-03,2026-12-03,8,gdelt-persons
 liz mckeown,liz mckeown,2026-12-11,2026-12-11,28,gdelt-persons
 lizzie bennet,lizzie bennet,2026-12-11,2026-12-11,5,gdelt-persons
 logan oconnor,logan oconnor,2026-12-04,2026-12-04,8,gdelt-persons
-lok sabha,lok sabha,2026-12-01,2026-12-11,40,gdelt-persons
+lok sabha,lok sabha,2026-12-01,2026-12-12,40,gdelt-persons
 lok sabha rahul gandhi,lok sabha rahul gandhi,2026-12-11,2026-12-11,10,gdelt-persons
 lonnie ali,lonnie ali,2026-12-11,2026-12-11,9,gdelt-persons
 lorena grundy,lorena grundy,2026-12-11,2026-12-11,5,gdelt-persons
 lorenzo salgado araujo,lorenzo salgado araujo,2026-12-05,2026-12-05,8,gdelt-persons
 lorri unumb,lorri unumb,2026-12-11,2026-12-11,6,gdelt-persons
 los angele,los angele,2026-12-07,2026-12-07,8,gdelt-persons
-los angeles,los angeles,2026-12-01,2026-12-11,305,gdelt-persons
+los angeles,los angeles,2026-12-01,2026-12-12,305,gdelt-persons
+louise goldsbury,louise goldsbury,2026-12-12,2026-12-12,5,gdelt-persons
 louise weise,louise weise,2026-12-08,2026-12-08,10,gdelt-persons
 lovango cay,lovango cay,2026-12-10,2026-12-10,6,gdelt-persons
 lucia caminos,lucia caminos,2026-12-11,2026-12-11,12,gdelt-persons
 lucien laviscount,lucien laviscount,2026-12-03,2026-12-03,8,gdelt-persons
+luka causic,luka causic,2026-12-12,2026-12-12,56,gdelt-persons
 luka doncic,luka doncic,2026-12-07,2026-12-11,9,gdelt-persons
 lukas frank,lukas frank,2026-12-03,2026-12-03,5,gdelt-persons
 luke dick,luke dick,2026-12-04,2026-12-04,24,gdelt-persons
@@ -1003,7 +1079,9 @@ maha vikas aghadi,maha vikas aghadi,2026-12-08,2026-12-08,7,gdelt-persons
 mahliah murray,mahliah murray,2026-12-04,2026-12-04,5,gdelt-persons
 maison margiela,maison margiela,2026-12-04,2026-12-04,9,gdelt-persons
 manases carpio,manases carpio,2026-12-04,2026-12-04,5,gdelt-persons
+manisha chetanparekh,manisha chetanparekh,2026-12-12,2026-12-12,7,gdelt-persons
 manni l perez,manni l perez,2026-12-11,2026-12-11,32,gdelt-persons
+manoj ladwa,manoj ladwa,2026-12-12,2026-12-12,9,gdelt-persons
 manuela ferreira,manuela ferreira,2026-12-08,2026-12-08,26,gdelt-persons
 marc chenard,marc chenard,2026-12-11,2026-12-11,5,gdelt-persons
 marcos izaguirre,marcos izaguirre,2026-12-08,2026-12-08,7,gdelt-persons
@@ -1017,16 +1095,17 @@ mariam zuhaib,mariam zuhaib,2026-12-08,2026-12-08,6,gdelt-persons
 mariana gonz,mariana gonz,2026-12-04,2026-12-04,12,gdelt-persons
 marikay decrow,marikay decrow,2026-12-04,2026-12-04,8,gdelt-persons
 marina neil,marina neil,2026-12-04,2026-12-04,6,gdelt-persons
-mario diaz-balart,mario diaz-balart,2026-12-11,2026-12-11,7,gdelt-persons
+mario diaz-balart,mario diaz-balart,2026-12-11,2026-12-12,7,gdelt-persons
 mark diaz,mark diaz,2026-12-04,2026-12-04,5,gdelt-persons
 mark greenhill,mark greenhill,2026-12-08,2026-12-11,8,gdelt-persons
+mark iwry,mark iwry,2026-12-12,2026-12-12,20,gdelt-persons
 mark ma,mark ma,2026-12-11,2026-12-11,6,gdelt-persons
 mark pestrella,mark pestrella,2026-12-01,2026-12-01,6,gdelt-persons
 mark pleszczynski,mark pleszczynski,2026-12-07,2026-12-07,5,gdelt-persons
 mark schiefelbein,mark schiefelbein,2026-12-08,2026-12-08,6,gdelt-persons
 markle jr,markle jr,2026-12-01,2026-12-11,22,gdelt-persons
 marlyne nayokah afflack,marlyne nayokah afflack,2026-12-06,2026-12-06,7,gdelt-persons
-martin luther king jr,martin luther king jr,2026-12-04,2026-12-11,12,gdelt-persons
+martin luther king jr,martin luther king jr,2026-12-04,2026-12-12,12,gdelt-persons
 martin whyte,martin whyte,2026-12-07,2026-12-07,8,gdelt-persons
 mary mclaglen,mary mclaglen,2026-12-01,2026-12-01,8,gdelt-persons
 masako easton,masako easton,2026-12-01,2026-12-01,5,gdelt-persons
@@ -1046,6 +1125,7 @@ matthew portella,matthew portella,2026-12-01,2026-12-01,8,gdelt-persons
 matthias camenzind,matthias camenzind,2026-12-04,2026-12-10,35,gdelt-persons
 mattie jackson smith,mattie jackson smith,2026-12-10,2026-12-10,5,gdelt-persons
 maureen mckee,maureen mckee,2026-12-04,2026-12-04,6,gdelt-persons
+mauro pimentel,mauro pimentel,2026-12-12,2026-12-12,12,gdelt-persons
 max rosero,max rosero,2026-12-10,2026-12-10,6,gdelt-persons
 max schwartz,max schwartz,2026-12-11,2026-12-11,6,gdelt-persons
 mclorin salvant,mclorin salvant,2026-12-07,2026-12-07,7,gdelt-persons
@@ -1063,11 +1143,13 @@ meloree david,meloree david,2026-12-11,2026-12-11,6,gdelt-persons
 menai strait,menai strait,2026-12-05,2026-12-05,10,gdelt-persons
 menashe shapiro,menashe shapiro,2026-12-11,2026-12-11,7,gdelt-persons
 meredith gaudreau,meredith gaudreau,2026-12-01,2026-12-01,8,gdelt-persons
+meredith rizzo,meredith rizzo,2026-12-12,2026-12-12,7,gdelt-persons
 meri dagli,meri dagli,2026-12-11,2026-12-11,9,gdelt-persons
 meryl streep,meryl streep,2026-12-08,2026-12-11,9,gdelt-persons
 mewgenics edmund mcmillen,mewgenics edmund mcmillen,2026-12-11,2026-12-11,11,gdelt-persons
 mia taylor,mia taylor,2026-12-11,2026-12-11,5,gdelt-persons
 miami darian mensah,miami darian mensah,2026-12-08,2026-12-08,5,gdelt-persons
+michael aciman,michael aciman,2026-12-12,2026-12-12,7,gdelt-persons
 michael ferraris,michael ferraris,2026-12-01,2026-12-01,9,gdelt-persons
 michael jackson billie jean,michael jackson billie jean,2026-12-01,2026-12-01,5,gdelt-persons
 michael learmonth,michael learmonth,2026-12-04,2026-12-04,7,gdelt-persons
@@ -1093,22 +1175,23 @@ mike goldbach,mike goldbach,2026-12-11,2026-12-11,6,gdelt-persons
 mike molly,mike molly,2026-12-10,2026-12-10,16,gdelt-persons
 mike santomassimo,mike santomassimo,2026-12-11,2026-12-11,21,gdelt-persons
 mikel brown jr,mikel brown jr,2026-12-11,2026-12-11,6,gdelt-persons
-mikhail akinchenko,mikhail akinchenko,2026-12-04,2026-12-11,18,gdelt-persons
+mikhail akinchenko,mikhail akinchenko,2026-12-04,2026-12-12,18,gdelt-persons
 mikhail zinchuk,mikhail zinchuk,2026-12-11,2026-12-11,27,gdelt-persons
 mikolaj kuzniewski,mikolaj kuzniewski,2026-12-11,2026-12-11,16,gdelt-persons
 miley cyrus,miley cyrus,2026-12-08,2026-12-08,5,gdelt-persons
 ming pao,ming pao,2026-12-04,2026-12-04,8,gdelt-persons
 miranda dunlap,miranda dunlap,2026-12-11,2026-12-11,6,gdelt-persons
+miroslav cuckovic,miroslav cuckovic,2026-12-12,2026-12-12,5,gdelt-persons
 miruntree thanachai,miruntree thanachai,2026-12-08,2026-12-08,12,gdelt-persons
 misa bharti,misa bharti,2026-12-04,2026-12-07,5,gdelt-persons
 mitchell torres,mitchell torres,2026-12-10,2026-12-10,61,gdelt-persons
-mohamed khalifa al mubarak,mohamed khalifa al mubarak,2026-12-11,2026-12-11,9,gdelt-persons
+mohamed khalifa al mubarak,mohamed khalifa al mubarak,2026-12-11,2026-12-12,11,gdelt-persons
 mohammad al-lami,mohammad al-lami,2026-12-04,2026-12-04,8,gdelt-persons
 mohammad ledawwi,mohammad ledawwi,2026-12-11,2026-12-11,6,gdelt-persons
 mohit kumar shah,mohit kumar shah,2026-12-11,2026-12-11,8,gdelt-persons
 mohsen rezaei,mohsen rezaei,2026-12-01,2026-12-11,37,gdelt-persons
 mona friedman,mona friedman,2026-12-11,2026-12-11,11,gdelt-persons
-moneyball superscore,moneyball superscore,2026-12-04,2026-12-11,13,gdelt-persons
+moneyball superscore,moneyball superscore,2026-12-04,2026-12-12,13,gdelt-persons
 monica joan,monica joan,2026-12-08,2026-12-08,7,gdelt-persons
 monika schorr,monika schorr,2026-12-08,2026-12-08,5,gdelt-persons
 mont blanc,mont blanc,2026-12-11,2026-12-11,16,gdelt-persons
@@ -1117,6 +1200,7 @@ morgan stewart,morgan stewart,2026-12-11,2026-12-11,6,gdelt-persons
 morgane halimi,morgane halimi,2026-12-10,2026-12-10,16,gdelt-persons
 mos def,mos def,2026-12-11,2026-12-11,12,gdelt-persons
 moulin rouge,moulin rouge,2026-12-10,2026-12-10,6,gdelt-persons
+muhammad ali jinnah,muhammad ali jinnah,2026-12-12,2026-12-12,5,gdelt-persons
 muhammad azhar ehsan,muhammad azhar ehsan,2026-12-11,2026-12-11,5,gdelt-persons
 mulaa joans,mulaa joans,2026-12-04,2026-12-04,14,gdelt-persons
 mykhailo semikin,mykhailo semikin,2026-12-11,2026-12-11,44,gdelt-persons
@@ -1132,7 +1216,7 @@ nat bortolo,nat bortolo,2026-12-08,2026-12-08,5,gdelt-persons
 natalie kurtzman,natalie kurtzman,2026-12-10,2026-12-10,6,gdelt-persons
 natgeo tucci,natgeo tucci,2026-12-05,2026-12-05,8,gdelt-persons
 nathan emerson,nathan emerson,2026-12-07,2026-12-07,17,gdelt-persons
-nathaniel barone,nathaniel barone,2026-12-11,2026-12-11,11,gdelt-persons
+nathaniel barone,nathaniel barone,2026-12-11,2026-12-12,11,gdelt-persons
 nathaniel john-taylor,nathaniel john-taylor,2026-12-11,2026-12-11,16,gdelt-persons
 nathaniel zelinsky,nathaniel zelinsky,2026-12-05,2026-12-05,6,gdelt-persons
 navi pillay,navi pillay,2026-12-04,2026-12-11,13,gdelt-persons
@@ -1155,6 +1239,8 @@ nico smit unsplash,nico smit unsplash,2026-12-11,2026-12-11,9,gdelt-persons
 nicola powell,nicola powell,2026-12-08,2026-12-08,8,gdelt-persons
 nicolas maduro,nicolas maduro,2026-12-05,2026-12-05,5,gdelt-persons
 nicolas sansone,nicolas sansone,2026-12-04,2026-12-04,15,gdelt-persons
+nicole amor,nicole amor,2026-12-12,2026-12-12,6,gdelt-persons
+nicole osbourne,nicole osbourne,2026-12-12,2026-12-12,42,gdelt-persons
 nidal hassan,nidal hassan,2026-12-06,2026-12-06,7,gdelt-persons
 nidal malik hasan,nidal malik hasan,2026-12-01,2026-12-06,8,gdelt-persons
 nigel phair,nigel phair,2026-12-11,2026-12-11,13,gdelt-persons
@@ -1167,25 +1253,29 @@ noah caldwell,noah caldwell,2026-12-07,2026-12-07,7,gdelt-persons
 noah ross,noah ross,2026-12-11,2026-12-11,5,gdelt-persons
 nopixel v nopixel,nopixel v nopixel,2026-12-11,2026-12-11,11,gdelt-persons
 norma jean bowman,norma jean bowman,2026-12-07,2026-12-07,10,gdelt-persons
+norman caterham,norman caterham,2026-12-12,2026-12-12,7,gdelt-persons
 norman ornstein,norman ornstein,2026-12-04,2026-12-04,5,gdelt-persons
 notre dame,notre dame,2026-12-04,2026-12-11,18,gdelt-persons
+nsync joey fatone,nsync joey fatone,2026-12-12,2026-12-12,8,gdelt-persons
 nvidia jensen huang,nvidia jensen huang,2026-12-05,2026-12-11,7,gdelt-persons
 nvidia nvidia,nvidia nvidia,2026-12-03,2026-12-03,7,gdelt-persons
 nvidia tim teter,nvidia tim teter,2026-12-03,2026-12-03,7,gdelt-persons
+nyam-osor uchral,nyam-osor uchral,2026-12-12,2026-12-12,5,gdelt-persons
 ofer kenig,ofer kenig,2026-12-07,2026-12-07,7,gdelt-persons
 ohad zwigenberg,ohad zwigenberg,2026-12-11,2026-12-11,10,gdelt-persons
 ole ivar lovaas,ole ivar lovaas,2026-12-11,2026-12-11,6,gdelt-persons
 oliver dearden,oliver dearden,2026-12-04,2026-12-04,8,gdelt-persons
-olivia rodrigo,olivia rodrigo,2026-12-05,2026-12-11,28,gdelt-persons
+olivia rodrigo,olivia rodrigo,2026-12-05,2026-12-12,28,gdelt-persons
 oluwakemi agunbiade,oluwakemi agunbiade,2026-12-07,2026-12-07,5,gdelt-persons
 openai sam altman,openai sam altman,2026-12-11,2026-12-11,5,gdelt-persons
 orla olesen,orla olesen,2026-12-08,2026-12-08,5,gdelt-persons
 orlando chiodo illawarra,orlando chiodo illawarra,2026-12-08,2026-12-08,5,gdelt-persons
 ortiz jones,ortiz jones,2026-12-05,2026-12-05,6,gdelt-persons
+othman atta,othman atta,2026-12-12,2026-12-12,23,gdelt-persons
 otis hart,otis hart,2026-12-07,2026-12-07,7,gdelt-persons
 ouriel ohayon,ouriel ohayon,2026-12-04,2026-12-04,6,gdelt-persons
 pablo martinez monsivais,pablo martinez monsivais,2026-12-04,2026-12-04,5,gdelt-persons
-pacific ocean,pacific ocean,2026-12-01,2026-12-11,15,gdelt-persons
+pacific ocean,pacific ocean,2026-12-01,2026-12-12,15,gdelt-persons
 pago pago,pago pago,2026-12-03,2026-12-03,8,gdelt-persons
 pari apostolakos,pari apostolakos,2026-12-11,2026-12-11,6,gdelt-persons
 parker anne bradshaw,parker anne bradshaw,2026-12-10,2026-12-10,5,gdelt-persons
@@ -1222,6 +1312,7 @@ pharrell williams,pharrell williams,2026-12-11,2026-12-11,8,gdelt-persons
 phil elwood,phil elwood,2026-12-01,2026-12-01,11,gdelt-persons
 phil klotzbach,phil klotzbach,2026-12-01,2026-12-01,6,gdelt-persons
 phil stewart,phil stewart,2026-12-06,2026-12-06,18,gdelt-persons
+philip marcelo,philip marcelo,2026-12-12,2026-12-12,5,gdelt-persons
 phillip davies,phillip davies,2026-12-07,2026-12-07,9,gdelt-persons
 phillip kim,phillip kim,2026-12-04,2026-12-08,7,gdelt-persons
 phu quoc ruby,phu quoc ruby,2026-12-10,2026-12-10,6,gdelt-persons
@@ -1235,9 +1326,13 @@ pragmata capcom,pragmata capcom,2026-12-11,2026-12-11,11,gdelt-persons
 prashant pansare,prashant pansare,2026-12-04,2026-12-04,7,gdelt-persons
 prem thakker,prem thakker,2026-12-11,2026-12-11,7,gdelt-persons
 presley ann,presley ann,2026-12-10,2026-12-10,9,gdelt-persons
-prime minister,prime minister,2026-12-07,2026-12-11,17,gdelt-persons
+prime minister,prime minister,2026-12-07,2026-12-12,17,gdelt-persons
 prince harry,prince harry,2026-12-04,2026-12-11,50,gdelt-persons
+prva iskra,prva iskra,2026-12-12,2026-12-12,9,gdelt-persons
+prva iskra-namenska proizvodnja,prva iskra-namenska proizvodnja,2026-12-12,2026-12-12,6,gdelt-persons
+puigdemont junts,puigdemont junts,2026-12-12,2026-12-12,6,gdelt-persons
 qasem lafta,qasem lafta,2026-12-04,2026-12-04,8,gdelt-persons
+queen mary,queen mary,2026-12-12,2026-12-12,7,gdelt-persons
 queen victoria,queen victoria,2026-12-03,2026-12-03,5,gdelt-persons
 queensryche geoff tate,queensryche geoff tate,2026-12-11,2026-12-11,5,gdelt-persons
 r paul anka,r paul anka,2026-12-08,2026-12-08,6,gdelt-persons
@@ -1246,7 +1341,7 @@ rabiu musa kwankwaso,rabiu musa kwankwaso,2026-12-05,2026-12-05,5,gdelt-persons
 rachel grocott,rachel grocott,2026-12-08,2026-12-08,7,gdelt-persons
 rachel peller,rachel peller,2026-12-11,2026-12-11,6,gdelt-persons
 radek sikorski,radek sikorski,2026-12-05,2026-12-05,9,gdelt-persons
-rahul gandhi,rahul gandhi,2026-12-04,2026-12-11,27,gdelt-persons
+rahul gandhi,rahul gandhi,2026-12-04,2026-12-12,27,gdelt-persons
 rajagopal menon,rajagopal menon,2026-12-11,2026-12-11,7,gdelt-persons
 rajya sabha,rajya sabha,2026-12-04,2026-12-11,16,gdelt-persons
 rakim xzibit,rakim xzibit,2026-12-11,2026-12-11,5,gdelt-persons
@@ -1260,6 +1355,7 @@ rashika kumar,rashika kumar,2026-12-07,2026-12-07,5,gdelt-persons
 rashtriya janata dal,rashtriya janata dal,2026-12-04,2026-12-07,6,gdelt-persons
 rashtriya swayamsevak sangh,rashtriya swayamsevak sangh,2026-12-11,2026-12-11,6,gdelt-persons
 raul hernandez reyes,raul hernandez reyes,2026-12-08,2026-12-08,6,gdelt-persons
+raymi ramseur,raymi ramseur,2026-12-12,2026-12-12,9,gdelt-persons
 raymond b king,raymond b king,2026-12-10,2026-12-10,11,gdelt-persons
 raymond giroux,raymond giroux,2026-12-11,2026-12-11,5,gdelt-persons
 rebecca s gratz,rebecca s gratz,2026-12-04,2026-12-04,11,gdelt-persons
@@ -1270,7 +1366,7 @@ reuven morrison,reuven morrison,2026-12-11,2026-12-11,8,gdelt-persons
 rhaenyra targaryen,rhaenyra targaryen,2026-12-03,2026-12-03,8,gdelt-persons
 rhonda pacheco,rhonda pacheco,2026-12-11,2026-12-11,6,gdelt-persons
 ricardo larrondo mendoza,ricardo larrondo mendoza,2026-12-05,2026-12-05,5,gdelt-persons
-richard j arcara,richard j arcara,2026-12-11,2026-12-11,8,gdelt-persons
+richard j arcara,richard j arcara,2026-12-11,2026-12-12,11,gdelt-persons
 richard rosado,richard rosado,2026-12-11,2026-12-11,6,gdelt-persons
 richard shotwell invision,richard shotwell invision,2026-12-04,2026-12-04,7,gdelt-persons
 rick brown,rick brown,2026-12-08,2026-12-08,10,gdelt-persons
@@ -1284,14 +1380,15 @@ rob rinder,rob rinder,2026-12-08,2026-12-08,5,gdelt-persons
 rob rolison,rob rolison,2026-12-11,2026-12-11,5,gdelt-persons
 rob wood,rob wood,2026-12-11,2026-12-11,9,gdelt-persons
 robbie whelan,robbie whelan,2026-12-04,2026-12-04,36,gdelt-persons
-robert downey jr,robert downey jr,2026-12-04,2026-12-11,14,gdelt-persons
+robert downey jr,robert downey jr,2026-12-04,2026-12-12,14,gdelt-persons
 robert f kennedy,robert f kennedy,2026-12-01,2026-12-11,37,gdelt-persons
 robert f kennedy jr,robert f kennedy jr,2026-12-01,2026-12-11,18,gdelt-persons
 robert kennedy jr,robert kennedy jr,2026-12-04,2026-12-04,5,gdelt-persons
-robert marinelli,robert marinelli,2026-12-11,2026-12-11,6,gdelt-persons
+robert marinelli,robert marinelli,2026-12-11,2026-12-12,9,gdelt-persons
 robin hilton,robin hilton,2026-12-07,2026-12-07,7,gdelt-persons
 roby fierriadi,roby fierriadi,2026-12-01,2026-12-01,6,gdelt-persons
 rodney carmichael,rodney carmichael,2026-12-07,2026-12-07,7,gdelt-persons
+rohini srivathsa,rohini srivathsa,2026-12-12,2026-12-12,10,gdelt-persons
 roko bratovic,roko bratovic,2026-12-11,2026-12-11,16,gdelt-persons
 rolf warburton,rolf warburton,2026-12-08,2026-12-08,6,gdelt-persons
 roman palitsky,roman palitsky,2026-12-05,2026-12-05,8,gdelt-persons
@@ -1301,6 +1398,7 @@ rone acroline,rone acroline,2026-12-01,2026-12-01,6,gdelt-persons
 rory boland,rory boland,2026-12-11,2026-12-11,6,gdelt-persons
 rosemary dillon,rosemary dillon,2026-12-11,2026-12-11,7,gdelt-persons
 rosh hashana,rosh hashana,2026-12-04,2026-12-04,5,gdelt-persons
+rosie huntington-whiteley,rosie huntington-whiteley,2026-12-12,2026-12-12,41,gdelt-persons
 ross bjork,ross bjork,2026-12-05,2026-12-05,11,gdelt-persons
 ross d franklin,ross d franklin,2026-12-07,2026-12-11,10,gdelt-persons
 ruby lynn affleck,ruby lynn affleck,2026-12-08,2026-12-08,12,gdelt-persons
@@ -1313,16 +1411,20 @@ ryan meuleman,ryan meuleman,2026-12-11,2026-12-11,5,gdelt-persons
 ryan oreilly,ryan oreilly,2026-12-04,2026-12-04,11,gdelt-persons
 ryan szakacs,ryan szakacs,2026-12-07,2026-12-07,5,gdelt-persons
 sabin sidney,sabin sidney,2026-12-11,2026-12-11,7,gdelt-persons
-sabrina carpenter,sabrina carpenter,2026-12-05,2026-12-07,15,gdelt-persons
+sabrina carpenter,sabrina carpenter,2026-12-05,2026-12-12,15,gdelt-persons
 sabrina lefdou,sabrina lefdou,2026-12-11,2026-12-11,16,gdelt-persons
 sadeqa johnson,sadeqa johnson,2026-12-08,2026-12-08,5,gdelt-persons
 safia oakley,safia oakley,2026-12-04,2026-12-04,6,gdelt-persons
+sahil dhawan,sahil dhawan,2026-12-12,2026-12-12,9,gdelt-persons
+sahra osman,sahra osman,2026-12-12,2026-12-12,9,gdelt-persons
 sajeda zaki,sajeda zaki,2026-12-08,2026-12-08,7,gdelt-persons
 sajida zaki,sajida zaki,2026-12-08,2026-12-08,6,gdelt-persons
+salah sarsour,salah sarsour,2026-12-12,2026-12-12,11,gdelt-persons
 salgado araujo,salgado araujo,2026-12-05,2026-12-05,8,gdelt-persons
 sallama lafta,sallama lafta,2026-12-04,2026-12-04,8,gdelt-persons
+sally greenberg,sally greenberg,2026-12-12,2026-12-12,20,gdelt-persons
 salman khan maatrubhumi,salman khan maatrubhumi,2026-12-04,2026-12-04,7,gdelt-persons
-salman rushdie,salman rushdie,2026-12-11,2026-12-11,15,gdelt-persons
+salman rushdie,salman rushdie,2026-12-11,2026-12-12,15,gdelt-persons
 sam orme,sam orme,2026-12-11,2026-12-11,5,gdelt-persons
 sama mirzaagha,sama mirzaagha,2026-12-04,2026-12-08,6,gdelt-persons
 samantha burgess,samantha burgess,2026-12-03,2026-12-03,9,gdelt-persons
@@ -1335,13 +1437,14 @@ samual hudson hudson carrington,samual hudson hudson carrington,2026-12-10,2026-
 sandy abrams,sandy abrams,2026-12-04,2026-12-04,9,gdelt-persons
 sanjeev gadhia,sanjeev gadhia,2026-12-11,2026-12-11,5,gdelt-persons
 sanjeev miglani,sanjeev miglani,2026-12-08,2026-12-11,8,gdelt-persons
-santa barbara,santa barbara,2026-12-01,2026-12-11,9,gdelt-persons
+santa barbara,santa barbara,2026-12-01,2026-12-12,14,gdelt-persons
 santa clara,santa clara,2026-12-04,2026-12-11,16,gdelt-persons
 santa claus david,santa claus david,2026-12-04,2026-12-04,5,gdelt-persons
 santa monica,santa monica,2026-12-11,2026-12-11,12,gdelt-persons
 sara ali khan,sara ali khan,2026-12-11,2026-12-11,5,gdelt-persons
 sara amos,sara amos,2026-12-11,2026-12-11,7,gdelt-persons
 sarah dwyer,sarah dwyer,2026-12-04,2026-12-04,9,gdelt-persons
+sarah ellani,sarah ellani,2026-12-12,2026-12-12,7,gdelt-persons
 sarah falson,sarah falson,2026-12-03,2026-12-11,15,gdelt-persons
 sarah huckabee sanders,sarah huckabee sanders,2026-12-07,2026-12-07,37,gdelt-persons
 sarah sullivan,sarah sullivan,2026-12-08,2026-12-08,5,gdelt-persons
@@ -1364,6 +1467,8 @@ serhii volodymyrovych ohii,serhii volodymyrovych ohii,2026-12-11,2026-12-11,37,g
 seth mckee,seth mckee,2026-12-01,2026-12-01,5,gdelt-persons
 shahidul mannan,shahidul mannan,2026-12-11,2026-12-11,79,gdelt-persons
 shai gilgeous-alexander,shai gilgeous-alexander,2026-12-07,2026-12-07,9,gdelt-persons
+shakur abdisalam,shakur abdisalam,2026-12-12,2026-12-12,9,gdelt-persons
+shakyra johnson,shakyra johnson,2026-12-12,2026-12-12,5,gdelt-persons
 shalom shay weingarten,shalom shay weingarten,2026-12-11,2026-12-11,10,gdelt-persons
 shane fisher,shane fisher,2026-12-11,2026-12-11,5,gdelt-persons
 shane hollander williams,shane hollander williams,2026-12-11,2026-12-11,6,gdelt-persons
@@ -1378,10 +1483,13 @@ sheila szczypinski,sheila szczypinski,2026-12-11,2026-12-11,79,gdelt-persons
 sheina gutnick,sheina gutnick,2026-12-11,2026-12-11,8,gdelt-persons
 sheldon pearce,sheldon pearce,2026-12-07,2026-12-07,8,gdelt-persons
 shelley broderick,shelley broderick,2026-12-04,2026-12-04,10,gdelt-persons
+shen yun,shen yun,2026-12-12,2026-12-12,8,gdelt-persons
+sheree j wilson,sheree j wilson,2026-12-12,2026-12-12,5,gdelt-persons
 sheridan armstrong,sheridan armstrong,2026-12-11,2026-12-11,5,gdelt-persons
 sherman oaks notre dame,sherman oaks notre dame,2026-12-04,2026-12-04,5,gdelt-persons
 sherri stewart,sherri stewart,2026-12-03,2026-12-03,26,gdelt-persons
 shia islam,shia islam,2026-12-04,2026-12-04,8,gdelt-persons
+shipton bellinger,shipton bellinger,2026-12-12,2026-12-12,20,gdelt-persons
 shiromani akali dal,shiromani akali dal,2026-12-08,2026-12-08,6,gdelt-persons
 shiwali patel,shiwali patel,2026-12-11,2026-12-11,7,gdelt-persons
 shlomi kofman,shlomi kofman,2026-12-01,2026-12-01,6,gdelt-persons
@@ -1391,7 +1499,7 @@ shuwei shao,shuwei shao,2026-12-11,2026-12-11,12,gdelt-persons
 siham rouam,siham rouam,2026-12-11,2026-12-11,17,gdelt-persons
 silva aguiar,silva aguiar,2026-12-08,2026-12-08,42,gdelt-persons
 silverado duramax,silverado duramax,2026-12-04,2026-12-04,5,gdelt-persons
-simon carman,simon carman,2026-12-08,2026-12-08,11,gdelt-persons
+simon carman,simon carman,2026-12-08,2026-12-12,11,gdelt-persons
 simon holmstrom,simon holmstrom,2026-12-04,2026-12-04,11,gdelt-persons
 simon kenny,simon kenny,2026-12-07,2026-12-07,19,gdelt-persons
 simon peter carman,simon peter carman,2026-12-08,2026-12-08,19,gdelt-persons
@@ -1403,11 +1511,13 @@ sonali paul,sonali paul,2026-12-08,2026-12-08,5,gdelt-persons
 sonderingemily kwalee,sonderingemily kwalee,2026-12-11,2026-12-11,11,gdelt-persons
 sonia teixeira amado,sonia teixeira amado,2026-12-05,2026-12-05,8,gdelt-persons
 square enix,square enix,2026-12-11,2026-12-11,15,gdelt-persons
+srinarayan sankaran,srinarayan sankaran,2026-12-12,2026-12-12,9,gdelt-persons
 stacey young,stacey young,2026-12-05,2026-12-05,7,gdelt-persons
 stacker stacker,stacker stacker,2026-12-11,2026-12-11,18,gdelt-persons
 stacy bengs,stacy bengs,2026-12-11,2026-12-11,8,gdelt-persons
 stacy suh,stacy suh,2026-12-11,2026-12-11,6,gdelt-persons
 stanley e woodward jr,stanley e woodward jr,2026-12-11,2026-12-11,6,gdelt-persons
+stanoje biocanin,stanoje biocanin,2026-12-12,2026-12-12,46,gdelt-persons
 stefanie camfield,stefanie camfield,2026-12-11,2026-12-11,6,gdelt-persons
 stefanie catalano,stefanie catalano,2026-12-08,2026-12-08,5,gdelt-persons
 stephanie mullins,stephanie mullins,2026-12-07,2026-12-07,7,gdelt-persons
@@ -1416,12 +1526,13 @@ stephen a smith,stephen a smith,2026-12-01,2026-12-01,7,gdelt-persons
 stephen brashear,stephen brashear,2026-12-11,2026-12-11,8,gdelt-persons
 stephen clayman,stephen clayman,2026-12-01,2026-12-01,17,gdelt-persons
 stephen coates,stephen coates,2026-12-05,2026-12-05,7,gdelt-persons
+stephen f austin,stephen f austin,2026-12-12,2026-12-12,5,gdelt-persons
 stephen lenz,stephen lenz,2026-12-08,2026-12-11,8,gdelt-persons
 stephen villella,stephen villella,2026-12-11,2026-12-11,7,gdelt-persons
 stephen yaxley-lennon,stephen yaxley-lennon,2026-12-11,2026-12-11,19,gdelt-persons
 steve baltin,steve baltin,2026-12-11,2026-12-11,20,gdelt-persons
 steve elgee,steve elgee,2026-12-11,2026-12-11,6,gdelt-persons
-steve kerr,steve kerr,2026-12-05,2026-12-05,5,gdelt-persons
+steve kerr,steve kerr,2026-12-05,2026-12-12,5,gdelt-persons
 steve peplinski,steve peplinski,2026-12-11,2026-12-11,6,gdelt-persons
 steve toomey,steve toomey,2026-12-11,2026-12-11,9,gdelt-persons
 steve vanagas,steve vanagas,2026-12-10,2026-12-10,5,gdelt-persons
@@ -1430,8 +1541,11 @@ steven derousie,steven derousie,2026-12-08,2026-12-08,6,gdelt-persons
 steven edwin mylrea,steven edwin mylrea,2026-12-05,2026-12-05,5,gdelt-persons
 steven mylrea,steven mylrea,2026-12-08,2026-12-08,5,gdelt-persons
 stevie johnson,stevie johnson,2026-12-07,2026-12-07,6,gdelt-persons
+suleman mohamed,suleman mohamed,2026-12-12,2026-12-12,9,gdelt-persons
+suman mishra,suman mishra,2026-12-12,2026-12-12,7,gdelt-persons
 suraya mohamed,suraya mohamed,2026-12-07,2026-12-07,7,gdelt-persons
 susan montoya bryan,susan montoya bryan,2026-12-11,2026-12-11,5,gdelt-persons
+susie webb,susie webb,2026-12-12,2026-12-12,7,gdelt-persons
 sussex duke,sussex duke,2026-12-07,2026-12-07,13,gdelt-persons
 sussex ridge,sussex ridge,2026-12-11,2026-12-11,8,gdelt-persons
 suzan fraser,suzan fraser,2026-12-04,2026-12-04,5,gdelt-persons
@@ -1445,7 +1559,9 @@ tanya chutkan,tanya chutkan,2026-12-04,2026-12-04,15,gdelt-persons
 tara watson,tara watson,2026-12-08,2026-12-08,7,gdelt-persons
 tayla walsh,tayla walsh,2026-12-11,2026-12-11,5,gdelt-persons
 taylor hunnicutt,taylor hunnicutt,2026-12-04,2026-12-08,30,gdelt-persons
+taylor lang,taylor lang,2026-12-12,2026-12-12,5,gdelt-persons
 tayyip erdogan,tayyip erdogan,2026-12-11,2026-12-11,7,gdelt-persons
+teala avery,teala avery,2026-12-12,2026-12-12,7,gdelt-persons
 ted haslam,ted haslam,2026-12-11,2026-12-11,16,gdelt-persons
 teddy hall,teddy hall,2026-12-01,2026-12-01,5,gdelt-persons
 teena nemelka,teena nemelka,2026-12-06,2026-12-06,5,gdelt-persons
@@ -1468,6 +1584,7 @@ thomas wayne markle,thomas wayne markle,2026-12-11,2026-12-11,15,gdelt-persons
 thomas woldbye,thomas woldbye,2026-12-11,2026-12-11,6,gdelt-persons
 tiffany crutcher,tiffany crutcher,2026-12-11,2026-12-11,5,gdelt-persons
 tim baines,tim baines,2026-12-05,2026-12-05,7,gdelt-persons
+tim faircloth,tim faircloth,2026-12-12,2026-12-12,5,gdelt-persons
 tim gormley,tim gormley,2026-12-11,2026-12-11,9,gdelt-persons
 tim hortons,tim hortons,2026-12-08,2026-12-08,6,gdelt-persons
 tim tams,tim tams,2026-12-04,2026-12-04,5,gdelt-persons
@@ -1495,19 +1612,22 @@ tristan tate tristan tate,tristan tate tristan tate,2026-12-01,2026-12-01,9,gdel
 troy nehl,troy nehl,2026-12-01,2026-12-01,12,gdelt-persons
 tsafi lev,tsafi lev,2026-12-04,2026-12-04,5,gdelt-persons
 tunchanok donhomla,tunchanok donhomla,2026-12-08,2026-12-08,19,gdelt-persons
+turki alalshikh,turki alalshikh,2026-12-12,2026-12-12,28,gdelt-persons
 tyler kaufman,tyler kaufman,2026-12-04,2026-12-04,5,gdelt-persons
 tyrese maxey,tyrese maxey,2026-12-11,2026-12-11,9,gdelt-persons
 tysen duva,tysen duva,2026-12-10,2026-12-10,8,gdelt-persons
 udaipur kiran,udaipur kiran,2026-12-11,2026-12-11,10,gdelt-persons
 ulises guerriero,ulises guerriero,2026-12-11,2026-12-11,8,gdelt-persons
 underwood instagram,underwood instagram,2026-12-05,2026-12-05,10,gdelt-persons
-v anthony joshua,v anthony joshua,2026-12-11,2026-12-11,16,gdelt-persons
+utah jazz,utah jazz,2026-12-12,2026-12-12,5,gdelt-persons
+v anthony joshua,v anthony joshua,2026-12-11,2026-12-12,41,gdelt-persons
 valentina rodr,valentina rodr,2026-12-04,2026-12-04,8,gdelt-persons
 van cleef arpels,van cleef arpels,2026-12-05,2026-12-05,9,gdelt-persons
 van hollen,van hollen,2026-12-01,2026-12-08,7,gdelt-persons
 van hoytema,van hoytema,2026-12-11,2026-12-11,8,gdelt-persons
 van rootselaar,van rootselaar,2026-12-08,2026-12-10,8,gdelt-persons
 van rootselaar chat,van rootselaar chat,2026-12-08,2026-12-08,6,gdelt-persons
+vandith pamuru,vandith pamuru,2026-12-12,2026-12-12,10,gdelt-persons
 vanessa hanrahan,vanessa hanrahan,2026-12-11,2026-12-11,6,gdelt-persons
 vedic karmakand,vedic karmakand,2026-12-11,2026-12-11,9,gdelt-persons
 velichka lyutakova,velichka lyutakova,2026-12-04,2026-12-08,5,gdelt-persons
@@ -1516,15 +1636,16 @@ veronica capcom,veronica capcom,2026-12-11,2026-12-11,11,gdelt-persons
 veronica jalomo,veronica jalomo,2026-12-04,2026-12-04,5,gdelt-persons
 vickrum digwa,vickrum digwa,2026-12-08,2026-12-08,11,gdelt-persons
 victor gensini,victor gensini,2026-12-11,2026-12-11,5,gdelt-persons
-viksit bharat,viksit bharat,2026-12-04,2026-12-11,28,gdelt-persons
+viksit bharat,viksit bharat,2026-12-04,2026-12-12,28,gdelt-persons
 viktor borysovych romaniuk,viktor borysovych romaniuk,2026-12-11,2026-12-11,50,gdelt-persons
 vindhyachal shakti peeth,vindhyachal shakti peeth,2026-12-11,2026-12-11,9,gdelt-persons
 viren dadlani,viren dadlani,2026-12-08,2026-12-08,6,gdelt-persons
 vivek mathur,vivek mathur,2026-12-11,2026-12-11,6,gdelt-persons
+vladimir arsenijevic,vladimir arsenijevic,2026-12-12,2026-12-12,8,gdelt-persons
 vladimir guerrero jr,vladimir guerrero jr,2026-12-11,2026-12-11,15,gdelt-persons
 vladimir zelensky,vladimir zelensky,2026-12-11,2026-12-11,9,gdelt-persons
 vodafone airtouch,vodafone airtouch,2026-12-08,2026-12-08,8,gdelt-persons
-volodymyr zelenskiy,volodymyr zelenskiy,2026-12-11,2026-12-11,9,gdelt-persons
+volodymyr zelenskiy,volodymyr zelenskiy,2026-12-11,2026-12-12,9,gdelt-persons
 volodymyr zelensky,volodymyr zelensky,2026-12-07,2026-12-11,48,gdelt-persons
 wade rousse,wade rousse,2026-12-04,2026-12-04,7,gdelt-persons
 waheed zaman,waheed zaman,2026-12-03,2026-12-03,5,gdelt-persons
@@ -1538,13 +1659,14 @@ watne frydnes,watne frydnes,2026-12-04,2026-12-04,13,gdelt-persons
 wayne rooney coleen rooney,wayne rooney coleen rooney,2026-12-08,2026-12-08,15,gdelt-persons
 wayne rooney manchester,wayne rooney manchester,2026-12-08,2026-12-08,15,gdelt-persons
 wesley alan smith,wesley alan smith,2026-12-10,2026-12-10,5,gdelt-persons
-whatsapp linkedin,whatsapp linkedin,2026-12-07,2026-12-11,33,gdelt-persons
-white christmas,white christmas,2026-12-11,2026-12-11,18,gdelt-persons
+whatsapp linkedin,whatsapp linkedin,2026-12-07,2026-12-12,33,gdelt-persons
+white christmas,white christmas,2026-12-11,2026-12-12,18,gdelt-persons
 white iverson,white iverson,2026-12-11,2026-12-11,13,gdelt-persons
-wikimedia commons,wikimedia commons,2026-12-04,2026-12-11,28,gdelt-persons
+wikimedia commons,wikimedia commons,2026-12-04,2026-12-12,28,gdelt-persons
 willene halley,willene halley,2026-12-10,2026-12-10,7,gdelt-persons
 william h macy,william h macy,2026-12-08,2026-12-08,21,gdelt-persons
 william homewards,william homewards,2026-12-11,2026-12-11,8,gdelt-persons
+william orbit,william orbit,2026-12-12,2026-12-12,8,gdelt-persons
 william renye,william renye,2026-12-05,2026-12-05,24,gdelt-persons
 willie cain,willie cain,2026-12-01,2026-12-01,5,gdelt-persons
 willie seth crain jr,willie seth crain jr,2026-12-11,2026-12-11,5,gdelt-persons
@@ -1559,10 +1681,14 @@ xinhua zhang fengguo,xinhua zhang fengguo,2026-12-11,2026-12-11,7,gdelt-persons
 xue yanwen,xue yanwen,2026-12-11,2026-12-11,5,gdelt-persons
 yair lapid yesh,yair lapid yesh,2026-12-11,2026-12-11,14,gdelt-persons
 yan diomande,yan diomande,2026-12-10,2026-12-10,5,gdelt-persons
-yaxel lendeborg,yaxel lendeborg,2026-12-11,2026-12-11,10,gdelt-persons
+yasmin silvera,yasmin silvera,2026-12-12,2026-12-12,5,gdelt-persons
+yaxel lendeborg,yaxel lendeborg,2026-12-11,2026-12-12,10,gdelt-persons
 yazan al homsi,yazan al homsi,2026-12-01,2026-12-01,5,gdelt-persons
+yesha yadav,yesha yadav,2026-12-12,2026-12-12,20,gdelt-persons
 yisrael beiteinu,yisrael beiteinu,2026-12-07,2026-12-07,8,gdelt-persons
 yisrael beytenu,yisrael beytenu,2026-12-11,2026-12-11,14,gdelt-persons
+yorta yorta,yorta yorta,2026-12-12,2026-12-12,6,gdelt-persons
+yothu yindi,yothu yindi,2026-12-12,2026-12-12,6,gdelt-persons
 young mclean,young mclean,2026-12-11,2026-12-11,20,gdelt-persons
 youtuber nat bortolo nat,youtuber nat bortolo nat,2026-12-08,2026-12-08,5,gdelt-persons
 yui mok,yui mok,2026-12-11,2026-12-11,19,gdelt-persons
