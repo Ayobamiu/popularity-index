@@ -464,6 +464,51 @@
       "retrieved": "2026-12-13",
       "rows": 210,
       "sha256": "d01452108452e538bbe1466ac86ccb4a876bd06496ebc231059ebb8d91ebdd87"
+    },
+    {
+      "days": [
+        "2026-12-13",
+        "2026-12-13"
+      ],
+      "file": "vintages/mastodon/2026-12/2026-12-14.csv.gz",
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [
+        {
+          "day": "2026-12-08",
+          "evidence": "evidence/mastodon/2026-12/2026-12-08.json",
+          "sha256": "b59e56c5e6c4785e207f0dc6f0e547fa335c6034303c6d7fec4582188420f9e8"
+        },
+        {
+          "day": "2026-12-09",
+          "evidence": "evidence/mastodon/2026-12/2026-12-09.json",
+          "sha256": "afbfb1bb105c5bfb847bd8525362f84230fe6ae08fec40ea52d29bdd238c6ce6"
+        },
+        {
+          "day": "2026-12-10",
+          "evidence": "evidence/mastodon/2026-12/2026-12-10.json",
+          "sha256": "8847c28457a2d97e84374ead17d3b02b1ae6f37bbe8303ea6d903cda8f6b8045"
+        },
+        {
+          "day": "2026-12-11",
+          "evidence": "evidence/mastodon/2026-12/2026-12-11.json",
+          "sha256": "3275b829c3c75680a15e94f67bc5a423c5491f1cf5acb2478afc31290e0fdfd2"
+        },
+        {
+          "day": "2026-12-12",
+          "evidence": "evidence/mastodon/2026-12/2026-12-12.json",
+          "sha256": "cd2860e4598b9a3e2eeea3d5dbc39a3143a51999892068b2c97b5971f51349fe"
+        },
+        {
+          "day": "2026-12-13",
+          "evidence": "evidence/mastodon/2026-12/2026-12-13.json",
+          "sha256": "278a2ed57cc050efb92d6fb418c7e8006c19514767ccd49d5156a5be2af65919"
+        }
+      ],
+      "retrieved": "2026-12-14",
+      "rows": 210,
+      "sha256": "ac24a769e3319eb4ea3f594890809a189aa90928af9b6580b0d23bd215aa363b"
     }
   ]
 }

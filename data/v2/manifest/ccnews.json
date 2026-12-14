@@ -739,6 +739,56 @@
       "retrieved": "2026-12-13",
       "rows": 210,
       "sha256": "7b8ddbdbee82190db6e3c6b7c6bd0459bb59ee55c70d297d7ab805c2ab95d486"
+    },
+    {
+      "days": [
+        "2026-12-13",
+        "2026-12-13"
+      ],
+      "file": "vintages/ccnews/2026-12/2026-12-14.csv.gz",
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [
+        {
+          "day": "2026-12-07",
+          "evidence": "evidence/ccnews/2026-12/2026-12-07.json",
+          "sha256": "158332af971fef649d009110c6ef0b43ae6ae97ef99160dcc7baa211e1180755"
+        },
+        {
+          "day": "2026-12-08",
+          "evidence": "evidence/ccnews/2026-12/2026-12-08.json",
+          "sha256": "cf09fe10a178630bba99e920f4d460059c080a2a6b45b682cf247a11675c40ec"
+        },
+        {
+          "day": "2026-12-09",
+          "evidence": "evidence/ccnews/2026-12/2026-12-09.json",
+          "sha256": "2f93dadb5fa3403b714a8030d69a06b3643437455100f7fe3596bd8105825cdc"
+        },
+        {
+          "day": "2026-12-10",
+          "evidence": "evidence/ccnews/2026-12/2026-12-10.json",
+          "sha256": "43188a119bf4932ea268b1cb24a29a3b716998e021c38081a85c5af186e30512"
+        },
+        {
+          "day": "2026-12-11",
+          "evidence": "evidence/ccnews/2026-12/2026-12-11.json",
+          "sha256": "215451682691a2606df458f0b7786ed6ce09875735c0d83aa14f127b414160d3"
+        },
+        {
+          "day": "2026-12-12",
+          "evidence": "evidence/ccnews/2026-12/2026-12-12.json",
+          "sha256": "1cbacda1ff301bf172074f6fb9c41d7263aca15358d2e994658f308ba8300255"
+        },
+        {
+          "day": "2026-12-13",
+          "evidence": "evidence/ccnews/2026-12/2026-12-13.json",
+          "sha256": "e0f493c6b3d333c9ffe8f1a10a7bd3e8d3d7d2616756993e050cb46855263e97"
+        }
+      ],
+      "retrieved": "2026-12-14",
+      "rows": 210,
+      "sha256": "0c14ffeffedda708205b19bc7e6c07b2fc359f57f08fdd0e8ebe730d2a89ebea"
     }
   ]
 }

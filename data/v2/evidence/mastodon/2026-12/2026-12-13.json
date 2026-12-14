@@ -1,0 +1,404 @@
+{
+ "check": "server-reported counts; re-request a tag within ~7 days of the day to compare. Policy P sets ambiguous one-word names to 0.",
+ "day": "2026-12-13",
+ "matcher": "P-mastodon-route-a-v1",
+ "n_tags_requested": 210,
+ "source": "mastodon",
+ "tags": {
+  "Q1058": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/narendramodi",
+   "uses": 6
+  },
+  "Q10853588": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/kamalaharris",
+   "uses": 1
+  },
+  "Q108560": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/arrahman",
+   "uses": 1
+  },
+  "Q113818347": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/kaicenat",
+   "uses": 1
+  },
+  "Q11459": {
+   "accounts": 4,
+   "request": "https://mastodon.social/api/v1/tags/serenawilliams",
+   "uses": 4
+  },
+  "Q11571": {
+   "accounts": 4,
+   "request": "https://mastodon.social/api/v1/tags/cristianoronaldo",
+   "uses": 4
+  },
+  "Q1225": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/brucespringsteen",
+   "uses": 2
+  },
+  "Q125106": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/salmahayek",
+   "uses": 1
+  },
+  "Q128121": {
+   "accounts": 11,
+   "request": "https://mastodon.social/api/v1/tags/mickjagger",
+   "uses": 12
+  },
+  "Q129817": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/russellcrowe",
+   "uses": 2
+  },
+  "Q14752155": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/pedropascal",
+   "uses": 1
+  },
+  "Q15031": {
+   "accounts": 8,
+   "request": "https://mastodon.social/api/v1/tags/xijinping",
+   "uses": 11
+  },
+  "Q15280": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/gordonramsay",
+   "uses": 2
+  },
+  "Q15935": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/kanyewest",
+   "uses": 3
+  },
+  "Q179576": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/gaelgarc%C3%ADabernal",
+   "uses": 1
+  },
+  "Q180453": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/dollyparton",
+   "uses": 1
+  },
+  "Q183337": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/davidattenborough",
+   "uses": 1
+  },
+  "Q1835": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/zinedinezidane",
+   "uses": 1
+  },
+  "Q189489": {
+   "accounts": 5,
+   "request": "https://mastodon.social/api/v1/tags/zendaya",
+   "uses": 6
+  },
+  "Q19526": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/mayaangelou",
+   "uses": 1
+  },
+  "Q19837": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/stevejobs",
+   "uses": 1
+  },
+  "Q2121062": {
+   "accounts": 3,
+   "request": "https://mastodon.social/api/v1/tags/theweeknd",
+   "uses": 7
+  },
+  "Q213854": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/viratkohli",
+   "uses": 3
+  },
+  "Q214289": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/michelleyeoh",
+   "uses": 1
+  },
+  "Q21914464": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/dualipa",
+   "uses": 1
+  },
+  "Q22338877": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/jungkook",
+   "uses": 2
+  },
+  "Q22686": {
+   "accounts": 48,
+   "request": "https://mastodon.social/api/v1/tags/donaldtrump",
+   "uses": 87
+  },
+  "Q230141": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/chimamandangoziadichie",
+   "uses": 1
+  },
+  "Q2388576": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/taikawaititi",
+   "uses": 1
+  },
+  "Q25714026": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/jakepaul",
+   "uses": 1
+  },
+  "Q2599": {
+   "accounts": 5,
+   "request": "https://mastodon.social/api/v1/tags/paulmccartney",
+   "uses": 5
+  },
+  "Q26876": {
+   "accounts": 14,
+   "request": "https://mastodon.social/api/v1/tags/taylorswift",
+   "uses": 19
+  },
+  "Q2808": {
+   "accounts": 4,
+   "request": "https://mastodon.social/api/v1/tags/eltonjohn",
+   "uses": 4
+  },
+  "Q28967995": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/erlinghaaland",
+   "uses": 1
+  },
+  "Q29564107": {
+   "accounts": 3,
+   "request": "https://mastodon.social/api/v1/tags/billieeilish",
+   "uses": 4
+  },
+  "Q305177": {
+   "accounts": 5,
+   "request": "https://mastodon.social/api/v1/tags/jensenhuang",
+   "uses": 5
+  },
+  "Q3052772": {
+   "accounts": 3,
+   "request": "https://mastodon.social/api/v1/tags/emmanuelmacron",
+   "uses": 3
+  },
+  "Q317521": {
+   "accounts": 13,
+   "request": "https://mastodon.social/api/v1/tags/elonmusk",
+   "uses": 14
+  },
+  "Q33240": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/drake",
+   "uses": 3
+  },
+  "Q34086": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/justinbieber",
+   "uses": 1
+  },
+  "Q342604": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/idriselba",
+   "uses": 3
+  },
+  "Q34424": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/shakira",
+   "uses": 1
+  },
+  "Q34660": {
+   "accounts": 12,
+   "request": "https://mastodon.social/api/v1/tags/jkrowling",
+   "uses": 13
+  },
+  "Q36153": {
+   "accounts": 3,
+   "request": "https://mastodon.social/api/v1/tags/beyonc%C3%A9",
+   "uses": 3
+  },
+  "Q36215": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/markzuckerberg",
+   "uses": 1
+  },
+  "Q3626966": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/harrystyles",
+   "uses": 1
+  },
+  "Q36844": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/rihanna",
+   "uses": 2
+  },
+  "Q37181": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/luizin%C3%A1cioluladasilva",
+   "uses": 3
+  },
+  "Q37459": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/nicolekidman",
+   "uses": 1
+  },
+  "Q38111": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/leonardodicaprio",
+   "uses": 1
+  },
+  "Q3874799": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/volodymyrzelenskyy",
+   "uses": 2
+  },
+  "Q39476": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/emmawatson",
+   "uses": 2
+  },
+  "Q39666": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/pen%C3%A9lopecruz",
+   "uses": 2
+  },
+  "Q39829": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/stephenking",
+   "uses": 4
+  },
+  "Q42455": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/bj%C3%B6rk",
+   "uses": 2
+  },
+  "Q43416": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/keanureeves",
+   "uses": 2
+  },
+  "Q43723": {
+   "accounts": 16,
+   "request": "https://mastodon.social/api/v1/tags/benjaminnetanyahu",
+   "uses": 18
+  },
+  "Q4391858": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/shoheiohtani",
+   "uses": 1
+  },
+  "Q451791": {
+   "accounts": 9,
+   "request": "https://mastodon.social/api/v1/tags/giorgiameloni",
+   "uses": 18
+  },
+  "Q47447": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/edsheeran",
+   "uses": 1
+  },
+  "Q483382": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/stevewozniak",
+   "uses": 1
+  },
+  "Q495980": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/bongjoonho",
+   "uses": 1
+  },
+  "Q50825725": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/ninja",
+   "uses": 2
+  },
+  "Q52395487": {
+   "accounts": 9,
+   "request": "https://mastodon.social/api/v1/tags/javiermilei",
+   "uses": 11
+  },
+  "Q5284": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/billgates",
+   "uses": 2
+  },
+  "Q56226": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/kimjongun",
+   "uses": 2
+  },
+  "Q56434717": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/gretathunberg",
+   "uses": 1
+  },
+  "Q57618112": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/mrbeast",
+   "uses": 1
+  },
+  "Q5771800": {
+   "accounts": 8,
+   "request": "https://mastodon.social/api/v1/tags/claudiasheinbaum",
+   "uses": 10
+  },
+  "Q6109517": {
+   "accounts": 3,
+   "request": "https://mastodon.social/api/v1/tags/leoxiv",
+   "uses": 6
+  },
+  "Q615": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/lionelmessi",
+   "uses": 1
+  },
+  "Q6279": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/joebiden",
+   "uses": 1
+  },
+  "Q7407093": {
+   "accounts": 4,
+   "request": "https://mastodon.social/api/v1/tags/samaltman",
+   "uses": 4
+  },
+  "Q7747": {
+   "accounts": 16,
+   "request": "https://mastodon.social/api/v1/tags/vladimirputin",
+   "uses": 23
+  },
+  "Q80046": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/charlizetheron",
+   "uses": 2
+  },
+  "Q873": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/merylstreep",
+   "uses": 1
+  },
+  "Q9535": {
+   "accounts": 2,
+   "request": "https://mastodon.social/api/v1/tags/shahrukhkhan",
+   "uses": 4
+  },
+  "Q9570": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/amitabhbachchan",
+   "uses": 1
+  },
+  "Q9673": {
+   "accounts": 1,
+   "request": "https://mastodon.social/api/v1/tags/lewishamilton",
+   "uses": 1
+  }
+ }
+}
