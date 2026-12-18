@@ -1,0 +1,86 @@
+{
+ "check": "download each file, compare sha256, and count distinct article URLs of the day naming each person under policy P (popindex/sources/ccnews.py)",
+ "day": "2026-12-17",
+ "files": [
+  {
+   "bytes": 1073757268,
+   "html_pages_on_day": 3419,
+   "sha256": "15f80de53e19239a37e887bf0349f35cefaf49afd10156ef8f99063113a24781",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261216220932-00073.warc.gz"
+  },
+  {
+   "bytes": 1073798378,
+   "html_pages_on_day": 22528,
+   "sha256": "77e93d02379435410ff327382e248d0a2d2acce947edea277f199b77cb0405d8",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217002440-00074.warc.gz"
+  },
+  {
+   "bytes": 1073861136,
+   "html_pages_on_day": 22265,
+   "sha256": "25dfc9d1f6f6b1b32d23ae4b26f6d28bd21017686dd0c186da252862bd528887",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217033602-00075.warc.gz"
+  },
+  {
+   "bytes": 1073762052,
+   "html_pages_on_day": 22404,
+   "sha256": "ac6a93c2d469742f931750a9a66b72753c91683b6207a119044ea79daa8941cd",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217063526-00076.warc.gz"
+  },
+  {
+   "bytes": 1073773746,
+   "html_pages_on_day": 21305,
+   "sha256": "cac253994613803d846fcf72369fc7c071a515a64637527108a9beded6631750",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217084530-00077.warc.gz"
+  },
+  {
+   "bytes": 1073755814,
+   "html_pages_on_day": 21363,
+   "sha256": "6315b9a6cba70007f9648032609eb60106ff24472bb8c5cd36829e93344f5ff5",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217103053-00078.warc.gz"
+  },
+  {
+   "bytes": 1074206112,
+   "html_pages_on_day": 20141,
+   "sha256": "582bc042cd90d339c6674c3f349dc8c8bb149cdb5bfbd6c99403c72cce3c653e",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217120355-00079.warc.gz"
+  },
+  {
+   "bytes": 1073773400,
+   "html_pages_on_day": 19824,
+   "sha256": "7dd6dfa3357f9805cd8e14d3c3d654eebc482f882877a969f56cf340d3598984",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217133334-00080.warc.gz"
+  },
+  {
+   "bytes": 1073777084,
+   "html_pages_on_day": 20138,
+   "sha256": "92bb120ebf038ae3c4e60aa1f6900ddc14e9c04d9c1c972591f3677fa5285d57",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217150332-00081.warc.gz"
+  },
+  {
+   "bytes": 1073742926,
+   "html_pages_on_day": 20723,
+   "sha256": "4d5b28667b0daa7a3d1c2760851cfe7f8436375a161c2f006c71719f285fb6a5",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217163319-00082.warc.gz"
+  },
+  {
+   "bytes": 1073745863,
+   "html_pages_on_day": 19804,
+   "sha256": "5d53b80cb19b7a95f6065b73161d5cf6ac1d68de2cd8c981e7032e0f1bb2567e",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217180616-00083.warc.gz"
+  },
+  {
+   "bytes": 1073764121,
+   "html_pages_on_day": 18951,
+   "sha256": "6f2d01be489df234b91c2be1c8720e08cc43bc203d2ab21892d574994f4d09cf",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217195256-00084.warc.gz"
+  },
+  {
+   "bytes": 1073759040,
+   "html_pages_on_day": 18076,
+   "sha256": "d31b7c7b3dd52e4d390f290061d7dbdfa0bf2c13be0411520567dda0901c7355",
+   "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2026/12/CC-NEWS-20261217214915-00085.warc.gz"
+  }
+ ],
+ "html_pages_on_day": 250941,
+ "source": "ccnews"
+}
