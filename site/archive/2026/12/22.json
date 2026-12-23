@@ -1,0 +1,570 @@
+{
+  "code_commit": "b808121232072a384d3bbe55ef97d145b432326c",
+  "csv_sha256": "59b02fa8e7f9b6076084651b705474f2b90b18e57842170fa3becbe972cb2b6e",
+  "data": {
+    "bluesky": [
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "8a59452bde23f74b2785cf228b435ee779a2fb16d68c9f9897fad0b53c434f32"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-01.csv.gz",
+        "sha256": "02aac3a1c9064d2c3b9419183e561bf1230bb028b562a0c7b7a4e78632422cee"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-03.csv.gz",
+        "sha256": "0871b7ad9ca9208faa81415f4853d5bff416e4515fd4639775f2f5fed894dd5a"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-04.csv.gz",
+        "sha256": "e5f1a283ebbc3b330a9a594bee4b5d958619fe0849d66185d63f7a88af4e9142"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-05.csv.gz",
+        "sha256": "588bfbae6cd4dd84fcc72c4c3a8fc1f92a74d8f6115762db2663a6b64f194d67"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-06.csv.gz",
+        "sha256": "5a6cc02138392f3a8a9e64436710629cf586837650da0a4f0f1f273270d2ccaf"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-07.csv.gz",
+        "sha256": "91e3b49e79fd4ca3021ca3aa22af930ad93d3218775d2ba1d1d883520a26fba4"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-08.csv.gz",
+        "sha256": "bf29076c43bdc5b7bf9e4cfbd01376d79cd35d4b425e53bdae6a3184cc9acbd1"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-09.csv.gz",
+        "sha256": "0b1ce28068ffc46b22563442be6036143188fec4d9892d592cce3c8418322751"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-10.csv.gz",
+        "sha256": "03dd033be2dba68b5dfb5351b272de707df16cf35e86a80192583738a260efba"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-11.csv.gz",
+        "sha256": "844c59152ded341bb725145473a7b513c881e4aee838a4a6ffd180c68ff2e7ec"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-12.csv.gz",
+        "sha256": "9875b2dbb2392e50eaf1b449ff8ac2544d618645b99cf87e82bb62979a2278e7"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-13.csv.gz",
+        "sha256": "85ba2828ab19cb24e89bba2db77d812af16ccc3e87948290c8ebefd682a6344b"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-14.csv.gz",
+        "sha256": "bc00405404fda3a6fa640391e8b2299a165c0f88c4194295a7961b92b8769246"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-15.csv.gz",
+        "sha256": "8d5811a3da7dc6f8a6f080392e935cae38258ef5854d02a31601e9bb7c8e6872"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-16.csv.gz",
+        "sha256": "6f3eaff14422624bc6f19ec01f3561a1be43b3638e34200f1ea6ea4cd72f21fa"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-17.csv.gz",
+        "sha256": "1f33ebc0a1cafc2f8ef92e47d540595e754fd81ca75a994d2e286b5dfe7108d9"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-18.csv.gz",
+        "sha256": "b2f19a1e9287f4202c089c896ceb9a3be6546b3fd7b83745126a80e4a56468c4"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-19.csv.gz",
+        "sha256": "c0c5ce8c7bec2a55821de14d2fd3caf585649ef8895fcdd5417e3a5051ee611f"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-20.csv.gz",
+        "sha256": "4366d91e80b8e3853b341c5d6644287fb150ec3fb48f22b90c11e80dbd013d2a"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-21.csv.gz",
+        "sha256": "ac04d35fad60392c6848818619ed69779b84fa46cbac5e677b44a5f443137f02"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-22.csv.gz",
+        "sha256": "94569e644bb051081ff235458e423b5cfa974736d4c17a4ff1102a06dcb8c68b"
+      },
+      {
+        "file": "vintages/bluesky/2026-12/2026-12-23.csv.gz",
+        "sha256": "c6a0cb33d2c026f503692e2d74695a3689402dc71b81cdde5bd92080465479da"
+      }
+    ],
+    "ccnews": [
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "09bd672d8280697b17488a68e2ca854b18dc6e1772f235902f4b04a49fe831dd"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-01.csv.gz",
+        "sha256": "b27787858750550be7de8be8d65f9f4d13d4215bedafabb49998962e4f631951"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-03.csv.gz",
+        "sha256": "50b4c3b3f55d394cf5459d030fee6020659ae8fbd3282f4186860287c96589f6"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-04.csv.gz",
+        "sha256": "594abd45b5ad80f8508a191a9b7ea33f92886013dc041104dfeead2afa9afb88"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-05.csv.gz",
+        "sha256": "65145ef764c66dd24b79be6d2ff5ac24ebfec0e63d58d347a23ec24f92bed461"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-06.2.csv.gz",
+        "sha256": "056904a89842e48ac2275fbcbcaf000587bf8080c118b67999507c342a185678"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-06.csv.gz",
+        "sha256": "6c3657f915982b9bbd2b1f154785c5b5e3831af38af3282f731c7611c2388e51"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-07.csv.gz",
+        "sha256": "ba37d3e28d6593e911e2fae67703df71c2ebfc2e5fc24d85e1394146c40b3203"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-08.csv.gz",
+        "sha256": "e16fd58d7166338650ac0b8e046e570844d5a6cf2df87c493f3443589daa09ba"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-10.2.csv.gz",
+        "sha256": "7e2a94388b7a412c2be1a6e2a2bd8663f0c1470963f43fdcf0cf89e245a30d11"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-10.csv.gz",
+        "sha256": "9262bba1be4ff30411e5c699d0a9c49c0715548108b0ca6cdc71c58f1b9a2cbc"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-11.csv.gz",
+        "sha256": "1e48469f3e6cb232388ceeb789a38447c2125a35348618844cb33e51ed94b8be"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-12.csv.gz",
+        "sha256": "d18a66a839301fe32c1d86f11cdbc9df7f8bbdcebc8008e17614165dd56b2cf6"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-13.csv.gz",
+        "sha256": "7b8ddbdbee82190db6e3c6b7c6bd0459bb59ee55c70d297d7ab805c2ab95d486"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-14.csv.gz",
+        "sha256": "0c14ffeffedda708205b19bc7e6c07b2fc359f57f08fdd0e8ebe730d2a89ebea"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-15.csv.gz",
+        "sha256": "d25fa60d4d4b931a22e1f17882e5c95b7a5dff47304dd28ef0a1a740c1619fde"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-16.csv.gz",
+        "sha256": "7a2179fdef1d6768f8d0f5d3fce4e411c88b62b32a53020517bb0e84a4011d45"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-17.csv.gz",
+        "sha256": "79e6f7cdd3ee76463b57f640797d35a07563b7acfab3638ad2ae99f85bf50d01"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-18.csv.gz",
+        "sha256": "f00c9c3e7c27a50a28378fc156d7577d9dc1d335a42097347b9e4bfb53582bc0"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-19.csv.gz",
+        "sha256": "506141ed7e62a848f215faae1d04dddf41b9e9bea4511844272daed79de540a0"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-20.csv.gz",
+        "sha256": "5cb2cc62e5a9d0decfc742a4198f205859713411c200696709e6419fc6792864"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-21.csv.gz",
+        "sha256": "2e24d6bd8dc0acf0a50480095def6da1f5bb89916a742e9a037bfc9172a35d59"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-22.csv.gz",
+        "sha256": "581b942e423c36cac470dbf1325b65f12ba77e5e1bfa1e658c44057ff9fd0cc6"
+      },
+      {
+        "file": "vintages/ccnews/2026-12/2026-12-23.csv.gz",
+        "sha256": "d4e32fdc2037e8a48b5e683d54f91170aaecc94390fff6893612ed5176b436e0"
+      }
+    ],
+    "gdelt": [
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "2be147687703e53c99f5d7c695e44dae270f84dddceeb4f05b7e09d6ab5c8710"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-01.csv.gz",
+        "sha256": "e7b81181d8533870bee8b8b49414d5f5ea46a217c7c30d79d8043606aca48715"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-03.csv.gz",
+        "sha256": "5d2e7424b7cfa1ea4881c7bb8cfe2a0c2461462adcdd0c655bfd48dd18e34318"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-04.csv.gz",
+        "sha256": "4bc9a00e403570d66a9bdd1bde323d2094aa7804834dc9ed8542cbb7b3e4e74f"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-05.csv.gz",
+        "sha256": "11a8a298c9abca036c70f37597ba961ee16e737390f8bbb46ca3162bc694f2e9"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-06.2.csv.gz",
+        "sha256": "aff327a225ece06b2dce0419691072dc7499cfabf1d1efe907dac6f0c3f2759c"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-06.csv.gz",
+        "sha256": "896b95222e65c77ba8bedd719247a98919eaf5b96a2661a3b4fee7c8fd806580"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-07.csv.gz",
+        "sha256": "e8565e48b6c4b3af12c7ed4fb16d777a38f3d528e49ba5178fe01c111ee24c16"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-08.csv.gz",
+        "sha256": "8c8d9bb27282af44602452042441049cbaba9c65cae6305cebd7554e009f6504"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-10.2.csv.gz",
+        "sha256": "953eec316a1ce3c97120d85117d08799679a227d4314cc3264bd87f1c04999e4"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-10.csv.gz",
+        "sha256": "0084dd056973181cd8f402db49782eb070e0770491239e22e56d6bf9c611b09f"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-11.csv.gz",
+        "sha256": "29fc244ef37df83c2a1d76db941493d75027eef2edd0962ff42858e7233844e1"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-12.csv.gz",
+        "sha256": "3db3e3f539fb216985d781b06595380d308c9ed1b23d360c3c3fd71291df346e"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-13.csv.gz",
+        "sha256": "59e82da82ac8f0d9d379e9604b3f83c5f5a03abb3a25d80e4672c2e58263e313"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-14.csv.gz",
+        "sha256": "36397469b0b97586ea893db892637fa3e5e8cc89b56839140e465cbe18994cd0"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-15.csv.gz",
+        "sha256": "d4e6a5f31d59b84d76c87c09428811a850bf248f46ad5b92ce763195386559f7"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-16.csv.gz",
+        "sha256": "d8b9c3fc849034cb79c7121da5b31bbcd8f08edcf49b917f7c7d1f9c9f721c89"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-17.csv.gz",
+        "sha256": "05cf17aa41ef248d48fc93957aab25afb8d8ccc0e6efbb23b70f75918e0954de"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-18.csv.gz",
+        "sha256": "99415530a1061007907b44219eaf4c59925ee3bf4f9d843656d7840cd517c187"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-19.csv.gz",
+        "sha256": "f95eaffaaef85e8e3ecfe6d8271894c6382e843d2938906b9925f035b87d5f70"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-20.csv.gz",
+        "sha256": "9a7c7397749f4ad9e6a5aaa4dc168d1e0237a8bbff3ccc82109651fbd00ee0b6"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-21.csv.gz",
+        "sha256": "8b5bd42f631f744bc9eff0ece9835cd1d3bfc2a2d136d07367af595907256543"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-22.csv.gz",
+        "sha256": "c209dd3d7a30a6828854f4cdf8e36b533bb90408873d5a11dd0f22c01678caf4"
+      },
+      {
+        "file": "vintages/gdelt/2026-12/2026-12-23.csv.gz",
+        "sha256": "12dd825ed1eaa76d6fc89cd8cce8943509fb85d55099c7721019a3229f6bb4ab"
+      }
+    ],
+    "hackernews": [
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "0aa30e1f19e589ab7f44a0707a9a383ca532b0d443003fcd2340f6f0da201b5e"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-01.csv.gz",
+        "sha256": "253395a775477aa9bd8f2f1826e4ce622979ee8d9a374628c518efc10fcc2756"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-03.csv.gz",
+        "sha256": "98415f1bf0b38c045cc17133d470accf938990356fe9e57d3f279fed058ff152"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-04.csv.gz",
+        "sha256": "9f71f3bddc4fb6668f319b6dc516c3037be55d8f91119d1584da4260d273aae1"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-05.csv.gz",
+        "sha256": "cf076dbd54ff9e14328ebb8c848a63c7bc91e1f1112b238d3a86fea3d2169eb8"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-06.csv.gz",
+        "sha256": "c679f1ccd78ad40fae0e1a667440545b003ed0d0ad8ee6af17cac590cc5caf2e"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-07.csv.gz",
+        "sha256": "dce21a8c78623e66379b77c8399f714cd1843b999600bbd8379421eeea1f5064"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-08.csv.gz",
+        "sha256": "afe756dfabc1caf09f1930481ff4e164af67f269e6ca41d363f783638df72ca7"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-10.csv.gz",
+        "sha256": "0380f982629658ffb6c3a065f977e5655eae48b6cc9fe9f37877a9dfd08d47ce"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-11.csv.gz",
+        "sha256": "4a706902dc48f257c3cceeb60394b1cb291bb010baff97fe9421583d01a5b493"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-12.csv.gz",
+        "sha256": "67850da50e078c66d881e4e6c5151a82c4f9faa5a5d0df3ed5b54721ec92a49f"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-13.csv.gz",
+        "sha256": "f0afaba7f3c62de29b4ade7fee0eaad405007f879f3149a5d1660478da09a21f"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-14.csv.gz",
+        "sha256": "560c0a8fc7fdcaf1de5d7d1866c6e2aed584898fcbc2f36c8b89e687a6e1fb20"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-15.csv.gz",
+        "sha256": "e1f439f13571e6feaf2c97b1340d560c587cb2ff4e65dfe002f4d248750d5ea8"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-16.csv.gz",
+        "sha256": "46b3d0b57b0d6a7609d0565bf970b26b48610246d453d9475cdb16c5f41dd1b1"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-17.csv.gz",
+        "sha256": "e095d37ed8cff84d7ec09c4e1a2162df10d67b21413e14a08ff2c48dab1e2cbd"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-18.csv.gz",
+        "sha256": "0bcdf0faa8dffbba46a10d6b176cbb3378ac1814d901a061b8666d0bac10721b"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-19.csv.gz",
+        "sha256": "50d8c502759f9e6e1af92637619153086c099b8e8bc327fc15e935652b3d98c9"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-20.csv.gz",
+        "sha256": "d8e4b7942d54b2ea757fc7b3fddf441542814974f877e874f64b6490ffb9f023"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-21.csv.gz",
+        "sha256": "9f30582cfd9014ff1f337c25a5db1af80da7b4f106fbd8021ebf2ac58fe0d437"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-22.csv.gz",
+        "sha256": "40b810a9c9e949233e9556185cff84590c23564aa2615a7847867fbfb0797f7e"
+      },
+      {
+        "file": "vintages/hackernews/2026-12/2026-12-23.csv.gz",
+        "sha256": "74eaa6d252aa8019235187250c20e60753b29f32d8f5cf510ece10a4f52f0668"
+      }
+    ],
+    "mastodon": [
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "cbefdd96781edcb8735c8a89c543e6d800587864d93c95a9fff0f6e1facbf9f9"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-01.csv.gz",
+        "sha256": "b5bec523cbf5f4f30320a2396b681c43ba8d27414b821c59788e807ee8ddb834"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-03.csv.gz",
+        "sha256": "da8bd7d094f39ac077f2fdb247ac20eceb7cb5585ec5328aad47fe1b48601912"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-04.csv.gz",
+        "sha256": "77cf38246bf842f554a7d7b0f901fef32fc9a6d4505a96d37233fffb75f6b294"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-05.csv.gz",
+        "sha256": "2285eeac302cd26c924990de2439154f401e2f3d5dc93eb5b739bbb51f3c3112"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-06.csv.gz",
+        "sha256": "3995b6f496900f8c114ab5bd414c6f54dd030e78e3aa86cf72cb954188072b0c"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-07.csv.gz",
+        "sha256": "82b71822080a05eaba94e16298520914a9061ccbfd7388730eff5ff530b13b99"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-08.csv.gz",
+        "sha256": "3694493b9c3d5c726719a131b407c44c42f7002965fcd85f19c0b0875573c0ba"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-10.csv.gz",
+        "sha256": "51799a841411c1726dbb4d0a9b8fe1dedf726494c580dbd2c9906a242ff4de6b"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-12.csv.gz",
+        "sha256": "058db9f5a9840bae371eaba62f97d2f8cd82b994acd45dc36c10f24f8a8ba3b0"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-13.csv.gz",
+        "sha256": "d01452108452e538bbe1466ac86ccb4a876bd06496ebc231059ebb8d91ebdd87"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-14.csv.gz",
+        "sha256": "ac24a769e3319eb4ea3f594890809a189aa90928af9b6580b0d23bd215aa363b"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-15.csv.gz",
+        "sha256": "94ace0daae26a3692506feb0d330812ab8e782adc0828eece2a8655257cedb77"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-16.csv.gz",
+        "sha256": "03fadc86dfb481fb8000fe7abf93c66e8f974fdb6278e4e75ec7f1e3f1c78669"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-17.csv.gz",
+        "sha256": "b75da2909fcbb5391c100dfb4700c236ae9a6255f2bbb166267c219f5c2a9a1a"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-18.csv.gz",
+        "sha256": "3d9ebe9a41963edef8f577553171b69e1af16382026f91fe7cb65ef9cdb94486"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-19.csv.gz",
+        "sha256": "734718ceb10b69bd7fbcd43c3ecaf496ae2272a98ccbe862d9d0ce2006b47b15"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-20.csv.gz",
+        "sha256": "c07fe72bef93062b2fc1b2d57c96b36051bff462ce2539dd2fc779feb48540c3"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-21.csv.gz",
+        "sha256": "099f56721159b5177f843e95af4b16ac7ce41f808cc025bac006d16b6219c249"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-22.csv.gz",
+        "sha256": "28c7fdc6057f1111fcd3495eed31ab06f9d071762d3b6b486880011da09dbf7d"
+      },
+      {
+        "file": "vintages/mastodon/2026-12/2026-12-23.csv.gz",
+        "sha256": "beb133f4960d7a1c8c2d17c8ad51ee68c192a449c12b018c34e8c71f5bdce645"
+      }
+    ],
+    "wikipedia": [
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-01.2.csv.gz",
+        "sha256": "5535b0f26255149594029f225d7c3e1c94ba5bef441e906c6b4197aedd8e9470"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-01.csv.gz",
+        "sha256": "76bae75d6dc948fef905506f65cfe17eab20fb1fc2d2528c0e77197cb4e8c5a7"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-03.csv.gz",
+        "sha256": "3147b66999619b71c73bd079211f811c5217d3b2594c368e0e37d7e411d9935b"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-04.csv.gz",
+        "sha256": "170c41769b1d0e459d96b60225b4f95000893a51891440bc0475d901c76c75df"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-05.csv.gz",
+        "sha256": "46e99712db313ec0e356f8b45a4f9cb5bdfb0b6d08a662786d2dd3c5c16382b8"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-06.2.csv.gz",
+        "sha256": "3220272059dd2b6066012801112d3808fcca5cc74a6766f0b4c0a4e0cf887554"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-06.csv.gz",
+        "sha256": "896b95222e65c77ba8bedd719247a98919eaf5b96a2661a3b4fee7c8fd806580"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-07.csv.gz",
+        "sha256": "b115acf32168d8ccb67ef4869dac78f1506712a6f8f8efd74626c236d76a3899"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-08.csv.gz",
+        "sha256": "c78a3e1babe8fee578ee4168b18cb472695af93683145caea042041bd206e6b6"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-10.csv.gz",
+        "sha256": "16fe72f94176330c7da008a868c41c4ec4b8e5bddad2d19983116531c62ed6e6"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-11.csv.gz",
+        "sha256": "31416a9a68768ebfc88304fa22ef0012b52611ec94c1b05a45c4fdc55310b38b"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-12.csv.gz",
+        "sha256": "6d9de527fd1408811664f5a1b6c3f7037555418c6e0c62bc46998b826a0559da"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-13.csv.gz",
+        "sha256": "ccfc0bc47edb5e2206733afe4be7f00623bf08d3c6a43d87a3df4f441f34cc75"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-14.csv.gz",
+        "sha256": "b7bad61ab1004e444d392bb0de11c0dfdc6dbe95d3d0efc53d215fc68efd3980"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-15.csv.gz",
+        "sha256": "baa81a8116b55570604c0de0a8f49a7379ac2387e74a3fe42e662f9f14b9ffe3"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-16.csv.gz",
+        "sha256": "04e395f6c8373095db1b583c9d3cec75d9875e7b782aff654fd92db0931723cc"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-17.csv.gz",
+        "sha256": "427c40512d393f635cd338a67aed660363c3c7eb0249441cf74bfd923cbf740a"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-18.csv.gz",
+        "sha256": "122842629f8208b191c202b7deebcfc9431644db43dbc4c2b1ad2ba467a0e9b9"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-19.csv.gz",
+        "sha256": "dfa00e920f360a48e4aa0b0872767e12880cd58f3ba7325787459cf7d040e4a6"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-20.csv.gz",
+        "sha256": "6fa893ba44049d8c310179437330b730263d0e5de1b7b6b7b82065dc3b6970ee"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-21.csv.gz",
+        "sha256": "e53e76f68735c13b53b9045af4de40cff559b551202b9529c525b4eea127b62d"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-22.csv.gz",
+        "sha256": "fd322df19c4c42263b90b02a2d98ea5a9285d55f5be982fc4dfea1fc90f016e3"
+      },
+      {
+        "file": "vintages/wikipedia/2026-12/2026-12-23.csv.gz",
+        "sha256": "a18a22eaaf59f2336e678e77a6849d26f795cd19f840cf73f6f8f86ec72ba258"
+      }
+    ]
+  },
+  "date": "2026-12-22",
+  "n_people": 210,
+  "recorded_at": "2026-12-23T16:56:03Z",
+  "status": "published"
+}
