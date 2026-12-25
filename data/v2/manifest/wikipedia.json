@@ -1124,6 +1124,56 @@
       "retrieved": "2026-12-24",
       "rows": 210,
       "sha256": "d5d62ebd3d9dcacdb390a021dd326e9bb6e0cb9a28752328e75ed6bcc5ed6e98"
+    },
+    {
+      "days": [
+        "2026-12-24",
+        "2026-12-24"
+      ],
+      "file": "vintages/wikipedia/2026-12/2026-12-25.csv.gz",
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [
+        {
+          "day": "2026-12-18",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-18.json",
+          "sha256": "2798a726d9612c4e15146b3652bde0488368daaef6f0c2f2598155e993cd5cd6"
+        },
+        {
+          "day": "2026-12-19",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-19.json",
+          "sha256": "6a84dec4077c02e21a17b6b711738488377dea0795b3b05202d5b7a4ced8ceca"
+        },
+        {
+          "day": "2026-12-20",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-20.json",
+          "sha256": "8fb8389d27aa4017b6dcbd695489a5f425c673d36c4ade14977cc11c3e0b1020"
+        },
+        {
+          "day": "2026-12-21",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-21.json",
+          "sha256": "7bb365e402d92416987d981a8395fc0d2e80d8094a751cadbb8677abc937069f"
+        },
+        {
+          "day": "2026-12-22",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-22.json",
+          "sha256": "4fef4e5984a5929c7b5d4aa555aa04b0c10eb94e46836024ce38cfdeada97865"
+        },
+        {
+          "day": "2026-12-23",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-23.json",
+          "sha256": "32a150177f0a1e3e4b8d731ec00606f486e94bb9b5055e311be8fb8c91e555b6"
+        },
+        {
+          "day": "2026-12-24",
+          "evidence": "evidence/wikipedia/2026-12/2026-12-24.json",
+          "sha256": "26925ce6a8d85be6b00edcd6c0a60ba135d1fa51cb3a3e5a32d2e6a9fbc5181e"
+        }
+      ],
+      "retrieved": "2026-12-25",
+      "rows": 210,
+      "sha256": "66febd14d8e474d9985aa1dd3e3f6b46b568e8d1f7eba18205bafb69bd14a803"
     }
   ]
 }

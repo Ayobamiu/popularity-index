@@ -1104,6 +1104,56 @@
       "retrieved": "2026-12-24",
       "rows": 210,
       "sha256": "f2d915fdf256d1a195a9194953b5628a570fa5d79fd0be522681e3f3d37c3dba"
+    },
+    {
+      "days": [
+        "2026-12-24",
+        "2026-12-24"
+      ],
+      "file": "vintages/hackernews/2026-12/2026-12-25.csv.gz",
+      "n_missing": 0,
+      "n_new": 210,
+      "n_revised": 0,
+      "raw": [
+        {
+          "day": "2026-12-18",
+          "evidence": "evidence/hackernews/2026-12/2026-12-18.json",
+          "sha256": "197506898c13aff3e34bac681595569c94b573714cc6279011d3da8644374dcd"
+        },
+        {
+          "day": "2026-12-19",
+          "evidence": "evidence/hackernews/2026-12/2026-12-19.json",
+          "sha256": "3ae8a0f65f466e5be494c3756b58f299f6698700b032f89b83b2b06abc4b4131"
+        },
+        {
+          "day": "2026-12-20",
+          "evidence": "evidence/hackernews/2026-12/2026-12-20.json",
+          "sha256": "9550713f708ab2fed325d88a45ac86fa90c1a9d833676fb0b3b0c70d4d6a1d64"
+        },
+        {
+          "day": "2026-12-21",
+          "evidence": "evidence/hackernews/2026-12/2026-12-21.json",
+          "sha256": "b318956e03f2f73558533b48449b3b3ced3c50ee5e4dcffa942eddc4ebc283a2"
+        },
+        {
+          "day": "2026-12-22",
+          "evidence": "evidence/hackernews/2026-12/2026-12-22.json",
+          "sha256": "aa50cd82d5aaf19e3cd530c3a1baa530cf36a7c66dd825eb41675089f73189c4"
+        },
+        {
+          "day": "2026-12-23",
+          "evidence": "evidence/hackernews/2026-12/2026-12-23.json",
+          "sha256": "32b082ac0b422179bebde741b31da3cce1df82eedf26566bf988d889a4c58185"
+        },
+        {
+          "day": "2026-12-24",
+          "evidence": "evidence/hackernews/2026-12/2026-12-24.json",
+          "sha256": "3ff721166f67cb0ba701daed20a4fd82be7e91f07a09ec673328dd04303b7f47"
+        }
+      ],
+      "retrieved": "2026-12-25",
+      "rows": 210,
+      "sha256": "38d38500efbdda7fd10dcd4d11468e3124389e53b5d5b88f1c8a5d4d7b3f7ff3"
     }
   ]
 }
