@@ -1,8 +1,8 @@
 {
   "admitted_via": "sparql-snapshot",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "n_rows": 4869970,
   "retrieved": "2026-12-26",
   "rule": "wikidata-human-with-wikipedia",
-  "source": "sparql"
+  "source": "cache"
 }
