@@ -1,6 +1,17 @@
 {
  "days": [
   {
+   "date": "2026-12-27",
+   "status": "published",
+   "versions": [
+    {
+     "file": "2026/12/27.csv",
+     "recorded_at": "2026-12-28T16:31:55Z",
+     "sha256": "d57faa22cc3fcfa2ea74d77a9539192ffc02c249eceba99da6f5654126adc8cd"
+    }
+   ]
+  },
+  {
    "date": "2026-12-26",
    "status": "published",
    "versions": [
