@@ -1,0 +1,15 @@
+{
+  "base_end": "2026-12-31",
+  "base_quarter": "2026-Q4",
+  "base_start": "2026-10-01",
+  "members_file": "2027-Q1.csv",
+  "n_from_sample": 500,
+  "n_from_tops": 210,
+  "n_members": 500,
+  "refresh": "quarterly",
+  "refreshed": "2027-01-01",
+  "rule": "A",
+  "stratified_sample_size": 500,
+  "top_n_per_source": 500,
+  "version": "2027-Q1"
+}

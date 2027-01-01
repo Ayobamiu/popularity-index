@@ -1,6 +1,6 @@
 {
-  "count": 4871858,
-  "date": "2026-12-31",
+  "count": 4872140,
+  "date": "2027-01-01",
   "rule": "wikidata-human-with-wikipedia",
   "source": "sparql-snapshot"
 }
